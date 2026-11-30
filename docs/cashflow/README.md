@@ -1,7 +1,10 @@
 # ACME Cash Flow — "Cash flow demo" (`/work/cash-flow-demo`)
 
-Status **2026-11-26 evening: built and verified (AT-01…AT-15, AT-17 measured), not committed, not loaded.** Waits on the
-owner's load + Vercel env, and on the Power BI embed link (the page gets a "Power BI" button beside "Web report").
+Status **2026-11-27: built, verified (AT-01…AT-15, AT-17 measured) and pushed (`96fa9a4` 11-26, `9c3249f`, `b42a69d`);
+not loaded.** Checked 11-27 17:40: `cashflow_demo`'s 5 tables are empty, `cashflow_loader` / `cashflow_reader` exist
+without login, `CASHFLOW_DATABASE_URL` is not in Vercel, the page answers 404 (hidden). The page shows as soon as
+`CASHFLOW_DATABASE_URL` is set in Vercel, loaded or not, so the order is: passwords → load → Vercel env + redeploy.
+Then the Power BI embed link (the page gets a "Power BI" button beside "Web report").
 
 ## Source
 

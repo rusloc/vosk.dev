@@ -1,0 +1,395 @@
+{
+  "name": "Month-end close: error alerts (prototype)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "When the close workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-0",
+              "name": "workflow",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "alert-1",
+              "name": "failed_node",
+              "value": "={{ $json.execution?.lastNodeExecuted ?? \"unknown\" }}",
+              "type": "string"
+            },
+            {
+              "id": "alert-2",
+              "name": "error",
+              "value": "={{ ($json.execution?.error?.message ?? \"no message\").slice(0, 300) }}",
+              "type": "string"
+            },
+            {
+              "id": "alert-3",
+              "name": "execution_url",
+              "value": "={{ $json.execution?.url ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "alert-4",
+              "name": "execution_id",
+              "value": "={{ $json.execution?.id ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "alert-5",
+              "name": "mode",
+              "value": "={{ $json.execution?.mode ?? \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Alert fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "SET_ME_OPS_CHAT_ID",
+        "text": "=Close workflow failed at \"{{ $json.failed_node }}\": {{ $json.error }}\n{{ $json.execution_url }}\nSafe to re-run: posted JEs are keyed and will not post twice.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Alert the ops chat",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "telegramApi": {
+          "name": "Telegram close-approval bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audit-0",
+              "name": "run_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "audit-1",
+              "name": "execution_id",
+              "value": "={{ $json.execution_id }}",
+              "type": "string"
+            },
+            {
+              "id": "audit-2",
+              "name": "trigger",
+              "value": "={{ $json.mode }}",
+              "type": "string"
+            },
+            {
+              "id": "audit-3",
+              "name": "period",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-4",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "audit-5",
+              "name": "matched",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-6",
+              "name": "exceptions",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-7",
+              "name": "je_proposed",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-8",
+              "name": "je_posted",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-9",
+              "name": "je_held",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-10",
+              "name": "workbook_url",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "audit-11",
+              "name": "note",
+              "value": "={{ $json.failed_node }}: {{ $json.error }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Audit row: failed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "authentication": "oAuth2",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "SET_ME_AUDIT_SPREADSHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Audit log"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "run_at",
+              "displayName": "run_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trigger",
+              "displayName": "trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "period",
+              "displayName": "period",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "matched",
+              "displayName": "matched",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "exceptions",
+              "displayName": "exceptions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "je_proposed",
+              "displayName": "je_proposed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "je_posted",
+              "displayName": "je_posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "je_held",
+              "displayName": "je_held",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workbook_url",
+              "displayName": "workbook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "name": "Append failed run to the audit log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        420
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google demo inbox: Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Error workflow for the month-end close\nSet it as the close workflow's Error Workflow (Settings). Any failed node after retries lands here: Telegram alert to the ops chat plus a \"failed\" audit row.",
+        "height": 160,
+        "width": 860,
+        "color": 3
+      },
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "When the close workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Alert fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert fields": {
+      "main": [
+        [
+          {
+            "node": "Alert the ops chat",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Audit row: failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit row: failed": {
+      "main": [
+        [
+          {
+            "node": "Append failed run to the audit log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {}
+}

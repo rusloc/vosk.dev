@@ -1,0 +1,315 @@
+# Freight forwarding / cold chain ontology: a showcase sample for vosk.dev.
+# Format: Apache Ossie (formerly Open Semantic Interchange, OSI) ontology layer, spec 0.3.0.dev0.
+# Structure follows github.com/apache/ossie: ontology/ontology.json and examples/flights.ontology.yaml.
+# Synthetic: no real company, customer or number in it.
+# IRIs point at the same terms as freight.ttl (the RDF/OWL version that Fabric IQ can import).
+
+version: 0.3.0.dev0
+name: FreightColdChain
+description: >
+  How a freight forwarder sees its business: customers place orders, orders become shipments,
+  shipments travel in containers on vessels or trucks between ports, carriers run the conveyances,
+  sensors in reefer containers report temperature, and invoices bill the customer for each shipment.
+ai_context:
+  instructions: >
+    Use the relationships, not table names. A shipment is "cold" when its order has a max temperature.
+    A cold shipment is "at risk" when any sensor in its container reads above the order's max temperature
+    for 30 minutes or longer. Open revenue = invoices for the shipment that are not paid yet.
+    "Delayed port" means the port's current delay in hours is above zero.
+  synonyms: [ consignment, booking, reefer, shipping line, haulier ]
+  examples:
+    - "Port NLRTM is delayed 2 days: which customers are affected?"
+    - "How much open revenue sits on shipments heading to a delayed port?"
+    - "Which cold shipments to a delayed port breach their temperature limit first?"
+prefixes:
+  fr: "https://vosk.dev/ns/freight#"
+annotations:
+  status: "synthetic showcase sample, not a client model"
+  business_rules:
+    - name: Cold-chain at risk
+      definition: >
+        A cold shipment is at risk when a sensor in its container reads above the order's
+        max temperature (default 8 C) for 30 minutes or longer.
+      linked: [ Shipment, Container, TemperatureSensor, Order ]
+    - name: Port delay impact
+      definition: >
+        When a port is delayed, every shipment whose destination is that port and that has not
+        arrived is affected, and so is the customer who placed its order.
+      linked: [ Port, Shipment, Order, Customer ]
+
+ontology:
+
+# ---------- value types ----------
+- concept: CustomerId
+  type: ValueType
+  extends: [ String ]
+- concept: OrderId
+  type: ValueType
+  extends: [ String ]
+- concept: ShipmentId
+  type: ValueType
+  extends: [ String ]
+- concept: ContainerNr
+  description: "ISO 6346 container number, e.g. MSKU1234565."
+  type: ValueType
+  extends: [ String ]
+- concept: ImoNr
+  description: "IMO ship identification number (7 digits)."
+  type: ValueType
+  extends: [ String ]
+- concept: PlateNr
+  type: ValueType
+  extends: [ String ]
+- concept: PortCode
+  description: "UN/LOCODE, five characters, e.g. NLRTM for Rotterdam."
+  type: ValueType
+  extends: [ String ]
+- concept: CarrierCode
+  description: "SCAC or internal carrier code."
+  type: ValueType
+  extends: [ String ]
+- concept: InvoiceNr
+  type: ValueType
+  extends: [ String ]
+- concept: SensorId
+  type: ValueType
+  extends: [ String ]
+- concept: Celsius
+  description: "Temperature in degrees Celsius."
+  type: ValueType
+  extends: [ Decimal ]
+  requires: [ Celsius >= -60, Celsius <= 60 ]
+- concept: Money
+  description: "Amount in EUR."
+  type: ValueType
+  extends: [ Decimal ]
+- concept: DelayHours
+  type: ValueType
+  extends: [ Decimal ]
+  requires: [ DelayHours >= 0 ]
+
+# ---------- entity types ----------
+- concept: Customer
+  description: "A company that buys freight services and receives invoices."
+  type: EntityType
+  iri: fr:Customer
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: CustomerId } ]
+    verbalizes: [ '{Customer} is identified by {CustomerId}' ]
+    multiplicity: OneToOne
+  - name: name
+    roles: [ { concept: String } ]
+    verbalizes: [ '{Customer} has name {String}' ]
+    multiplicity: ManyToOne
+
+- concept: Order
+  description: "A customer's booking to move goods from one port to another."
+  type: EntityType
+  iri: fr:Order
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: OrderId } ]
+    verbalizes: [ '{Order} is identified by {OrderId}' ]
+    multiplicity: OneToOne
+  - name: placed_by
+    iri: fr:placedBy
+    roles: [ { concept: Customer } ]
+    verbalizes: [ '{Order} is placed by {Customer}' ]
+    multiplicity: ManyToOne
+  - name: max_temperature
+    description: "Set only for cold-chain orders: the highest temperature the goods may see."
+    iri: fr:maxTemperatureC
+    roles: [ { concept: Celsius } ]
+    verbalizes: [ '{Order} allows max- {Celsius}' ]
+    multiplicity: ManyToOne
+
+- concept: Shipment
+  description: "One physical movement of an order's goods, in one container, on one conveyance."
+  type: EntityType
+  iri: fr:Shipment
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: ShipmentId } ]
+    verbalizes: [ '{Shipment} is identified by {ShipmentId}' ]
+    multiplicity: OneToOne
+  - name: fulfils
+    iri: fr:fulfils
+    roles: [ { concept: Order } ]
+    verbalizes: [ '{Shipment} fulfils {Order}' ]
+    multiplicity: ManyToOne
+  - name: container
+    iri: fr:loadedIn
+    roles: [ { concept: Container } ]
+    verbalizes: [ '{Shipment} is loaded in {Container}' ]
+    multiplicity: ManyToOne
+  - name: moves_on
+    iri: fr:movesOn
+    roles: [ { concept: Conveyance } ]
+    verbalizes: [ '{Shipment} moves on {Conveyance}' ]
+    multiplicity: ManyToOne
+  - name: origin
+    iri: fr:originPort
+    roles: [ { concept: Port } ]
+    verbalizes: [ '{Shipment} leaves from origin- {Port}' ]
+    multiplicity: ManyToOne
+    requires: [ 'NOT Shipment.destination(Port)' ]
+  - name: destination
+    iri: fr:destinationPort
+    roles: [ { concept: Port } ]
+    verbalizes: [ '{Shipment} heads to destination- {Port}' ]
+    multiplicity: ManyToOne
+    requires: [ 'NOT Shipment.origin(Port)' ]
+  - name: eta
+    iri: fr:eta
+    roles: [ { concept: DateTime } ]
+    verbalizes: [ '{Shipment} is expected to arrive at {DateTime}' ]
+    multiplicity: ManyToOne
+  - name: arrived
+    verbalizes: [ '{Shipment} has arrived' ]
+  - name: open_revenue
+    description: "Sum of the shipment's invoices that are not paid yet."
+    roles: [ { concept: Money } ]
+    verbalizes: [ '{Shipment} carries open- {Money}' ]
+    multiplicity: ManyToOne
+    derived_by: [ 'Money == SUM[Invoice.amount WHERE Invoice.shipment(Shipment) AND Invoice.open GROUP BY Shipment]' ]
+
+- concept: Container
+  description: "A shipping container; a reefer container has its own cooling unit and sensors."
+  type: EntityType
+  iri: fr:Container
+  identify_by: [ number ]
+  relationships:
+  - name: number
+    roles: [ { concept: ContainerNr } ]
+    verbalizes: [ '{Container} is identified by {ContainerNr}' ]
+    multiplicity: OneToOne
+  - name: reefer
+    verbalizes: [ '{Container} is refrigerated' ]
+
+- concept: Conveyance
+  description: "Anything that moves a container: a vessel or a truck."
+  type: EntityType
+  iri: fr:Conveyance
+  relationships:
+  - name: operated_by
+    iri: fr:operatedBy
+    roles: [ { concept: Carrier } ]
+    verbalizes: [ '{Conveyance} is operated by {Carrier}' ]
+    multiplicity: ManyToOne
+
+- concept: Vessel
+  type: EntityType
+  iri: fr:Vessel
+  extends: [ Conveyance ]
+  identify_by: [ imo ]
+  relationships:
+  - name: imo
+    roles: [ { concept: ImoNr } ]
+    verbalizes: [ '{Vessel} is identified by {ImoNr}' ]
+    multiplicity: OneToOne
+
+- concept: Truck
+  type: EntityType
+  iri: fr:Truck
+  extends: [ Conveyance ]
+  identify_by: [ plate ]
+  relationships:
+  - name: plate
+    roles: [ { concept: PlateNr } ]
+    verbalizes: [ '{Truck} is identified by {PlateNr}' ]
+    multiplicity: OneToOne
+
+- concept: Port
+  description: "A sea port or inland terminal, identified by UN/LOCODE."
+  type: EntityType
+  iri: fr:Port
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles: [ { concept: PortCode } ]
+    verbalizes: [ '{Port} is identified by {PortCode}' ]
+    multiplicity: OneToOne
+  - name: name
+    roles: [ { concept: String } ]
+    verbalizes: [ '{Port} has name {String}' ]
+    multiplicity: ManyToOne
+  - name: current_delay
+    iri: fr:currentDelayHours
+    roles: [ { concept: DelayHours } ]
+    verbalizes: [ '{Port} has current- {DelayHours}' ]
+    multiplicity: ManyToOne
+
+- concept: Carrier
+  description: "A shipping line or a trucking company."
+  type: EntityType
+  iri: fr:Carrier
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles: [ { concept: CarrierCode } ]
+    verbalizes: [ '{Carrier} is identified by {CarrierCode}' ]
+    multiplicity: OneToOne
+  - name: name
+    roles: [ { concept: String } ]
+    verbalizes: [ '{Carrier} has name {String}' ]
+    multiplicity: ManyToOne
+
+- concept: Invoice
+  description: "A bill to the customer for one shipment."
+  type: EntityType
+  iri: fr:Invoice
+  identify_by: [ number ]
+  relationships:
+  - name: number
+    roles: [ { concept: InvoiceNr } ]
+    verbalizes: [ '{Invoice} is identified by {InvoiceNr}' ]
+    multiplicity: OneToOne
+  - name: billed_to
+    iri: fr:billedTo
+    roles: [ { concept: Customer } ]
+    verbalizes: [ '{Invoice} is billed to {Customer}' ]
+    multiplicity: ManyToOne
+  - name: shipment
+    iri: fr:billsShipment
+    roles: [ { concept: Shipment } ]
+    verbalizes: [ '{Invoice} bills {Shipment}' ]
+    multiplicity: ManyToOne
+  - name: amount
+    iri: fr:invoiceAmount
+    roles: [ { concept: Money } ]
+    verbalizes: [ '{Invoice} is for {Money}' ]
+    multiplicity: ManyToOne
+  - name: due_date
+    roles: [ { concept: Date } ]
+    verbalizes: [ '{Invoice} is due on {Date}' ]
+    multiplicity: ManyToOne
+  - name: open
+    verbalizes: [ '{Invoice} is open' ]
+
+- concept: TemperatureSensor
+  description: "A probe in a reefer container that reports temperature every few minutes."
+  type: EntityType
+  iri: fr:TemperatureSensor
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: SensorId } ]
+    verbalizes: [ '{TemperatureSensor} is identified by {SensorId}' ]
+    multiplicity: OneToOne
+  - name: installed_in
+    iri: fr:installedIn
+    roles: [ { concept: Container } ]
+    verbalizes: [ '{TemperatureSensor} is installed in {Container}' ]
+    multiplicity: ManyToOne
+  - name: temperature_series
+    description: "Telemetry: one reading per timestamp. In Fabric this is a time-series binding to an eventhouse table."
+    iri: fr:temperatureC
+    roles:
+    - concept: DateTime
+    - concept: Celsius
+    verbalizes: [ '{TemperatureSensor} at {DateTime} reads {Celsius}' ]
+    multiplicity: ManyToOne

@@ -1,0 +1,148 @@
+# Freight forwarding / cold chain ontology: a showcase sample for vosk.dev.
+# Format: RDF Turtle with OWL, RDFS and SKOS terms, kept to the subset that Fabric IQ ontology (preview)
+# says it imports (learn.microsoft.com/en-us/fabric/iq/ontology/how-to-import-export):
+#   owl:Class > entity type, owl:DatatypeProperty with rdfs:domain > property,
+#   owl:ObjectProperty with domain and range > relationship type, rdfs:label > display name,
+#   rdfs:comment > description, skos:altLabel > synonym, single-parent rdfs:subClassOf > base entity type.
+# Bindings, rules and metrics are NOT in RDF: Fabric does not import or export them; they are set in Fabric.
+# Synthetic: no real company, customer or number in it.
+
+@prefix fr:   <https://vosk.dev/ns/freight#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://vosk.dev/ns/freight> a owl:Ontology ;
+    rdfs:label "FreightColdChain"@en ;
+    rdfs:comment "Freight forwarding and cold chain: customers, orders, shipments, containers, conveyances, ports, carriers, invoices and temperature sensors. Synthetic showcase sample."@en .
+
+# ---------- entity types ----------
+
+fr:Customer a owl:Class ;
+    rdfs:label "Customer"@en ;
+    rdfs:comment "A company that buys freight services and receives invoices."@en ;
+    skos:altLabel "Client"@en , "Account"@en .
+
+fr:Order a owl:Class ;
+    rdfs:label "Order"@en ;
+    rdfs:comment "A customer's booking to move goods from one port to another. Cold-chain orders carry a max temperature."@en ;
+    skos:altLabel "Booking"@en .
+
+fr:Shipment a owl:Class ;
+    rdfs:label "Shipment"@en ;
+    rdfs:comment "One physical movement of an order's goods, in one container, on one conveyance."@en ;
+    skos:altLabel "Consignment"@en .
+
+fr:Container a owl:Class ;
+    rdfs:label "Container"@en ;
+    rdfs:comment "A shipping container. A reefer container has its own cooling unit and temperature sensors."@en ;
+    skos:altLabel "Box"@en , "Reefer"@en .
+
+fr:Conveyance a owl:Class ;
+    rdfs:label "Conveyance"@en ;
+    rdfs:comment "Anything that moves a container: a vessel or a truck."@en .
+
+fr:Vessel a owl:Class ;
+    rdfs:subClassOf fr:Conveyance ;
+    rdfs:label "Vessel"@en ;
+    rdfs:comment "A container ship, identified by its IMO number."@en ;
+    skos:altLabel "Ship"@en .
+
+fr:Truck a owl:Class ;
+    rdfs:subClassOf fr:Conveyance ;
+    rdfs:label "Truck"@en ;
+    rdfs:comment "A road vehicle for pre-carriage or on-carriage, identified by its plate."@en ;
+    skos:altLabel "Lorry"@en .
+
+fr:Port a owl:Class ;
+    rdfs:label "Port"@en ;
+    rdfs:comment "A sea port or inland terminal, identified by its UN/LOCODE."@en .
+
+fr:Carrier a owl:Class ;
+    rdfs:label "Carrier"@en ;
+    rdfs:comment "A shipping line or a trucking company that runs the conveyances."@en ;
+    skos:altLabel "Shipping line"@en , "Haulier"@en .
+
+fr:Invoice a owl:Class ;
+    rdfs:label "Invoice"@en ;
+    rdfs:comment "A bill to the customer for one shipment. Open until paid."@en ;
+    skos:altLabel "Bill"@en .
+
+fr:TemperatureSensor a owl:Class ;
+    rdfs:label "TemperatureSensor"@en ;
+    rdfs:comment "A probe in a reefer container that reports temperature every few minutes."@en ;
+    skos:altLabel "Data logger"@en , "Reefer probe"@en .
+
+# ---------- properties (one per entity type: an RDF property has one domain) ----------
+
+fr:customerId a owl:DatatypeProperty ; rdfs:label "customerId"@en ; rdfs:domain fr:Customer ; rdfs:range xsd:string .
+fr:customerName a owl:DatatypeProperty ; rdfs:label "customerName"@en ; rdfs:domain fr:Customer ; rdfs:range xsd:string .
+
+fr:orderId a owl:DatatypeProperty ; rdfs:label "orderId"@en ; rdfs:domain fr:Order ; rdfs:range xsd:string .
+fr:maxTemperatureC a owl:DatatypeProperty ;
+    rdfs:label "maxTemperatureC"@en ;
+    rdfs:comment "Highest temperature the goods may see, in degrees Celsius. Empty for orders that are not cold chain."@en ;
+    rdfs:domain fr:Order ; rdfs:range xsd:double .
+
+fr:shipmentId a owl:DatatypeProperty ; rdfs:label "shipmentId"@en ; rdfs:domain fr:Shipment ; rdfs:range xsd:string .
+fr:eta a owl:DatatypeProperty ;
+    rdfs:label "eta"@en ;
+    rdfs:comment "Expected time of arrival at the destination port."@en ;
+    skos:altLabel "Expected arrival"@en ;
+    rdfs:domain fr:Shipment ; rdfs:range xsd:dateTime .
+fr:arrived a owl:DatatypeProperty ; rdfs:label "arrived"@en ; rdfs:domain fr:Shipment ; rdfs:range xsd:boolean .
+
+fr:containerNr a owl:DatatypeProperty ;
+    rdfs:label "containerNr"@en ;
+    rdfs:comment "ISO 6346 container number."@en ;
+    rdfs:domain fr:Container ; rdfs:range xsd:string .
+fr:isReefer a owl:DatatypeProperty ; rdfs:label "isReefer"@en ; rdfs:domain fr:Container ; rdfs:range xsd:boolean .
+
+fr:imoNr a owl:DatatypeProperty ; rdfs:label "imoNr"@en ; rdfs:domain fr:Vessel ; rdfs:range xsd:string .
+fr:plateNr a owl:DatatypeProperty ; rdfs:label "plateNr"@en ; rdfs:domain fr:Truck ; rdfs:range xsd:string .
+
+fr:portCode a owl:DatatypeProperty ;
+    rdfs:label "portCode"@en ;
+    rdfs:comment "UN/LOCODE, five characters."@en ;
+    rdfs:domain fr:Port ; rdfs:range xsd:string .
+fr:portName a owl:DatatypeProperty ; rdfs:label "portName"@en ; rdfs:domain fr:Port ; rdfs:range xsd:string .
+fr:currentDelayHours a owl:DatatypeProperty ;
+    rdfs:label "currentDelayHours"@en ;
+    rdfs:comment "Current berth or gate delay at the port, in hours. Zero when on schedule."@en ;
+    rdfs:domain fr:Port ; rdfs:range xsd:double .
+
+fr:carrierCode a owl:DatatypeProperty ; rdfs:label "carrierCode"@en ; rdfs:domain fr:Carrier ; rdfs:range xsd:string .
+fr:carrierName a owl:DatatypeProperty ; rdfs:label "carrierName"@en ; rdfs:domain fr:Carrier ; rdfs:range xsd:string .
+
+fr:invoiceNr a owl:DatatypeProperty ; rdfs:label "invoiceNr"@en ; rdfs:domain fr:Invoice ; rdfs:range xsd:string .
+fr:invoiceAmount a owl:DatatypeProperty ;
+    rdfs:label "invoiceAmount"@en ;
+    rdfs:comment "Invoice amount in EUR."@en ;
+    rdfs:domain fr:Invoice ; rdfs:range xsd:double .
+fr:dueDate a owl:DatatypeProperty ; rdfs:label "dueDate"@en ; rdfs:domain fr:Invoice ; rdfs:range xsd:dateTime .
+fr:isOpen a owl:DatatypeProperty ;
+    rdfs:label "isOpen"@en ;
+    rdfs:comment "True until the invoice is paid."@en ;
+    rdfs:domain fr:Invoice ; rdfs:range xsd:boolean .
+
+fr:sensorId a owl:DatatypeProperty ; rdfs:label "sensorId"@en ; rdfs:domain fr:TemperatureSensor ; rdfs:range xsd:string .
+fr:temperatureC a owl:DatatypeProperty ;
+    rdfs:label "temperatureC"@en ;
+    rdfs:comment "Latest reading in degrees Celsius. In Fabric, bind it as a time series from the eventhouse telemetry table."@en ;
+    rdfs:domain fr:TemperatureSensor ; rdfs:range xsd:double .
+fr:readingTime a owl:DatatypeProperty ; rdfs:label "readingTime"@en ; rdfs:domain fr:TemperatureSensor ; rdfs:range xsd:dateTime .
+
+# ---------- relationship types ----------
+
+fr:placedBy a owl:ObjectProperty ; rdfs:label "placedBy"@en ; rdfs:comment "Order is placed by Customer."@en ; rdfs:domain fr:Order ; rdfs:range fr:Customer .
+fr:fulfils a owl:ObjectProperty ; rdfs:label "fulfils"@en ; rdfs:comment "Shipment fulfils Order."@en ; rdfs:domain fr:Shipment ; rdfs:range fr:Order .
+fr:loadedIn a owl:ObjectProperty ; rdfs:label "loadedIn"@en ; rdfs:comment "Shipment is loaded in Container."@en ; rdfs:domain fr:Shipment ; rdfs:range fr:Container .
+fr:movesOn a owl:ObjectProperty ; rdfs:label "movesOn"@en ; rdfs:comment "Shipment moves on a Vessel or a Truck."@en ; rdfs:domain fr:Shipment ; rdfs:range fr:Conveyance .
+fr:originPort a owl:ObjectProperty ; rdfs:label "originPort"@en ; rdfs:comment "Shipment leaves from Port."@en ; rdfs:domain fr:Shipment ; rdfs:range fr:Port .
+fr:destinationPort a owl:ObjectProperty ; rdfs:label "destinationPort"@en ; rdfs:comment "Shipment heads to Port."@en ; skos:altLabel "Port of discharge"@en ; rdfs:domain fr:Shipment ; rdfs:range fr:Port .
+fr:operatedBy a owl:ObjectProperty ; rdfs:label "operatedBy"@en ; rdfs:comment "Conveyance is operated by Carrier."@en ; rdfs:domain fr:Conveyance ; rdfs:range fr:Carrier .
+fr:billedTo a owl:ObjectProperty ; rdfs:label "billedTo"@en ; rdfs:comment "Invoice is billed to Customer."@en ; rdfs:domain fr:Invoice ; rdfs:range fr:Customer .
+fr:billsShipment a owl:ObjectProperty ; rdfs:label "billsShipment"@en ; rdfs:comment "Invoice bills Shipment."@en ; rdfs:domain fr:Invoice ; rdfs:range fr:Shipment .
+fr:installedIn a owl:ObjectProperty ; rdfs:label "installedIn"@en ; rdfs:comment "TemperatureSensor is installed in Container."@en ; rdfs:domain fr:TemperatureSensor ; rdfs:range fr:Container .

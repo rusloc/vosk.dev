@@ -9,6 +9,25 @@
 
 # Backlog
 
+## New on 11-30
+
+- ◐ **Foundry: board-pack financial analyst** (`docs/foundry/board-pack/README.md` + `sample-output.md`): design only;
+  ACME Advisory (the cash flow firm) + a synthetic budget; about 13.5 agent-days for the public demo + 3 for uploads;
+  10 owner decisions (§ 10, recommendations given); depends on the `cashflow_demo` load; account-level P&L needs the
+  generator pack in another repo's `.sync` (owner's OK). Build first (plan 12-01 Today 8).
+- ◐ **Foundry: freight delay desk** (`docs/foundry/delay-desk/README.md`): roadmap M0–M8, about 23.5 agent-days (8–10
+  first quoted), decisions D1–D8; its own synthetic data from the ontology sample's entities (the freight report data is
+  a client's, anonymised). Build second.
+- ◐ **Foundry shared platform** (`docs/foundry/README.md`, research `docs/foundry/research-2026-11-30.md`): owner gates
+  G0 budget alert, G1 pay-as-you-go with a card, G2 model deployments, G3 App Insights, G4 service principal (live runs
+  only; a `CLAUDE.md` amendment), G5 decisions, G6 GitHub OIDC; about $130 a month at 700 runs; portal workflows retire
+  12-01 (not used). The project ids stay in agent memory, never in the repo.
+- ◐ **ch-startup contacts** (`Downloads\ch-startup\companies.csv` + `.html`, 84 companies, outside the repo; parser
+  `docs/scraper/extract_saved_pages.py`, held): step 1 ✅ (contact names 84, UID 83, company LinkedIn 56, person
+  LinkedIn 3, email 0); Zefix links untested; step 3, the 75 sites' contact / Impressum / team pages, awaits the owner's
+  go; step 4, email pattern + a verifier (Hunter / Dropcontact), on a second go; LinkedIn by hand only (ToS); Swiss
+  UWG / FADP: one-to-one emails with the source and an opt-out.
+
 ## New on 11-27
 
 - **Live chat:** built, pushed, off; the agent's MCP apply of `001` blocked twice (11-26, 11-27): owner runs it in the

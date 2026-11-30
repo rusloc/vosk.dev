@@ -31,7 +31,7 @@ export const en = {
   home: {
     // 11-18 (SEO spec T-03). DRAFT, owner review (I-03): the H1, which takes the topic words; the headline above
     // stays as the line under it, styled as before. The sections below the hero are new copy too.
-    h1: "Power BI and Microsoft Fabric consultant",
+    h1: "Complete data analytics and engineering consulting",
     // Headline is split so the two emphasized words can be styled; word order
     // differs per language, hence the five parts.
     headline: {
@@ -244,7 +244,6 @@ export const en = {
     labelLinkedin: "LinkedIn",
     labelUpwork: "Upwork",
     labelGithub: "GitHub",
-    labelDp600: "DP-600",
     // Link text for a profile row — the same for every platform; the row label
     // names it, and the link's aria-label joins the two.
     linkProfile: "see profile",
@@ -352,7 +351,7 @@ export const en = {
     // The owner's words (11-26): a lead, then the topics in bold, split by " | ". Fixed copy, no longer built from the
     // showcases' platforms.
     intro: {
-      lead: "My sample work and live/interactive examples: ",
+      lead: "Demo and interactive examples: ",
       topics: [
         "Power BI / Fabric dashboards & report",
         "n8n automations",

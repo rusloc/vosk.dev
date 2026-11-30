@@ -26,7 +26,7 @@ export const ru: Dictionary = {
   },
   home: {
     // English placeholder: Russian is not published.
-    h1: "Power BI and Microsoft Fabric consultant",
+    h1: "Complete data analytics and engineering consulting",
     headline: {
       lead: "Экономьте ",
       em1: "деньги",
@@ -227,7 +227,6 @@ export const ru: Dictionary = {
     labelLinkedin: "LinkedIn",
     labelUpwork: "Upwork",
     labelGithub: "GitHub",
-    labelDp600: "DP-600",
     linkProfile: "смотреть профиль",
     linkPending: "Скоро",
   },
@@ -322,7 +321,7 @@ export const ru: Dictionary = {
     metaDescription:
       "Примеры работ, которые можно открыть вживую: дашборды Power BI и Fabric, автоматизации n8n, ИИ-агенты и чаты, инженерия данных, семантические слои и онтологии.",
     intro: {
-      lead: "Мои примеры работ и живые интерактивные демо: ",
+      lead: "Демо и интерактивные примеры: ",
       topics: [
         "дашборды и отчёты Power BI / Fabric",
         "автоматизации n8n",

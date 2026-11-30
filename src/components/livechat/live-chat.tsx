@@ -910,7 +910,7 @@ export function LiveChat({ openFirst = false }: { openFirst?: boolean }) {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M12 19V5m-6 6 6-6 6 6"
+                    d="M5 12h14m-6-6 6 6-6 6"
                   />
                 </svg>
               </button>

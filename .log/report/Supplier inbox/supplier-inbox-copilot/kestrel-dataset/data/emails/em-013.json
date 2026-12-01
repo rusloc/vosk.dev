@@ -1,0 +1,19 @@
+{
+  "id": "em-013",
+  "date": "2026-11-20T09:05:00+00:00",
+  "from": {
+    "name": "Ciarán Dolan",
+    "address": "ciaran.dolan@dunmore-tools.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Dunmore Tools 2027 trade price list",
+  "body": "Hi Marta,\n\nOur 2027 trade price list is attached. It takes effect on 1 January 2027.\n\nThe headline: battery cell costs have pushed the cordless range up. Corded tools, accessories and hand tools are all held at this year's prices. The list shows 2026 and 2027 prices side by side.\n\nAny order placed before 31 December ships at 2026 prices, so it may be worth bringing forward anything cordless you had planned for the first quarter.\n\nAll the best,\nCiarán Dolan\nKey Accounts, Dunmore Tools Ltd\n",
+  "thread_id": "th-dunmore-pl2027",
+  "attachments": [
+    {
+      "id": "D13",
+      "filename": "Dunmore_Trade_Price_List_2027.pdf",
+      "path": "attachments/D13.pdf"
+    }
+  ]
+}

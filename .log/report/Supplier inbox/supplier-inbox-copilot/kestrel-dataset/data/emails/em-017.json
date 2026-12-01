@@ -1,0 +1,19 @@
+{
+  "id": "em-017",
+  "date": "2026-11-23T09:14:00+00:00",
+  "from": {
+    "name": "Aoife Brannock",
+    "address": "accounts@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "FW: invoice INV-5512 (resend)",
+  "body": "Hi Devon,\n\nSending invoice INV-5512 again in case the first one didn't get through, our email was playing up last week. Scanned copy attached this time.\n\nThanks,\nAoife Brannock\nAccounts, Brightline Timber Ltd\n",
+  "thread_id": "th-bt-5512",
+  "attachments": [
+    {
+      "id": "D08",
+      "filename": "Scan_20261123_0914.pdf",
+      "path": "attachments/D08.pdf"
+    }
+  ]
+}

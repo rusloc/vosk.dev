@@ -1,0 +1,19 @@
+{
+  "id": "em-023",
+  "date": "2026-11-25T11:40:00+00:00",
+  "from": {
+    "name": "Jonas Wiedemann",
+    "address": "vertrieb@corvane-coatings.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Preisliste 2027",
+  "body": "Sehr geehrte Frau Keane,\n\nanbei übersenden wir Ihnen unsere Preisliste 2027. Die neuen Preise gelten ab dem 01.01.2027.\n\nAufgrund gestiegener Rohstoffkosten müssen wir die Preise unserer Fassadenfarben anpassen. Alle übrigen Preise bleiben unverändert. Die Liste zeigt die Preise 2026 und 2027 im Vergleich.\n\nBestellungen, die bis zum 18.12.2026 bei uns eingehen, werden noch zu den Preisen 2026 berechnet.\n\nMit freundlichen Grüßen\nJonas Wiedemann\nVertrieb Export, Corvane Coatings GmbH\n",
+  "thread_id": "th-corvane-pl2027",
+  "attachments": [
+    {
+      "id": "D14",
+      "filename": "Preisliste_2027.pdf",
+      "path": "attachments/D14.pdf"
+    }
+  ]
+}

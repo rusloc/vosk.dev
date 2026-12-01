@@ -1,0 +1,19 @@
+{
+  "id": "em-008",
+  "date": "2026-11-18T10:15:00+00:00",
+  "from": {
+    "name": "Eoin Fallon",
+    "address": "accounts@alder-fasteners.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Invoice INV-2036 from Alder Fasteners Ltd",
+  "body": "Dear Accounts Payable,\n\nPlease find attached invoice INV-2036 for your order PO-7688.\n\nAmount due: EUR 1,777.35\nDue date: 18 December 2026\n\nPayment details are on the invoice. Please quote the invoice number with your remittance.\n\nRegards,\nEoin Fallon\nAccounts Receivable, Alder Fasteners Ltd\n",
+  "thread_id": "th-alder-7688",
+  "attachments": [
+    {
+      "id": "D06",
+      "filename": "INV-2036.pdf",
+      "path": "attachments/D06.pdf"
+    }
+  ]
+}

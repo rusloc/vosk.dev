@@ -1,0 +1,19 @@
+{
+  "id": "em-002",
+  "date": "2026-11-16T11:40:00+00:00",
+  "from": {
+    "name": "Declan Hurley",
+    "address": "sales@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Quote BT-Q-0457 - C24 and OSB",
+  "body": "Marta,\n\nQuote attached as requested for 180 lengths of C24 47x100 at 4.8m and 60 sheets of 18mm OSB3. Comes to EUR 3,306.00 plus VAT.\n\nIf you can get the order in by Wednesday we can ship on Thursday 26 November. Quote is good till the end of the month, timber prices beeing what they are.\n\nRegards\nDeclan Hurley\nBrightline Timber Ltd\n",
+  "thread_id": "th-bt-7731",
+  "attachments": [
+    {
+      "id": "D02",
+      "filename": "BT-Q-0457.pdf",
+      "path": "attachments/D02.pdf"
+    }
+  ]
+}

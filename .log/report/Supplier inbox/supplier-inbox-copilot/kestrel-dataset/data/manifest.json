@@ -1,0 +1,168 @@
+{
+  "company": "Kestrel Supply Co. Ltd",
+  "mailbox": "purchasing@kestrel.example",
+  "period": {
+    "from": "2026-11-16",
+    "to": "2026-11-27"
+  },
+  "counts": {
+    "emails": 30,
+    "attachments": 17
+  },
+  "lookalike_domain": "corvane-coatlngs.example",
+  "documents": [
+    {
+      "id": "D01",
+      "kind": "quote",
+      "format": "digital",
+      "supplier": "Alder Fasteners",
+      "number": "Q-118",
+      "filename": "Quotation_Q-118.pdf",
+      "email": "em-001"
+    },
+    {
+      "id": "D02",
+      "kind": "quote",
+      "format": "digital",
+      "supplier": "Brightline Timber",
+      "number": "BT-Q-0457",
+      "filename": "BT-Q-0457.pdf",
+      "email": "em-002"
+    },
+    {
+      "id": "D03",
+      "kind": "quote",
+      "format": "digital",
+      "supplier": "Corvane Coatings",
+      "number": "CC-A-2291",
+      "filename": "Angebot_CC-A-2291.pdf",
+      "email": "em-004"
+    },
+    {
+      "id": "D04",
+      "kind": "quote",
+      "format": "digital",
+      "supplier": "Dunmore Tools",
+      "number": "DT-Q-880",
+      "filename": "Dunmore_Quote_DT-Q-880.pdf",
+      "email": "em-005"
+    },
+    {
+      "id": "D05",
+      "kind": "invoice",
+      "format": "digital",
+      "supplier": "Alder Fasteners",
+      "number": "INV-2041",
+      "filename": "INV-2041.pdf",
+      "email": "em-014"
+    },
+    {
+      "id": "D06",
+      "kind": "invoice",
+      "format": "digital",
+      "supplier": "Alder Fasteners",
+      "number": "INV-2036",
+      "filename": "INV-2036.pdf",
+      "email": "em-008"
+    },
+    {
+      "id": "D07",
+      "kind": "invoice",
+      "format": "digital",
+      "supplier": "Brightline Timber",
+      "number": "INV-5512",
+      "filename": "Invoice INV-5512.pdf",
+      "email": "em-010"
+    },
+    {
+      "id": "D08",
+      "kind": "invoice",
+      "format": "scan",
+      "supplier": "Brightline Timber",
+      "number": "INV-5512",
+      "filename": "Scan_20261123_0914.pdf",
+      "email": "em-017"
+    },
+    {
+      "id": "D09",
+      "kind": "invoice",
+      "format": "scan",
+      "supplier": "Brightline Timber",
+      "number": "INV-5498",
+      "filename": "Scan_20261125_1102.pdf",
+      "email": "em-022"
+    },
+    {
+      "id": "D10",
+      "kind": "invoice",
+      "format": "digital",
+      "supplier": "Corvane Coatings",
+      "number": "RE-88213",
+      "filename": "Rechnung_RE-88213.pdf",
+      "email": "em-012"
+    },
+    {
+      "id": "D11",
+      "kind": "invoice",
+      "format": "digital",
+      "supplier": "Dunmore Tools",
+      "number": "DT-INV-4410",
+      "filename": "DT-INV-4410.pdf",
+      "email": "em-020"
+    },
+    {
+      "id": "D12",
+      "kind": "invoice",
+      "format": "photo",
+      "supplier": "Fenwick Insulation",
+      "number": "FI-INV-0931",
+      "filename": "IMG_4471.pdf",
+      "email": "em-025"
+    },
+    {
+      "id": "D13",
+      "kind": "price_list",
+      "format": "digital",
+      "supplier": "Dunmore Tools",
+      "number": "DT-PL-2027",
+      "filename": "Dunmore_Trade_Price_List_2027.pdf",
+      "email": "em-013"
+    },
+    {
+      "id": "D14",
+      "kind": "price_list",
+      "format": "digital",
+      "supplier": "Corvane Coatings",
+      "number": "CC-PL-2027",
+      "filename": "Preisliste_2027.pdf",
+      "email": "em-023"
+    },
+    {
+      "id": "D15",
+      "kind": "contract",
+      "format": "digital",
+      "supplier": "Fenwick Insulation",
+      "number": "FI-SA-2024-017",
+      "filename": "Fenwick_Supply_Agreement_Renewal.pdf",
+      "email": "em-015"
+    },
+    {
+      "id": "D16",
+      "kind": "credit_note",
+      "format": "digital",
+      "supplier": "Dunmore Tools",
+      "number": "DT-CN-0102",
+      "filename": "DT-CN-0102.pdf",
+      "email": "em-024"
+    },
+    {
+      "id": "D17",
+      "kind": "letter",
+      "format": "scan",
+      "supplier": "Brightline Timber",
+      "number": "BT-CS-2291",
+      "filename": "Scan_20261126_1547.pdf",
+      "email": "em-028"
+    }
+  ]
+}

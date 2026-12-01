@@ -1,0 +1,19 @@
+{
+  "id": "em-005",
+  "date": "2026-11-17T14:22:00+00:00",
+  "from": {
+    "name": "Ciarán Dolan",
+    "address": "ciaran.dolan@dunmore-tools.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Dunmore quote DT-Q-880 for the cordless kits",
+  "body": "Hi Marta,\n\nGood to catch up at the trade day. Quote DT-Q-880 attached for:\n\n12 x DT-CL-180D 18V combi drill kit\n12 x DT-CL-IMP 18V impact driver\n24 x DT-AC-BIT32 bit sets\n\nNet EUR 3,573.60, total EUR 4,395.53 including VAT. Valid until 1 December. Stock is in the warehouse so we can deliver within the week.\n\nAll the best,\nCiarán Dolan\nKey Accounts, Dunmore Tools Ltd\n",
+  "thread_id": "th-dunmore-880",
+  "attachments": [
+    {
+      "id": "D04",
+      "filename": "Dunmore_Quote_DT-Q-880.pdf",
+      "path": "attachments/D04.pdf"
+    }
+  ]
+}

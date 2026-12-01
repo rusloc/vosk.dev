@@ -1,0 +1,19 @@
+{
+  "id": "em-024",
+  "date": "2026-11-25T13:35:00+00:00",
+  "from": {
+    "name": "Dunmore Tools Accounts",
+    "address": "accounts@dunmore-tools.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Credit note DT-CN-0102",
+  "body": "Hello,\n\nPlease find attached credit note DT-CN-0102 for the angle grinder returned faulty under warranty, originally billed on invoice DT-INV-4371.\n\nCredit value EUR 78.72. You can deduct it from your next payment to us.\n\nRegards,\nAccounts\nDunmore Tools Ltd\n",
+  "thread_id": "th-dunmore-cn0102",
+  "attachments": [
+    {
+      "id": "D16",
+      "filename": "DT-CN-0102.pdf",
+      "path": "attachments/D16.pdf"
+    }
+  ]
+}

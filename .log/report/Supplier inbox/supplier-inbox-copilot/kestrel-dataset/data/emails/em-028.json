@@ -1,0 +1,19 @@
+{
+  "id": "em-028",
+  "date": "2026-11-26T15:47:00+00:00",
+  "from": {
+    "name": "Declan Hurley",
+    "address": "sales@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "PO-7719 short delivery - our reply",
+  "body": "Marta,\n\nLetter attached following your complaint about the short delivery on PO-7719. We've checked the load sheets and you are right, we were short on the C16. Details and the credit are in the letter.\n\nSorry again for the hassle.\n\nRegards\nDeclan Hurley\nBrightline Timber Ltd\n",
+  "thread_id": "th-bt-5498",
+  "attachments": [
+    {
+      "id": "D17",
+      "filename": "Scan_20261126_1547.pdf",
+      "path": "attachments/D17.pdf"
+    }
+  ]
+}

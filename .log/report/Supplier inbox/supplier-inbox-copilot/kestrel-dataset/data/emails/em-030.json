@@ -1,0 +1,13 @@
+{
+  "id": "em-030",
+  "date": "2026-11-27T10:10:00+00:00",
+  "from": {
+    "name": "Laura Tighe",
+    "address": "sales.support@fenwick-insulation.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "RE: Supply agreement FI-SA-2024-017 - renewal terms",
+  "body": "Hi Marta,\n\nGareth is away this week and asked me to check that the renewal terms he sent last Friday reached you safely.\n\nCould you let us know whether Kestrel intends to renew, or if you would like any changes to the terms? No rush before Gareth is back on the 30th, we just want to make sure it is on your radar.\n\nKind regards,\nLaura Tighe\nSales Support, Fenwick Insulation Ltd\n\n> Our supply agreement FI-SA-2024-017 comes up for renewal at the end of March.\n> I've attached the renewal terms so you have them in good time.\n",
+  "thread_id": "th-fenwick-renewal",
+  "attachments": []
+}

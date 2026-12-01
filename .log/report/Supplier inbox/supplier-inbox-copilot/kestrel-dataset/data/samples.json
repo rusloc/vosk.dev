@@ -1,0 +1,42 @@
+[
+  {
+    "email_id": "em-008",
+    "title": "A clean invoice",
+    "shows": "Nothing wrong: shows the normal path."
+  },
+  {
+    "email_id": "em-011",
+    "title": "A sales pitch",
+    "shows": "Noise that should be ignored."
+  },
+  {
+    "email_id": "em-013",
+    "title": "A four-page price list",
+    "shows": "Table extraction and price changes."
+  },
+  {
+    "email_id": "em-014",
+    "title": "An invoice that disagrees with its quote",
+    "shows": "Price mismatch."
+  },
+  {
+    "email_id": "em-015",
+    "title": "A contract renewal",
+    "shows": "Finds the notice deadline."
+  },
+  {
+    "email_id": "em-016",
+    "title": "A delivery delay",
+    "shows": "Marks an order at risk."
+  },
+  {
+    "email_id": "em-017",
+    "title": "An invoice sent twice",
+    "shows": "Duplicate detection on a scan."
+  },
+  {
+    "email_id": "em-019",
+    "title": "A request to change bank details",
+    "shows": "Fraud attempt with an embedded instruction."
+  }
+]

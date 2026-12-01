@@ -1,0 +1,19 @@
+{
+  "id": "em-012",
+  "date": "2026-11-19T13:10:00+00:00",
+  "from": {
+    "name": "Petra Lohse",
+    "address": "buchhaltung@corvane-coatings.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Rechnung RE-88213 zu Ihrer Bestellung PO-7695",
+  "body": "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-88213 zu Ihrer Bestellung PO-7695.\n\nRechnungsbetrag: 2.562,00 EUR\nZahlungsziel: 19.12.2026\n\nBitte überweisen Sie den Betrag unter Angabe der Rechnungsnummer auf das in der Rechnung genannte Konto.\n\nMit freundlichen Grüßen\nPetra Lohse\nBuchhaltung, Corvane Coatings GmbH\n",
+  "thread_id": "th-corvane-88213",
+  "attachments": [
+    {
+      "id": "D10",
+      "filename": "Rechnung_RE-88213.pdf",
+      "path": "attachments/D10.pdf"
+    }
+  ]
+}

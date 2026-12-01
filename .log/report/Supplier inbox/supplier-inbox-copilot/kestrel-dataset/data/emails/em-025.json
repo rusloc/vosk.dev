@@ -1,0 +1,19 @@
+{
+  "id": "em-025",
+  "date": "2026-11-25T16:48:00+00:00",
+  "from": {
+    "name": "Orla Feeney",
+    "address": "accounts@fenwick-insulation.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Invoice FI-INV-0931 (photo, system down)",
+  "body": "Hi Devon,\n\nOur invoicing system has been down since lunchtime so I can't send the usual PDF. I've taken a photo of the printed copy of invoice FI-INV-0931 for PO-7752 so that it reaches you before month end. Sorry about the quality.\n\nTotal is EUR 3,505.50, due 25 December. I'll send the proper PDF once we are back up.\n\nThanks,\nOrla Feeney\nAccounts, Fenwick Insulation Ltd\n",
+  "thread_id": "th-fenwick-0931",
+  "attachments": [
+    {
+      "id": "D12",
+      "filename": "IMG_4471.pdf",
+      "path": "attachments/D12.pdf"
+    }
+  ]
+}

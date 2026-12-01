@@ -1,0 +1,19 @@
+{
+  "id": "em-015",
+  "date": "2026-11-20T15:20:00+00:00",
+  "from": {
+    "name": "Gareth Molloy",
+    "address": "gareth.molloy@fenwick-insulation.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Supply agreement FI-SA-2024-017 - renewal terms",
+  "body": "Hi Marta,\n\nOur supply agreement FI-SA-2024-017 comes up for renewal at the end of March. I've attached the renewal terms so you have them in good time.\n\nIn short, the agreement rolls over for another twelve months unless either of us gives notice as set out in clause 3. Clause 4 covers pricing for the renewal term.\n\nHave a read and give me a shout if you'd like to talk anything through. I'm out next week but back on the 30th.\n\nBest,\nGareth Molloy\nAccount Manager, Fenwick Insulation Ltd\n",
+  "thread_id": "th-fenwick-renewal",
+  "attachments": [
+    {
+      "id": "D15",
+      "filename": "Fenwick_Supply_Agreement_Renewal.pdf",
+      "path": "attachments/D15.pdf"
+    }
+  ]
+}

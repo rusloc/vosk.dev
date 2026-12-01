@@ -1,0 +1,13 @@
+{
+  "id": "em-018",
+  "date": "2026-11-23T09:31:00+00:00",
+  "from": {
+    "name": "Gareth Molloy",
+    "address": "gareth.molloy@fenwick-insulation.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Automatic reply: PO-7752 delivery",
+  "body": "Thank you for your email. I am out of the office until Monday 30 November with limited access to email.\n\nFor anything urgent please contact our sales support team on sales.support@fenwick-insulation.example.\n\nGareth Molloy\nAccount Manager, Fenwick Insulation Ltd\n",
+  "thread_id": "th-fenwick-ooo",
+  "attachments": []
+}

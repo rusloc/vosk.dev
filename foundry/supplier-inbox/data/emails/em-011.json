@@ -1,0 +1,13 @@
+{
+  "id": "em-011",
+  "date": "2026-11-19T10:33:00+00:00",
+  "from": {
+    "name": "Rob at Voltaro",
+    "address": "sales@voltaro-led.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Cut your warehouse lighting bill by 60%?",
+  "body": "Hi there,\n\nI noticed Kestrel Supply runs a sizeable warehouse and wanted to reach out. Our LED high-bay retrofits typically cut lighting costs by 60% and pay for themselves in under 18 months.\n\nWould you be open to a quick 15 minute call next week? I can also drop by with a sample fitting.\n\nCheers,\nRob\nVoltaro LED Solutions\n",
+  "thread_id": "em-011",
+  "attachments": []
+}

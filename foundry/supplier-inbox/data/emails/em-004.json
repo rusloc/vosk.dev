@@ -1,0 +1,19 @@
+{
+  "id": "em-004",
+  "date": "2026-11-17T08:05:00+00:00",
+  "from": {
+    "name": "Jonas Wiedemann",
+    "address": "vertrieb@corvane-coatings.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Angebot CC-A-2291 – Fassadenfarbe und Tiefgrund",
+  "body": "Sehr geehrte Frau Keane,\n\nvielen Dank für Ihre Anfrage. Anbei erhalten Sie unser Angebot CC-A-2291 über 80 Gebinde Fassadenfarbe weiß 10 L sowie 60 Gebinde Tiefgrund 5 L.\n\nDer Gesamtbetrag beläuft sich auf 3.982,00 EUR netto. Die Lieferung erfolgt als steuerfreie innergemeinschaftliche Lieferung. Das Angebot ist bis zum 17.12.2026 gültig, die Lieferzeit beträgt ca. 10 Werktage ab Auftragseingang.\n\nFür Rückfragen stehe ich Ihnen gerne zur Verfügung.\n\nMit freundlichen Grüßen\nJonas Wiedemann\nVertrieb Export, Corvane Coatings GmbH\n",
+  "thread_id": "th-corvane-2291",
+  "attachments": [
+    {
+      "id": "D03",
+      "filename": "Angebot_CC-A-2291.pdf",
+      "path": "attachments/D03.pdf"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "em-029",
+  "date": "2026-11-27T08:05:00+00:00",
+  "from": {
+    "name": "TradeBuild Weekly",
+    "address": "news@tradebuild-weekly.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "TradeBuild Weekly: Black Friday trade deals, van security, apprenticeship funding",
+  "body": "TRADEBUILD WEEKLY - Issue 413\n\nIn this issue:\n- Black Friday: the trade deals worth a look\n- Van security: five cheap upgrades\n- Apprenticeship funding explained\n- Merchant of the Year: voting closes Friday\n\nRead the full issue online. You are receiving this email because you subscribed at a trade show. To stop receiving it, use the unsubscribe link in the footer.\n\nTradeBuild Media, 1 Example Street\n",
+  "thread_id": "em-029",
+  "attachments": []
+}

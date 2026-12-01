@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Alder Fasteners",
+    "legal_name": "Alder Fasteners Ltd",
+    "domain": "alder-fasteners.example",
+    "language": "en",
+    "iban": "IE00 ALDR 0000 0011 2233 44",
+    "vat_no": "IE0000118A"
+  },
+  {
+    "name": "Brightline Timber",
+    "legal_name": "Brightline Timber Ltd",
+    "domain": "brightline-timber.example",
+    "language": "en",
+    "iban": "IE00 BRTL 0000 0055 6677 88",
+    "vat_no": "IE0000732T"
+  },
+  {
+    "name": "Corvane Coatings",
+    "legal_name": "Corvane Coatings GmbH",
+    "domain": "corvane-coatings.example",
+    "language": "de",
+    "iban": "DE00 0000 0000 0012 3456 78",
+    "vat_no": "DE000000000"
+  },
+  {
+    "name": "Dunmore Tools",
+    "legal_name": "Dunmore Tools Ltd",
+    "domain": "dunmore-tools.example",
+    "language": "en",
+    "iban": "IE00 DNMR 0000 0099 0011 22",
+    "vat_no": "IE0000906D"
+  },
+  {
+    "name": "Elmfield Logistics",
+    "legal_name": "Elmfield Logistics Ltd",
+    "domain": "elmfield-logistics.example",
+    "language": "en",
+    "iban": null,
+    "vat_no": null
+  },
+  {
+    "name": "Fenwick Insulation",
+    "legal_name": "Fenwick Insulation Ltd",
+    "domain": "fenwick-insulation.example",
+    "language": "en",
+    "iban": "IE00 FNWK 0000 0044 5566 77",
+    "vat_no": "IE0000364F"
+  }
+]

@@ -34,7 +34,7 @@
   --rule: color-mix(in srgb, var(--ink) 20%, var(--surf));
   --line: color-mix(in srgb, var(--ink) 8%, var(--surf));
   /* owner, 12-01: the hover (and keyboard focus) background, #2C3A54 at 50 %; hovered text stays --ink (README) */
-  --hover: rgba(44, 58, 84, 0.5);
+  --hover: rgba(44, 58, 84, 0.35); /* owner 12-01: 35 % so ink text keeps 4.8:1 (50 % gave 3.5–3.7:1) */
   --out: color-mix(in srgb, var(--ink) 58%, var(--surf));
   --q1: color-mix(in srgb, var(--ink) 60%, var(--surf));
   --q2: color-mix(in srgb, var(--ink) 74%, var(--surf));

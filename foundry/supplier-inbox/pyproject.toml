@@ -1,0 +1,19 @@
+# Supplier Inbox Copilot (Microsoft Foundry showcase). Not a library: install the pinned lock, not this project.
+#   python -m pip install --require-hashes -r requirements.lock
+[project]
+name = "supplier-inbox"
+version = "0.1.0"
+description = "Supplier Inbox Copilot: dataset, Foundry pipeline, agent and evals for the vosk.dev showcase"
+requires-python = ">=3.12,<3.13"
+# Exact pins, kept equal to requirements.lock (hashes) and tools/dataset/requirements.txt.
+# pymupdf stays on 1.28.2: 2.x pulls onnxruntime, pymupdf4llm and five more as hard requirements (see the lock).
+dependencies = [
+  "charset-normalizer==3.5.3",
+  "numpy==2.5.5",
+  "pillow==13.0.0",
+  "pymupdf==1.28.2",
+  "reportlab==5.1.3",
+]
+
+[tool.setuptools]
+packages = []

@@ -45,6 +45,14 @@ next-env.d.ts
 # python (scripts/ holds one-off asset generators)
 __pycache__/
 *.pyc
+# foundry/ (Python showcases, 12-01): venvs, test and lint caches, build artefacts
+foundry/**/.venv/
+foundry/**/.pytest_cache/
+foundry/**/.ruff_cache/
+foundry/**/.mypy_cache/
+foundry/**/*.egg-info/
+foundry/**/build/
+foundry/**/dist/
 
 # Mirelo report data lives in Supabase (schema mirelo_demo, 2026-11-03). The Parquet it was loaded from stays on
 # disk for the loader (scripts/mirelo-load.ts) and the tests, rebuilt from the generator (docs/mirelo/README.md);

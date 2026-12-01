@@ -1,0 +1,3 @@
+# Not uploaded to Vercel: the Microsoft Foundry showcases' Python + Azure code (CLAUDE.md § Stack, 12-01).
+# The site never imports from it; the sample PDFs it needs will ship from public/samples/ instead.
+/foundry/

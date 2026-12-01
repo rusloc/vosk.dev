@@ -1,0 +1,6 @@
+# Pinned for vosk.dev (2026-12-01); the bundle had >= ranges. Hashed lock: ../../requirements.lock
+charset-normalizer==3.5.3
+numpy==2.5.5
+pillow==13.0.0
+pymupdf==1.28.2
+reportlab==5.1.3

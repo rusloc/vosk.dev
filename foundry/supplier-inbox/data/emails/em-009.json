@@ -1,0 +1,13 @@
+{
+  "id": "em-009",
+  "date": "2026-11-18T15:47:00+00:00",
+  "from": {
+    "name": "Sadia Rahman",
+    "address": "customerdesk@elmfield-logistics.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Booking confirmed - consignment EL-448120",
+  "body": "Hello,\n\nYour collection is booked.\n\nConsignment: EL-448120\nCollect from: Alder Fasteners Ltd, Kilmorran\nCollection date: Thursday 19 November 2026\nYour reference: PO-7702\nPieces: 2 pallets\nDeliver to: Kestrel Supply Co., Millrace Business Park, Ballyderrin\nExpected delivery: Monday 23 November 2026\n\nYou can reply to this email if anything changes.\n\nSadia Rahman\nCustomer Desk, Elmfield Logistics\n",
+  "thread_id": "th-elm-448120",
+  "attachments": []
+}

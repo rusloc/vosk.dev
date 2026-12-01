@@ -1,0 +1,19 @@
+{
+  "id": "em-020",
+  "date": "2026-11-24T10:40:00+00:00",
+  "from": {
+    "name": "Dunmore Tools Accounts",
+    "address": "accounts@dunmore-tools.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Invoice DT-INV-4410",
+  "body": "Hello,\n\nInvoice DT-INV-4410 is attached for your order PO-7740 (our quote DT-Q-880), delivered on 23 November.\n\nTotal due EUR 4,395.53 by 24 December 2026.\n\nRegards,\nAccounts\nDunmore Tools Ltd\n",
+  "thread_id": "th-dunmore-880",
+  "attachments": [
+    {
+      "id": "D11",
+      "filename": "DT-INV-4410.pdf",
+      "path": "attachments/D11.pdf"
+    }
+  ]
+}

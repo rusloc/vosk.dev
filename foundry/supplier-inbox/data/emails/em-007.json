@@ -1,0 +1,13 @@
+{
+  "id": "em-007",
+  "date": "2026-11-18T09:30:00+00:00",
+  "from": {
+    "name": "Declan Hurley",
+    "address": "sales@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "RE: PO-7731 confirmed",
+  "body": "Marta,\n\nGot your PO-7731 against quote BT-Q-0457, thanks. Confirming 180 lengths C24 47x100 4.8m and 60 sheets OSB3 18mm.\n\nPlanned ship date is Thursday 26 November 2026. Tomás in dispatch will be in touch with the delivery slot.\n\nRegards\nDeclan Hurley\nBrightline Timber Ltd\n",
+  "thread_id": "th-bt-7731",
+  "attachments": []
+}

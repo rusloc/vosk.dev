@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "docs/pnl/design-mockup/**",
     // The trail: reports, and design exports with vendored React bundles (11-20, the ad landing page), not site code.
     ".log/**",
+    // Microsoft Foundry showcases: Python + Azure, not site code (CLAUDE.md § Stack, 12-01).
+    "foundry/**",
   ]),
 ]);
 

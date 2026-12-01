@@ -1,0 +1,19 @@
+{
+  "id": "em-001",
+  "date": "2026-11-16T09:12:00+00:00",
+  "from": {
+    "name": "Niamh Corrigan",
+    "address": "sales@alder-fasteners.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Quotation Q-118 - M8 bolts and washers",
+  "body": "Hi Marta,\n\nThanks for the call on Friday. As discussed, please find attached our quotation Q-118 for the M8 x 60 hex bolts and the washers.\n\n1,200 boxes of AF-M8-60 at EUR 4.35 per box\n300 boxes of AF-WA-M8 at EUR 2.10 per box\n\nTotal EUR 5,850.00 ex VAT. Prices are held until 16 December. We can have the goods ready within 3 working days of your order.\n\nKind regards,\nNiamh Corrigan\nSales Office, Alder Fasteners Ltd\n",
+  "thread_id": "th-alder-7702",
+  "attachments": [
+    {
+      "id": "D01",
+      "filename": "Quotation_Q-118.pdf",
+      "path": "attachments/D01.pdf"
+    }
+  ]
+}

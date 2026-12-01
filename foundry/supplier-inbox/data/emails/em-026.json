@@ -1,0 +1,13 @@
+{
+  "id": "em-026",
+  "date": "2026-11-26T09:02:00+00:00",
+  "from": {
+    "name": "Eoin Fallon",
+    "address": "accounts@alder-fasteners.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "RE: Invoice INV-2041 from Alder Fasteners Ltd",
+  "body": "Hi Devon,\n\nCould you let me know when INV-2041 (EUR 7,859.70) is scheduled for payment? We are closing our November ledger and I'd like to mark it as confirmed.\n\nThanks,\nEoin\n\n> Please find attached invoice INV-2041 for your order PO-7702. The goods were\n> collected by your carrier on 19 November.\n> Amount due: EUR 7,859.70\n> Due date: 20 December 2026\n",
+  "thread_id": "th-alder-7702",
+  "attachments": []
+}

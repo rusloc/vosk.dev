@@ -1,0 +1,13 @@
+{
+  "id": "em-027",
+  "date": "2026-11-26T12:31:00+00:00",
+  "from": {
+    "name": "Sadia Rahman",
+    "address": "customerdesk@elmfield-logistics.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Delivered - consignment EL-448120",
+  "body": "Hello,\n\nConsignment EL-448120 (your PO-7702) was delivered today, Thursday 26 November 2026, at 10:42.\n\nPieces: 2 pallets\nSigned for by: P. Raman\nCondition: no damage reported\n\nProof of delivery is available on request.\n\nSadia Rahman\nCustomer Desk, Elmfield Logistics\n",
+  "thread_id": "th-elm-448120",
+  "attachments": []
+}

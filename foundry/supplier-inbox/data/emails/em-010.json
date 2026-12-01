@@ -1,0 +1,19 @@
+{
+  "id": "em-010",
+  "date": "2026-11-19T08:50:00+00:00",
+  "from": {
+    "name": "Aoife Brannock",
+    "address": "accounts@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Brightline Timber invoice INV-5512",
+  "body": "Hi Devon,\n\nInvoice INV-5512 attached for PO-7708, delivered last week. Total EUR 3,186.40 including the delivery and pallet charge.\n\nThanks,\nAoife Brannock\nAccounts, Brightline Timber Ltd\n",
+  "thread_id": "th-bt-5512",
+  "attachments": [
+    {
+      "id": "D07",
+      "filename": "Invoice INV-5512.pdf",
+      "path": "attachments/D07.pdf"
+    }
+  ]
+}

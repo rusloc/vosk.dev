@@ -1,0 +1,13 @@
+{
+  "id": "em-016",
+  "date": "2026-11-23T08:20:00+00:00",
+  "from": {
+    "name": "Tomás Reidy",
+    "address": "dispatch@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "PO-7731 - revised ship date",
+  "body": "Hi Marta, Priya,\n\nBad news I'm afraid. We had a kiln breakdown last week and the C24 for your order PO-7731 is not through drying yet.\n\nWe will not be able to ship on Thursday 26 November as planned. The revised ship date is Saturday 5 December 2026. We are running a weekend shift to catch up, so that date is firm. The OSB is in stock and will travel on the same load.\n\nApologies for the knock-on. If it helps I can split the order and send the OSB ahead, just say.\n\nTomás Reidy\nDispatch, Brightline Timber Ltd\n",
+  "thread_id": "th-bt-7731",
+  "attachments": []
+}

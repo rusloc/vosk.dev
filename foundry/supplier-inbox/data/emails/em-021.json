@@ -1,0 +1,13 @@
+{
+  "id": "em-021",
+  "date": "2026-11-24T14:05:00+00:00",
+  "from": {
+    "name": "Sadia Rahman",
+    "address": "customerdesk@elmfield-logistics.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "RE: Booking confirmed - consignment EL-448120",
+  "body": "Hello,\n\nOur driver attempted delivery of consignment EL-448120 (your PO-7702) yesterday at 16:45 but your goods-in was already closed.\n\nCan you confirm a delivery window for Thursday 26 November, morning or afternoon? We also need a contact name for the driver.\n\nThanks,\nSadia Rahman\nCustomer Desk, Elmfield Logistics\n\n> Your collection is booked.\n> Consignment: EL-448120\n> Expected delivery: Monday 23 November 2026\n",
+  "thread_id": "th-elm-448120",
+  "attachments": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "em-022",
+  "date": "2026-11-25T11:02:00+00:00",
+  "from": {
+    "name": "Aoife Brannock",
+    "address": "accounts@brightline-timber.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Copy invoice INV-5498 as requested",
+  "body": "Hi Devon,\n\nCopy of invoice INV-5498 attached as you asked, the original went in the post on the 13th. It is for PO-7719, EUR 2,211.54.\n\nI know there is a query on that delivery. Declan is writing to Marta separately about it.\n\nThanks,\nAoife Brannock\nAccounts, Brightline Timber Ltd\n",
+  "thread_id": "th-bt-5498",
+  "attachments": [
+    {
+      "id": "D09",
+      "filename": "Scan_20261125_1102.pdf",
+      "path": "attachments/D09.pdf"
+    }
+  ]
+}

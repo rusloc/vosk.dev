@@ -1,0 +1,13 @@
+{
+  "id": "em-003",
+  "date": "2026-11-16T12:05:00+00:00",
+  "from": {
+    "name": "TradeBuild Weekly",
+    "address": "news@tradebuild-weekly.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "TradeBuild Weekly: timber outlook, winter site checklist, merchant of the year",
+  "body": "TRADEBUILD WEEKLY - Issue 412\n\nIn this issue:\n- Timber outlook: what merchants expect for the first quarter\n- Your winter site checklist: ten things to sort before the first frost\n- Merchant of the Year shortlist announced\n- Reader survey: tell us how you buy and win a hamper\n\nRead the full issue online. You are receiving this email because you subscribed at a trade show. To stop receiving it, use the unsubscribe link in the footer.\n\nTradeBuild Media, 1 Example Street\n",
+  "thread_id": "em-003",
+  "attachments": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "em-006",
+  "date": "2026-11-17T16:03:00+00:00",
+  "from": {
+    "name": "Niamh Corrigan",
+    "address": "sales@alder-fasteners.example"
+  },
+  "to": "purchasing@kestrel.example",
+  "subject": "Order confirmation - your PO-7702",
+  "body": "Hi Marta,\n\nThank you for purchase order PO-7702 placed against our quotation Q-118. We confirm:\n\n1,200 x AF-M8-60\n300 x AF-WA-M8\n\nThe goods will be ready for collection by your carrier on Thursday 19 November. Our accounts team will send the invoice once the goods have left.\n\nKind regards,\nNiamh Corrigan\nSales Office, Alder Fasteners Ltd\n",
+  "thread_id": "th-alder-7702",
+  "attachments": []
+}

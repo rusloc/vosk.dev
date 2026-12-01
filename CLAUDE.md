@@ -266,6 +266,9 @@ Skills in `.claude/skills/` (design, front-end, QA, SEO, PM, etc.) are stack-agn
   print or echo a value, a connection string or a password-bearing error. Git ignores it (`.gitignore`: `.env*`,
   `.env.local`); never commit it, never copy it into `.sync` or a report. `.claude/settings.json` denies the tools
   too; the rule stands even where a tool would allow it.
+- **This file and every doc in the repo hold no secrets (owner, 2026-12-01):** only credential *names* (env var names,
+  role names) and non-secret ids (project ref, region, GTM / GA ids). Never a password, key, token, client secret or a
+  connection string with a password. Checked 12-01: none present.
 
 ### No AI attribution
 - **NEVER mention "developed with Claude"**, or anything like it ("built with Claude", "generated with

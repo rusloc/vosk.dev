@@ -77,7 +77,8 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   Never expose `demo_sales`, `qbo` or any `<report>_demo` schema to the Data API** (`anon` /
   `authenticated` have no `USAGE` on any of them — keep it that way). `public` is empty.
 - **Space:** the free plan's 500 MB is shared by every schema here. Measure the database before each
-  report load; past ~70 % that report goes to Neon instead.
+  report load and tell the owner the figure. _Amended 2026-12-01 (owner):_ suggest moving a report to Neon only once the
+  database is past **90 %** (450 MB); below that, load into Supabase. (Was ~70 %.)
 - **`qbo` is driven from its own repo and its own VS Code window, not from here.** Its migrations live
   in `C:\__PBI\QBO\supabase\migrations\`, and the project's migration history is `qbo`'s alone.
   Before a real client's books go in, `qbo` moves to a project of its own (`.log/report/2026-10-18-client-data-privacy-flows.html`).
@@ -108,12 +109,14 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   on 11-19). Anything added to the hero must still fit the screen; check it in a headless browser at 1440×900,
   1366×768 and 390×844 before shipping.
 
-## Footer (owner, 2026-11-28)
+## Footer (owner, 2026-11-28; amended owner, 2026-12-01)
 
-- **One short row on every site page:** "© VOSK {year}", one "Privacy" link, "Available for new projects"
+- **One short row on every site page:** "© VOSK {year}" and "Available for new projects"
   (`components/footer.tsx`; removed 11-22, back 11-28). Not on `/lp/*`. The home page must still fit with no scroll:
   check 1440×900, 1366×768, 390×844 and 360×740 after any change to it. The live chat launcher lifts above it.
-  "Change cookie choice" lives on /privacy.
+- **The Privacy link is not in the footer (owner, 2026-12-01):** it is a white outlined button (`.cta .outline`) at the
+  bottom of /about. The consent card and the `/lp/*` pages keep their own links to /privacy. "Change cookie choice"
+  lives on /privacy.
 
 ## Ad landing pages — `/lp/*` (owner, 2026-11-20)
 
@@ -134,6 +137,12 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
 
 - **Next.js (App Router)** + **TypeScript strict** + **Tailwind CSS**, deployed on **Vercel**.
 - **Single app at repo root** — NOT a monorepo. No `apps/*`, no `packages/*`.
+  _Exception (owner, 2026-12-01):_ **`foundry/`** holds the Python + Azure code of the Microsoft Foundry showcases
+  (first: `foundry/supplier-inbox/`, the Supplier Inbox Copilot: pipeline, agent, MCP, evals, dataset). It is not part of
+  the Next.js app: excluded from `tsconfig`, ESLint and the Vercel build; its own Python deps and CI. The site gets only
+  the showcase page and its server route under `src/`. Its records live in Supabase schema `supplier_inbox_demo`
+  (owner, 12-01) with loader / reader roles like the other reports. New credentials it needs (Azure, Entra) still need
+  an owner-agreed amendment of the Stack section before they go into Vercel.
 - **Content**: local **MDX** files in `content/` (no CMS, no database).
 - **Contact form**: Server Action + **Resend** (transactional email). No DB persistence at v1.
 - **No** Supabase client / auth / ORM / component library **in this app** unless a new need is

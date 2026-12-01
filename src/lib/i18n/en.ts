@@ -50,7 +50,6 @@ export const en = {
     ctaSecondary: "Services & pricing",
   },
   footer: {
-    privacy: "Privacy",
     available: "Available for new projects",
   },
   services: {
@@ -159,53 +158,96 @@ export const en = {
       body: [] as string[],
     },
   },
-  // /privacy (readiness spec R-06, 11-19): plain facts about what the code does, each checked against the source
-  // (components/analytics.tsx, contact/actions.ts, lib/chat/route.ts, lib/ceo-digest/chat-tools.ts). The owner asked for
-  // a short text and no review. Update it when tracking, the form or the chats change.
+  // /privacy (owner, 12-01: "just list the nodes on the site that collect data, how log data is stored"). An inventory
+  // built from the code: contact/actions.ts + lib/lead-source.ts, lib/livechat/ (handlers, context, token, limits,
+  // store) + components/livechat/live-chat.tsx, lib/chat/route.ts, lib/ceo-digest/chat-tools.ts +
+  // docs/ceo-digest/chat-and-email.md, components/analytics.tsx, components/report-embed.tsx, components/n8n-workflow.tsx.
+  // Retention figures: livechat 90 days (store.ts), n8n run history 14 days (docs/automation/n8n-hostinger-setup.md),
+  // GA4 14 months (set 11-18, .log/coms). Update it when a form, a chat, a log line or the tracking changes.
   privacy: {
     title: "Privacy",
     metaDescription:
-      "What vosk.dev collects and why: analytics only after you accept the cookie card, contact form messages sent by email, questions asked in the AI chats.",
-    lede: "What this site collects, and what it doesn't.",
-    updated: "Updated 19 November 2026",
-    sections: [
-      {
-        title: "Analytics",
-        body: [
-          "Google Analytics, through Google Tag Manager, loads only after you press Accept on the cookie card. It counts page views and clicks on the main buttons, such as Message, a report or the contact form, and shows whether a visit came from a Google ad.",
-          "Press Decline and nothing loads. Your choice is kept in your own browser (localStorage, key vosk.consent), not on my server.",
-        ],
-      },
+      "Every place vosk.dev collects data: contact form, live chat, AI chats, analytics after consent, report embeds. Where it goes, how long it stays, and the logs.",
+    lede: "Every place this site collects data, where it goes and how long it stays.",
+    updated: "Updated 1 December 2026",
+    intro:
+      "Nothing else is collected. No ad trackers, and the fonts are served from this site, so no request goes to Google Fonts.",
+    labels: {
+      what: "What",
+      why: "Why",
+      where: "Where",
+      kept: "Kept",
+      consent: "Consent",
+    },
+    items: [
       {
         title: "Contact form",
-        body: [
-          "The form sends your email address, the subject and the message to my mailbox through Resend, an email service, and sends you a copy. The site keeps no database of messages.",
-          "With the message the form also sends the page you first opened on this site and, if the link you came by had campaign tags (for example from an ad), those tags. They are kept in your browser tab until it closes, without a cookie, and go nowhere else.",
-        ],
+        what: "Your email, the subject and the message. Also the first page you opened here and the ad tags on that link (utm_*, gclid), if any.",
+        why: "To answer you.",
+        where:
+          "Emailed to my inbox through Resend; you get an automatic reply. The site keeps no copy. The first page and tags wait in your browser tab (sessionStorage, no cookie) and go only into that email.",
+        kept: "In my mailbox until I delete it. The tab's note goes when the tab closes.",
+        consent: "Sent only when you press Send.",
       },
       {
-        title: "AI chats",
-        body: [
-          "Questions typed into a report's Ask AI chat go to an AI model provider to get the answer. For each question the site logs its size, cost and a scrambled, shortened form of your IP address, never the text.",
-          "The Tidewell data chat emails a report only to an address you type and confirm yourself. My n8n automation server sends it.",
-        ],
+        title: "Live chat",
+        what: "Your messages, and your email if you leave one when I'm away. With the first message: the page and the site that sent you (no query strings), your country, the device type (like Mobile, iOS) and a salted hash of your IP, never the IP itself.",
+        why: "To talk to you, and to limit abuse.",
+        where:
+          "The site's database (Supabase, Ireland) and my Telegram, where each message is relayed. A cookie, __Host-vosk_chat, ties your browser to your chat; it is set with your first message. Your browser keeps three small notes: the last reply you saw, whether the email prompt was shown, and whether the panel was open.",
+        kept: "The site deletes a chat 90 days after its last message, at its next cleanup. The cookie lasts 90 days. My Telegram copy stays until I delete it.",
+        consent: "Starts only when you send a message.",
       },
       {
-        title: "Reports and previews",
-        body: [
-          "Some reports load from outside services, such as Microsoft Power BI, and workflow previews load from n8n, only when you click to open them. Those services follow their own privacy policies.",
-        ],
+        title: "Ask AI chats in the reports",
+        what: "Your questions and the report view you are on (its filters).",
+        why: "To answer from the report's data.",
+        where:
+          "Sent to an AI model provider to write the answer. Nothing is saved in your browser or by the site, except one log line per question (see Logs).",
+        kept: "The site keeps no text. The provider handles it under its API terms.",
+        consent: "Only what you type and send.",
       },
       {
-        title: "Hosting",
-        body: [
-          "The site runs on Vercel, which keeps short-lived technical logs to run and protect the service.",
-        ],
+        title: "Tidewell data chat, report by email",
+        what: "Your questions, as above. If you ask for an email: the address you type and confirm.",
+        why: "To email you the report you asked for.",
+        where:
+          "The address goes to my n8n server, which emails the report from a Gmail account. As part of the chat, it also goes to the AI model provider.",
+        kept: "The site keeps no address. n8n keeps a hash of it for 24 hours to count sends, and its run history for 14 days. Gmail keeps the sent email.",
+        consent: "Sent only after you confirm it. 2 emails a day per visitor.",
+      },
+      {
+        title: "Analytics",
+        what: "Pages viewed, clicks on the main buttons, a sent contact form, and whether you came from a Google ad. Google sets its own cookies (_ga).",
+        why: "To see what's useful on the site.",
+        where: "Google Analytics 4, loaded by Google Tag Manager.",
+        kept: "14 months in Google Analytics. Google's cookies as Google sets them.",
+        consent:
+          "Loads only after you press Accept on the cookie card. Decline and nothing loads. Your choice stays in your browser (localStorage, vosk.consent) until you change it below.",
+      },
+      {
+        title: "Power BI reports and n8n previews",
+        what: "What Microsoft or n8n receive when their frame loads: your IP address, your browser, and their own cookies.",
+        why: "To show the report or the workflow.",
+        where:
+          "Power BI reports load from Microsoft, workflow previews from n8n's preview service.",
+        kept: "Under their own privacy policies.",
+        consent:
+          "Load when you open them, or in a blog post when you scroll to the report.",
       },
     ],
-    contactTitle: "Questions",
-    contactBody:
-      "To ask what I hold about you, or to have it deleted, write to",
+    logsTitle: "Logs",
+    logs: [
+      "Vercel, which hosts the site, logs every request: time, page, IP address, browser and status. Vercel keeps them for its standard retention.",
+      "The site's own log lines go to the same place and leave out what you wrote. Ask AI: a 12-character hash of your IP, the question's size, time and cost. Live chat: the route, the chat's number and the status, never a message, an email or the cookie. Errors: the error's type only.",
+      "Rate limits count requests per IP in memory and write nothing down.",
+      "Supabase keeps its own technical logs of the database (connections, errors) as it sets them. n8n keeps the email flow's run history, the address included, for 14 days. Resend keeps its record of each email it sends.",
+    ],
+    whoTitle: "Who runs the site",
+    whoBody: "runs vosk.dev. Write to",
+    rightsTitle: "Your data",
+    rightsBody:
+      "To see what I hold about you, get a copy or have it deleted, write to the same address.",
     changeChoice: "Change cookie choice",
   },
   // /about (SEO spec T-05, 11-18). DRAFT, owner review: every line. Facts from the spec's section 2.3 only; years of
@@ -249,6 +291,8 @@ export const en = {
     linkProfile: "see profile",
     // Shown in place of a profile link until siteConfig.social holds a real URL.
     linkPending: "Coming soon",
+    // The site's one link to /privacy, at the page's bottom (owner, 12-01: it left the footer).
+    privacyLink: "Privacy",
   },
   // One service page, /services/<slug> (SEO spec T-04). The entries themselves are in src/lib/services.ts.
   serviceDetail: {

@@ -1,17 +1,16 @@
-import Link from "next/link";
 import { Container } from "@/components/container";
-import { localizedPath, type Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 /**
- * The site footer (owner, 11-28; the 11-19 one was removed on 11-22): ©, one link to Privacy, availability. Nothing
- * else: the pages are in the nav, the profiles on /about. Not on the /lp/* landing pages, which have a layout of
+ * The site footer (owner, 11-28; the 11-19 one was removed on 11-22): © and availability. Nothing else: the pages are
+ * in the nav, the profiles and the Privacy link on /about (owner, 12-01). Not on the /lp/* landing pages, which have a layout of
  * their own. The live chat launcher lifts above it (components/livechat/live-chat.tsx finds it as `body > footer`).
  */
 export function SiteFooter({
-  locale,
   dict,
 }: {
+  /** Unused since the Privacy link left (12-01); kept so the layout's call stays as it is. */
   locale: Locale;
   dict: Dictionary;
 }) {
@@ -27,14 +26,7 @@ export function SiteFooter({
           ©<span className="hidden sm:inline">&nbsp;VOSK</span>&nbsp;{year}
         </p>
 
-        <Link
-          href={localizedPath(locale, "/privacy")}
-          className="hover:text-foreground transition-colors"
-        >
-          {dict.footer.privacy}
-        </Link>
-
-        {/* Hidden on phones: the three items do not fit one row at 390 px. */}
+        {/* Hidden on phones (11-28). */}
         <p className="hidden items-center gap-2 sm:flex">
           <span aria-hidden="true" className="relative inline-flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75 motion-reduce:animate-none" />

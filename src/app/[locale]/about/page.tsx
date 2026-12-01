@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
@@ -8,7 +9,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/structured-data";
 import { siteConfig } from "@/lib/site";
 import { ga } from "@/lib/analytics";
-import { resolveLocale } from "@/lib/i18n/config";
+import cta from "@/components/cta-button.module.css";
+import { localizedPath, resolveLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -85,7 +87,12 @@ export default async function AboutPage({ params }: Props) {
         </div>
 
         {/* Logos at one height, muted until hover; each opens the company's site in a new tab (owner, 11-27). From lg
-            the first one is centred on the name's line (h-9 is the h1's line height), so it reads level with it. */}
+            the first one is centred on the name's line (h-9 is the h1's line height), so it reads level with it.
+            Hover and keyboard focus (owner, 12-01): the logo grows 20 % from its centre in 200 ms, ease-out, and takes
+            its colours and a soft shadow. `scale` is a transform, so nothing around it moves; the gaps (2.5 rem across,
+            1.75 rem down the lg column) easily hold the 10 % each side grows. Tailwind's hover applies only
+            where the device can hover, so no sticky state on touch; reduced motion keeps the colour and drops the
+            scale. */}
         <ul className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:flex-col lg:items-end lg:gap-y-7 lg:self-start">
           {siteConfig.clients.map((c) => (
             <li
@@ -96,7 +103,7 @@ export default async function AboutPage({ params }: Props) {
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="group focus-visible:outline-primary block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 <Image
                   src={c.logo}
@@ -104,7 +111,7 @@ export default async function AboutPage({ params }: Props) {
                   title={c.name}
                   width={c.width}
                   height={c.height}
-                  className={`${"tall" in c ? "h-10" : "h-8"} w-auto opacity-70 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0`}
+                  className={`${"tall" in c ? "h-10" : "h-8"} w-auto origin-center opacity-70 grayscale transition duration-200 ease-out group-hover:opacity-100 group-hover:drop-shadow-md group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:drop-shadow-md group-focus-visible:grayscale-0 motion-safe:group-hover:scale-120 motion-safe:group-focus-visible:scale-120`}
                 />
               </a>
             </li>
@@ -179,6 +186,17 @@ export default async function AboutPage({ params }: Props) {
             ))}
           </dl>
         </section>
+
+        {/* The site's link to /privacy (owner, 12-01: moved here from the footer). The consent card and the /lp pages
+            link to it too. */}
+        <div className="mt-10 lg:col-start-1">
+          <Link
+            href={localizedPath(l, "/privacy")}
+            className={`${cta.cta} ${cta.outline}`}
+          >
+            {t.privacyLink}
+          </Link>
+        </div>
       </div>
     </Container>
   );

@@ -91,9 +91,11 @@ export function fmtDayLong(ds: Dataset, d: number) {
   const t = dateOf(ds, d);
   return `${WD[t.getUTCDay()]} ${t.getUTCDate()} ${MON[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
 }
-/** context line `1 Oct – 31 Oct 2026` */
+/** context line `1 Oct – 31 Oct 2026`; `1 Oct 2025 – 31 Mar 2026` across a year end (a custom range) */
 export function fmtRange(ds: Dataset, d0: number, d1: number) {
-  return `${fmtDay(ds, d0)} – ${fmtDay(ds, d1)} ${dateOf(ds, d1).getUTCFullYear()}`;
+  const y0 = dateOf(ds, d0).getUTCFullYear();
+  const y1 = dateOf(ds, d1).getUTCFullYear();
+  return `${fmtDay(ds, d0)}${y0 !== y1 ? ` ${y0}` : ""} – ${fmtDay(ds, d1)} ${y1}`;
 }
 /** as-of `5 Nov 2026` from an ISO date */
 export function fmtIsoDate(iso: string) {

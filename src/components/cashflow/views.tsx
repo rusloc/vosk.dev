@@ -12,7 +12,7 @@ import type {
   LedgerView,
   StatementView as StatementVM,
 } from "@/lib/cashflow/engine/view";
-import { IconBars, IconChevron, IconGo, IconSort, Notch } from "./icons";
+import { IconBars, IconChevron, IconGo, IconSort } from "./icons";
 
 // The KPI row and the three views (handoff js-spec 03 § 2–5). Layout, DOM, focus and events only: every string and
 // ratio comes from the engine's view models (CF-ARC-03).
@@ -143,6 +143,8 @@ export function StatementView({
     tgs[i + (e.key === "ArrowDown" ? 1 : -1)]?.focus();
   };
 
+  // balances on their own scale leave room at the right for that scale's end label
+  const balTrack = vm.balanceAxis ? "(100% - 64px)" : "100%";
   const grid = [0.25, 0.5, 0.75, 1].map((f) => (
     <i key={f} className="grid" style={{ left: `${f * 100}%` }} />
   ));
@@ -159,7 +161,7 @@ export function StatementView({
           </span>
           <span>
             <i className="bal" />
-            {TEXT.legendBalance}
+            {vm.balanceLegend}
           </span>
         </span>
         <InfoButton id="stmt" label="About the statement" onInfo={onInfo} />
@@ -214,27 +216,35 @@ export function StatementView({
                   height: "100%",
                 }}
               >
-                {grid}
+                {/* a balance on its own scale does not read the movements' grid */}
+                {!(r.k === "bal" && vm.balanceAxis) && grid}
                 <div className="bw">
                   {r.bar &&
                     (r.bar.balance ? (
                       <>
                         <div
-                          className={clsx("bar bal", r.bar.clipped && "clip")}
-                          style={{ width: `${r.bar.ratio * 100}%` }}
-                        />
-                        {r.bar.clipped && (
+                          className="bar bal"
+                          style={{
+                            width: `calc(${r.bar.ratio} * ${balTrack})`,
+                          }}
+                        >
+                          {r.bar.inside && (
+                            <span className="bv in">{r.bar.label}</span>
+                          )}
+                        </div>
+                        {!r.bar.inside && (
                           <span
+                            className="bv"
                             style={{
-                              position: "absolute",
-                              left: "calc(100% - 44px)",
-                              top: 0,
-                              bottom: 0,
-                              display: "flex",
-                              alignItems: "center",
+                              left: `calc(${r.bar.ratio} * ${balTrack} + 6px)`,
                             }}
                           >
-                            <Notch />
+                            {r.bar.label}
+                          </span>
+                        )}
+                        {vm.balanceAxis && (
+                          <span className="bax" aria-hidden="true">
+                            {vm.balanceAxis}
                           </span>
                         )}
                       </>

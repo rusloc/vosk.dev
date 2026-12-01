@@ -1,7 +1,13 @@
 // Every user-facing string of the ACME Cash Flow report (CF-ARC-10). The ⓘ texts are verbatim from the accepted mock
 // (`INFO` in mockup-v2-pops.js); How to read follows `howHtml()`.
 
-export const TITLE = "ACME Cash Flow";
+export const TITLE = "Sline Cash Flow";
+/**
+ * The company's display name (owner, 12-01: ACME renamed Sline). The loaded data (manifest `company`, Supabase
+ * `cashflow_demo`) still says "ACME Advisory Services LLC"; the report shows this name instead until a rebuild and
+ * reload (docs/cashflow/README.md).
+ */
+export const COMPANY = "Sline Advisory Services LLC";
 
 export type InfoId =
   | "close"
@@ -132,6 +138,12 @@ export const TEXT = {
   /** How to read, after "…the orange [arrow] opens its activities." */
   howPathTail:
     "A heatmap row or day opens its transactions. Esc steps back. On Closing cash, the orange button shows the cash balance and the three activities. Two management pop-ups sit in the menu: Diagram (the period's cash KPIs as a tree) and Reconciliation (every figure tied to the control totals).",
+  /** How to read, Period (12-01: custom ranges) */
+  howPeriod:
+    "The period button opens the calendar: a year, quarter or month, a custom range (From and To, by month or by quarter), or YTD / QTD / MTD. Each figure compares with the period before: the previous month, quarter or year (YTD: the same months a year earlier); a custom range with the run of the same number of months just before it, e.g. Oct 2025 – Oct 2026 with Sep 2024 – Sep 2025. No comparison when that run starts before Jan 2024.",
+  /** How to read, Marks: the balance bars (12-01) */
+  howBalance:
+    "balance (opening, closing): drawn from zero, value on the bar; on its own scale when cash dwarfs the period's movements (the legend gives it)",
 } as const;
 
 export const HOW_STEPS: [string, string][] = [

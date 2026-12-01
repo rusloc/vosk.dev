@@ -349,10 +349,10 @@ const allShowcases: Showcase[] = [
     slug: "cash-flow-demo",
     published: "2026-11-26",
     updated: "2026-11-26",
-    // The ACME Cash Flow report (owner, 11-26), built from the rusloc/pnl hand-off (docs/cashflow/README.md): a statement
-    // of cash flows for a synthetic QuickBooks Online company. Data in Supabase schema cashflow_demo through
-    // /api/cashflow; the page lists only once CASHFLOW_DATABASE_URL is set (isJsReportLive). The Power BI flavour comes
-    // later; no Ask AI (owner).
+    // The Sline Cash Flow report (ACME until 12-01; owner, 11-26), built from the rusloc/pnl hand-off
+    // (docs/cashflow/README.md): a statement of cash flows for a synthetic QuickBooks Online company. Data in Supabase
+    // schema cashflow_demo through /api/cashflow; the page lists only once CASHFLOW_DATABASE_URL is set
+    // (isJsReportLive). The Power BI flavour comes later; no Ask AI (owner).
     platform: "js",
     report: "cashflow",
     data: "synthetic",

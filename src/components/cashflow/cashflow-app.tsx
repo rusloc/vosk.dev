@@ -53,7 +53,7 @@ import {
   statementView,
 } from "@/lib/cashflow/engine/view";
 import { cashflowFontVariables } from "./cashflow-fonts";
-import { IconMenu } from "./icons";
+import { IconCalendar, IconChevron, IconMenu, LogoSline } from "./icons";
 import {
   CalendarPop,
   CashPop,
@@ -74,8 +74,8 @@ import {
 } from "./views";
 import "./cashflow.css";
 
-// The ACME Cash Flow report's client root (handoff js-spec 01 § 4, CF-ARC-07): loads the data, owns the state (the
-// selection from the URL, the view stack, the open pop-up), routes the panel and hosts the pop-ups and the tooltip. The
+// The Sline Cash Flow report's client root (ACME until 12-01; handoff js-spec 01 § 4, CF-ARC-07): loads the data, owns
+// the state (the selection from the URL, the view stack, the open pop-up), routes the panel and hosts the pop-ups and the tooltip. The
 // URL is read once on open (a deep link opens the popup in that state, openOnQuery) and never written back: the
 // report sits in the showcase page, whose own URL (utm_ keys included) stays what the visitor arrived with (11-26, as
 // the other reports in components/report-search.ts; CF-URL-03's replaceState was for the iframe embed, not ported). Every number and string comes from lib/cashflow/engine. Data: /api/cashflow
@@ -94,6 +94,9 @@ export function CashflowApp() {
         ) : (
           <div className="frame">
             <div className="top">
+              <div className="sq logo">
+                <LogoSline />
+              </div>
               <div className="ttl">
                 <h1>{TITLE}</h1>
               </div>
@@ -153,7 +156,8 @@ function tipStore() {
 }
 
 type Pop =
-  | { kind: "cal" | "menu" | "how" | "cash" | "diagram" | "rec" }
+  | { kind: "menu" | "how" | "cash" | "diagram" | "rec" }
+  | { kind: "cal"; place: Place }
   | { kind: "info"; id: InfoId; place: Place };
 
 function Board({ ds }: { ds: Dataset }) {
@@ -298,7 +302,7 @@ function Board({ ds }: { ds: Dataset }) {
     if (e.key === "Tab" && pop && popRef.current) {
       const f = [
         ...popRef.current.querySelectorAll<HTMLElement>(
-          "button:not(:disabled), [tabindex='0']",
+          "button:not(:disabled), select, [tabindex='0']",
         ),
       ];
       const a = f[0];
@@ -330,18 +334,22 @@ function Board({ ds }: { ds: Dataset }) {
     return () => document.removeEventListener("keydown", h);
   }, []);
 
-  const openInfo = (id: InfoId, el: HTMLElement) => {
+  /** a pop-up placed under `el`, in board coordinates */
+  const near = (el: HTMLElement): Place | null => {
     const fr = frame.current?.getBoundingClientRect();
     const b = el.getBoundingClientRect();
-    if (!fr) return;
-    const place: Place = {
+    if (!fr) return null;
+    return {
       kind: "near",
       x: (b.left - fr.left) / scale,
       y: (b.bottom - fr.top) / scale + 8,
       right: (b.right - fr.left) / scale,
       top: (b.top - fr.top) / scale,
     };
-    openPop({ kind: "info", id, place }, el);
+  };
+  const openInfo = (id: InfoId, el: HTMLElement) => {
+    const place = near(el);
+    if (place) openPop({ kind: "info", id, place }, el);
   };
 
   // ---------- view models ----------
@@ -349,7 +357,7 @@ function Board({ ds }: { ds: Dataset }) {
     () => new Set(SECTIONS.filter((s) => !collapsed.includes(s))),
     [collapsed],
   );
-  const shell = shellView(ds, sel, p, unit);
+  const shell = shellView(ds, p, unit);
   const cards = useMemo(() => kpiCards(ds, p, unit), [ds, p, unit]);
   const step = entry.view === "stmt" ? 0 : entry.view === "heat" ? 1 : 2;
   const tipOf = useCallback(
@@ -433,7 +441,7 @@ function Board({ ds }: { ds: Dataset }) {
     let body: React.ReactNode;
     switch (pop.kind) {
       case "cal":
-        place = { kind: "fixed" };
+        place = pop.place;
         body = (
           <CalendarPop
             ds={ds}
@@ -527,32 +535,37 @@ function Board({ ds }: { ds: Dataset }) {
 
   const togglePop = (kind: "cal" | "menu", el: HTMLElement) => {
     if (pop?.kind === kind) closePop();
-    else openPop({ kind }, el);
+    else if (kind === "menu") openPop({ kind }, el);
+    else {
+      const place = near(el);
+      if (place) openPop({ kind, place }, el);
+    }
   };
 
   return (
     <div className="frame" ref={frame}>
       {/* plain divs, not header / main: the report sits inside the site page, which has its own banner and main */}
       <div className="top">
+        <div className="sq logo">
+          <LogoSline />
+        </div>
+        <div className="ttl">
+          <h1>{TITLE}</h1>
+          <p>{shell.context}</p>
+        </div>
         <button
           ref={calBtn}
-          className="sq"
+          className="per"
           type="button"
           aria-haspopup="dialog"
           aria-expanded={pop?.kind === "cal"}
           aria-label={shell.ariaLabel}
           onClick={(e) => togglePop("cal", e.currentTarget)}
         >
-          <span className="pm">
-            <i>{shell.badge.mode}</i>
-            <b>{shell.badge.value}</b>
-            <span>{shell.badge.sub}</span>
-          </span>
+          <IconCalendar />
+          <span>{shell.trigger}</span>
+          <IconChevron />
         </button>
-        <div className="ttl">
-          <h1>{TITLE}</h1>
-          <p>{shell.context}</p>
-        </div>
         <nav className="crumbs" aria-label="Breadcrumb">
           {STEPS.map((label, i) => (
             <span key={label} style={{ display: "contents" }}>

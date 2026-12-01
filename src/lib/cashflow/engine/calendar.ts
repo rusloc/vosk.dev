@@ -1,7 +1,8 @@
 import type { Dataset } from "./data";
 
 // Periods (handoff 02 § 3.2, CF-ENG-02 … CF-ENG-05; mock `period()`). Months are indexed 0 … N−1 from the manifest;
-// "last" = the last data month. Mode M month · Q quarter · A calendar year · Y year to date.
+// "last" = the last data month. Mode M month · Q quarter · A calendar year · Y year to date · R custom range (owner,
+// 12-01: any contiguous run of months, picked by month or by quarter; compared with the run of equal length before it).
 
 export const MON = [
   "Jan",
@@ -21,9 +22,11 @@ export const MON = [
 export type Mode = "M" | "Q" | "A" | "Y";
 export type Quick = "YTD" | "QTD" | "MTD";
 export const QUICK_MODE: Record<Quick, Mode> = { YTD: "Y", QTD: "Q", MTD: "M" };
+/** The step a custom range was picked in: months or quarters. */
+export type Grain = "M" | "Q";
 
 export interface Period {
-  mode: Mode;
+  mode: Mode | "R";
   y: number;
   m: number;
   /** first and last month index */
@@ -34,6 +37,8 @@ export interface Period {
   key: string | null;
   prior: { a: number; b: number } | null;
   priorLabel: string;
+  /** the prior as a KPI tile prints it: priorLabel, or for a range `Sep ’24–Sep ’25` (the tile is narrow) */
+  priorShort: string;
   /** first and last day index */
   d0: number;
   d1: number;
@@ -112,10 +117,98 @@ export function period(ds: Dataset, mode: Mode, y: number, m: number): Period {
     key,
     prior,
     priorLabel,
+    priorShort: priorLabel,
     d0,
     d1,
     days: d1 - d0 + 1,
     partial: (mode === "Q" && b - a < 2) || (mode === "A" && b - a < 11),
+  };
+}
+
+/**
+ * The label of months a … b: `Oct 2025 – Oct 2026` (one month: `Oct 2025`), or by quarter `Q3 2025 – Q1 2026`;
+ * `short`: `Oct ’25–Oct ’26`.
+ */
+export function rangeLabel(
+  ds: Dataset,
+  a: number,
+  b: number,
+  grain: Grain,
+  short = false,
+): string {
+  const f = (i: number) => {
+    const [y, m] = ym(ds, i);
+    const yy = short ? `’${String(y % 100).padStart(2, "0")}` : String(y);
+    return grain === "Q" ? `Q${Math.ceil(m / 3)} ${yy}` : `${MON[m - 1]} ${yy}`;
+  };
+  const x = f(a);
+  const z = f(b);
+  return x === z ? x : short ? `${x}–${z}` : `${x} – ${z}`;
+}
+
+/**
+ * The months a custom range covers: by month, start … end month; by quarter, the first month of the start quarter …
+ * the last month of the end quarter. Clamped to the data (0 … N−1); null when the start is after the end or the range
+ * holds no data month.
+ */
+export function rangeMonths(
+  ds: Dataset,
+  from: [number, number],
+  to: [number, number],
+  grain: Grain,
+): { a: number; b: number } | null {
+  const N = ds.months.length;
+  const qs = (m: number) =>
+    grain === "Q" ? (Math.ceil(m / 3) - 1) * 3 + 1 : m;
+  const qe = (m: number) => (grain === "Q" ? Math.ceil(m / 3) * 3 : m);
+  const a0 = idx(ds, from[0], qs(from[1]));
+  const b0 = idx(ds, to[0], qe(to[1]));
+  if (a0 > b0) return null;
+  const a = Math.max(0, a0);
+  const b = Math.min(N - 1, b0);
+  return a <= b ? { a, b } : null;
+}
+
+/**
+ * A custom range of months a … b (0 ≤ a ≤ b ≤ N−1). Every number is a sum over its months, like any other period;
+ * opening cash is the first month's, closing cash the last month's. The comparison is the run of equal length right
+ * before it; none when that run would start before the data. Control key only when the range is exactly a month or a
+ * calendar year (to the last data month), so Reconciliation stays on the control file.
+ */
+export function rangePeriod(
+  ds: Dataset,
+  a: number,
+  b: number,
+  grain: Grain,
+): Period {
+  const N = ds.months.length;
+  const len = b - a + 1;
+  const [ya, ma] = ym(ds, a);
+  const [yb, mb] = ym(ds, b);
+  let key: string | null = null;
+  if (a === b) key = `M-${ds.months[a]}`;
+  else if (ya === yb && ma === 1 && (mb === 12 || b === N - 1)) key = `Y-${ya}`;
+  const pa = a - len;
+  const prior = pa >= 0 ? { a: pa, b: a - 1 } : null;
+  // a quarter-picked range clipped at the data's end has a partial last quarter: its prior is labelled by month
+  const pg: Grain = grain === "Q" && len % 3 === 0 ? "Q" : "M";
+  const d0 = ds.mStart[a]!;
+  const d1 = ds.mEnd[b]!;
+  return {
+    mode: "R",
+    y: yb,
+    m: mb,
+    a,
+    b,
+    label: rangeLabel(ds, a, b, grain),
+    key,
+    prior,
+    priorLabel: prior ? rangeLabel(ds, prior.a, prior.b, pg) : "",
+    priorShort: prior ? rangeLabel(ds, prior.a, prior.b, pg, true) : "",
+    d0,
+    d1,
+    days: d1 - d0 + 1,
+    partial: grain === "Q" && mb % 3 !== 0,
   };
 }
 

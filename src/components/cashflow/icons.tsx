@@ -87,18 +87,6 @@ export const IconCheck = () => (
   </svg>
 );
 
-/** The zigzag notch on a balance bar longer than the axis (CF-STM-12). */
-export const Notch = () => (
-  <svg className="brk" viewBox="0 0 14 24" aria-hidden="true">
-    <path
-      d="M3 0 L9 6 L3 12 L9 18 L3 24"
-      fill="none"
-      stroke="var(--surf)"
-      strokeWidth="4"
-    />
-  </svg>
-);
-
 /** Sort toggle glyph: off (both arrows), up, down. */
 export function IconSort({ dir }: { dir: "off" | "up" | "down" }) {
   return (
@@ -121,3 +109,50 @@ export function IconSort({ dir }: { dir: "off" | "up" | "down" }) {
     </svg>
   );
 }
+
+/** The calendar glyph on the period trigger. */
+export const IconCalendar = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <rect
+      x="2"
+      y="3"
+      width="12"
+      height="11"
+      rx="2.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+/**
+ * The Sline mark (owner, 12-01: the top-left square shows the logo, not the period): an orange S drawn as one line on
+ * the navy square, with a paper baseline. The one icon that is not decorative: it names the company.
+ */
+export const LogoSline = () => (
+  <svg viewBox="0 0 32 32" role="img" aria-label="Sline">
+    <path
+      d="M21.5 9.2C20.2 7.6 18.3 6.8 16 6.8c-3.3 0-5.6 1.8-5.6 4.3 0 5.9 11.6 3.2 11.6 9.4 0 2.8-2.5 4.7-6.1 4.7-2.6 0-4.9-1-6.4-2.9"
+      fill="none"
+      stroke="var(--hl)"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M7 28.5h18"
+      stroke="var(--bg)"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      opacity="0.85"
+    />
+  </svg>
+);

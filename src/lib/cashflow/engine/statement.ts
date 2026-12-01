@@ -154,10 +154,28 @@ export function niceMax(v: number): number {
   return 10 * e;
 }
 
-/** The bar axis maximum (cents) over the rows on screen that are not balance rows; at least one dollar. */
-export function barAxisMax(rows: readonly StatementRow[]): number {
-  let m = 100;
-  for (const r of rows)
-    if (r.k !== "bal" && r.val !== null) m = Math.max(m, Math.abs(r.val));
-  return niceMax(m);
+/** Balances up to this many times the largest movement share the movements' axis. */
+export const SHARED_AXIS_LIMIT = 2.5;
+
+/**
+ * The bar scales (CF-ENG-10's axis: the movement rows on screen, at least one dollar, niceMax; owner, 12-01: opening and closing cash drawn to scale, not clipped). `axis` is the shared axis of the
+ * movement rows. When the larger balance is at most SHARED_AXIS_LIMIT × the largest movement (years, YTD), the
+ * balances sit on that same axis (it grows to hold them) and `balance` is null; otherwise (a month's cash is 7–19× its
+ * movements) drawing them there would flatten every movement bar, so the balances get an axis of their own from zero,
+ * `balance`, which the card names in its legend.
+ */
+export function barScales(rows: readonly StatementRow[]): {
+  axis: number;
+  balance: number | null;
+} {
+  let mv = 100;
+  let bal = 0;
+  for (const r of rows) {
+    if (r.val === null) continue;
+    if (r.k === "bal") bal = Math.max(bal, Math.abs(r.val));
+    else mv = Math.max(mv, Math.abs(r.val));
+  }
+  return bal <= SHARED_AXIS_LIMIT * mv
+    ? { axis: niceMax(Math.max(mv, bal)), balance: null }
+    : { axis: niceMax(mv), balance: niceMax(bal) };
 }

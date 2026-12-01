@@ -8,7 +8,9 @@ import {
   dataYears,
   hasMonth,
   lastIx,
+  rangeLabel,
   ym,
+  type Grain,
 } from "@/lib/cashflow/engine/calendar";
 import {
   HOW_KEYS,
@@ -22,6 +24,8 @@ import type { Unit } from "@/lib/cashflow/engine/format";
 import {
   quarterSelection,
   quickSelection,
+  rangeSelection,
+  selectionPeriod,
   yearSelection,
   type Group,
   type Selection,
@@ -92,11 +96,12 @@ export function PopFrame({
 
 // ---------- calendar + settings ----------
 
-type Span = "A" | "Q" | "M";
+type Span = "A" | "Q" | "M" | "R";
 const SPANS: [Span, string][] = [
   ["A", "Year"],
   ["Q", "Quarter"],
   ["M", "Month"],
+  ["R", "Range"],
 ];
 const QUICK = ["YTD", "QTD", "MTD"] as const;
 const QSPAN = { YTD: "A", QTD: "Q", MTD: "M" } as const;
@@ -219,6 +224,8 @@ export function CalendarPop({
         </div>
       </>
     );
+  } else if (span === "R") {
+    els = <RangePicker ds={ds} sel={sel} onSelect={onSelect} />;
   } else {
     els = (
       <>
@@ -306,6 +313,117 @@ export function CalendarPop({
         ))}
       </div>
     </>
+  );
+}
+
+/**
+ * Range (owner, 12-01): a start and an end, by month or by quarter, inside the data's months; Apply sets it. Quarter
+ * options run from the quarter's first month to its last (the last one clipped to the last data month).
+ */
+function RangePicker({
+  ds,
+  sel,
+  onSelect,
+}: {
+  ds: Dataset;
+  sel: Selection;
+  onSelect: (s: Selection) => void;
+}) {
+  const N = ds.months.length;
+  const [init] = useState(() => {
+    if (sel.mode === "R" && sel.range && !sel.quick) return sel.range;
+    const p = selectionPeriod(ds, sel);
+    return { a: p.a, b: p.b, grain: "M" as Grain };
+  });
+  const [grain, setGrain] = useState<Grain>(init.grain);
+  const [from, setFrom] = useState(init.a);
+  const [to, setTo] = useState(init.b);
+  // quarter starts and ends as month indices (the data starts on a quarter's first month or inside one)
+  const qStart = (i: number) => Math.max(0, i - ((ym(ds, i)[1] - 1) % 3));
+  const qEnd = (i: number) =>
+    Math.min(N - 1, i + (2 - ((ym(ds, i)[1] - 1) % 3)));
+  const all = Array.from({ length: N }, (_, i) => i);
+  const starts = grain === "Q" ? all.filter((i) => qStart(i) === i) : all;
+  const ends = grain === "Q" ? all.filter((i) => qEnd(i) === i) : all;
+  const label = (i: number) => rangeLabel(ds, i, i, grain);
+  const bad = from > to;
+  const cur =
+    sel.mode === "R" && !sel.quick && sel.range
+      ? sel.range.a === from && sel.range.b === to && sel.range.grain === grain
+      : false;
+  const pickGrain = (g: Grain) => {
+    if (g === grain) return;
+    setGrain(g);
+    if (g === "Q") {
+      setFrom(qStart(from));
+      setTo(qEnd(to));
+    }
+  };
+  const field = (
+    id: string,
+    text: string,
+    v: number,
+    opts: number[],
+    set: (i: number) => void,
+  ) => (
+    <label className="rf" htmlFor={id}>
+      <span>{text}</span>
+      <select
+        id={id}
+        value={v}
+        aria-invalid={bad || undefined}
+        aria-describedby={bad ? "cf-r-err" : undefined}
+        onChange={(e) => set(+e.currentTarget.value)}
+      >
+        {opts.map((i) => (
+          <option key={i} value={i}>
+            {label(i)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  return (
+    <div className="rng">
+      <div className="chips sm" role="group" aria-label="Range by">
+        {(
+          [
+            ["M", "Months"],
+            ["Q", "Quarters"],
+          ] as const
+        ).map(([g, t]) => (
+          <button
+            key={g}
+            type="button"
+            aria-pressed={grain === g}
+            onClick={() => pickGrain(g)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className="rgrid">
+        {field("cf-r-from", "From", from, starts, setFrom)}
+        {field("cf-r-to", "To", to, ends, setTo)}
+      </div>
+      <div className="rfoot">
+        {bad ? (
+          <span className="rerr" id="cf-r-err" role="alert">
+            The start is after the end
+          </span>
+        ) : (
+          <span className="rnote">{rangeLabel(ds, from, to, grain)}</span>
+        )}
+        <button
+          type="button"
+          className="apply"
+          disabled={bad || cur}
+          onClick={() => onSelect(rangeSelection(ds, from, to, grain))}
+        >
+          {cur ? "Applied" : "Apply"}
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -424,6 +542,8 @@ export function HowPop() {
             </span>{" "}
             opens its activities. {TEXT.howPathTail}
           </p>
+          <p className="gh">Period</p>
+          <p>{TEXT.howPeriod}</p>
           <p className="gh">Keys</p>
           <div className="keys">
             {HOW_KEYS.map(([k, t]) => (
@@ -454,7 +574,7 @@ export function HowPop() {
                   style={{ background: "var(--sec)", width: 22 }}
                 />
               }
-              b="balance (opening, closing); a notch = longer than the axis"
+              b={TEXT.howBalance}
             />
             <Pair
               a={

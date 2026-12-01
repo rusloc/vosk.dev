@@ -1,4 +1,4 @@
-# ACME Cash Flow — "Cash flow demo" (`/work/cash-flow-demo`)
+# Sline Cash Flow (ACME until 12-01) — "Cash flow demo" (`/work/cash-flow-demo`)
 
 Status **2026-11-27: built, verified (AT-01…AT-15, AT-17 measured) and pushed (`96fa9a4` 11-26, `9c3249f`, `b42a69d`);
 not loaded.** Checked 11-27 17:40: `cashflow_demo`'s 5 tables are empty, `cashflow_loader` / `cashflow_reader` exist
@@ -18,6 +18,18 @@ Then the Power BI embed link (the page gets a "Power BI" button beside "Web repo
 
 Data in **Supabase `cashflow_demo`** (not Parquet in the build) · title **"Cash flow demo"**, slug `cash-flow-demo` · **no
 Ask AI** · all open questions Q-01…Q-16 on the mock's defaults · Power BI flavour arrives later from rusloc/pnl.
+
+## Amendments (owner, 12-01, after go-live; not pushed with the go-live)
+
+| # | Change | Where |
+| --- | --- | --- |
+| 1 | One hover token `--hover: rgba(44, 58, 84, 0.5)` (#2C3A54 at 50 %) on every hoverable element (menu items, period tabs / options / chips / steppers, crumbs, ⓘ, sort toggles, heat row labels, Diagram nodes, statement and ledger rows); the same on `:focus-visible` (plus the orange outline). Solid navy (selected) items and the orange / navy action buttons get a 3 px ring of the token instead, so hover never looks like selection; data cards (Cash pop-up) get the ring too, a flood would hide their bars. A hovered statement row's grey bar turns navy. **Contrast:** ink on the hover over the card is 3.5–3.7 : 1, paper 2.9–3.0 : 1, so 4.5 : 1 is out of reach at 50 % with the palette; hovered text stays ink (the better of the two). AA would need ≈ 35 % (ink, 4.8 : 1) or ≈ 72 % (paper, ≈ 4.9 : 1, but then hover ≈ selected) | `cashflow.css` |
+| 2 | Menu and Period panels: `--glassPanel` paper at 50 %, `blur(32px) saturate(1.8)` (with `-webkit-`); the `@supports not` fallback keeps them at 95 %. Ink on the panel over the statement, sampled: ≥ 9.5 : 1 | `cashflow.css` |
+| 3 | Opening and closing cash drawn **to scale from zero**, 18 px navy with an orange base line, value printed on the bar (or beside it when short). When the larger balance is ≤ 2.5 × the largest movement (years, YTD, most ranges) they share the movements' axis, which grows to hold them; otherwise (a month's cash is 7–19 × its movements) they get an axis of their own from zero, named in the legend (`Balance, own scale 0–400,000`) and marked at its end on the balance rows; their rows skip the movements' grid lines. The clip + notch is gone. `barScales()` replaced `barAxisMax()` | `engine/statement.ts`, `engine/view.ts`, `views.tsx` |
+| 4 | **Range** tab in the Period panel: by Months or Quarters, From / To selects (only data months, so always clamped to Jan 2024 – Oct 2026), "The start is after the end" + Apply disabled, the label on the trigger (`Oct 2025 – Oct 2026`, `Q3 2025 – Q1 2026`). Engine: mode `R`, `rangePeriod()` / `rangeMonths()`; every figure is the sum over the months, opening cash = first month's `cash_open`, closing = last month's `cash_close`. **Comparison:** the run of the same number of months right before the range (Oct 2025 – Oct 2026 vs Sep 2024 – Sep 2025; a quarter range vs the quarters before); none ("no prior period") when that run starts before Jan 2024; KPI tiles print it short (`vs Sep ’24–Sep ’25`). Reconciliation has a control key only when the range is exactly a month or a calendar year (to Oct 2026). URL: `p=r-2025-10-2026-10`, `p=rq-2025-3-2026-1`; old `m-` / `q-` / `y-` / `ytd` links unchanged. `fmtRange` prints both years across a year end. Tests: `engine/range.test.ts` (range = Σ months, cash ties to the month table, labels, priors, keys, URL) | `engine/calendar.ts`, `engine/url-state.ts`, `popups.tsx` |
+| 5 | One edge for every pop-up and the tooltip: `1px solid rgba(44, 58, 84, 0.18)` + `inset 0 1px 0` paper at 70 % (paper, not white: the palette) | `cashflow.css` |
+| 6 | The top-left square shows the Sline logo (inline SVG, `aria-label="Sline"`); the period moved to its own trigger left of the breadcrumb (calendar icon, label, chevron), and the Period panel opens under it | `cashflow-app.tsx`, `icons.tsx` |
+| 7 | ACME → **Sline**: title `Sline Cash Flow`, company `Sline Advisory Services LLC`. **The data still says ACME** (manifest `company` = "ACME Advisory Services LLC", `dataset` = `acme-cash-flow/1`, in Supabase `cashflow_demo` and `data/cashflow/parquet`); the report shows `COMPANY` from `engine/copy.ts` instead of `ds.company`. A rebuild + reload would make the data match (owner's call); the CSS scope `.acme-cf` stays | `engine/copy.ts`, `engine/view.ts` |
 
 ## What exists
 
@@ -83,10 +95,21 @@ calendar's ends, tooltips lost on scroll, Path step box width); the first mouse 
    `cashflow_loader.howpxpdnjjzdwqrgxkee` / `cashflow_reader.howpxpdnjjzdwqrgxkee`) → `node --env-file=.env.local --import tsx scripts/cashflow-load.ts` ("verified 5
    artifacts, 0 differ") → Vercel `CASHFLOW_DATABASE_URL` (Session pooler, 5432) → redeploy. Redeploy after any re-run
    of `002-schema.sql` or reload.
-2. After the load: row counts 1 / 34 / 578 / 2,838 / 777; `42501` denials on real rows (cashflow roles on qbo,
+   **✅ 12-01:** both roles LOGIN with SCRAM passwords (owner), `.env.local` set (owner), load run 12-01 ~18:09 from the
+   owner's machine: "verified 5 artifacts, 0 differ", database 327 MB. **Left: Vercel `CASHFLOW_DATABASE_URL` → redeploy.**
+2. **✅ 12-01 (read-only checks, except the `pg_stat_activity` line, which needs the live site):** rows 1 / 34 / 578 /
+   2,838 / 777; `42501` for `cashflow_reader` on `pnl_demo.pl_p`, `mirelo_demo.loan`, `demo_sales.fact_order_line`,
+   `qbo.fact_gl`, `trucks_demo.time_week`, for `cashflow_loader` on `qbo.fact_gl`, and for `trucks_reader`, `anon` and
+   `authenticated` on `cashflow_demo.ledger`; the reader has SELECT only on its five tables (privilege check; a live
+   delete test was declined by the owner); `get_advisors(security)` zero lints. Original list: row counts 1 / 34 / 578 / 2,838 / 777; `42501` denials on real rows (cashflow roles on qbo,
    demo_sales, trucks_demo; trucks_reader / anon / authenticated on `cashflow_demo.ledger`); reader cannot delete /
    truncate / update; `pg_stat_activity` shows only `cashflow_reader` from Vercel; `get_advisors(security)` zero lints.
-3. Live: the five artifacts 200 with the cache header, unknown / traversal names 404, POST 405; CF-NFR-03 on the URL.
+3. **✅ 12-01 18:19 LIVE** (owner set Vercel `CASHFLOW_DATABASE_URL`, redeployed). Checked: five artifacts 200,
+   `Cache-Control: public, max-age=300`; `nope.parquet` and an encoded traversal 404; POST 405; a query string still
+   answers 200 (as the other reports: the carried data-route mitigation). Headless Edge: one "Web report" button, the
+   report renders (Oct 2026: closing cash 315,129, net income (663), net change (36,103), OCF (18,781), DSO 46.4),
+   0 console errors; the page fits at 1440×900 but scrolls **6 px at 1366×768** (showcase-fit task). `pg_stat_activity`
+   line of item 2 not read yet. Original: the five artifacts 200 with the cache header, unknown / traversal names 404, POST 405; CF-NFR-03 on the URL.
 4. Power BI embed link (owner) → `powerBi` on the work entry; the `cashflow` special case in `work.ts`'s filter goes then.
 5. ✅ 11-27 (`9c3249f`): hyparquet out of the popup chunk, the tooltip state out of the Board root, tables fetched with
    the manifest. Left (review notes): Board / ActivitiesView size, shared focus-trap and `routeSource` helpers.

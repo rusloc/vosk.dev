@@ -7,7 +7,10 @@ import {
   lastIx,
   period,
   quickPeriod,
+  rangeMonths,
+  rangePeriod,
   ym,
+  type Grain,
   type Mode,
   type Period,
   type Quick,
@@ -47,10 +50,12 @@ export type Group = "quality" | "wc" | "fcf" | "lev";
 export const GROUPS: readonly Group[] = ["quality", "wc", "fcf", "lev"];
 
 export interface Selection {
-  mode: Mode;
+  mode: Mode | "R";
   y: number;
   m: number;
   quick: Quick | null;
+  /** mode R: months a … b, picked by month or by quarter */
+  range?: { a: number; b: number; grain: Grain };
 }
 
 export interface UrlState {
@@ -71,8 +76,25 @@ export function defaultSelection(ds: Dataset): Selection {
   return { mode: "M", y, m, quick: null };
 }
 
-export const selectionPeriod = (ds: Dataset, s: Selection): Period =>
-  s.quick ? quickPeriod(ds, s.quick) : period(ds, s.mode, s.y, s.m);
+export function selectionPeriod(ds: Dataset, s: Selection): Period {
+  if (s.quick) return quickPeriod(ds, s.quick);
+  if (s.mode === "R") {
+    const r = s.range!;
+    return rangePeriod(ds, r.a, r.b, r.grain);
+  }
+  return period(ds, s.mode, s.y, s.m);
+}
+
+/** A custom range of months a … b (already inside the data). */
+export function rangeSelection(
+  ds: Dataset,
+  a: number,
+  b: number,
+  grain: Grain,
+): Selection {
+  const [y, m] = ym(ds, b);
+  return { mode: "R", y, m, quick: null, range: { a, b, grain } };
+}
 
 /** Year → mode A at the year's last data month; quarter n → mode Q at its last data month (the calendar's `pick`). */
 export function yearSelection(ds: Dataset, y: number): Selection {
@@ -119,6 +141,20 @@ function parsePeriod(ds: Dataset, p: string | undefined): Selection {
   x = /^y-(\d{4})$/.exec(p);
   if (x)
     return dataYears(ds).includes(+x[1]!) ? yearSelection(ds, +x[1]!) : def;
+  // custom range (12-01): `r-2025-10-2026-10` by month, `rq-2025-3-2026-1` by quarter; the end is clamped to the data,
+  // a start outside the data or after the end falls back to the default
+  x = /^r-(\d{4})-(\d{2})-(\d{4})-(\d{2})$/.exec(p);
+  const xq = /^rq-(\d{4})-([1-4])-(\d{4})-([1-4])$/.exec(p);
+  if (x || xq) {
+    const g: Grain = x ? "M" : "Q";
+    const [, y0, n0, y1, n1] = (x ?? xq)!.map(Number) as number[];
+    const m0 = g === "Q" ? n0! * 3 - 2 : n0!;
+    const m1 = g === "Q" ? n1! * 3 : n1!;
+    if (m0 < 1 || m0 > 12 || m1 < 1 || m1 > 12 || !hasMonth(ds, y0!, m0))
+      return def;
+    const r = rangeMonths(ds, [y0!, m0], [y1!, m1], g);
+    return r ? rangeSelection(ds, r.a, r.b, g) : def;
+  }
   return def;
 }
 
@@ -185,6 +221,13 @@ function periodParam(ds: Dataset, s: Selection): string | null {
       : `m-${s.y}-${String(s.m).padStart(2, "0")}`;
   if (s.mode === "Q") return `q-${s.y}-${Math.ceil(s.m / 3)}`;
   if (s.mode === "A") return `y-${s.y}`;
+  if (s.mode === "R" && s.range) {
+    const [y0, m0] = ym(ds, s.range.a);
+    const [y1, m1] = ym(ds, s.range.b);
+    return s.range.grain === "Q"
+      ? `rq-${y0}-${Math.ceil(m0 / 3)}-${y1}-${Math.ceil(m1 / 3)}`
+      : `r-${y0}-${String(m0).padStart(2, "0")}-${y1}-${String(m1).padStart(2, "0")}`;
+  }
   return null; // YTD at another month is not reachable from the page
 }
 

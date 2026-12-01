@@ -1,6 +1,6 @@
 import { SECTIONS, type Section } from "../data/manifest";
-import { MON, type Period } from "./calendar";
-import { CLEARED_TITLE, KPI_TITLES, TEXT } from "./copy";
+import type { Period } from "./calendar";
+import { CLEARED_TITLE, COMPANY, KPI_TITLES, TEXT } from "./copy";
 import type { Dataset } from "./data";
 import {
   cellValue,
@@ -31,12 +31,12 @@ import { quintiles } from "./quintile";
 import { selfCheck } from "./self-check";
 import {
   SECTION_NAME,
-  barAxisMax,
+  barScales,
   statement,
   statementRows,
   type RowKind,
 } from "./statement";
-import type { Group, HeatSort, Selection } from "./url-state";
+import type { Group, HeatSort } from "./url-state";
 import { priorPeriod } from "./calendar";
 
 // View models (CF-ARC-03): plain objects with every string ready to print and every geometry as a ratio, so the
@@ -47,38 +47,19 @@ const periodText = (p: Period) => `${p.label}${p.partial ? " to date" : ""}`;
 // ---------- shell ----------
 
 export interface ShellView {
-  badge: { mode: string; value: string; sub: string };
+  /** the period trigger: `Oct 2026`, `YTD Oct 2026`, `Q3 2025 – Q1 2026` */
+  trigger: string;
   ariaLabel: string;
   context: string;
 }
 
-export function shellView(
-  ds: Dataset,
-  sel: Selection,
-  p: Period,
-  unit: Unit,
-): ShellView {
-  const mode =
-    sel.quick ?? { M: "Month", Q: "Quarter", Y: "YTD", A: "Year" }[sel.mode];
-  const am = ds.months[p.a]!;
-  const bm = ds.months[p.b]!;
-  const badge =
-    sel.mode === "A"
-      ? {
-          mode,
-          value: String(sel.y),
-          sub: `${MON[+am.slice(5) - 1]}–${MON[+bm.slice(5) - 1]}`,
-        }
-      : {
-          mode,
-          value:
-            sel.mode === "Q" ? `Q${Math.ceil(sel.m / 3)}` : MON[sel.m - 1]!,
-          sub: String(sel.y),
-        };
+/** The header (12-01: the top-left square is the logo; the period sits on its own trigger). */
+export function shellView(ds: Dataset, p: Period, unit: Unit): ShellView {
   return {
-    badge,
+    trigger: periodText(p),
     ariaLabel: `Period ${periodText(p)}; open calendar and settings`,
-    context: `${ds.company} · ${fmtRange(ds, p.d0, p.d1)} · ${unit === "USDk" ? "USD thousands" : "USD"} · as of ${fmtIsoDate(ds.asOf)}`,
+    // COMPANY, not ds.company: the loaded data still names the old company (copy.ts)
+    context: `${COMPANY} · ${fmtRange(ds, p.d0, p.d1)} · ${unit === "USDk" ? "USD thousands" : "USD"} · as of ${fmtIsoDate(ds.asOf)}`,
   };
 }
 
@@ -132,8 +113,8 @@ export function kpiCards(ds: Dataset, p: Period, unit: Unit): KpiCard[] {
             : kind === "x"
               ? `${Math.abs(d).toFixed(2)}×`
               : days(Math.abs(d));
-        delta = { strong: `${arrow}${dv}`, label: `vs ${p.priorLabel}` };
-      } else delta = { text: `vs ${p.priorLabel}: ${TEXT.nm}` };
+        delta = { strong: `${arrow}${dv}`, label: `vs ${p.priorShort}` };
+      } else delta = { text: `vs ${p.priorShort}: ${TEXT.nm}` };
     }
     return { id, title: KPI_TITLES[id], value: fmt(kind, value), delta };
   });
@@ -145,8 +126,16 @@ export interface StatementRowView {
   k: RowKind;
   label: string;
   amount: string;
-  /** bar length 0–1 of the track; null = no bar cell content */
-  bar: { ratio: number; balance: boolean; clipped: boolean } | null;
+  /**
+   * bar length 0–1 of the track; null = no bar cell content. Balance bars carry their value (`label`), printed inside
+   * the bar when it is long enough (`inside`).
+   */
+  bar: {
+    ratio: number;
+    balance: boolean;
+    label?: string;
+    inside?: boolean;
+  } | null;
   /** the row prints a bar cell (grid lines) */
   track: boolean;
   pct: string;
@@ -161,6 +150,10 @@ export interface StatementView {
   periodLabel: string;
   unitLabel: string;
   ticks: string[];
+  /** the legend's balance entry: `Balance` (shared axis) or `Balance, own scale 0–400K` */
+  balanceLegend: string;
+  /** balances on their own axis (its end printed on the balance rows) */
+  balanceAxis: string | null;
   rows: StatementRowView[];
 }
 
@@ -172,23 +165,36 @@ export function statementView(
 ): StatementView {
   const st = statement(ds, p.a, p.b);
   const rows = statementRows(st, exp);
-  const max = barAxisMax(rows);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => {
-    const t = money(Math.round(f * max), unit, { suffix: true });
+  const sc = barScales(rows);
+  const max = sc.axis;
+  const tick = (v: number) => {
+    const t = money(Math.round(v), unit, { suffix: true });
     return t === "–" ? "0" : t;
-  });
+  };
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => tick(f * max));
+  const balanceAxis = sc.balance === null ? null : tick(sc.balance);
   return {
     periodLabel: `${p.label}${p.partial ? " · to date" : ""}`,
     unitLabel: unit === "USDk" ? "USD k" : "USD",
     ticks,
+    balanceLegend:
+      balanceAxis === null
+        ? TEXT.legendBalance
+        : `${TEXT.legendBalance}, own scale 0–${balanceAxis}`,
+    balanceAxis,
     rows: rows.map((r) => {
       let bar: StatementRowView["bar"] = null;
       if (r.val !== null && r.k !== "sub" && r.val !== 0) {
         const a = Math.abs(r.val);
-        bar =
-          r.k === "bal"
-            ? { ratio: Math.min(a / max, 1), balance: true, clipped: a > max }
-            : { ratio: a / max, balance: false, clipped: false };
+        if (r.k === "bal") {
+          const ratio = a / (sc.balance ?? max);
+          bar = {
+            ratio,
+            balance: true,
+            label: money(r.val, unit),
+            inside: ratio >= 0.3,
+          };
+        } else bar = { ratio: a / max, balance: false };
       }
       return {
         k: r.k,

@@ -110,7 +110,10 @@ calendar's ends, tooltips lost on scroll, Path step box width); the first mouse 
    report renders (Oct 2026: closing cash 315,129, net income (663), net change (36,103), OCF (18,781), DSO 46.4),
    0 console errors; the page fits at 1440×900 but scrolls **6 px at 1366×768** (showcase-fit task). `pg_stat_activity`
    line of item 2 not read yet. Original: the five artifacts 200 with the cache header, unknown / traversal names 404, POST 405; CF-NFR-03 on the URL.
-4. Power BI embed link (owner) → `powerBi` on the work entry; the `cashflow` special case in `work.ts`'s filter goes then.
+4. **✅ 12-01:** Power BI version linked: `powerBi` on the work entry ("ACME Cash Flow", published to web from Fabric,
+   `app.fabric.microsoft.com/view?r=…` as freight / marketing / trucks), so the page shows "Power BI" beside "Web report".
+   The `cashflow` special case in `work.ts`'s filter is still there (owner's call to drop it; with the reader URL set it
+   changes nothing).
 5. ✅ 11-27 (`9c3249f`): hyparquet out of the popup chunk, the tooltip state out of the Board root, tables fetched with
    the manifest. Left (review notes): Board / ActivitiesView size, shared focus-trap and `routeSource` helpers.
 

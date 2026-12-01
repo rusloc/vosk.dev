@@ -352,9 +352,14 @@ const allShowcases: Showcase[] = [
     // The Sline Cash Flow report (ACME until 12-01; owner, 11-26), built from the rusloc/pnl hand-off
     // (docs/cashflow/README.md): a statement of cash flows for a synthetic QuickBooks Online company. Data in Supabase
     // schema cashflow_demo through /api/cashflow; the page lists only once CASHFLOW_DATABASE_URL is set
-    // (isJsReportLive). The Power BI flavour comes later; no Ask AI (owner).
+    // (isJsReportLive). No Ask AI (owner). Power BI: "ACME Cash Flow", published to web from Fabric (owner, 12-01).
     platform: "js",
     report: "cashflow",
+    powerBi: {
+      embedUrl:
+        "https://app.fabric.microsoft.com/view?r=eyJrIjoiN2NjMjMzNDctY2QxZC00ZTM5LTlmYmEtYjJkNzA1NDhmMjBlIiwidCI6IjBjZWM3Mzk3LWE0MDQtNDMwZi04MmQzLWQzMzIyZjdlZmM2OCIsImMiOjl9",
+      href: "https://app.fabric.microsoft.com/view?r=eyJrIjoiN2NjMjMzNDctY2QxZC00ZTM5LTlmYmEtYjJkNzA1NDhmMjBlIiwidCI6IjBjZWM3Mzk3LWE0MDQtNDMwZi04MmQzLWQzMzIyZjdlZmM2OCIsImMiOjl9",
+    },
     data: "synthetic",
     description: {
       en: "Cash flow statement of a small services company as a web report: opening to closing cash, operating, investing and financing activities, daily cash movements and every payment behind them.",
@@ -727,8 +732,8 @@ export const showcases: Showcase[] = allShowcases
           (isCeoDigestConfigured() && process.env.CHAT_ENABLED === "1")
         );
       case "js":
-        // the cash flow demo (11-26) has no Power BI flavour yet: until CASHFLOW_DATABASE_URL is set its page has nothing to
-        // open, so it stays off the site (the other JS reports keep their pages either way)
+        // the cash flow demo (11-26) launched without a Power BI flavour, so until CASHFLOW_DATABASE_URL is set it stays off
+        // the site (the other JS reports keep their pages either way). Its Power BI link came 12-01; the gate is kept.
         return s.report !== "cashflow" || isJsReportLive(s.report);
       default:
         return true;

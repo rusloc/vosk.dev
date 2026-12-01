@@ -298,8 +298,8 @@ git push
   Optional, server-only (11-06): `CHAT_LLM_API_KEY`, `CHAT_ENABLED` (`1` = the Ask AI button and route are on; read at
   build for the button), `CHAT_DAILY_CAP_USD` (default 0.5), `CHAT_IP_HASH_SALT`. Per-report readers, server-only:
   `MIRELO_DATABASE_URL`, `MARKETING_DATABASE_URL`, `PNL_DATABASE_URL`, `TRUCKS_DATABASE_URL` (11-09), `NORDMARK_DATABASE_URL` (11-15), `CASHFLOW_DATABASE_URL` (11-26); a JS report whose reader URL is unset
-  shows no "Web report" button (`isJsReportLive`); `/work/cash-flow-demo` stays hidden until its URL is set (no Power
-  BI flavour yet). Tidewell data chat (11-16), server-only: `CEO_DIGEST_DATABASE_URL`,
+  shows no "Web report" button (`isJsReportLive`); `/work/cash-flow-demo` stays hidden until its URL is set (its Power
+  BI link came 12-01; the gate was kept). Tidewell data chat (11-16), server-only: `CEO_DIGEST_DATABASE_URL`,
   `N8N_DIGEST_WEBHOOK_URL`, `N8N_DIGEST_WEBHOOK_SECRET` (`src/lib/ceo-digest/config.ts`); `/work/ceo-digest` stays hidden
   until all three are set. Live chat (11-26), server-only: `LIVECHAT_DATABASE_URL`, `TELEGRAM_BOT_TOKEN`,
   `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ALLOWED_USER_IDS`; off until all five are set.

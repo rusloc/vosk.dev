@@ -125,12 +125,16 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
 ## About page (owner's redesign, 2026-12-02)
 
 - Spec: `.log/report/page - about/SPEC.md`. One screen, no scroll at 1440×810 and 1280×720 (also with 16 client logos +
-  8 certifications): hero (name + role in the H1, the role naming AI & n8n; two intro paragraphs, what I build and
-  what I've built for clients; service links; "Contact now" + "Let's work together ›"), then Clients (order X5 ›
+  8 certifications): hero (name + the owner's subtitle in the H1, "Microsoft Fabric & Power BI consultant, data
+  engineer, AI agents & n8n automations"; more air title > subtitle > body; the body is the owner's seven bold-lead
+  points, verbatim, the first across and six in two columns; service links; "Contact now" + "Let's work together ›",
+  the email under Contact now: a click copies it and a "Copied" pill fades out over 2 s), then Clients (order X5 ›
   Realweb › ISS › eapteka › Citilink, Latin logos), then Certifications, split by hairlines. No "Available for new
-  projects" on the page (owner, 12-02 round 2). The photo is the business selfie; the hover glitch ends on the avatar,
-  which carries the YouTube link (`siteConfig.social.youtube`, hidden while empty) and returns on leave
-  (`components/about/glitch-photo.tsx`). LinkedIn, GitHub, YouTube and email sit under the photo. One server-rendered
+  projects" on the page (owner, 12-02 round 2). The photo is the business selfie (pointer cursor); the hover glitch
+  (0.5 s, both faces cover-fitted to the whole frame) ends on the avatar, which carries a YouTube pill at its foot
+  (`siteConfig.social.youtube`, the root until the owner gives the channel; a bare root stays out of `sameAs`) and
+  returns on leave (`components/about/glitch-photo.tsx`). LinkedIn, GitHub and YouTube sit under the photo. Open
+  since round 3 (owner to pick a fix): with 16 logos + 8 certs the page runs 80-90 px over; today's 5 + 1 fit. One server-rendered
   `#experience` pop-up on the shared Modal, titled "Let's work together": four stages with comments, the owner's
   timing (complex from 1 business week, medium from 3 business days, urgent from 6 hours), tools; no clients list.
   Content lives in `lib/about.ts` (Zod `.strict()`); a `[bracketed]` placeholder fails the build. Person `@id` =
@@ -250,13 +254,16 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   fails the build; missing facts are left out, never invented. `details` is **three bullets of one sentence each**:
   what the report is about, its metrics, the tech under the hood (`work.test.ts` checks it); descriptions are 140–160
   characters. Measure 1440×900, 1280×800 and 1366×768 (no scroll) and 768 / 375 (order) after any change.
-- **Buttons (owner, 11-25; 12-02):** one look, `components/cta-button.module.css`: black (`.cta`, the nav "Message"
-  button, the benchmark), orange (`.cta .accent`, the consent card's Accept and the hidden booking link) and white with a
-  border (`.cta .outline`, the secondary, e.g. "See pricing"); each one hovers with the same blue slide. **Every black
-  button on the site pages is `.cta`** (Geist 500, 6 px radius, no border): only the size changes (`.lg` 52 px, `.md`
-  44 px, `.small` 28 px). Every "Contact now" / "Contact me" button is that black button plus `.flare`, a diagonal white
-  glare every 1 s (none under reduced motion); no orange on the showcase pages and /about. No `bg-primary` buttons on
-  the site pages. The contact form's "Send message" is black (owner, 11-26). **Links are `#4F46E5`** (`text-primary`,
+- **Buttons (owner, 11-25; 12-02; 12-02 round 3):** one look, `components/cta-button.module.css`: black (`.cta`, the nav
+  "Message"), orange (`.cta .accent`, the consent card's Accept and the hidden booking link) and white (`.cta .outline`,
+  the secondary, e.g. "See pricing", "Ask AI", Copy); each one hovers with the home "Showcase" button's blue slide.
+  **The home "Showcase" button is the benchmark: every button on the site pages has its size** (40 px tall, 20 px side
+  padding, 14 px Geist 500, 6 px radius; `.lg` / `.md` are retired aliases of it) **and no border**; only the consent
+  toast and the live chat keep `.small` (28 px), and icon controls, chips, tabs and the pop-up close keep theirs. The
+  one bordered button is the screenshot launcher's pill ("Open interactive report" / "View the workflow"): a 2 px ring
+  in the site orange. Every "Contact now" / "Contact me" button is `.cta .flare`: the site orange (`--accent-rgb`,
+  `#FF991C`), the benchmark's hover (the glare fades out under it), and a diagonal white glare under the label once
+  every 2 s (none under reduced motion). No `bg-primary` buttons on the site pages. The contact form's "Send message" is black (owner, 11-26). **Links are `#4F46E5`** (`text-primary`,
   `--c-link` on the token pages; 5.9:1 on the cream), text buttons too.
 - All pages are Server Components / statically rendered. `[slug]` routes use `generateStaticParams()`. Client components are the exception (contact form, theme toggle, mobile menu) — mark them `'use client'`.
 

@@ -55,11 +55,12 @@ export function Pagination({
           type="button"
           onClick={() => onGo(i)}
           aria-current={i === page ? "page" : undefined}
+          // No border on any site button (owner, 12-02, third round): the current page is the filled one.
           className={cn(
-            "inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-md border px-2.5 text-sm transition-colors",
+            "inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-md px-2.5 text-sm transition-colors",
             i === page
-              ? "bg-foreground text-background border-foreground"
-              : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground",
           )}
         >
           {i + 1}

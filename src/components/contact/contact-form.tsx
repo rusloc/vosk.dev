@@ -381,7 +381,7 @@ function FormRound({
         <button
           type="submit"
           disabled={pending}
-          className={`${cta.cta} ${cta.lg} ${s.send}`}
+          className={`${cta.cta} ${s.send}`}
         >
           {pending ? (
             <>

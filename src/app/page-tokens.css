@@ -22,7 +22,7 @@
   --c-link: #4f46e5; /* links, text buttons, focus ring: the landing pages' blue (owner, 12-02), 5.9:1 on --c-bg */
   --c-link-hover: #3730a3;
 
-  /* Colour: accent (10%; no longer on Contact now, which is the black site button since 12-02) */
+  /* Colour: accent (10%; Contact now is the shared orange `.cta .flare` button, cta-button.module.css, since 12-02) */
   --c-accent: #ff9a1f;
   --c-on-accent: #1c1917; /* ALWAYS dark text on the accent */
   --c-ai: #e8590c; /* sparkle icon on Ask AI */

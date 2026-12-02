@@ -88,15 +88,16 @@ export function homeGraph(): Record<string, unknown> {
  */
 function personNode(): Record<string, unknown> {
   const { author } = siteConfig;
+  // A bare platform root (YouTube until the owner gives the channel URL, 12-02) names no profile: kept out of `sameAs`.
   const profiles = about.contacts
-    .filter((c) => c.kind !== "email")
+    .filter((c) => c.kind !== "email" && new URL(c.href).pathname !== "/")
     .map((c) => c.href);
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: author.name,
     jobTitle: author.jobTitle,
-    description: about.intro.join(" "),
+    description: about.intro.map((p) => `${p.lead} ${p.text}`).join(" "),
     // The page about the person (SEO spec T-05), not the site root.
     url: absoluteUrl("en", "/about"),
     // The owner's photo (12-02).

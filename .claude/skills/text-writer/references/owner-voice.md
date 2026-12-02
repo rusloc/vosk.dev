@@ -82,6 +82,13 @@ Then: "re-write the LN article and site blog-post too", meaning the same punches
   BI, n8n, Custom JS, and Cube + Tremor." Teaches: a page intro fits two rows on desktop; drop what the cards already
   say (the data label) and keep the one action (open live, drill down).
 
+## /about subtitle and body, 2026-12-02 (round 3)
+
+| Draft (replaced) | Owner's version (verbatim) | What it teaches |
+|---|---|---|
+| Subtitle: "Power BI & Microsoft Fabric consultant, data engineer, AI & n8n automations" | "Microsoft Fabric & Power BI consultant, data engineer, AI agents & n8n automations" | Fabric goes first, before Power BI; "AI" alone is too vague, name the thing ("AI agents"). |
+| Two paragraphs: "I build Power BI and Fabric reports, plus the data models and pipelines that keep them fresh. On top of that: n8n automations for reports, inboxes and invoices, and AI chats that answer straight from your data." / "For clients I've built a sales report for an international freight forwarder and a report on where a coal mine's trucks and excavators spend their 24/7 hours. Both are live in Showcase, on anonymised data." | Seven short paragraphs, each with a bold lead: "**8+ years across industries.** Online stores and sellers, mining and heavy industry, finance, logistics: I ve been reviewing and building data and BI platforms, with AI agents and a chat-with-your-data layer on top." / "**Microsoft Fabric & Power BI.** Pipelines, models and reports, built or audited." / "**Warehouses & lakehouses.** Cloud or self-hosted, depending on where your data is allowed to live." / "**Git & CI/CD.** Every solution is versioned and deployed through a pipeline. Nothing is edited by hand in production." / "**Semantic layers & ontologies.** dbt-style models and business definitions, so the AI answers from your data instead of guessing." / "**AI agents & chat with data.** Ask a question in plain language, get an answer grounded in your own numbers." / "**n8n automation for SMEs.** Flows and tools that cut the routine work quietly eating your budget." | A profile body is a scannable list of capabilities, each a bold noun-phrase lead plus one short sentence of what the client gets; it opens on experience (years, industries), not on two client stories. Shipped verbatim, only "I ve" > "I've". |
+
 ## What the samples teach
 
 - **The owner is a Consultant, never a freelancer** (11-19): "Power BI and Microsoft Fabric consultant", "BI
@@ -110,3 +117,6 @@ Then: "re-write the LN article and site blog-post too", meaning the same punches
 - The longer pieces (LinkedIn article, site post) carry the **same punches** as the post, in the same order, with the
   detail (SQL, links, the catch) hung on them.
 - **`>` for a change or a step, never `→`** (11-20): "5 minutes > 15 seconds".
+- **Profile copy = bold-lead capability list** (12-02): "**Lead.** One sentence of what the client gets." Experience
+  (years, industries) first; name the tools (Fabric, n8n, dbt-style) and the client's gain ("instead of guessing",
+  "quietly eating your budget"), not project stories.

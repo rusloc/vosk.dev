@@ -43,9 +43,9 @@ export const siteConfig = {
     github: "https://github.com/rusloc",
     linkedin: "https://www.linkedin.com/in/kirill-vosk/",
     upwork: "https://www.upwork.com/freelancers/~01a960a706057bdf85",
-    // The owner's YouTube channel (12-02): not known yet. Empty = no YouTube link under the /about photo and none in
-    // the Person's `sameAs`; set the channel URL here and both appear.
-    youtube: "",
+    // The owner's YouTube channel: the root for now (owner, 12-02, round 3), the channel URL to follow. It shows as the
+    // pill on the /about avatar and under the photo; the Person's `sameAs` skips it while it is a bare root URL.
+    youtube: "https://www.youtube.com/",
   },
   // A credential, not a profile: kept out of `social`, which feeds the Person's `sameAs`.
   // The /about Clients row, left to right in this order (owner, 12-02: X5 > Realweb > ISS > eapteka > Citilink); each

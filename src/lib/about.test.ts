@@ -36,10 +36,28 @@ describe("/about content", () => {
     expect(about.seo.description.length).toBeLessThanOrEqual(160);
   });
 
-  it("has a two-paragraph intro and a role that names AI and n8n (owner, 12-02)", () => {
-    expect(about.intro).toHaveLength(2);
-    expect(about.role).toMatch(/\bAI\b/);
-    expect(about.role).toMatch(/n8n/);
+  it("has the owner's subtitle and seven bold-lead points, verbatim (12-02, round 3)", () => {
+    expect(about.role).toBe(
+      "Microsoft Fabric & Power BI consultant, data engineer, AI agents & n8n automations",
+    );
+    expect(about.intro.map((p) => p.lead)).toEqual([
+      "8+ years across industries.",
+      "Microsoft Fabric & Power BI.",
+      "Warehouses & lakehouses.",
+      "Git & CI/CD.",
+      "Semantic layers & ontologies.",
+      "AI agents & chat with data.",
+      "n8n automation for SMEs.",
+    ]);
+    // Only the apostrophe was fixed ("I ve" → "I've").
+    expect(about.intro[0]!.text).toContain("I've been reviewing and building");
+    expect(JSON.stringify(about.intro)).not.toMatch(/I ve/);
+  });
+
+  it("refuses a point without its bold lead (strict schema)", () => {
+    const bad = structuredClone(about);
+    bad.intro[1] = { lead: "", text: bad.intro[1]!.text };
+    expect(() => parseAbout(bad)).toThrow();
   });
 
   it("lists the clients in the owner's order (12-02)", () => {
@@ -52,7 +70,7 @@ describe("/about content", () => {
     ]);
   });
 
-  it("links YouTube only with a channel URL, and then under the photo too", () => {
+  it("links YouTube on the avatar and under the photo once a URL is set (the root for now, owner 12-02)", () => {
     const yt = about.contacts.find((c) => c.kind === "youtube");
     if (about.youtube) expect(yt?.href).toBe(about.youtube);
     else expect(yt).toBeUndefined();

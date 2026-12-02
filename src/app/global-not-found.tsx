@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { Container } from "@/components/container";
+import cta from "@/components/cta-button.module.css";
 import {
   defaultLocale,
   isLocale,
@@ -51,9 +52,10 @@ export default async function GlobalNotFound() {
             {t.title}
           </h1>
           <p className="text-muted-foreground mt-4">{t.body}</p>
+          {/* The site's white button, no border (owner, 12-02, third round). */}
           <Link
             href={localizedPath(locale, "/")}
-            className="border-border hover:bg-muted mt-8 inline-flex h-11 items-center justify-center rounded-md border px-6 text-sm font-medium transition-colors"
+            className={`${cta.cta} ${cta.outline} mt-8`}
           >
             {t.back}
           </Link>

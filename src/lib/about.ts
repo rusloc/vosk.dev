@@ -6,7 +6,7 @@ import { siteConfig } from "./site";
  * `.log/report/page - about/SPEC.md`), validated here once so the page, the "Let's work together" pop-up and the
  * JSON-LD read one checked object.
  *
- * Only real facts. The owner's gaps (years in BI, languages, badges, the YouTube channel) are left out, not invented:
+ * Only real facts. The owner's gaps (languages, badges, the YouTube channel) are left out, not invented:
  * the optional fields below render nothing when absent, and the list of what is missing is
  * `.log/report/2026-12-02-about-gaps.md`. Profile URLs, the DP-600 link and the client logos come from `siteConfig`, the
  * one place they are kept.
@@ -26,8 +26,8 @@ const aboutSchema = z
     updated: isoDate,
     name: text,
     role: text,
-    /** Two short paragraphs: what I build, then what I've built for clients. */
-    intro: z.array(text).length(2),
+    /** The owner's body copy (12-02, round 3): seven short paragraphs, each opening with a bold lead. */
+    intro: z.array(z.object({ lead: text, text: text }).strict()).length(7),
     /** The selfie (square WebP), the avatar the hover glitch ends on (same size), and a JPEG for the share card
      * (Satori does not read WebP). */
     photo: z
@@ -44,7 +44,8 @@ const aboutSchema = z
     services: z
       .array(z.object({ label: text, href: sitePath, kind: text }).strict())
       .length(4),
-    /** Under the photo: the profiles (LinkedIn, GitHub, YouTube once set), then the email. No Upwork, no location. */
+    /** The profiles under the photo (LinkedIn, GitHub, YouTube once set) and the email, which the page shows under
+     * Contact now (click to copy, owner 12-02). No Upwork, no location. */
     contacts: z
       .array(
         z
@@ -92,9 +93,7 @@ const aboutSchema = z
       .array(z.object({ title: text, text: text }).strict())
       .length(4),
     /** The pop-up's timing note (the owner's figures, 12-02). */
-    timing: z
-      .array(z.object({ label: text, value: text }).strict())
-      .min(1),
+    timing: z.array(z.object({ label: text, value: text }).strict()).min(1),
     tools: z.array(text).min(1),
     yearsInBI: text.optional(),
     languages: z.array(text).min(1).optional(),
@@ -131,16 +130,43 @@ export function parseAbout(raw: unknown): About {
 }
 
 const { social, clients, dp600Url, contactEmail, author } = siteConfig;
-/** Empty until the owner gives the channel (`siteConfig.social.youtube`). */
+/** `siteConfig.social.youtube`: the YouTube root until the owner gives the channel URL (12-02). */
 const youtube: string = social.youtube;
 
 const ABOUT_SOURCE = {
   updated: "2026-12-02",
   name: author.name,
-  role: "Power BI & Microsoft Fabric consultant, data engineer, AI & n8n automations",
+  // The owner's subtitle and body, verbatim (12-02, round 3).
+  role: "Microsoft Fabric & Power BI consultant, data engineer, AI agents & n8n automations",
   intro: [
-    "I build Power BI and Fabric reports, plus the data models and pipelines that keep them fresh. On top of that: n8n automations for reports, inboxes and invoices, and AI chats that answer straight from your data.",
-    "For clients I've built a sales report for an international freight forwarder and a report on where a coal mine's trucks and excavators spend their 24/7 hours. Both are live in Showcase, on anonymised data.",
+    {
+      lead: "8+ years across industries.",
+      text: "Online stores and sellers, mining and heavy industry, finance, logistics: I've been reviewing and building data and BI platforms, with AI agents and a chat-with-your-data layer on top.",
+    },
+    {
+      lead: "Microsoft Fabric & Power BI.",
+      text: "Pipelines, models and reports, built or audited.",
+    },
+    {
+      lead: "Warehouses & lakehouses.",
+      text: "Cloud or self-hosted, depending on where your data is allowed to live.",
+    },
+    {
+      lead: "Git & CI/CD.",
+      text: "Every solution is versioned and deployed through a pipeline. Nothing is edited by hand in production.",
+    },
+    {
+      lead: "Semantic layers & ontologies.",
+      text: "dbt-style models and business definitions, so the AI answers from your data instead of guessing.",
+    },
+    {
+      lead: "AI agents & chat with data.",
+      text: "Ask a question in plain language, get an answer grounded in your own numbers.",
+    },
+    {
+      lead: "n8n automation for SMEs.",
+      text: "Flows and tools that cut the routine work quietly eating your budget.",
+    },
   ],
   photo: {
     // The owner's photos (12-02), cropped square from the PNGs kept in `.log/report/page - about/assets/`.
@@ -225,6 +251,8 @@ const ABOUT_SOURCE = {
     "Semantic layers",
     "Ontologies",
   ],
+  // The owner's "8+ years" (12-02, round 3): the pop-up's "Also" block.
+  yearsInBI: "8+",
   knowsAbout: [
     "Power BI",
     "Microsoft Fabric",

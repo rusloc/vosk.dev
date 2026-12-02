@@ -459,22 +459,10 @@ a.wayName:hover {
   color: var(--c-link);
 }
 
+/* Copy: the site's white button (`.cta .outline`, the home "Showcase" button's size, no border; owner, 12-02, third
+   round). */
 .copy {
   flex: none;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--c-border-strong);
-  border-radius: 8px;
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  color: var(--c-text);
-  cursor: pointer;
-}
-
-.copy:hover {
-  border-color: var(--c-text);
 }
 
 .steps {

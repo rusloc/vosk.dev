@@ -44,7 +44,7 @@ export function ChangeConsentButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => writeConsent(null)}
-      className="border-border hover:bg-muted cursor-pointer rounded-md border px-3 py-1.5 text-sm transition-colors"
+      className={`${cta.cta} ${cta.outline}`}
     >
       {label}
     </button>

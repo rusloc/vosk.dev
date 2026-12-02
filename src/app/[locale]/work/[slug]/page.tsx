@@ -183,14 +183,14 @@ export default async function ShowcasePage({ params }: Props) {
   const pricingHref = localizedPath(l, "/services");
 
   /**
-   * "Contact now": the live chat when it is on, `/contact?from={slug}` otherwise (owner, 12-02). The nav's black
-   * "Message" button with the white glare (owner, 12-02, second round: no orange).
+   * "Contact now": the live chat when it is on, `/contact?from={slug}` otherwise (owner, 12-02). The site orange with
+   * the white glare, at the home "Showcase" button's size (owner, 12-02, third round); the hero one has an arrow.
    */
   const contact = (location: string, size: "lg" | "sm") => (
     <ContactChatLink
       href={contactHref}
       from={slug}
-      className={`${cta.cta} ${cta.flare} ${size === "lg" ? cta.lg : cta.md} ${s.contact}`}
+      className={`${cta.cta} ${cta.flare} ${s.contact}`}
       {...ga("contact_click", slug, location)}
     >
       Contact now
@@ -203,7 +203,7 @@ export default async function ShowcasePage({ params }: Props) {
       {pricing && (
         <Link
           href={pricingHref}
-          className={`${cta.cta} ${cta.outline} ${cta.md}`}
+          className={`${cta.cta} ${cta.outline}`}
           {...ga("pricing_click", slug, location)}
         >
           See pricing
@@ -305,7 +305,7 @@ export default async function ShowcasePage({ params }: Props) {
               {view.chat && (
                 <ModalTrigger
                   target="chat"
-                  className={`${cta.cta} ${cta.outline} ${cta.lg} ${s.ask}`}
+                  className={`${cta.cta} ${cta.outline} ${s.ask}`}
                   {...ga("chat_open", slug)}
                 >
                   <Sparkle />

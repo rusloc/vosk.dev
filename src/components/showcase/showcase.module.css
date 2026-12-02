@@ -132,12 +132,8 @@
   gap: var(--s-3);
   padding-top: 6px;
 }
-/* "Contact now" and "Ask AI" are the site's buttons (cta-button.module.css: `.cta .flare .lg`, `.cta .outline .lg`):
-   the nav "Message" look at the hero size (owner, 12-02, second round). Ask AI keeps a dark outline on the cream. */
-.ctaRow .ask {
-  border: 1.5px solid var(--c-text);
-  background: transparent;
-}
+/* "Contact now" and "Ask AI" are the site's buttons (cta-button.module.css: `.cta .flare`, `.cta .outline`) at the
+   home "Showcase" button's size; Ask AI is the white one, with no border (owner, 12-02, third round). */
 .ask svg {
   color: var(--c-ai);
 }
@@ -226,32 +222,28 @@
   font-weight: var(--fw-semibold);
   color: var(--c-text);
 }
-/* The launcher's "Open interactive report": the site's black button (`.cta`, its wipe run by the launcher's hover via
-   `.host`), with a white ring and a soft shadow so it stands off a light or a dark screenshot (owner, 12-02).
+/* The launcher's "Open interactive report" / "View the workflow": the site's black button (`.cta`, the home "Showcase"
+   button's size, its wipe run by the launcher's hover via `.host`), with a 2px ring in the site orange and a soft shadow
+   so it stands off a light or a dark screenshot. The only buttons with a border (owner, 12-02, third round).
    Doubled class: placed over the image, whichever stylesheet loads last. */
 .pillPlay.pillPlay {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  height: 3rem;
-  padding: 0 1.375rem;
-  font-size: 1rem;
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 2px rgb(var(--accent-rgb)),
     var(--shadow-pill);
 }
 .pillPlay.pillBottom {
   top: auto;
   bottom: 16px;
   transform: translateX(-50%);
-  height: 2.75rem;
-  font-size: 0.9375rem;
 }
 .launcher:hover .pillPlay.pillPlay,
 .launcher:focus-visible .pillPlay.pillPlay {
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 2px rgb(var(--accent-rgb)),
     0 0 14px rgba(var(--primary-rgb), 0.45),
     var(--shadow-pill);
 }

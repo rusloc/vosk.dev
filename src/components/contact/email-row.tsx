@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ga } from "@/lib/analytics";
+import cta from "@/components/cta-button.module.css";
 import s from "./contact.module.css";
 
 /**
@@ -54,7 +55,7 @@ export function EmailRow({
       <button
         type="button"
         onClick={copy}
-        className={s.copy}
+        className={`${cta.cta} ${cta.outline} ${s.copy}`}
         {...ga("email_copy", undefined, "contact")}
       >
         {copied ? copiedLabel : copyLabel}

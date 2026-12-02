@@ -12,7 +12,7 @@
  */
 
 export interface GlitchOptions {
-  frameMs?: number; // 55
+  durationMs?: number; // 500: the whole glitch, first frame to the clean one (owner, 12-02)
   blocks?: number[]; // pixel block size per frame (CSS px); 0 = clean frame (the last)
   peak?: number; // the frame where the source switches to the new face
   maxShift?: number; // strip shift at full intensity (CSS px)
@@ -25,7 +25,7 @@ export interface GlitchOptions {
 }
 
 const DEFAULTS = {
-  frameMs: 55,
+  durationMs: 500,
   blocks: [8, 16, 24, 32, 24, 16, 8, 4, 0],
   peak: 4,
   maxShift: 45,
@@ -73,7 +73,10 @@ export function attachPhotoGlitch(
     return { w, h, dpr };
   };
 
-  // `img` with object-fit: cover into a w × h box, shifted `dx` sideways.
+  // `img` with object-fit: cover into a w × h box, shifted `dx` sideways: the whole image scaled into a destination
+  // that overflows the box (the canvas clips it). Not the source-rectangle form of `drawImage`: for a `srcset` image
+  // `naturalWidth` is density-corrected (a 384w file in a 300px slot reports 300) while the source rectangle is read in
+  // the file's pixels, so the crop came out as the top-left part of the face, zoomed (owner, 12-02, round 3).
   const drawCover = (
     c: CanvasRenderingContext2D,
     img: HTMLImageElement,
@@ -81,12 +84,10 @@ export function attachPhotoGlitch(
     h: number,
     dx = 0,
   ) => {
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
-    const s = Math.max(w / iw, h / ih);
-    const sw = w / s;
-    const sh = h / s;
-    c.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, dx, 0, w, h);
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const dw = img.naturalWidth * s;
+    const dh = img.naturalHeight * s;
+    c.drawImage(img, (w - dw) / 2 + dx, (h - dh) / 2, dw, dh);
   };
 
   const tint = (img: HTMLImageElement, w: number, h: number, color: string) => {
@@ -174,6 +175,8 @@ export function attachPhotoGlitch(
     playing = true;
     let i = 0;
     frame(i, from, next);
+    // The last block is the clean frame, shown `durationMs` after the first.
+    const frameMs = o.durationMs / (o.blocks.length - 1);
     timer = window.setInterval(() => {
       i += 1;
       if (i >= o.blocks.length - 1) {
@@ -185,7 +188,7 @@ export function attachPhotoGlitch(
         return;
       }
       frame(i, from, next);
-    }, o.frameMs);
+    }, frameMs);
   };
 
   const go = (f: Face) => {
@@ -203,7 +206,10 @@ export function attachPhotoGlitch(
   };
   const onFocusIn = () => go("avatar");
   const onFocusOut = (e: FocusEvent) => {
-    if (!container.contains(e.relatedTarget as Node | null) && !container.matches(":hover"))
+    if (
+      !container.contains(e.relatedTarget as Node | null) &&
+      !container.matches(":hover")
+    )
       go("photo");
   };
   // Touch: a tap on the photo (not on the link) toggles the faces.

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry Model Deployments</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: #e4e0d8;
+    --ok: #1f7a4d; --okbg: #e8f4ee; --bad: #a12d22; --badbg: #fbecea; --warn: #8a5a00; --warnbg: #fdf3e1;
+    --accent: #4f46e5; --code: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a39d93; --line: #34312c;
+      --ok: #6fd3a0; --okbg: #183026; --bad: #f09a8f; --badbg: #3a1f1c; --warn: #f2c46b; --warnbg: #352a14;
+      --accent: #a5a1ff; --code: #26241f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a39d93; --line: #34312c;
+    --ok: #6fd3a0; --okbg: #183026; --bad: #f09a8f; --badbg: #3a1f1c; --warn: #f2c46b; --warnbg: #352a14;
+    --accent: #a5a1ff; --code: #26241f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p, li { color: var(--ink); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .ok  { background: var(--okbg);  border-color: transparent; }
+  .bad { background: var(--badbg); border-color: transparent; }
+  .warn{ background: var(--warnbg);border-color: transparent; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; }
+  .tag.ok { color: var(--ok); } .tag.bad { color: var(--bad); } .tag.warn { color: var(--warn); }
+  ol.steps > li { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  .reply { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Foundry model deployments</h1>
+  <p class="sub">Supplier Inbox Copilot · project <code>acme-invoice</code> · resource <code>acme-invoice-resource</code>
+    (Sweden Central) · resource group <code>azure-signup-rg</code> · written 2026-12-01 from live reads of your subscription</p>
+
+  <div class="card bad">
+    <strong>Why this guide:</strong> <code>fops doctor</code> signs in fine, but the resource has <strong>0 model
+    deployments</strong>. Your subscription also has <strong>0 quota</strong> for three of the four models as
+    <em>Global Standard</em> in Sweden Central, so the original plan (all four as Global Standard) fails even in the portal.
+    Billing is fine: the subscription is Pay-As-You-Go with no spending limit.
+  </div>
+
+  <h2>What your subscription allows today</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Model</th><th>Global Standard</th><th>Data Zone Standard (EU)</th><th>Standard (Sweden only)</th><th>Verdict</th></tr>
+    <tr><td><code>gpt-5.4-mini</code></td><td>0</td><td><strong>200K TPM</strong></td><td>—</td><td><span class="tag ok">deploy now · Data Zone</span></td></tr>
+    <tr><td><code>text-embedding-3-large</code></td><td>0</td><td>0</td><td><strong>350K TPM</strong></td><td><span class="tag ok">deploy now · Standard</span></td></tr>
+    <tr><td><code>gpt-5.4-nano</code></td><td>0</td><td>no row</td><td>—</td><td><span class="tag bad">quota request</span></td></tr>
+    <tr><td><code>gpt-5.4</code></td><td>0</td><td>0</td><td>—</td><td><span class="tag warn">quota request · needed only at M6</span></td></tr>
+  </table>
+  </div>
+  <p class="muted">Source: <code>az cognitiveservices usage list -l swedencentral</code> and <code>account list-models</code>, isolated
+    profile, 2026-12-01. One quota unit = 1K tokens per minute. Data Zone EU keeps processing inside the EU, which suits the showcase.</p>
+
+  <div class="card ok">
+    <strong>Plan:</strong> deploy the two models that have quota <strong>now</strong> (Part 1). Until nano gets quota,
+    triage runs on <code>gpt-5.4-mini</code>: the first run's triage cost goes from about $0.03 to about $0.11; the whole
+    run stays under about $0.35. In parallel, request quota for nano and gpt-5.4 (Part 2), then switch triage back.
+    M3 needs no waiting.
+  </div>
+
+  <h2>Part 1 · Deploy two models now (portal, ~5 min)</h2>
+  <p>Open <a href="https://ai.azure.com">ai.azure.com</a> with the <strong>New Foundry</strong> toggle on, signed in with the
+    acme-invoice account, then open project <code>acme-invoice</code>.</p>
+
+  <h3>1a · gpt-5.4-mini</h3>
+  <ol class="steps">
+    <li><strong>Build</strong> → <strong>Catalog</strong> → <strong>Model Catalog</strong> → search <code>gpt-5.4-mini</code> → open it → <strong>Deploy</strong> → <strong>Custom settings</strong>.</li>
+    <li><strong>Deployment name:</strong> <code>gpt-5.4-mini</code>. Type it exactly: fops looks it up by this name.</li>
+    <li><strong>Deployment type:</strong> <strong>Data Zone Standard</strong>. Not Global Standard (0 quota), and never Provisioned.</li>
+    <li><strong>Model version:</strong> keep the default, <code>2026-03-17</code>.</li>
+    <li><strong>Tokens per Minute Rate Limit:</strong> <strong>50K</strong>. Leave dynamic quota off and keep the default guardrail.</li>
+    <li><strong>Deploy</strong> → wait for status <strong>Succeeded</strong>.</li>
+  </ol>
+
+  <h3>1b · text-embedding-3-large</h3>
+  <ol class="steps">
+    <li>Same path: <strong>Model Catalog</strong> → <code>text-embedding-3-large</code> → <strong>Deploy</strong> → <strong>Custom settings</strong>.</li>
+    <li><strong>Deployment name:</strong> <code>text-embedding-3-large</code>.</li>
+    <li><strong>Deployment type:</strong> <strong>Standard</strong>, the regional one. Global and Data Zone have 0 quota.</li>
+    <li><strong>Model version:</strong> default, <code>1</code>. <strong>Tokens per minute:</strong> <strong>50K</strong>.</li>
+    <li><strong>Deploy</strong> → <strong>Succeeded</strong>.</li>
+  </ol>
+  <p><strong>Done when:</strong> <strong>Build</strong> → <strong>Models</strong> lists both deployments, status Succeeded.
+    Nothing is billed while they sit idle: you pay only per token.</p>
+
+  <h3>Or paste this instead of clicking (same result)</h3>
+  <p class="muted">In a new PowerShell window. The first line points <code>az</code> at the separate Foundry profile, so your
+    Fabric login is not touched. Close the window afterwards.</p>
+<pre>$env:AZURE_CONFIG_DIR="$HOME\.azure-foundry"
+
+az cognitiveservices account deployment create -g azure-signup-rg -n acme-invoice-resource `
+  --deployment-name gpt-5.4-mini --model-format OpenAI --model-name gpt-5.4-mini `
+  --model-version 2026-03-17 --sku-name DataZoneStandard --sku-capacity 50
+
+az cognitiveservices account deployment create -g azure-signup-rg -n acme-invoice-resource `
+  --deployment-name text-embedding-3-large --model-format OpenAI --model-name text-embedding-3-large `
+  --model-version 1 --sku-name Standard --sku-capacity 50</pre>
+
+  <h2>Part 2 · Request quota for gpt-5.4-nano and gpt-5.4 (~3 min, then wait)</h2>
+  <ol class="steps">
+    <li>Open the quota page. In Foundry (new) it sits under the management area (<strong>Operate</strong> /
+      <strong>Management center</strong> → <strong>Quota</strong>). Pick subscription → region <strong>Sweden Central</strong>
+      → deployment type <strong>Global Standard</strong>. <span class="muted">Labels move often; if you can't find it, search
+      "quota" in the portal.</span></li>
+    <li>Find <code>gpt-5.4-nano</code> → <strong>Request quota</strong> → ask for <strong>50K TPM</strong>.</li>
+    <li>Find <code>gpt-5.4</code> → <strong>Request quota</strong> → ask for <strong>30K TPM</strong>.</li>
+    <li>If the page sends you to a form instead, fill it with: subscription = the acme-invoice one, region = Sweden Central,
+      deployment type = Global Standard, the two models and amounts above, use case = "document processing demo,
+      low volume".</li>
+  </ol>
+  <div class="card warn">Approval is not instant: from hours to a few days. Nothing waits on it. <code>gpt-5.4</code> is used only for the
+    scoreboard comparison at M6. When nano is approved, deploy it as <strong>Global Standard</strong>, name
+    <code>gpt-5.4-nano</code>, 50K, and I switch triage back.</div>
+
+  <h2>Part 3 · Content Understanding defaults: skip it, I do it</h2>
+  <p>Skip the Content Understanding Studio step in <code>m2-setup.md</code>. Once Part 1 is done, I send the mapping
+    (<code>gpt-5.4-mini</code> for completion, <code>text-embedding-3-large</code> for embeddings) as one call. It runs no
+    model and costs nothing. <span class="muted">Not verified yet: whether CU accepts Data Zone and regional Standard
+    deployments. <code>fops doctor</code> shows it; if it refuses, we pick a different deployment type.</span></p>
+
+  <h2>When you're done</h2>
+  <div class="card">
+    Reply <span class="reply">"deployed"</span>. I then:
+    <ol>
+      <li>point triage at <code>gpt-5.4-mini</code> in <code>fops.toml</code> until nano has quota;</li>
+      <li>set the Content Understanding defaults (free);</li>
+      <li>run <code>fops doctor</code> (free) and <code>fops plan</code>, then show you the cost and the code for <code>--go</code>.</li>
+    </ol>
+    Also tell me if you requested the quota in Part 2.
+  </div>
+  <p class="muted">Ignored on purpose: <code>info-3702-resource</code>, the default resource created at sign-up.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "slug": "pnl-suite",
+  "kind": "powerbi",
+  "title": "Management P&L report",
+  "lede": "Budget vs actual P&L for a two-company group, a consumer goods maker and an e-commerce SaaS, in one report.",
+  "chips": ["Finance · P&L"],
+  "syntheticData": true,
+  "todayNote": "15 November 2026",
+  "about": [
+    "Every P&L line against budget, latest estimate or last year, with KPIs and variances.",
+    "Revenue and profit bridges, profitability by region and category.",
+    "Under the hood: **PostgreSQL** fed by ETL, and an **AI chat** that answers only from the report's numbers."
+  ],
+  "glance": [
+    { "label": "Format", "value": "Power BI" },
+    { "label": "Client", "value": "Two-company group" },
+    { "label": "Stack", "value": "PostgreSQL · ETL · AI chat" },
+    { "label": "Time to build", "value": "[N weeks]" },
+    { "label": "Similar project", "value": "$2,000–$12,000" }
+  ],
+  "media": {
+    "screenshot": "/images/work/pnl-suite/statement.webp",
+    "screenshotAlt": "Management P&L report in Power BI: P&L statement vs budget with KPI cards and a variance chart",
+    "ogImage": "/images/work/pnl-suite/og.png",
+    "pagesCount": 4
+  },
+  "report": {
+    "embedUrl": "[Power BI embed URL]",
+    "openUrl": "[Power BI report URL]",
+    "pages": [
+      { "label": "P&L statement", "key": "[pageName]" },
+      { "label": "Variances", "key": "[pageName]" },
+      { "label": "Bridges", "key": "[pageName]" },
+      { "label": "Profitability", "key": "[pageName]" }
+    ]
+  },
+  "aiChat": {
+    "endpoint": "[chat endpoint]",
+    "suggestions": ["Why did gross margin miss budget in Q3?", "Top 3 cost variances this month", "Revenue vs last year by region"]
+  },
+  "tryIt": ["Open the report", "Ask AI about any number", "Like it? Contact me"],
+  "caseStudy": {
+    "challenge": "[2–4 sentences on what hurt before: two charts of accounts, budget in spreadsheets, days of manual consolidation each month.]",
+    "pipeline": ["Source systems", "ETL", "PostgreSQL", "Power BI", "AI chat"],
+    "howBuilt": "A PostgreSQL backend fed by ETL holds the figures; the AI chat answers only from the report's numbers. [1–2 sentences on the model: grain, dimensions, how budget and actual are joined.]",
+    "results": [
+      { "value": "63", "label": "known answers the AI chat was checked against" },
+      { "value": "[N h]", "label": "manual work saved per month" },
+      { "value": "[N days]", "label": "to first version" }
+    ]
+  },
+  "faq": [
+    { "q": "Can you build this on my data?", "a": "Yes. [Which sources you connect.] The first call is free." },
+    { "q": "What does a report like this cost?", "a": "Fixed-scope projects run $2,000–$25,000, or monthly support from $1,500." },
+    { "q": "Power BI or web report: which do I need?", "a": "Power BI if your team works in Microsoft 365 or Fabric; a web report if viewers shouldn't need Power BI licences." }
+  ],
+  "related": ["executive-dashboard", "freight-sales-report"],
+  "seo": {
+    "title": "Management P&L report — Power BI demo | Kirill Vosk",
+    "description": "Budget vs actual management P&L for a two-company group: statement, KPIs, variances, revenue and profit bridges, and profitability, with an AI chat."
+  },
+  "publishedAt": "[2026-MM-DD]",
+  "updatedAt": "[2026-MM-DD]"
+}

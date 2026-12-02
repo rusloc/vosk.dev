@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://vosk.dev/about",
+  "dateModified": "{{lastUpdated}}",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://vosk.dev/about#kirill",
+    "name": "Kirill Vosk",
+    "jobTitle": "Power BI and Microsoft Fabric consultant",
+    "description": "{{intro}}",
+    "url": "https://vosk.dev/about",
+    "image": "https://vosk.dev{{photo.src}}",
+    "email": "mailto:vosk.dev@gmail.com",
+    "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "SQL", "PostgreSQL", "dbt", "ETL", "ELT", "n8n", "AI agents", "Semantic layers", "Ontologies", "Data engineering"],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "{{certifications[i].issuer}} Certified: {{certifications[i].name}} ({{certifications[i].code}})",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "{{certifications[i].issuer}}" },
+        "url": "{{certifications[i].verifyUrl}}",
+        "dateCreated": "{{certifications[i].issued}}"
+      }
+    ],
+    "sameAs": ["{{LinkedIn URL}}", "{{GitHub URL}}", "{{Microsoft Learn credential URL}}"]
+  }
+}

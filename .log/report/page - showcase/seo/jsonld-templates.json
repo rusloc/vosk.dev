@@ -1,0 +1,46 @@
+{
+  "_note": "Three <script type=\"application/ld+json\"> blocks per /work/{slug} page. Replace {{placeholders}} from the ShowcaseItem. The Person @id must match the one on /about.",
+  "article": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{title}}",
+    "description": "{{seo.description || lede}}",
+    "image": "https://vosk.dev{{media.ogImage}}",
+    "url": "https://vosk.dev/work/{{slug}}",
+    "mainEntityOfPage": "https://vosk.dev/work/{{slug}}",
+    "datePublished": "{{publishedAt}}",
+    "dateModified": "{{updatedAt}}",
+    "inLanguage": "en",
+    "about": "{{kindLabel}}",
+    "keywords": "{{caseStudy.pipeline joined with ', '}}",
+    "author": { "@id": "https://vosk.dev/about#kirill" },
+    "publisher": { "@id": "https://vosk.dev/about#kirill" }
+  },
+  "breadcrumbs": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vosk.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "Showcase", "item": "https://vosk.dev/work" },
+      { "@type": "ListItem", "position": 3, "name": "{{kindPlural}}", "item": "https://vosk.dev/work?kind={{kind}}" },
+      { "@type": "ListItem", "position": 4, "name": "{{title}}" }
+    ]
+  },
+  "faq": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "{{faq[i].q}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq[i].a}}" } }
+    ]
+  },
+  "_personReference": {
+    "_note": "Defined once on /about (ProfilePage → mainEntity). Shown here so the agent knows the shape.",
+    "@type": "Person",
+    "@id": "https://vosk.dev/about#kirill",
+    "name": "Kirill Vosk",
+    "jobTitle": "Power BI and Microsoft Fabric consultant",
+    "url": "https://vosk.dev/about",
+    "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)" },
+    "sameAs": ["[LinkedIn URL]", "[Upwork URL]", "[GitHub URL]", "[Microsoft Learn credential URL]"]
+  }
+}

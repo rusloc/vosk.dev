@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fops overview</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: #e4e0d8;
+    --ok: #1f7a4d; --okbg: #e8f4ee; --bad: #a12d22; --badbg: #fbecea; --warn: #8a5a00; --warnbg: #fdf3e1;
+    --accent: #4f46e5; --code: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a39d93; --line: #34312c;
+      --ok: #6fd3a0; --okbg: #183026; --bad: #f09a8f; --badbg: #3a1f1c; --warn: #f2c46b; --warnbg: #352a14;
+      --accent: #a5a1ff; --code: #26241f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --panel: #1d1c1a; --ink: #ece9e3; --muted: #a39d93; --line: #34312c;
+    --ok: #6fd3a0; --okbg: #183026; --bad: #f09a8f; --badbg: #3a1f1c; --warn: #f2c46b; --warnbg: #352a14;
+    --accent: #a5a1ff; --code: #26241f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p, li { color: var(--ink); }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .ok  { background: var(--okbg);  border-color: transparent; }
+  .bad { background: var(--badbg); border-color: transparent; }
+  .warn{ background: var(--warnbg);border-color: transparent; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); } .tag.bad { color: var(--bad); } .tag.warn { color: var(--warn); }
+  ol.steps > li { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+
+  /* diagram */
+  .dg { margin: 16px 0; }
+  .dg .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-align: center; }
+  .dg .box b { display: block; }
+  .dg .box small { color: var(--muted); font-size: 13px; }
+  .dg .proj { border: 1.5px dashed var(--accent); }
+  .dg .door { border: 2px solid var(--accent); }
+  .dg .arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.3; margin: 4px 0; }
+  .dg .row { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 10px; align-items: stretch; }
+  .dg .row .plug { display: flex; flex-direction: column; justify-content: center; }
+  .dg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--code); border-radius: 99px; padding: 2px 10px; font-size: 13px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: middle; border-radius: 3px; }
+  .legend .l-core::before { border: 1px solid var(--line); background: var(--panel); }
+  .legend .l-proj::before { border: 1.5px dashed var(--accent); }
+  .legend .l-door::before { border: 2px solid var(--accent); }
+  @media (max-width: 640px) {
+    .dg .row, .dg .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>fops: the Foundry control CLI</h1>
+  <p class="sub">Supplier Inbox Copilot · <code>foundry/supplier-inbox/fops/</code> + <code>fops.toml</code> · how it works, what it costs, how to reuse it</p>
+
+  <h2>1. What it is</h2>
+  <p><code>fops</code> ("Foundry ops") is the one entry point for all work against Microsoft Foundry from this repo:
+    <code>python -m fops &lt;command&gt;</code>, run from <code>foundry/supplier-inbox/</code> with the venv's Python
+    (<code>.venv\Scripts\python.exe -m fops …</code> on Windows). Every model call and every document read goes through it.
+    Nothing paid happens without a printed plan and your go: a paid run needs the plan's short code (its
+    <em>digest</em>) passed back with <code>--go</code>, it stays under a per-run dollar cap, and each call is written to
+    a log you can audit. Results are cached, so running the same thing twice costs nothing the second time.</p>
+
+  <h2>2. The layers</h2>
+  <div class="dg" role="img" aria-label="Layers: you, the fops CLI with fops.toml and pipeline stage modules plugged in, the guards, foundry.py, the Azure CLI token, the Foundry project">
+    <div class="box"><b>You</b><small>type a command, read the plan, say go</small></div>
+    <div class="arrow">↓ <code>python -m fops &lt;command&gt;</code></div>
+    <div class="row">
+      <div class="box proj plug"><b>fops.toml</b><small>names: env vars, models, cap, stages</small></div>
+      <div class="box"><b>fops CLI</b><small>cli.py · reads the config, asks the stage for its plan</small>
+        <div class="chips">
+          <span class="chip">plan + digest</span><span class="chip">go gate</span><span class="chip">spend cap</span>
+          <span class="chip">cache</span><span class="chip">ledger</span>
+        </div>
+      </div>
+      <div class="box proj plug"><b>pipeline/</b><small>stage modules: <code>plan()</code> + <code>run()</code>; checks module</small></div>
+    </div>
+    <div class="arrow">↓ only under <code>--go &lt;digest&gt;</code></div>
+    <div class="box door"><b>foundry.py: "the one door"</b><small>every Azure call; refuses paid or write calls that didn't come through the gate; 2 retries, 60 s per HTTP call, 5 min per document</small></div>
+    <div class="arrow">↓ token</div>
+    <div class="box"><b>Azure CLI sign-in</b><small>isolated profile <code>~/.azure-foundry</code> · your Foundry tenant only · no API keys</small></div>
+    <div class="arrow">↓</div>
+    <div class="two">
+      <div class="box"><b>Foundry project: Responses API</b><small>model calls (gpt-5.4-nano, gpt-5.4-mini)</small></div>
+      <div class="box"><b>Content Understanding</b><small>reads the PDFs (prebuilt and custom analyzers)</small></div>
+    </div>
+    <div class="legend"><span class="l-core">generic core (fops/)</span><span class="l-proj">project-specific</span><span class="l-door">the only path to Azure</span></div>
+  </div>
+
+  <h2>3. Generic core vs project-specific</h2>
+  <div class="scroll">
+  <table>
+    <tr><th></th><th>Generic core: the <code>fops/</code> package</th><th>Project-specific: this showcase</th></tr>
+    <tr><td>Config</td><td><code>config.py</code> reads <code>fops.toml</code> and env; <code>envfile.py</code> loads the env file, never prints a value</td><td><code>fops.toml</code>; values in <code>.env.local</code> (yours alone)</td></tr>
+    <tr><td>Commands</td><td><code>cli.py</code>: doctor, plan, run, checks, cache stats; the go gate</td><td>—</td></tr>
+    <tr><td>Azure</td><td><code>foundry.py</code>: sign-in, model calls, document reads, free reads</td><td>—</td></tr>
+    <tr><td>Safety</td><td><code>plan.py</code> (plan, digest), <code>ledger.py</code> (log + cap), <code>cache.py</code> (results by key)</td><td>the cap value in <code>[spend]</code></td></tr>
+    <tr><td>Money</td><td><code>prices.py</code> + <code>prices.toml</code> (USD rates, all marked unverified)</td><td>rows for the models you use (the file sits in the core today)</td></tr>
+    <tr><td>Stages</td><td><code>context.py</code>: what a stage module receives</td><td><code>pipeline/triage.py</code>, <code>pipeline/read_documents.py</code> (+ <code>adapter.py</code>, <code>contracts.py</code>, <code>data.py</code>, <code>suppliers.py</code>, <code>tables.py</code>)</td></tr>
+    <tr><td>Scoring</td><td><code>checks</code> command calls the module named in <code>[checks]</code></td><td><code>pipeline/checks.py</code>, <code>data/golden.jsonl</code> and the dataset</td></tr>
+    <tr><td>Inputs</td><td><code>analyzers.py</code> loads custom analyzer JSON named in the toml</td><td><code>pipeline/prompts/triage-v1.md</code>, <code>pipeline/schemas/*.json</code>, <code>pipeline/analyzers/quote.json</code> + <code>contract.json</code></td></tr>
+    <tr><td>Health</td><td><code>doctor.py</code></td><td>doctor still hard-codes this dataset (30 emails, 17 PDFs) and Python 3.12</td></tr>
+  </table>
+  </div>
+  <div class="card warn"><strong>To reuse it for another Foundry project, you change two things:</strong> a new
+    <code>fops.toml</code> <em>and</em> new stage modules. The toml only names things (which env var, which model, which
+    module, which prompt file). The logic (what to send, how to read the answer, what to cache) is Python in the stage
+    modules. A stage module needs two functions: <code>plan(ctx)</code>, offline, returns the list of calls; and
+    <code>run(ctx, plan)</code>, makes them through <code>ctx.foundry</code>.</div>
+
+  <h2>4. Commands</h2>
+  <p class="muted">Global flag: <code>--project &lt;folder&gt;</code> picks the folder with <code>fops.toml</code>. Default: the current folder or the nearest parent that has one.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Command</th><th>What it does</th><th>Cost</th><th>Example</th></tr>
+    <tr><td><code>doctor</code></td><td>Checks Python, the dataset, env names and their shape (never values), the Azure CLI profile, a sign-in token, the project's model deployments, the Content Understanding model mapping and the custom analyzers. Stops before the network if anything local is missing. Never signs in for you.</td><td><span class="tag ok">free</span> token + GET only</td><td><code>python -m fops doctor</code></td></tr>
+    <tr><td><code>plan [stage …]</code><br><span class="muted">--only, --cap, --quiet, --json</span></td><td>Lists every call each stage would make: item, operation, model or analyzer, pages, estimated and worst-case USD, what is cached already. No stage named = all stages.</td><td><span class="tag ok">free</span> offline</td><td><code>python -m fops plan triage</code></td></tr>
+    <tr><td><code>run &lt;stage&gt;</code><br><span class="muted">--only, --cap, --quiet, --go</span></td><td>Without <code>--go</code>: prints the plan and its digest, calls nothing. With <code>--go &lt;digest&gt;</code>: makes the plan's uncached calls.</td><td><span class="tag ok">free</span> dry run<br><span class="tag bad">paid</span> with --go</td><td><code>python -m fops run triage --go &lt;digest&gt;</code></td></tr>
+    <tr><td><code>triage</code>, <code>read-docs</code></td><td>Shortcuts for <code>run triage</code> and <code>run read-docs</code>. <code>read-docs</code> is refused until triage is cached for the emails it reads.</td><td>as <code>run</code></td><td><code>python -m fops read-docs --only D05</code></td></tr>
+    <tr><td><code>checks [--strict]</code></td><td>Scores the cached results against <code>data/golden.jsonl</code>: per-field accuracy and the pass / fail gates. Writes nothing.</td><td><span class="tag ok">free</span> offline</td><td><code>python -m fops checks --strict</code></td></tr>
+    <tr><td><code>cache stats</code></td><td>Per stage: items current, stale, would be called. Then ledger totals by stage and operation.</td><td><span class="tag ok">free</span> offline</td><td><code>python -m fops cache stats</code></td></tr>
+    <tr><td><code>infra plan|apply</code></td><td>Stub. Prints "not built yet" and exits 0.</td><td>—</td><td><code>python -m fops infra plan</code></td></tr>
+  </table>
+  </div>
+  <p class="muted">Flags: <code>--only em-014,em-019</code> (or document ids like <code>D05</code>) narrows to some items; <code>--cap 2</code> sets this run's cap in USD; <code>--quiet</code> prints totals only.</p>
+  <table>
+    <tr><th>Exit code</th><th>Meaning</th></tr>
+    <tr><td><code>0</code></td><td>OK. A dry run is OK. <code>checks</code> without <code>--strict</code> is always 0.</td></tr>
+    <tr><td><code>1</code></td><td>Error: bad config, a model with no price, a doctor problem, or (with <code>--strict</code>) a failed check.</td></tr>
+    <tr><td><code>2</code></td><td>Refused by the gate: wrong digest, plan not final, or worst case above the cap.</td></tr>
+    <tr><td><code>3</code></td><td>Stopped mid-run by the spend cap.</td></tr>
+  </table>
+
+  <h2>5. The safety model</h2>
+  <ol class="steps">
+    <li><strong>Dry run by default.</strong> <code>run</code>, <code>triage</code> and <code>read-docs</code> call nothing without <code>--go</code>. They print the plan and the exact command to go.</li>
+    <li><strong>A plan with a digest.</strong> The digest is a 10-character fingerprint of exactly the calls that would run (stage, item, operation, model or analyzer, cache key). Change a prompt, a model or the item list, and the digest changes, so an old "go" no longer fits.</li>
+    <li><strong>The go gate.</strong> <code>--go &lt;digest&gt;</code> runs only if, in this order: the plan is final (it doesn't depend on results not cached yet), the digest matches, and the plan's worst case fits the cap.</li>
+    <li><strong>Spend cap per run:</strong> <strong>USD 1.00</strong> from <code>[spend] cap_usd_per_run</code>; <code>--cap</code> raises it for one run. It is checked again before every single call: spent so far + this call's worst case. A call that fails, or whose cost can't be worked out, counts at its worst case.</li>
+    <li><strong>The door refuses on its own.</strong> <code>foundry.py</code> refuses any paid or write call unless the CLI opened it after the gate. A model with no row in <code>prices.toml</code> can't be planned at all.</li>
+    <li><strong>Append-only ledger:</strong> <code>cache/ledger.jsonl</code>. One line per paid or write call: time, run id, stage, item, operation, model or analyzer, cache key, status, the service's usage figures, cost, milliseconds. No prompt, email text, credential or endpoint. Never rewritten.</li>
+    <li><strong>Cache, so re-runs are free:</strong> <code>cache/&lt;stage&gt;/&lt;item&gt;.json</code> (triage in <code>cache/triage/</code>, documents in <code>cache/documents/</code>). A result counts only while its key matches; the key is a hash of the input, the prompt or analyzer definition, the model, the API version and the call settings. Nothing changed = zero paid calls. The folder is committed, so the site can replay it.</li>
+  </ol>
+  <p>What "refused" looks like <span class="muted">(digests and amounts are example values)</span>:</p>
+<pre>dry run: nothing was called. After reading the plan: python -m fops triage --go 3f9a0c1b7e
+refused: --go 1111111111 doesn't match this plan's digest 3f9a0c1b7e. Read the plan above first.
+refused: the plan is not final (run the stage it depends on first).
+refused: worst case 1.2400 USD is above the cap 1.00; narrow it with --only or raise it with --cap.
+stopped: spend cap: spent 0.9700 + next call up to 0.0400 > cap 1.00 USD</pre>
+  <p class="muted">Prices in <code>fops/prices.toml</code> are unverified estimates (every row says <code>verified = false</code>) until read off the Azure price page. The Azure budget alert (USD 15) only emails; this cap is what stops spend.</p>
+
+  <h2>6. Sign-in</h2>
+  <ul>
+    <li><strong>Its own Azure CLI profile.</strong> fops points itself, and every <code>az</code> it starts, at <code>~/.azure-foundry</code> (<code>[azure] config_dir</code>). Override per shell with the env var <code>FOPS_AZURE_CONFIG_DIR</code>.</li>
+    <li><strong>Your default <code>az login</code> is never touched.</strong> <code>~/.azure</code> holds your other work account; fops never reads, uses or switches it.</li>
+    <li><strong>Tenant only.</strong> The token is asked for the tenant in <code>FOUNDRY_TENANT_ID</code>. <code>doctor</code> checks that <code>FOUNDRY_SUBSCRIPTION_ID</code> is in the profile.</li>
+    <li><strong>No API keys.</strong> Entra sign-in only. If <code>AZURE_CLIENT_ID</code> / <code>AZURE_TENANT_ID</code> / <code>AZURE_CLIENT_SECRET</code> are set in the shell, doctor warns and fops ignores them.</li>
+    <li><strong>fops never signs in for you.</strong> If the profile has no account for the tenant, doctor prints the command below and stops.</li>
+  </ul>
+  <p>One-time sign-in, by you, in PowerShell:</p>
+<pre>$env:AZURE_CONFIG_DIR="$HOME\.azure-foundry"; az login --tenant &lt;tenant&gt;</pre>
+
+  <h2>7. fops.toml anatomy</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Section</th><th>What it holds</th></tr>
+    <tr><td><code>[project]</code></td><td>Name, data folder, cache folder, env file (<code>.env.local</code>, loaded if present; the shell wins).</td></tr>
+    <tr><td><code>[env]</code></td><td>Which env var holds each setting: <code>FOUNDRY_PROJECT_ENDPOINT</code>, <code>FOUNDRY_RESOURCE_ENDPOINT</code>, <code>FOUNDRY_TENANT_ID</code>, <code>FOUNDRY_SUBSCRIPTION_ID</code>.</td></tr>
+    <tr><td><code>[azure]</code></td><td>The isolated CLI profile folder.</td></tr>
+    <tr><td><code>[models]</code></td><td>Role → deployment name: env var first, else the default (triage, reason, embed, judge).</td></tr>
+    <tr><td><code>[spend]</code></td><td>The per-run cap in USD.</td></tr>
+    <tr><td><code>[content_understanding]</code></td><td>API version, the completion model, the expected model mapping (doctor checks it), the custom analyzers and their JSON files.</td></tr>
+    <tr><td><code>[stages.*]</code></td><td>One block per stage: its Python module, cache folder, and its own settings (prompt, schema, effort, token limits; for read-docs, <code>depends_on</code> and the routes from email type to analyzer).</td></tr>
+    <tr><td><code>[checks]</code></td><td>The module that scores the cache.</td></tr>
+  </table>
+  </div>
+<pre>[models]
+triage = { env = "MODEL_TRIAGE", default = "gpt-5.4-nano" }
+reason = { env = "MODEL_REASON", default = "gpt-5.4-mini" }
+
+[spend]
+cap_usd_per_run = 1.0
+
+[stages.triage]
+module = "pipeline.triage"
+cache = "triage"
+model_role = "triage"
+prompt = "pipeline/prompts/triage-v1.md"
+max_output_tokens = 1200
+
+[stages.read-docs]
+module = "pipeline.read_documents"
+cache = "documents"
+depends_on = "triage"
+
+[stages.read-docs.routes]
+invoice = "prebuilt-invoice"
+quote = "kestrel-quote"
+"*" = "prebuilt-layout"</pre>
+
+  <h2>8. What it can call</h2>
+  <div class="card ok"><strong>Today</strong>
+    <ul>
+      <li><strong>Model calls</strong> through the Responses API (<code>respond</code>): paid, gated, logged.</li>
+      <li><strong>Content Understanding analyze</strong> (<code>analyze</code>): reads one PDF; paid, gated, logged.</li>
+      <li><strong>Create or replace a custom analyzer</strong> (<code>create_analyzer</code>): no charge named on Learn, still gated and logged as a write.</li>
+      <li><strong>Free reads</strong>, any time: token check, list deployments, CU model mapping, look up an analyzer.</li>
+    </ul>
+  </div>
+  <div class="card warn"><strong>Not yet</strong>
+    <ul>
+      <li>Foundry Agent Service (the agent that answers with citations).</li>
+      <li>AI Search.</li>
+      <li>The Foundry evaluations service.</li>
+      <li>Creating model deployments (you do that in the portal; doctor only reads them).</li>
+      <li>Infrastructure: <code>infra plan|apply</code> is a stub.</li>
+    </ul>
+    Each one becomes one new gated method in <code>foundry.py</code>, so it inherits the plan, gate, cap and ledger.
+  </div>
+
+  <h2>9. Reusing it for a second Foundry project</h2>
+  <p>Today the package lives inside <code>foundry/supplier-inbox/</code> and finds <code>fops.toml</code> in the current folder or a parent. To share it:</p>
+  <ol class="steps">
+    <li>Move the package to <code>foundry/fops/</code> and <code>pip install -e</code> it, so any folder with its own <code>fops.toml</code> can run <code>python -m fops</code>.</li>
+    <li>Drop the hard-coded <code>triage</code> / <code>read-docs</code> shortcuts from <code>cli.py</code>; <code>run &lt;stage&gt;</code> covers every stage.</li>
+    <li>Move doctor's dataset check (30 emails, 17 PDFs) and the Python version into config.</li>
+    <li>In the new project: write its <code>fops.toml</code>, its stage modules, its checks module, its prompts and schemas.</li>
+    <li>Add price rows for any new model to <code>prices.toml</code> (no row = no plan).</li>
+  </ol>
+  <p class="muted">About an hour of work. Best done when the second project starts, not before.</p>
+
+  <h2>10. A typical session</h2>
+<pre>python -m fops doctor                      # free: sign-in, deployments, mapping all ok?
+python -m fops plan                        # free: what each stage would call and cost
+python -m fops triage                      # dry run: prints the plan and its digest
+python -m fops triage --go &lt;digest&gt;        # paid: only after you read the plan
+python -m fops read-docs                   # dry run for stage 2, then --go &lt;digest&gt;
+python -m fops checks                      # free: score against data/golden.jsonl
+python -m fops cache stats                 # free: what is cached, what the ledger counted</pre>
+  <p class="muted">On Windows use <code>.venv\Scripts\python.exe -m fops …</code> from <code>foundry\supplier-inbox</code>. The offline tests (<code>python -m pytest</code>) use fakes only and never touch the network.</p>
+
+  <p class="muted" style="margin-top:40px">Written 2026-12-02 from the code at that date.</p>
+</main>
+</body>
+</html>

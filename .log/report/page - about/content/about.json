@@ -1,0 +1,58 @@
+{
+  "name": "Kirill Vosk",
+  "role": "Power BI & Microsoft Fabric consultant, data engineer",
+  "intro": "I build Power BI and Fabric reports, the data models and pipelines under them, plus n8n automations and AI chats that answer straight from your data.",
+  "available": true,
+  "photo": {
+    "src": "[/images/about/kirill.webp]",
+    "alt": "Kirill Vosk, Power BI and Microsoft Fabric consultant",
+    "width": 600,
+    "height": 600,
+    "ogImage": "[/images/about/og.png]"
+  },
+  "services": [
+    { "label": "Power BI & Fabric reports", "href": "/work?kind=powerbi" },
+    { "label": "Data engineering", "href": "/work?kind=data-engineering" },
+    { "label": "n8n automations", "href": "/work?kind=automation" },
+    { "label": "AI chats over your data", "href": "/work?kind=ai-chat" }
+  ],
+  "contacts": [
+    { "label": "vosk.dev@gmail.com", "href": "mailto:vosk.dev@gmail.com", "kind": "email" },
+    { "label": "LinkedIn", "href": "[LinkedIn URL]", "kind": "linkedin" },
+    { "label": "GitHub", "href": "[GitHub URL]", "kind": "github" }
+  ],
+  "clients": [
+    { "name": "X5 Group", "logo": "[/images/clients/x5.svg]" },
+    { "name": "eApteka", "logo": "[/images/clients/eapteka.svg]" },
+    { "name": "Citilink", "logo": "[/images/clients/citilink.svg]" },
+    { "name": "Realweb", "logo": "[/images/clients/realweb.svg]" },
+    { "name": "Integrated Service Solutions", "logo": "[/images/clients/iss.svg]" }
+  ],
+  "certifications": [
+    {
+      "name": "Fabric Analytics Engineer Associate",
+      "code": "DP-600",
+      "issuer": "Microsoft",
+      "verifyUrl": "[Microsoft Learn credential URL]",
+      "badge": "[/images/certs/dp-600.svg]",
+      "issued": "[YYYY-MM-DD]"
+    }
+  ],
+  "experience": [
+    { "years": "[2023 – now]", "role": "Independent consultant", "company": "VOSK", "line": "[Power BI, Fabric and automation projects for clients in N countries.]" },
+    { "years": "[years]", "role": "[Role]", "company": "X5 Group", "line": "[What you built and for whom, with one number.]" },
+    { "years": "[years]", "role": "[Role]", "company": "Citilink", "line": "[What you built and for whom, with one number.]" },
+    { "years": "[years]", "role": "[Role]", "company": "eApteka", "line": "[What you built and for whom, with one number.]" },
+    { "years": "[years]", "role": "[Role]", "company": "Realweb", "line": "[One line.]" },
+    { "years": "[years]", "role": "[Role]", "company": "Integrated Service Solutions", "line": "[One line.]" }
+  ],
+  "howWeWork": [
+    { "title": "Free first call", "text": "We look at your data and tools; I say what's possible." },
+    { "title": "Fixed scope or subscription", "text": "A fixed-price project, or monthly hours from $1,500." },
+    { "title": "Build and review", "text": "[How often you demo progress.]" },
+    { "title": "Handover", "text": "Documentation and handover, so your team can run it." }
+  ],
+  "tools": ["Microsoft Fabric", "Power BI", "DAX", "MS SQL", "PostgreSQL", "dbt", "ETL / ELT", "n8n", "AI agents", "Semantic layers", "Ontologies"],
+  "yearsInBI": "[N]+",
+  "languages": ["[English]", "[…]"]
+}

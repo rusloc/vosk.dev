@@ -1,0 +1,66 @@
+{
+  "slug": "ceo-digest",
+  "kind": "automation",
+  "title": "Company data chat with reports by email",
+  "lede": "A manager asks about marketing, cash flow or clients in plain words and gets the figures in the chat, or as a report by email.",
+  "chips": ["AI chat", "SaaS · 50–200 staff"],
+  "syntheticData": true,
+  "todayNote": "15 November 2026",
+  "about": [
+    "Weekly MRR, marketing spend and clicks, cash, receivables and payables, down to each customer and invoice.",
+    "No text-to-SQL: the LLM only calls a closed set of **PostgreSQL functions**, which nearly removes hallucinations.",
+    "An **n8n workflow** builds the report and emails it in a minute or two."
+  ],
+  "glance": [
+    { "label": "Format", "value": "n8n workflow + AI chat" },
+    { "label": "Client", "value": "SaaS, 50–200 staff" },
+    { "label": "Stack", "value": "n8n · LLM · PostgreSQL" },
+    { "label": "Time to build", "value": "[N weeks]" },
+    { "label": "Demo limits", "value": "2 emails/day, 3 per address" }
+  ],
+  "media": {
+    "screenshot": "/images/work/ceo-digest/workflow.webp",
+    "screenshotAlt": "n8n workflow: chat trigger, AI agent, PostgreSQL functions, report builder and email",
+    "ogImage": "/images/work/ceo-digest/og.png"
+  },
+  "workflow": {
+    "n8nUrl": "[n8n flow URL]",
+    "steps": [
+      { "tag": "1 · Trigger", "title": "Chat message", "text": "Question in plain words from the site chat." },
+      { "tag": "2 · AI agent", "title": "LLM picks a function", "text": "Only from a closed list. No free-form SQL.", "emphasis": "ai" },
+      { "tag": "3 · Data", "title": "PostgreSQL functions", "text": "MRR, marketing, cash, receivables, payables." },
+      { "tag": "4 · Report", "title": "Build the report", "text": "Figures for the period the user confirmed." },
+      { "tag": "5 · Send", "title": "Email", "text": "From n8n.opc@gmail.com in a minute or two.", "emphasis": "final" }
+    ],
+    "canvasImage": "/images/work/ceo-digest/n8n-canvas.webp",
+    "canvasImageAlt": "n8n workflow: chat trigger, AI agent, PostgreSQL functions, Gmail"
+  },
+  "aiChat": {
+    "endpoint": "[chat endpoint]",
+    "suggestions": ["Cash on hand this week?", "Top 5 overdue invoices", "MRR trend, 12 weeks"],
+    "limitsNote": "2 emails a day per visitor, 3 per address",
+    "sender": "n8n.opc@gmail.com"
+  },
+  "tryIt": ["Ask the chat a question", "Say “Email me this”", "Report arrives from n8n.opc@gmail.com"],
+  "caseStudy": {
+    "challenge": "[What managers did before: asking an analyst, waiting for exports, several dashboards for one answer.]",
+    "pipeline": ["Chat", "LLM agent", "PostgreSQL functions", "n8n", "Email"],
+    "howBuilt": "The LLM can only call a closed set of PostgreSQL functions, each tested on its own, which nearly removes hallucinated figures. [1–2 sentences on how the functions are tested.]",
+    "results": [
+      { "value": "[N]", "label": "questions it can answer" },
+      { "value": "1–2 min", "label": "from request to emailed report" },
+      { "value": "[N h]", "label": "analyst time saved per week" }
+    ]
+  },
+  "faq": [
+    { "q": "Can it run on my company's data?", "a": "Yes. [Which sources you connect.] The first call is free." },
+    { "q": "Does my data leave my servers?", "a": "[Your answer: self-hosted n8n, which LLM, what is sent to it.]" }
+  ],
+  "related": ["inbox-to-sheet-ai", "invoice-pdf-parser"],
+  "seo": {
+    "title": "Company data chat with email reports — n8n | Kirill Vosk",
+    "description": "Ask a SaaS company's marketing, cash flow and client data in plain words; an n8n workflow emails the report. LLM calls only PostgreSQL functions."
+  },
+  "publishedAt": "[2026-MM-DD]",
+  "updatedAt": "[2026-MM-DD]"
+}

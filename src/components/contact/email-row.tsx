@@ -1,85 +1,67 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { trackEvent } from "@/components/analytics";
 import { ga } from "@/lib/analytics";
-import cta from "@/components/cta-button.module.css";
 import s from "./contact.module.css";
 
+/** How long the "Copied" pill shows; the CSS fade runs over the same 3 s. */
+const SHOW_MS = 3000;
+
 /**
- * The aside's email row (spec §5): the address as a mailto link and a Copy button. Copy uses the Clipboard API; on
- * success the label turns to a check and "Copied" for 1.5 s, the button pops and a glare crosses it once (owner, 12-02,
- * round 4; the label swap alone under reduced motion). Both labels sit in one grid cell, so the button keeps its width.
- * Where the API is missing or refused, it selects the address so the visitor can copy it by hand.
+ * The aside's email row (spec §5; owner, 12-02, round 6): the address is the control. A click copies it and shows a
+ * small black "Copied" pill next to it that fades out over 3 s (shown 3 s without the fade under reduced motion);
+ * nothing shows before the click. It stays a `mailto:` link: without JS, with a modifier key, or when the Clipboard API
+ * is missing or refused, it opens the mail app. `email_click` stays on the link (the GTM click contract); a copy also
+ * sends `email_copy`, the old Copy button's event.
  */
 export function EmailRow({
   email,
-  copyLabel,
   copiedLabel,
 }: {
   email: string;
-  copyLabel: string;
   copiedLabel: string;
 }) {
-  const [copied, setCopied] = useState(false);
-  const link = useRef<HTMLAnchorElement>(null);
+  // 0 = hidden; each copy bumps it, so a second click restarts the pill's fade.
+  const [shown, setShown] = useState(0);
+  const href = `mailto:${email}`;
 
   useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1500);
+    if (!shown) return;
+    const t = setTimeout(() => setShown(0), SHOW_MS);
     return () => clearTimeout(t);
-  }, [copied]);
+  }, [shown]);
 
-  async function copy() {
+  async function copy(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!navigator.clipboard?.writeText) return;
+    e.preventDefault();
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
+      setShown((n) => n + 1);
+      trackEvent("email_copy", { content_type: "contact" });
     } catch {
-      const el = link.current;
-      const selection = window.getSelection();
-      if (!el || !selection) return;
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      selection.removeAllRanges();
-      selection.addRange(range);
+      window.location.href = href;
     }
   }
 
   return (
-    <div className={s.way}>
+    <div className={`${s.way} ${s.wayEmail}`}>
       <a
-        ref={link}
-        href={`mailto:${email}`}
+        href={href}
+        onClick={copy}
         className={s.wayName}
         {...ga("email_click", undefined, "contact")}
       >
         {email}
       </a>
-      <button
-        type="button"
-        onClick={copy}
-        className={`${cta.cta} ${cta.outline} ${s.copy} ${copied ? s.copied : ""}`}
-        {...ga("email_copy", undefined, "contact")}
-      >
-        <span className={s.copyLabels}>
-          <span aria-hidden={copied || undefined}>{copyLabel}</span>
-          <span aria-hidden={!copied || undefined} className={s.copiedLabel}>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              aria-hidden="true"
-            >
-              <path d="M5 12l5 5 9-10" />
-            </svg>
-            {copiedLabel}
-          </span>
+      {shown > 0 && (
+        <span key={shown} aria-hidden="true" className={s.copiedPill}>
+          {copiedLabel}
         </span>
-      </button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : ""}
+      )}
+      <span role="status" className="sr-only">
+        {shown > 0 ? copiedLabel : ""}
       </span>
     </div>
   );

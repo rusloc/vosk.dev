@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { contact, fill } from "@/lib/contact";
+import { contact, fill, topicMessage } from "@/lib/contact";
+import { PRICE, formatUsd } from "@/lib/pricing";
 import type { ContactState } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
@@ -121,7 +122,7 @@ describe("submitContactForm — happy path", () => {
       validFields({
         name: "Anna",
         topic: "fabric",
-        budget: "2k-5k",
+        budget: "small-medium",
         from: "pnl-suite",
       }),
     );
@@ -133,7 +134,7 @@ describe("submitContactForm — happy path", () => {
     );
     for (const line of [
       "Topic:   Microsoft Fabric",
-      "Budget:  $2,000–$5,000",
+      `Budget:  ${formatUsd(PRICE.small.usd)}–${formatUsd(PRICE.medium.usd)}`,
       `From:    Management P&L report (${siteConfig.url}/work/pnl-suite)`,
       "Name:    Anna",
       `Email:   ${VISITOR}`,
@@ -409,20 +410,26 @@ describe("submitContactForm — validation", () => {
     expect(ownerMail().text).toContain("Topic:   Git & CI/CD");
   });
 
-  it("sends a pill's template as it is, with only an email filled (round 5)", async () => {
-    const powerbi = contact.topics.find((t) => t.value === "powerbi")!;
-    const result = await submit({
-      email: VISITOR,
-      topic: "powerbi",
-      message: powerbi.template,
-    });
+  it("sends a pill's template as it is, with only an email filled (round 5), and with the name in it (round 6)", async () => {
+    for (const name of ["", "Josh"]) {
+      const result = await submit({
+        email: VISITOR,
+        topic: "powerbi",
+        ...(name ? { name } : {}),
+        message: topicMessage("powerbi", name),
+      });
+      expect(result, name).toEqual(SENT);
+    }
+    // The second round's owner mail (each round sends the owner's, then the visitor's).
+    expect(mocks.send.mock.calls[2]![0].text).toContain(
+      "Hello Kirill, this is Josh. I need a Power BI report",
+    );
 
-    expect(result).toEqual(SENT);
     expect(ownerMail().text).toContain("Topic:   Power BI report");
   });
 
   it("refuses the bare 'Other' opening and sends it with the visitor's words (round 5)", async () => {
-    const other = contact.topics.find((t) => t.value === "other")!;
+    const other = { template: topicMessage("other") };
     const bare = await submit({
       email: VISITOR,
       topic: "other",

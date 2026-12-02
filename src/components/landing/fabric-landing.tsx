@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ga } from "@/lib/analytics";
+import { PRICE } from "@/lib/pricing";
 import { siteConfig } from "@/lib/site";
 import { LandingDock } from "./landing-dock";
 import s from "./fabric-landing.module.css";
@@ -88,24 +89,25 @@ const MILESTONES = [
   ["05 Implementation", 66, 34],
 ] as const;
 
-// The project tiers, priced as on /services (`en.services`, project tiers).
+// The project tiers, priced as on /services: `lib/pricing.ts`'s floors (owner, 12-02). The names stay the design's
+// Short / Mid / Long, the marks on its milestone ruler (/services calls them Small / Medium / Large).
 const TIERS = [
   [
     "Short",
     "The one build you keep putting off, shipped properly, end to end.",
-    "$2k–5k",
+    PRICE.small,
     s.s1,
   ],
   [
     "Mid",
     "A clean data model and the set of reports your team will actually open every morning.",
-    "$5k–12k",
+    PRICE.medium,
     s.s2,
   ],
   [
     "Long",
     "From raw source data to a reporting platform that grows with you. A big build with clear milestones and no surprises.",
-    "$10k–25k",
+    PRICE.large,
     s.s3,
   ],
 ] as const;
@@ -478,7 +480,10 @@ export function FabricLanding() {
                 </div>
                 <p className={s.tierText}>{text}</p>
                 <p className={s.tierPrice}>
-                  <span className={s.price}>{price}</span>
+                  <span className={s.price}>
+                    <span className={`${mono} ${s.per}`}>{price.lead} </span>
+                    {price.figure}
+                  </span>
                   <span className={`${mono} ${s.per}`}>per project</span>
                 </p>
               </article>

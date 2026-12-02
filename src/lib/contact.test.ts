@@ -3,11 +3,14 @@ import {
   CONTACT_SOURCE,
   TOPICS,
   contact,
-  fill,
+  cleanName,
   findContactPlaceholders,
   isBareTemplate,
+  messageForName,
   messageForTopic,
   parseContactContent,
+  prefillMessage,
+  topicMessage,
   topicNeedsText,
   withReplyTime,
 } from "./contact";
@@ -27,10 +30,9 @@ describe("/contact content", () => {
   });
 
   it("makes the case-study prefill a whole message, sendable with only an email (round 5)", () => {
-    const message = fill(contact.prefill.message, {
-      title: "Management P&L report",
-    });
+    const message = prefillMessage("Management P&L report");
     expect(message).not.toContain("…");
+    expect(message).not.toMatch(/[{}]/);
     expect(
       contactSchema.safeParse({ email: "a@example.com", message }).success,
     ).toBe(true);
@@ -52,20 +54,150 @@ describe("/contact content", () => {
   });
 
   it("gives every pill but Other a whole message: no blanks, sendable with only an email (round 5)", () => {
-    for (const t of contact.topics.filter((t) => !t.needsText)) {
-      expect(t.template, t.value).not.toMatch(/…|\.\.\./);
-      const r = contactSchema.safeParse({
+    for (const t of contact.topics.filter((t) => !t.needsText))
+      for (const name of ["", "Josh"]) {
+        const message = topicMessage(t.value, name);
+        expect(message, t.value).not.toMatch(/…|\.\.\.|[{}]/);
+        const r = contactSchema.safeParse({
+          email: "a@example.com",
+          topic: t.value,
+          message,
+        });
+        expect(r.success, `${t.value} ${name}`).toBe(true);
+      }
+  });
+});
+
+describe("auto texts are each their own (round 6)", () => {
+  const sentences = (m: string) =>
+    m
+      .trim()
+      .split(/(?<=[.?!])\s+/)
+      .filter(Boolean);
+  const all = (name: string) => [
+    ...TOPICS.map((t) => topicMessage(t, name)),
+    prefillMessage("Management P&L report", name),
+  ];
+
+  it.each(["", "Josh"])(
+    "no two share a first or a last sentence (name %j)",
+    (name) => {
+      const texts = all(name);
+      const firsts = texts.map((m) => sentences(m)[0]);
+      const lasts = texts.map((m) => sentences(m).at(-1));
+      expect(new Set(firsts).size).toBe(texts.length);
+      expect(new Set(lasts).size).toBe(texts.length);
+    },
+  );
+
+  it("drops round 5's one closing ask", () => {
+    for (const m of all(""))
+      expect(m).not.toContain("Can we set up a quick call to talk it through?");
+  });
+
+  it("says what a client typically wants for the topic", () => {
+    expect(topicMessage("fabric")).toMatch(/Microsoft Fabric.*lakehouse/);
+    expect(topicMessage("powerbi")).toMatch(/Power BI report.*key metrics/);
+    expect(topicMessage("git-cicd")).toMatch(/Git.*pipeline/);
+    expect(topicMessage("automation")).toMatch(/n8n.*routine manual task/);
+    expect(topicMessage("ai-agent")).toMatch(/plain language/);
+  });
+
+  it("names no price or number (lib/pricing.ts is the only price source)", () => {
+    // A digit inside a word ("n8n") is a name, not a number.
+    for (const m of all("")) expect(m).not.toMatch(/\$|\b\d/);
+  });
+});
+
+describe("the visitor's name in the auto text (round 6)", () => {
+  it("leaves a blank name out and introduces a given one", () => {
+    expect(topicMessage("fabric", "")).toMatch(/^Hi Kirill, I'd like/);
+    expect(topicMessage("fabric", "   ")).toBe(topicMessage("fabric"));
+    expect(topicMessage("fabric", "Josh")).toMatch(
+      /^Hi Kirill, Josh here\. I'd like/,
+    );
+    expect(topicMessage("powerbi", " Josh ")).toMatch(
+      /^Hello Kirill, this is Josh\. I need/,
+    );
+    expect(prefillMessage("Management P&L report", "Ann Lee")).toMatch(
+      /^Hi Kirill, this is Ann Lee\. I saw the Management P&L report demo/,
+    );
+    expect(topicMessage("other", "Josh")).toBe(
+      "Hey, Josh here. I'd like to ask about: ",
+    );
+  });
+
+  it("cleans the name: one line, no angle brackets, at most 60 characters", () => {
+    expect(cleanName("  Jo\n  <b>Smith</b> ")).toBe("Jo bSmith/b");
+    expect(cleanName("x".repeat(100))).toHaveLength(60);
+    expect(cleanName(undefined)).toBe("");
+  });
+
+  it("re-renders an untouched auto text when the name changes, or is cleared", () => {
+    const blank = topicMessage("automation");
+    expect(messageForName(blank, "", "J")).toBe(
+      topicMessage("automation", "J"),
+    );
+    expect(messageForName(topicMessage("automation", "J"), "J", "Josh")).toBe(
+      topicMessage("automation", "Josh"),
+    );
+    expect(messageForName(topicMessage("automation", "Josh"), "Josh", "")).toBe(
+      blank,
+    );
+    // A trailing space changes nothing in the text.
+    expect(
+      messageForName(topicMessage("automation", "Josh"), "Josh", "Josh "),
+    ).toBeNull();
+    // The case study's text too, when its title is known.
+    const title = "Management P&L report";
+    expect(messageForName(prefillMessage(title), "", "Ann", title)).toBe(
+      prefillMessage(title, "Ann"),
+    );
+  });
+
+  it("keeps an edited body and an empty one as they are", () => {
+    expect(
+      messageForName(`${topicMessage("fabric", "Josh")} Soon.`, "Josh", "Jo"),
+    ).toBeNull();
+    expect(messageForName("We need a dashboard.", "", "Josh")).toBeNull();
+    expect(messageForName("", "", "Josh")).toBeNull();
+  });
+
+  it("a pill uses the name, and swaps only a text rendered for that name", () => {
+    expect(messageForTopic("", "fabric", "Josh")).toBe(
+      topicMessage("fabric", "Josh"),
+    );
+    expect(
+      messageForTopic(topicMessage("fabric", "Josh"), "powerbi", "Josh"),
+    ).toBe(topicMessage("powerbi", "Josh"));
+    expect(
+      messageForTopic(
+        `${topicMessage("fabric", "Josh")} By March.`,
+        "powerbi",
+        "Josh",
+      ),
+    ).toBeNull();
+  });
+
+  it("refuses the Other opening bare with any name, and sends it with words", () => {
+    const parse = (message: string, name: string) =>
+      contactSchema.safeParse({
         email: "a@example.com",
-        topic: t.value,
-        message: t.template,
+        topic: "other",
+        name,
+        message,
       });
-      expect(r.success, t.value).toBe(true);
+    for (const name of ["Josh", "Ann Lee-Smith", "J. R."]) {
+      const bare = topicMessage("other", name);
+      expect(isBareTemplate(bare), name).toBe(true);
+      expect(parse(bare, name).success, name).toBe(false);
+      expect(parse(`${bare}a Looker migration`, name).success, name).toBe(true);
     }
   });
 });
 
 describe("the Other pill (round 5)", () => {
-  const other = contact.topics.find((t) => t.value === "other")!;
+  const other = { template: topicMessage("other") };
   const parse = (message: string) =>
     contactSchema.safeParse({
       email: "a@example.com",
@@ -101,8 +233,7 @@ describe("the Other pill (round 5)", () => {
 });
 
 describe("messageForTopic (the pill's template)", () => {
-  const template = (v: (typeof TOPICS)[number]) =>
-    contact.topics.find((t) => t.value === v)!.template;
+  const template = (v: (typeof TOPICS)[number]) => topicMessage(v);
 
   it("fills an empty or blank message", () => {
     expect(messageForTopic("", "powerbi")).toBe(template("powerbi"));
@@ -135,10 +266,7 @@ describe("messageForTopic (the pill's template)", () => {
       messageForTopic(`${template("other")}a migration`, "powerbi"),
     ).toBeNull();
     expect(
-      messageForTopic(
-        fill(contact.prefill.message, { title: "Management P&L report" }),
-        "powerbi",
-      ),
+      messageForTopic(prefillMessage("Management P&L report"), "powerbi"),
     ).toBeNull();
   });
 });

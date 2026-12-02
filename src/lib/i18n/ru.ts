@@ -1,4 +1,12 @@
 import { en, type Dictionary } from "./en";
+import { FREE, PRICE, type PriceTag } from "../pricing";
+
+/** A price from the one source (`lib/pricing.ts`), its words in Russian; the numbers are never retyped here. */
+function ruPrice(p: PriceTag): PriceTag {
+  const lead = p.lead && "от";
+  const figure = p.basis === "free" ? "Бесплатно" : p.figure;
+  return { ...p, lead, figure, label: lead ? `${lead} ${figure}` : figure };
+}
 
 /**
  * Russian message catalog. Draft translations — pending a native/technical
@@ -56,21 +64,21 @@ export const ru: Dictionary = {
       tiers: [
         {
           name: "Small",
-          desc: "Дашборды работают как часы, а вы о них не думаете. Около 40 часов в месяц на правки, доработки и быстрые ответы — просто спросите.",
-          price: "$1,500",
-          unit: "в месяц · ~40 ч",
+          desc: `Дашборды работают как часы, а вы о них не думаете. Около ${PRICE.supportSmall.hours} часов в месяц на правки, доработки и быстрые ответы — просто спросите.`,
+          price: ruPrice(PRICE.supportSmall),
+          unit: `в месяц · ~${PRICE.supportSmall.hours} ч`,
         },
         {
           name: "Medium",
-          desc: "Как свой data-специалист в команде, только без найма. Около 60 часов в месяц на новые отчёты, правки модели и растущий список хотелок.",
-          price: "$2,200",
-          unit: "в месяц · ~60 ч",
+          desc: `Как свой data-специалист в команде, только без найма. Около ${PRICE.supportMedium.hours} часов в месяц на новые отчёты, правки модели и растущий список хотелок.`,
+          price: ruPrice(PRICE.supportMedium),
+          unit: `в месяц · ~${PRICE.supportMedium.hours} ч`,
         },
         {
           name: "Large",
-          desc: "Отдайте мне весь стек отчётности. Около 80 часов в месяц — от пайплайнов до последнего графика: вы задаёте приоритеты, я довожу до результата.",
-          price: "$3,000",
-          unit: "в месяц · ~80 ч",
+          desc: `Отдайте мне весь стек отчётности. Около ${PRICE.supportLarge.hours} часов в месяц — от пайплайнов до последнего графика: вы задаёте приоритеты, я довожу до результата.`,
+          price: ruPrice(PRICE.supportLarge),
+          unit: `в месяц · ~${PRICE.supportLarge.hours} ч`,
         },
       ],
       servicesTitle: "В каждую подписку входит",
@@ -99,19 +107,19 @@ export const ru: Dictionary = {
         {
           name: "Короткий",
           desc: "Тот самый дашборд, который всё откладывается? Давайте вместе определим объём и сделаем его как следует — от начала до конца.",
-          price: "$2k–5k",
+          price: ruPrice(PRICE.small),
           unit: "за проект",
         },
         {
           name: "Средний",
           desc: "Чистая модель данных и набор дашбордов, которые команда действительно открывает каждое утро. Расскажите, что вам нужно видеть.",
-          price: "$5k–12k",
+          price: ruPrice(PRICE.medium),
           unit: "за проект",
         },
         {
           name: "Длинный",
           desc: "От сырых данных до отчётной платформы, которая растёт вместе с вами. Большой проект с понятными этапами и без сюрпризов.",
-          price: "$10k–25k",
+          price: ruPrice(PRICE.large),
           unit: "за проект",
         },
       ],
@@ -120,15 +128,21 @@ export const ru: Dictionary = {
       eyebrow: "Другое",
       tiers: [
         {
+          name: "AI и n8n автоматизация",
+          desc: "Рутина, переданная n8n-процессу или AI-агенту: письма разобраны, данные переносятся между приложениями, отчёты уходят вовремя.",
+          price: ruPrice(PRICE.automation),
+          unit: "за автоматизацию",
+        },
+        {
           name: "Срочно",
           desc: "Отчёт сломался, обновление зависло, а совет директоров в пятницу? Пишите, помогу очень быстро.",
-          price: "$300+",
+          price: ruPrice(PRICE.urgent),
           unit: "разово",
         },
         {
           name: "Первичная консультация",
           desc: "Нужен экспертный взгляд на ваш стек или код, или просто хотите разобраться? Консультации по BI и AI понятным языком.",
-          price: "Бесплатно",
+          price: ruPrice(FREE),
           unit: "",
         },
       ],

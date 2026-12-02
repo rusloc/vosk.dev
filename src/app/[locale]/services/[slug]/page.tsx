@@ -104,8 +104,13 @@ export default async function ServicePage({ params }: Props) {
                 {tier.desc}
               </span>
               <span className="mt-auto pt-4">
+                {tier.price.lead && (
+                  <span className="text-muted-foreground text-xs">
+                    {tier.price.lead}{" "}
+                  </span>
+                )}
                 <span className="text-2xl font-bold tracking-tight">
-                  {tier.price}
+                  {tier.price.figure}
                 </span>{" "}
                 <span className="text-muted-foreground text-xs">
                   {tier.unit}

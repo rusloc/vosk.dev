@@ -1,4 +1,5 @@
 import { AUTHOR_NAME } from "../person";
+import { FREE, PRICE } from "../pricing";
 
 /**
  * English message catalog — the source of truth for the `Dictionary` shape.
@@ -67,24 +68,25 @@ export const en = {
     subscription: {
       eyebrow: "Subscription",
       badge: "Billed monthly",
+      // Prices and hours from `lib/pricing.ts` (owner, 12-02): the one source, never typed here.
       tiers: [
         {
           name: "Small",
-          desc: "Keep your dashboards humming without a second thought. Around 40 hours a month for fixes, tweaks and quick answers — just ask.",
-          price: "$1,500",
-          unit: "per month · ~40h",
+          desc: `Keep your dashboards humming without a second thought. Around ${PRICE.supportSmall.hours} hours a month for fixes, tweaks and quick answers — just ask.`,
+          price: PRICE.supportSmall,
+          unit: `per month · ~${PRICE.supportSmall.hours}h`,
         },
         {
           name: "Medium",
-          desc: "Like having a data person on the team, minus the hiring. Around 60 hours a month for new reports, model changes and that growing wishlist.",
-          price: "$2,200",
-          unit: "per month · ~60h",
+          desc: `Like having a data person on the team, minus the hiring. Around ${PRICE.supportMedium.hours} hours a month for new reports, model changes and that growing wishlist.`,
+          price: PRICE.supportMedium,
+          unit: `per month · ~${PRICE.supportMedium.hours}h`,
         },
         {
           name: "Large",
-          desc: "Hand me the whole reporting stack. Around 80 hours a month, from pipelines to the last chart — you set the priorities, I get them shipped.",
-          price: "$3,000",
-          unit: "per month · ~80h",
+          desc: `Hand me the whole reporting stack. Around ${PRICE.supportLarge.hours} hours a month, from pipelines to the last chart — you set the priorities, I get them shipped.`,
+          price: PRICE.supportLarge,
+          unit: `per month · ~${PRICE.supportLarge.hours}h`,
         },
       ],
       // 11-17 (spec C7): what the hours can go to, not a bundle every tier delivers in full
@@ -112,23 +114,25 @@ export const en = {
     project: {
       eyebrow: "Project",
       badge: "Fixed scope",
+      // 12-02 (owner): starting prices on the hourly rule of `lib/pricing.ts`; Short / Mid / Long became Small / Medium /
+      // Large, the owner's names for the floors and the showcase sizes.
       tiers: [
         {
-          name: "Short",
+          name: "Small",
           desc: "That one dashboard you keep putting off? Let's scope it together and ship it — properly, end to end.",
-          price: "$2k–5k",
+          price: PRICE.small,
           unit: "per project",
         },
         {
-          name: "Mid",
+          name: "Medium",
           desc: "A clean data model and a set of dashboards your team will actually open every morning. Tell me what you need to see.",
-          price: "$5k–12k",
+          price: PRICE.medium,
           unit: "per project",
         },
         {
-          name: "Long",
+          name: "Large",
           desc: "From raw source data to a reporting platform that grows with you. A big build with clear milestones and no surprises.",
-          price: "$10k–25k",
+          price: PRICE.large,
           unit: "per project",
         },
       ],
@@ -136,17 +140,24 @@ export const en = {
     other: {
       eyebrow: "Other",
       // 11-17 (owner): Full-time removed; Education became Initial consulting, price kept. 11-19 (owner): it is free.
+      // 12-02 (owner): AI & n8n automation added, the price every n8n showcase shows.
       tiers: [
+        {
+          name: "AI & n8n automation",
+          desc: "Routine work handed to an n8n workflow or an AI agent: emails sorted, data moved between apps, reports sent on time.",
+          price: PRICE.automation,
+          unit: "per automation",
+        },
         {
           name: "Urgent",
           desc: "Report broken, refresh stuck, board meeting on Friday? Ping me for super speedy assistance.",
-          price: "$300+",
+          price: PRICE.urgent,
           unit: "one-off",
         },
         {
           name: "Initial consulting",
           desc: "Want an expert review of your tech stack or code, or just need to understand & learn? General BI and AI consulting, in plain words.",
-          price: "Free",
+          price: FREE,
           unit: "",
         },
       ],

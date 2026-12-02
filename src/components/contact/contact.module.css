@@ -459,92 +459,41 @@ a.wayName:hover {
   color: var(--c-link);
 }
 
-/* Copy: the site's white button (`.cta .outline`, the home "Showcase" button's size, no border; owner, 12-02, third
-   round). Click (round 4): "Copy" turns to a check + "Copied" for 1.5 s, the button pops and a glare crosses it once.
-   Both labels share one grid cell, the hidden one invisible, so the width never jumps. */
-.copy {
+/* The email row: the address is the control (owner, 12-02, round 6). A click copies it and a small black "Copied"
+   pill shows next to it, fading out over 3 s; nothing shows before the click. 24px tall, the address's line, so the
+   row never jumps. */
+.wayEmail {
+  justify-content: flex-start;
+}
+
+.copiedPill {
   flex: none;
-}
-
-.copyLabels {
-  display: grid;
-}
-
-.copyLabels > span {
-  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.copyLabels > span[aria-hidden="true"] {
-  visibility: hidden;
-}
-
-/* The glare: under the label, over the white (and over the blue fill on hover). */
-.copy::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    rgba(79, 70, 229, 0),
-    rgba(79, 70, 229, 0.22) 50%,
-    rgba(79, 70, 229, 0)
-  );
-  transform: translateX(calc(-100% - 1rem)) skewX(-20deg);
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .copied {
-    animation: copyPop 0.35s ease-out;
-  }
-
-  .copied::after {
-    animation: copyGlare 0.7s ease-in-out 0.1s;
-  }
-
-  .copied .copiedLabel svg {
-    animation: copyTick 0.35s ease-out;
+  .copiedPill {
+    animation: copiedFade 3s ease-in forwards;
   }
 }
 
-@keyframes copyPop {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(0.94);
-  }
-  70% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes copyGlare {
+@keyframes copiedFade {
   from {
-    transform: translateX(calc(-100% - 1rem)) skewX(-20deg);
+    opacity: 1;
   }
   to {
-    transform: translateX(calc(250% + 1rem)) skewX(-20deg);
-  }
-}
-
-@keyframes copyTick {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1);
+    opacity: 0;
   }
 }
 
@@ -554,17 +503,34 @@ a.wayName:hover {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--steps-gap);
   font-size: var(--fs-bullet);
   color: var(--c-text-2);
+  --steps-gap: 14px;
 }
 
 .steps li {
+  position: relative;
   display: flex;
   gap: 14px;
 }
 
+/* The orange line (owner, 12-02, round 6): one segment per step, from its circle's centre down this step and the list
+   gap to the next circle's centre, so it follows a step that wraps. The circles, filled with the page colour, sit on
+   top of it. */
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  width: 2px;
+  height: calc(100% + var(--steps-gap));
+  background: rgb(var(--accent-rgb));
+}
+
 .stepNo {
+  position: relative;
+  background: var(--c-bg);
   flex: none;
   width: 26px;
   height: 26px;
@@ -602,6 +568,16 @@ a.wayName:hover {
 @media (min-width: 1024px) {
   .container {
     flex-wrap: nowrap;
+  }
+
+  /* The aside's three blocks spread over the form's height with equal gaps (owner, 12-02, round 6): it stretches to the
+     main column, from the "Contact" eyebrow's line down; its `gap` is only the minimum. The bottom padding is the
+     form's privacy note under the Message button (one 13px line, the form gap less its -6px margin), so the bold
+     block ends on the button's bottom line. */
+  .aside {
+    align-self: stretch;
+    justify-content: space-between;
+    padding-bottom: calc(var(--ct-gap) - 6px + var(--fs-label) * var(--lh-body));
   }
 
   /* 12px, not 16px: the nine pills (round 5, "Other" added) keep to two rows in the 640px column. */
@@ -719,11 +695,6 @@ a.wayName:hover {
 @media (pointer: coarse) {
   .root {
     --ct-pill: 44px;
-  }
-
-  .copy,
-  .chipClose {
-    min-height: 44px;
   }
 
   .chipClose {

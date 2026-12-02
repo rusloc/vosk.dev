@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DELIVERY, PRICE, type Size } from "./pricing";
 
 /**
  * The showcase item page's own copy (owner-approved redesign, 12-02; handoff bundle `.log/report/page - showcase/`):
@@ -109,9 +110,8 @@ const pageSchema = z
 
 export type ShowcasePage = z.infer<typeof pageSchema>;
 
-/** The FAQ answer on price: the /services tiers (projects $2k–25k, subscription from $1,500). */
-const COST =
-  "Fixed-scope projects run $2,000–$25,000, or monthly support from $1,500.";
+/** The FAQ answer on price (and the FAQPage JSON-LD's), built from `lib/pricing.ts` like the /services tiers. */
+const COST = `Projects start from ${PRICE.small.figure} (small), ${PRICE.medium.figure} (medium) and ${PRICE.large.figure} (large); automations from ${PRICE.automation.figure}; monthly support from ${PRICE.supportSmall.figure}.`;
 
 const RAW: Record<string, unknown> = {
   "pnl-suite": {
@@ -353,33 +353,16 @@ const RAW: Record<string, unknown> = {
 };
 
 /**
- * At a glance "Speed" (owner, 12-02: round 4 "Estimated cost & delivery", split into "Cost" and "Speed" in round 5).
- * The owner's delivery terms, deliberately optimistic.
+ * The At a glance "Cost" and "Speed" values (owner, 12-02: round 4 "Estimated cost & delivery", split in round 5), from
+ * `lib/pricing.ts`, the same floors as the /services tiers: the price by size, and one price for every AI / n8n
+ * automation (a `work.ts` entry with `platform: "automation"`) whatever its size; the delivery time by size.
  */
-const DELIVERY = {
-  small: "from 6 hours",
-  medium: "from 3 business days",
-  large: "from 1 business week",
-} as const;
-
-/**
- * Starting prices, set by the owner (owner, 12-02): by size, and one price for every AI / n8n automation (a `work.ts`
- * entry with `platform: "automation"`) whatever its size. Not the /services tiers.
- */
-const PRICE = {
-  small: "$500",
-  medium: "$1,200",
-  large: "$2,000",
-  automation: "$300",
-} as const;
-
-/** The At a glance "Cost" and "Speed" values: "from $1,200", "from 3 business days". */
 export function estimate(
-  size: NonNullable<ShowcasePage["size"]>,
+  size: Size,
   automation: boolean,
 ): { cost: string; speed: string } {
   return {
-    cost: `from ${PRICE[automation ? "automation" : size]}`,
+    cost: PRICE[automation ? "automation" : size].label,
     speed: DELIVERY[size],
   };
 }

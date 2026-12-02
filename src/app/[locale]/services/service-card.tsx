@@ -1,8 +1,10 @@
 import { cn } from "@/lib/cn";
+import type { PriceTag } from "@/lib/pricing";
 import styles from "../blog/title-bar.module.css";
 
 /**
- * One service tier: title, description, price. Fills its cell's height so the price pins to the bottom.
+ * One service tier: title, description, price. Fills its cell's height so the price pins to the bottom. The price is
+ * a tag from `lib/pricing.ts`: a "from" floor shows the word small before the figure.
  *
  * The title is right-aligned on every card, over a blurred orange bar that
  * starts at the card's left edge and stops 1rem short of its right edge (owner,
@@ -15,7 +17,7 @@ import styles from "../blog/title-bar.module.css";
 export type ServiceCardProps = {
   title: string;
   desc: string;
-  price: string;
+  price: PriceTag;
   unit: string;
   feature?: boolean;
   titleBleed: string;
@@ -70,13 +72,23 @@ export function ServiceCard({
       </div>
 
       <div className="mt-auto flex items-baseline gap-2 pt-4">
+        {price.lead && (
+          <span
+            className={cn(
+              "text-xs",
+              feature ? "text-cream/60" : "text-muted-foreground",
+            )}
+          >
+            {price.lead}
+          </span>
+        )}
         <span
           className={cn(
             "text-3xl font-bold tracking-tight",
             feature ? "text-cream" : "text-foreground",
           )}
         >
-          {price}
+          {price.figure}
         </span>
         <span
           className={cn(

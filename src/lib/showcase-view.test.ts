@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { DELIVERY, PRICE } from "./pricing";
 import { assertNoPlaceholders, findPlaceholders } from "./showcase-pages";
 
 /**
@@ -43,17 +44,17 @@ describe("the item view, for every showcase", () => {
         expect(row.value.trim(), `${s.slug}: ${row.label}`).not.toBe("");
         expect(row.value, s.slug).not.toMatch(/undefined|null/);
       }
-      // Cost and Speed (owner, 12-02: round 4, split in round 5): the owner's starting prices and delivery terms
+      // Cost and Speed (owner, 12-02: round 4, split in round 5): the starting prices and delivery terms of
+      // lib/pricing.ts
       const value = (label: string) =>
         v.glance.find((r) => r.label === label)?.value;
-      expect(value("Cost"), s.slug).toMatch(
+      expect(
         s.platform === "automation"
-          ? /^from \$300$/
-          : /^from \$(500|1,200|2,000)$/,
-      );
-      expect(value("Speed"), s.slug).toMatch(
-        /^from (6 hours|3 business days|1 business week)$/,
-      );
+          ? [PRICE.automation.label]
+          : [PRICE.small.label, PRICE.medium.label, PRICE.large.label],
+        s.slug,
+      ).toContain(value("Cost"));
+      expect(Object.values(DELIVERY), s.slug).toContain(value("Speed"));
       expect(value("Estimated cost & delivery"), s.slug).toBeUndefined();
       expect(v.about, s.slug).toHaveLength(3);
       // test steps for an n8n demo only, in its #workflow pop-up (owner, 12-02: no Try-it strip)
@@ -67,24 +68,18 @@ describe("the item view, for every showcase", () => {
     }
   });
 
-  it("prices by the owner's map: by size, any automation from $300 (owner, 12-02)", async () => {
+  it("prices by the owner's map: by size, any automation at the automation floor (owner, 12-02)", async () => {
     const { estimate } = await import("./showcase-pages");
-    expect(estimate("small", false)).toEqual({
-      cost: "from $500",
-      speed: "from 6 hours",
-    });
-    expect(estimate("medium", false)).toEqual({
-      cost: "from $1,200",
-      speed: "from 3 business days",
-    });
-    expect(estimate("large", false)).toEqual({
-      cost: "from $2,000",
-      speed: "from 1 business week",
-    });
-    expect(estimate("large", true)).toEqual({
-      cost: "from $300",
-      speed: "from 1 business week",
-    });
+    for (const size of ["small", "medium", "large"] as const) {
+      expect(estimate(size, false)).toEqual({
+        cost: PRICE[size].label,
+        speed: DELIVERY[size],
+      });
+      expect(estimate(size, true)).toEqual({
+        cost: PRICE.automation.label,
+        speed: DELIVERY[size],
+      });
+    }
     const { view, all } = await loadAll();
     // the two rows, in order, right after Stack
     const rows = (slug: string) => {
@@ -100,11 +95,16 @@ describe("the item view, for every showcase", () => {
       expect(glance[at + 1]?.label, slug).toBe("Speed");
       return `${glance[at]?.value} | ${glance[at + 1]?.value}`;
     };
-    expect(rows("inbox-to-sheet-ai")).toBe("from $300 | from 6 hours");
-    expect(rows("ceo-digest")).toBe("from $300 | from 1 business week");
-    expect(rows("pnl-suite")).toBe("from $2,000 | from 1 business week");
+    const row = (price: string, speed: string) => `${price} | ${speed}`;
+    expect(rows("inbox-to-sheet-ai")).toBe(
+      row(PRICE.automation.label, DELIVERY.small),
+    );
+    expect(rows("ceo-digest")).toBe(
+      row(PRICE.automation.label, DELIVERY.large),
+    );
+    expect(rows("pnl-suite")).toBe(row(PRICE.large.label, DELIVERY.large));
     expect(rows("freight-sales-report")).toBe(
-      "from $1,200 | from 3 business days",
+      row(PRICE.medium.label, DELIVERY.medium),
     );
   });
 

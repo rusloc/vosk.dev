@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import type { PriceTag } from "@/lib/pricing";
 import { ConditionsButton, type Conditions } from "./conditions-button";
 import { ServiceCard } from "./service-card";
 import { Icon } from "./service-icons";
@@ -6,7 +7,7 @@ import { Icon } from "./service-icons";
 export type ServiceGroup = {
   eyebrow: string;
   badge?: string;
-  tiers: { name: string; desc: string; price: string; unit: string }[];
+  tiers: { name: string; desc: string; price: PriceTag; unit: string }[];
   servicesTitle?: string;
   services?: readonly string[];
 };

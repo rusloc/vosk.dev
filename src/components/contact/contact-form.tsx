@@ -15,9 +15,10 @@ import { trackEvent, trackLead } from "@/components/analytics";
 import cta from "@/components/cta-button.module.css";
 import {
   contact,
-  fill,
   isBareTemplate,
+  messageForName,
   messageForTopic,
+  prefillMessage,
   topicNeedsText,
   withReplyTime,
   type ContactShowcaseMap,
@@ -54,6 +55,9 @@ import s from "./contact.module.css";
  * the visitor's own text is kept (`messageForTopic`). Every template but "Other" is a whole message, so a pill and an
  * email are enough to send. "Other" opens a sentence: picked by pointer, it puts the caret after it (not when the
  * keyboard's arrows move through the pills, which would pull focus out of the group).
+ *
+ * The visitor's name goes into the auto text when the Name field is not blank (owner, 12-02, round 6): typing or
+ * clearing it re-renders a body nobody touched (`messageForName`); once the body is edited, the name leaves it alone.
  */
 
 const IDLE: ContactState = { status: "idle" };
@@ -106,6 +110,8 @@ function FormRound({
   // When a pill was last pressed by mouse or touch: only a pick right after it moves focus into the message ("Other").
   const pointerPick = useRef(0);
   const params = useRef<Record<string, string>>({});
+  // The Name field's value the body's auto text was last rendered with.
+  const lastName = useRef("");
 
   const values = state.status === "error" ? state.values : {};
   const serverFields = state.status === "error" ? (state.fields ?? {}) : {};
@@ -126,7 +132,7 @@ function FormRound({
     if (!item || !form) return;
     const message = form.elements.namedItem("message");
     if (message instanceof HTMLTextAreaElement && message.value === "") {
-      message.value = fill(contact.prefill.message, { title: item.title });
+      message.value = prefillMessage(item.title, nameValue(form));
       message.setSelectionRange(message.value.length, message.value.length);
     }
     const topic = form.elements.namedItem("topic");
@@ -149,9 +155,10 @@ function FormRound({
   function pickTopic(topic: Topic) {
     trackEvent("contact_topic", { topic });
     const byPointer = Date.now() - pointerPick.current < 1000;
-    const message = formRef.current?.elements.namedItem("message");
-    if (!(message instanceof HTMLTextAreaElement)) return;
-    const next = messageForTopic(message.value, topic);
+    const form = formRef.current;
+    const message = form?.elements.namedItem("message");
+    if (!form || !(message instanceof HTMLTextAreaElement)) return;
+    const next = messageForTopic(message.value, topic, nameValue(form));
     if (next !== null) {
       message.value = next;
       // A whole message clears a "write something" error; the bare "Other" opening waits for the visitor's words.
@@ -161,6 +168,15 @@ function FormRound({
       message.focus();
       message.setSelectionRange(message.value.length, message.value.length);
     }
+  }
+
+  function renameMessage(name: string) {
+    const message = formRef.current?.elements.namedItem("message");
+    const prev = lastName.current;
+    lastName.current = name;
+    if (!(message instanceof HTMLTextAreaElement)) return;
+    const next = messageForName(message.value, prev, name, item?.title);
+    if (next !== null) message.value = next;
   }
 
   function check(f: ContactErrorField, value: string) {
@@ -343,6 +359,7 @@ function FormRound({
             className={s.input}
             {...invalid("ct-name", errorOf("name"))}
             onBlur={(e) => check("name", e.currentTarget.value)}
+            onChange={(e) => renameMessage(e.currentTarget.value)}
           />
         </Field>
         <Field id="ct-email" label={l.email} error={errorOf("email")}>
@@ -468,6 +485,11 @@ function FormRound({
 
 /** The landing source's fields (R-07); `from` has its own input. */
 const SOURCE_INPUTS = SOURCE_FIELDS.filter((f) => f !== FROM_PARAM);
+
+function nameValue(form: HTMLFormElement): string {
+  const el = form.elements.namedItem("name");
+  return el instanceof HTMLInputElement ? el.value : "";
+}
 
 function setField(form: HTMLFormElement, name: string, value: string) {
   const el = form.elements.namedItem(name);

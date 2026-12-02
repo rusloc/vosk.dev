@@ -30,13 +30,13 @@ describe("services registry", () => {
     for (const s of services) expect(() => getServiceLinks(s)).not.toThrow();
   });
 
-  it("types no price: every $ amount in an entry is a dictionary price", () => {
+  it("types no price: every $ amount in an entry is a price from lib/pricing.ts", () => {
     const prices = new Set(
       [
         en.services.subscription,
         en.services.project,
         en.services.other,
-      ].flatMap((g) => g.tiers.map((t) => t.price)),
+      ].flatMap((g) => g.tiers.map((t) => t.price.figure)),
     );
     for (const s of services) {
       for (const amount of JSON.stringify(s).match(/\$[\d,.k–-]+/g) ?? []) {

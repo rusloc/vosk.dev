@@ -73,11 +73,7 @@ export default async function ContactPage({ params }: Props) {
             <h2 id="ct-other" className={s.asideLabel}>
               {a.otherWays}
             </h2>
-            <EmailRow
-              email={contactEmail}
-              copyLabel={a.copy}
-              copiedLabel={a.copied}
-            />
+            <EmailRow email={contactEmail} copiedLabel={a.copied} />
             {/* Only with a booking link (siteConfig.bookingUrl, empty until the owner gives one). */}
             {bookingUrl && (
               <a

@@ -1,4 +1,4 @@
-import { en } from "./i18n/en";
+import { PRICE } from "./pricing";
 import { getAllPosts, type PostMeta } from "./content";
 import { showcases, type Showcase } from "./work";
 
@@ -7,7 +7,7 @@ import { showcases, type Showcase } from "./work";
  * Modelled on lib/work.ts: entries here, the route in app/[locale]/services/[slug].
  *
  * Prices are never typed here. `pricing.group` names a group of tiers in the services dictionary and the page reads
- * the visible strings from there; a title that names a price builds it from the same dictionary.
+ * the prices from there (they come from `lib/pricing.ts`); a title that names a price builds it from the same source.
  *
  * `draft: true`: the page builds and is reachable (preview deploys), but it is `noindex, follow` and stays out of the
  * sitemap, the nav and the /services hub. The owner flips it after approving the copy.
@@ -60,7 +60,7 @@ export const services: ServiceEntry[] = [
     faq: [
       {
         q: "How much does a Power BI dashboard cost?",
-        a: "Depends on the sources and how many pages. The project ranges on this page cover most builds, and the scope call pins it down.",
+        a: "Depends on the sources and how many pages. The project prices on this page are where most builds start, and the scope call pins it down.",
       },
       {
         q: "Can you fix our existing Power BI reports?",
@@ -90,8 +90,8 @@ export const services: ServiceEntry[] = [
   {
     slug: "power-bi-support",
     name: "Power BI support retainer",
-    // The price is the dictionary's, never typed (SEO spec section 3).
-    title: `Power BI Support Retainer from ${en.services.subscription.tiers[0]!.price}/month`,
+    // The price is the pricing source's, never typed (SEO spec section 3; owner, 12-02).
+    title: `Power BI Support Retainer from ${PRICE.supportSmall.figure}/month`,
     h1: "Power BI support on a monthly retainer",
     description:
       "Power BI support on a monthly retainer: fixes, new reports, model changes and refresh problems, handled by one consultant who knows your reports.",
@@ -178,7 +178,7 @@ export const services: ServiceEntry[] = [
       },
       {
         q: "What does a Fabric project cost?",
-        a: "Depends on the number of sources and reports. The project ranges on this page cover most setups, and the plan pins it down.",
+        a: "Depends on the number of sources and reports. The project prices on this page are where most setups start, and the plan pins it down.",
       },
       {
         q: "Do you work remotely?",

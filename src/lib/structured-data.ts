@@ -3,7 +3,7 @@ import { about } from "./about";
 import { type Locale } from "./i18n/config";
 import type { Dictionary } from "./i18n/en";
 
-/** One price tier as the services dictionary holds it, display strings included. */
+/** One price tier as the services dictionary holds it: its copy and its price tag from `lib/pricing.ts`. */
 type Tier = Dictionary["services"]["subscription"]["tiers"][number];
 
 /**
@@ -233,20 +233,22 @@ export function collectionGraph(
 }
 
 /**
- * One tier as an Offer. The price stays the display string ("$1,500", "$2k–5k"): several tiers are ranges, and a
- * range is `priceSpecification`, not `price`.
+ * One tier as an Offer, its numbers from the price tag (`lib/pricing.ts`), never the display text. A fixed price (a
+ * monthly plan) and a free one (the initial call, 0) are `price`; a floor (a "from" price, the urgent "+") is
+ * `minPrice`, with no invented upper bound.
  */
 function tierOffer(tier: Tier, name: string, url: string) {
-  // A free tier (Initial consulting, 11-19) shows "Free"; its markup price is 0, and it has no unit.
-  const free = tier.price === "Free";
+  const p = tier.price;
+  const floor = p.basis === "from" || p.basis === "plus";
   return {
     "@type": "Offer",
     name,
     description: tier.desc,
+    ...(floor ? {} : { price: p.usd }),
     priceCurrency: "USD",
     priceSpecification: {
       "@type": "PriceSpecification",
-      price: free ? 0 : tier.price,
+      ...(floor ? { minPrice: p.usd } : { price: p.usd }),
       priceCurrency: "USD",
       ...(tier.unit ? { unitText: tier.unit } : {}),
     },
@@ -257,12 +259,7 @@ function tierOffer(tier: Tier, name: string, url: string) {
 
 /**
  * Service + OfferCatalog for /services, built from the same dictionary the page
- * renders — so the markup can't drift from the visible prices.
- *
- * Prices are passed through as the display strings ("$1,500", "$2k–5k"): several
- * tiers are genuinely ranges, and a range is `priceSpecification`, not `price`.
- * Emitting a single invented number for "$2k–5k" would be markup that doesn't
- * match the page.
+ * renders, whose prices are `lib/pricing.ts`'s — so the markup can't drift from the visible prices.
  */
 export function serviceGraph(
   locale: Locale,
@@ -305,7 +302,7 @@ export function serviceGraph(
 
 /**
  * Service for one /services/<slug> page (SEO spec T-04), the `serviceGraph` pattern for one service: the offers are
- * the tiers the page shows, with their display prices.
+ * the tiers the page shows, with their prices.
  */
 export function serviceDetailGraph(
   locale: Locale,

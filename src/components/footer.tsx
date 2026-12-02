@@ -5,8 +5,8 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import styles from "./footer.module.css";
 
 /**
- * The site footer (owner, 12-02): one quiet row, "© VOSK {year}" · "Available" (green dot; the dot blinks and a glare
- * crosses the word each second, footer.module.css) · the Privacy link, in the row's muted colour like the © (owner, 12-02,
+ * The site footer (owner, 12-02): one quiet row, "© VOSK {year}" · "Available" (green dot; the dot blinks each second,
+ * the word stays still, round 6, footer.module.css) · the Privacy link, in the row's muted colour like the © (owner, 12-02,
  * round 4), underlined on hover; on site pages it opens the `#privacy` pop-up (components/privacy/). The /about
  * hero carries the long "Available for new projects". Not on the /lp/* landing pages, which have a layout of their own.
  * The live chat launcher lifts above it (components/livechat/live-chat.tsx finds it as `body > footer`).
@@ -28,7 +28,7 @@ export function SiteFooter({
         <p>© VOSK {year}</p>
         <p className="flex items-center gap-2">
           <span aria-hidden="true" className={styles.dot} />
-          <span className={styles.word}>{dict.footer.available}</span>
+          <span>{dict.footer.available}</span>
         </p>
         {/* The padding a negative margin takes back gives the link a 44 px tap target without a taller row. */}
         <Link

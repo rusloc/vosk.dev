@@ -128,6 +128,20 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
 - **The consent card is a compact bottom-left toast, at most 400 px wide (12-02),** that never covers a hero CTA. It and
   the `/lp/*` pages keep their own links to /privacy. "Change cookie choice" is in the privacy text (page and pop-up).
 
+## Pricing (owner, 2026-12-02)
+
+- **One source: `src/lib/pricing.ts`.** Every price, monthly hour count, budget band and delivery time on the site is
+  built there: /services tiers and their JSON-LD (numeric `price` / `minPrice`), the showcase "Cost" / "Speed" rows and
+  cost FAQ, the /contact budget select and promise, the /about timing, `/lp/fab` and the support page title.
+  **Nothing else types a price**; `src/lib/pricing-drift.test.ts` scans `src/` and `content/` and fails on a typed
+  "$…" or "… USD" outside its short allowlist (the source, tests, the demo reports' figures).
+- **The rule:** price = hours × **$40/h** × (1 − volume discount), rounded to the nearest $100 from $1,000 up, $50
+  below; discount 0 % under 60 h, 5 % at 60–79 h, 10 % at 80 h+. Every price lands at **$35–$45/h** (checked on import
+  and in `pricing.test.ts`). The hourly rate is internal, never shown on the site.
+- **Floors:** small from $500, medium from $1,200, large from $2,000, AI & n8n automation from $300, urgent $300+,
+  initial call free; monthly support ~40 / 60 / 80 h at $1,600 / $2,300 / $2,900. Delivery: small from 6 hours, medium
+  from 3 business days, large from 1 business week. A re-price is an edit of the hours or the rate there, nowhere else.
+
 ## About page (owner's redesign, 2026-12-02)
 
 - Spec: `.log/report/page - about/SPEC.md`. One screen, no scroll at 1440×810 and 1280×720 (also with 16 client logos +
@@ -253,8 +267,8 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   "See pricing ›" as a text link styled like /about's "Let's work together ›" at 14 px, round 5; no "Available" and no
   case-study button, 12-02 round 4). Chips are all one dimmed style, none black. Right: the screenshot launcher and "At a
   glance", which carries two rows "Cost" and "Speed" (round 5; were one "Estimated cost & delivery" row)
-  (each item's `size` in `showcase-pages.ts`, `estimate()`; owner-set prices, 12-02: small from $500, medium from $1,200, large from
-  $2,000, any `automation` entry from $300, not the /services tiers; and the owner's delivery terms: small from 6 hours, medium from 3 business days, large from 1 business week). A bottom strip holds only "More:" with two related
+  (each item's `size` in `showcase-pages.ts`, `estimate()`: the price and delivery time by size, any `automation` entry
+  at the automation floor, all read from `src/lib/pricing.ts`, see "Pricing" below). A bottom strip holds only "More:" with two related
   items (no Try-it steps, 12-02; an n8n demo's test steps are at the top of its `#workflow` pop-up). Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
   a native `<dialog>` synced to the URL hash): `#report` (a "Power BI | Web report" switch for two-format reports; the
   iframe is created only on open; no open-in-new-tab button in its header; a "Fullscreen" button, round 5, puts the shown

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DELIVERY } from "./pricing";
 import { siteConfig } from "./site";
 
 /**
@@ -231,11 +232,11 @@ const ABOUT_SOURCE = {
       text: "I build it on your data, show progress as I go and hand it over with documentation, so your team can run it.",
     },
   ],
-  // The owner's figures (12-02).
+  // The owner's figures (12-02), from `lib/pricing.ts`: large, medium and small.
   timing: [
-    { label: "Complex solutions", value: "from 1 business week" },
-    { label: "Medium complexity", value: "from 3 business days" },
-    { label: "Urgent delivery", value: "from 6 hours" },
+    { label: "Complex solutions", value: DELIVERY.large },
+    { label: "Medium complexity", value: DELIVERY.medium },
+    { label: "Urgent delivery", value: DELIVERY.small },
   ],
   tools: [
     "Microsoft Fabric",

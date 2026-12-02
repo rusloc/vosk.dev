@@ -101,6 +101,12 @@ Then: "re-write the LN article and site blog-post too", meaning the same punches
 |---|---|---|
 | 2–4 line request forms with "…" blanks per pill: "I need a Power BI report for …" / "Data sources: …" / "Who uses it: …" / "Deadline: …" | "fix the pre-fill on pill selection: prefill should NOT require any text fill in > the main idea is to help user contact me ASAP with minimum friction and typing; basically: select pill > text prefilled > user adds his email > 'Message' button hit". His example: "Hi Kirill, I need a Power BI report. Can we set up a quick call to talk it through?" | Copy the visitor sends on the owner's site is a whole, sendable message in one or two short sentences: greeting, the need, ask for a call. No forms, no blanks to fill: **minimum friction and typing** beats a detailed brief; details come on the call. The one exception, "Other", is an opening the visitor finishes ("Hey, I'd like to ask about: "). Button labels short too: "Send message" > "Message". |
 
+## /contact pill templates, 2026-12-02 (round 6)
+
+| Draft (replaced) | Owner's feedback (verbatim) | What it teaches |
+|---|---|---|
+| One shape for all eight pills: "Hi Kirill, I need a Power BI report. Can we set up a quick call to talk it through?", only the topic swapped | "if name is NOT blank inject into pre-fill text" / "amend pre-fill text to be more detailed and specific according to selected pill" / "make all auto requests (pre-fills) more unique; not a same template" | A message the visitor sends as their own must not read like a form letter: each topic gets its own two or three sentences (the greeting, what that client usually wants, e.g. Fabric "the data in one lakehouse and the reports built on top of it", Git "deployed through a pipeline instead of edited by hand in production") and its own ask (estimate, where to start, what you'd need from us, a quick chat). Vary the greeting and the closing; say the sender's name when they gave it ("Hi Kirill, Josh here."). Still no blanks and no facts about the visitor nobody gave. |
+
 ## What the samples teach
 
 - **The owner is a Consultant, never a freelancer** (11-19): "Power BI and Microsoft Fabric consultant", "BI

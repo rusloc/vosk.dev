@@ -28,6 +28,13 @@ value or leave it out; never paste a placeholder.
 - **Glitch** runs 0.5 s and draws both faces cover-fitted to the whole frame (it showed a zoomed top-left piece on
   screens with a device pixel ratio above 1).
 
+## Done in the fourth round (12-02)
+
+- **No email on /about** (owner: "remove email from About page completely"): the address under Contact now and its
+  "Copied" pill are gone (`copy-email.tsx` deleted), the profiles under the photo never had it, and the /about JSON-LD
+  Person carries no `email` (the home graph's Person keeps it). /contact and /privacy still show it.
+- **Glitch** runs 0.3 s each way (was 0.5 s), still cover-fitted to the whole frame.
+
 ## Mocks to replace
 
 | Field | What is there now | What is needed |
@@ -53,6 +60,6 @@ value or leave it out; never paste a placeholder.
 | Client order and names | X5 Group, Realweb, ISS Global Forwarding, eapteka, Citilink (owner, 12-02) in `siteConfig.clients` | The names came from the owner on 11-27. eapteka's and Citilink's wordmarks were redrawn in Latin letters (Citilink's Cyrillic tagline dropped); the owner should eyeball both. |
 | Client links | Each logo opens the company's site in a new tab | As on the old page (owner, 11-27). |
 | Service links | "Power BI & Fabric reports", "n8n automations", "AI chats over your data" go to `/work`; "Data engineering" to `/services` | /work has no kind filter yet. |
-| Contacts | LinkedIn, GitHub, YouTube under the photo; the email under Contact now, click to copy | Owner, 12-02 (round 3). |
+| Contacts | LinkedIn, GitHub, YouTube under the photo; no email on the page | Owner, 12-02 (round 4). |
 | Upwork | Off the page and out of the Person's `sameAs` | Spec §10. `siteConfig.social.upwork` is unused. |
 | Availability | The hero no longer says "Available for new projects" (owner, 12-02); the footer keeps "Available" | `about.available` / `availableLabel` were removed with it. |

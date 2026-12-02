@@ -5,11 +5,11 @@ hold. None was invented. What the page does until each is filled, and where to f
 
 | # | Gap | Bundle placeholder | What the page does now | Where to set it |
 |---|---|---|---|---|
-| 1 | **Reply time** | `[24 hours]` in the lede, step 1, the sent view, the meta description and the visitor's email | Left out everywhere: "The first call is free. Tell me what you report on today and where it hurts." (no reply sentence); "I reply with a few questions."; "I'll reply to {email}."; the email says "I'll get back to you personally." | `siteConfig.replyTime` in `src/lib/site.ts` (e.g. `"one working day"`): every line picks it up, no other edit |
+| 1 | ~~**Reply time**~~ **Filled 12-02 (round 4): "within a few hours"** (owner) | `[24 hours]` in the lede, step 1, the sent view, the meta description and the visitor's email | Said in exactly those five places: "I reply within a few hours." (lede, step 1), "I'll reply to {email} within a few hours." (sent view), "; I reply within a few hours." (meta description), "Thanks for writing. I reply within a few hours." (visitor's email). Nowhere else on the site | `contact.replyTime` in `src/lib/contact.ts` (moved from `siteConfig.replyTime`, which nothing reads now) |
 | 2 | **Booking calendar URL** | `[Booking calendar URL, or null to hide the row]` | The "Book a free 30-min call" row is not rendered | `siteConfig.bookingUrl`; the row appears with `calendar_click` tracking |
-| 3 | **Call length** | none, but the bundle says "30-min" / "30-minute"; the old page's (hidden) button said "Book a 20-minute call" | Kept the bundle's "A free 30-minute call…" in step 2 (the first call is free per /services "Initial consulting") | Confirm 30 or 20 minutes; the copy is `src/lib/contact.ts` |
+| 3 | **Call length** | none, but the bundle says "30-min" / "30-minute"; the old page's (hidden) button said "Book a 20-minute call" | Step 2 is the owner's "We schedule a free call." since 12-02 (no length). Only the hidden booking row still says "Book a free 30-min call" | Confirm 30 or 20 minutes before a booking link goes in; the copy is `src/lib/contact.ts` |
 | 4 | **Languages** (JSON-LD `availableLanguage`) | `{{languages}}` | Kept `["en"]`, the site's one language, as before the redesign | `contactGraph` in `src/lib/structured-data.ts` (same gap as /about's `languages`) |
-| 5 | **Availability switch** | "from the same site-wide flag as About/Showcase; hidden when false" | No such flag exists (the footer always says "Available"), so "Available for new projects" always shows | Add a flag to `siteConfig` if it should ever turn off |
+| 5 | ~~**Availability switch**~~ **Moot 12-02 (round 4)** | "from the same site-wide flag as About/Showcase; hidden when false" | "Available for new projects" removed from /contact (owner); the footer's "Available" is the only one | nothing |
 
 Filled from the site, not gaps: LinkedIn (`siteConfig.social.linkedin`), the email (`siteConfig.contactEmail`), the
 case-study titles map (generated from `src/lib/work.ts` by `src/lib/contact-showcases.ts`).
@@ -31,3 +31,12 @@ case-study titles map (generated from `src/lib/work.ts` by `src/lib/contact-show
   server-rendered page to show the sent state without JS. So there is nothing to `noindex`; the canonical is `/contact`.
 - **`?from=about` (and any non-showcase slug)** shows no chip but still reaches the owner's email as "From: about"
   (the 12-02 lead-source decision), where the contract says to drop unknown slugs.
+
+## Round 4 (owner, 2026-12-02)
+
+- Topic pills: Microsoft Fabric, Power BI report, Custom web report, Data engineering, Git & CI/CD, n8n automation, AI
+  agent & chat with data, Not sure yet (8; Fabric first and "Git & CI/CD" / "AI agents & chat with data" in the owner's
+  /about wording). The old value `ai-chat` is refused now; a showcase's web report preselects "Custom web report".
+- A pill fills the message with a 2–4 line request template while the message is empty or still a template.
+- "What happens next" = the owner's four steps; the bold block under them: "Super speedy shipping, high-quality
+  results." + the delivery times from the /about pop-up and the pipeline from the /about "Git & CI/CD" point.

@@ -15,6 +15,19 @@ value or leave it out; never paste a placeholder.
 - **Experience timeline** left the pop-up with the client list (owner); its gaps (years, roles, one line per company)
   are no longer needed. The pop-up is now "Let's work together": four stages with comments, the timing, the tools.
 
+## Done in the third round (12-02)
+
+- **Subtitle and body are the owner's**, verbatim: "Microsoft Fabric & Power BI consultant, data engineer, AI agents &
+  n8n automations" and seven points with bold leads (only "I ve" → "I've" fixed). The two intro paragraphs written from
+  repo facts are gone.
+- **Years in BI: filled, 8+** (owner, 12-02: "8+ years across industries"). `yearsInBI: "8+"` shows "8+ years in BI" in
+  the pop-up's "Also" block; the Person's JSON-LD `description` is the seven points.
+- **Email** moved from under the photo to under Contact now; a click copies it and a "Copied" pill fades out over 2 s.
+- **YouTube** is set to the root, `https://www.youtube.com/`, for now: the pill on the avatar and "YouTube" under the
+  photo link there. The Person's `sameAs` skips a bare root URL, so it stays out of the JSON-LD until the channel URL.
+- **Glitch** runs 0.5 s and draws both faces cover-fitted to the whole frame (it showed a zoomed top-left piece on
+  screens with a device pixel ratio above 1).
+
 ## Mocks to replace
 
 | Field | What is there now | What is needed |
@@ -25,8 +38,7 @@ value or leave it out; never paste a placeholder.
 
 | Field | Needed |
 |---|---|
-| YouTube channel | `siteConfig.social.youtube` in `src/lib/site.ts` is `""`. Set the channel URL and three things appear: the "YouTube" link on the avatar, "YouTube" under the photo, and the URL in the Person's `sameAs`. |
-| `yearsInBI` | "N+" years in BI. The pop-up's "Also" block is hidden until this or `languages` is set. |
+| YouTube channel URL | `siteConfig.social.youtube` in `src/lib/site.ts` is the root `https://www.youtube.com/` (owner, 12-02, round 3). Replace it with the channel URL: the avatar pill and "YouTube" under the photo follow, and the URL enters the Person's `sameAs`. |
 | `languages` | e.g. ["English", "Russian"]. |
 | `certifications[0].issued` | DP-600 issue date (YYYY-MM-DD), for `dateCreated` in the JSON-LD. |
 | Other certifications | Name, code, issuer, verify URL (and badge) for each. The page fits up to 8; more open the pop-up. |
@@ -36,12 +48,11 @@ value or leave it out; never paste a placeholder.
 
 | Item | What the page does | Why |
 |---|---|---|
-| Intro and subtitle copy | Two paragraphs (what I build; what I've built for clients) and the role "Power BI & Microsoft Fabric consultant, data engineer, AI & n8n automations" | Written 12-02 from repo facts only: the old /about body, the two client showcases (freight forwarder, coal mine). The owner reviews the wording. |
 | Pop-up stage comments | Process copy under the owner's four stages | They promise nothing beyond the site's existing lines (free first consultation, fixed scope or monthly hours, documentation and handover). The timing figures are the owner's. |
 | Pop-up hash | Still `#experience` after the rename | Shared links keep working; the GA `modal_open` content id stays `experience`. |
 | Client order and names | X5 Group, Realweb, ISS Global Forwarding, eapteka, Citilink (owner, 12-02) in `siteConfig.clients` | The names came from the owner on 11-27. eapteka's and Citilink's wordmarks were redrawn in Latin letters (Citilink's Cyrillic tagline dropped); the owner should eyeball both. |
 | Client links | Each logo opens the company's site in a new tab | As on the old page (owner, 11-27). |
 | Service links | "Power BI & Fabric reports", "n8n automations", "AI chats over your data" go to `/work`; "Data engineering" to `/services` | /work has no kind filter yet. |
-| Contacts | LinkedIn, GitHub (YouTube once set), then the email, under the photo | Owner, 12-02. The email sits last in the same row and wraps to its own line when the profiles fill the photo's width. |
+| Contacts | LinkedIn, GitHub, YouTube under the photo; the email under Contact now, click to copy | Owner, 12-02 (round 3). |
 | Upwork | Off the page and out of the Person's `sameAs` | Spec §10. `siteConfig.social.upwork` is unused. |
 | Availability | The hero no longer says "Available for new projects" (owner, 12-02); the footer keeps "Available" | `about.available` / `availableLabel` were removed with it. |

@@ -9,6 +9,7 @@ import { locales, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SiteNav } from "@/components/nav";
 import { SiteFooter } from "@/components/footer";
+import { PrivacyPopup } from "@/components/privacy/privacy-popup";
 import { Analytics } from "@/components/analytics";
 import { LeadSourceCapture } from "@/components/lead-source-capture";
 import { LiveChatLazy } from "@/components/livechat/live-chat-lazy";
@@ -95,6 +96,14 @@ export default async function LocaleLayout({ children, params }: Props) {
           {children}
         </main>
         <SiteFooter locale={locale as Locale} dict={dict} />
+        {/* Every link to /privacy on the site pages opens this pop-up (owner, 12-02, round 4); /privacy stays as the
+            no-JS fallback and for the /lp/* pages, which have a layout of their own. */}
+        <PrivacyPopup
+          locale={locale as Locale}
+          title={dict.privacy.title}
+          closeLabel={dict.privacy.close}
+          loadingLabel={dict.privacy.loading}
+        />
         <Analytics gtmId={env.NEXT_PUBLIC_GTM_ID} />
         <LeadSourceCapture />
         {/* The Telegram live chat (docs/livechat): off until its five env vars are set; loads after idle. */}

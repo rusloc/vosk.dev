@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@/app/page-tokens.css";
 import { JsonLd } from "@/components/json-ld";
 import { GlitchPhoto } from "@/components/about/glitch-photo";
-import { CopyEmail } from "@/components/about/copy-email";
 import { ExperienceContent } from "@/components/about/experience-content";
 import {
   ExperienceDialog,
@@ -14,7 +13,6 @@ import s from "@/components/about/about.module.css";
 import cta from "@/components/cta-button.module.css";
 import { about, CERTS_ON_PAGE, fitOnPage } from "@/lib/about";
 import { ga } from "@/lib/analytics";
-import { siteConfig } from "@/lib/site";
 import { buildMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/structured-data";
 import { localizedPath, resolveLocale } from "@/lib/i18n/config";
@@ -62,7 +60,7 @@ function Arrow() {
 
 /**
  * Who is behind the site (owner-approved redesign, 12-02; third round the same day): one screen, one action (Contact
- * now, the email under it). The hero (the owner's seven bold-lead points; the photo with the profiles under it), then
+ * now; no email anywhere on the page, round 4). The hero (the owner's seven bold-lead points; the photo with the profiles under it), then
  * the clients' logos, then the certifications; how we'd work, the timing and the tools are in the "Let's work together"
  * pop-up.
  */
@@ -132,10 +130,6 @@ export default async function AboutPage({ params }: Props) {
                   <path d="M9 6l6 6-6 6" />
                 </svg>
               </ExperienceOpen>
-              <CopyEmail
-                email={siteConfig.contactEmail}
-                {...ga("email_click", undefined, "about")}
-              />
             </div>
           </div>
           <div className={s.photoCol}>
@@ -147,20 +141,18 @@ export default async function AboutPage({ params }: Props) {
               avatar={about.photo.avatar}
               {...(about.youtube ? { youtube: about.youtube } : {})}
             />
-            {/* The profiles; the email sits under Contact now (owner, 12-02, round 3). */}
+            {/* The profiles. No email on /about (owner, 12-02, round 4). */}
             <nav aria-label="Profiles" className={`${s.links} ${s.contacts}`}>
-              {about.contacts
-                .filter((c) => c.kind !== "email")
-                .map((c) => (
-                  <a
-                    key={c.kind}
-                    href={c.href}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                  >
-                    {c.label}
-                  </a>
-                ))}
+              {about.contacts.map((c) => (
+                <a
+                  key={c.kind}
+                  href={c.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                >
+                  {c.label}
+                </a>
+              ))}
             </nav>
           </div>
         </section>

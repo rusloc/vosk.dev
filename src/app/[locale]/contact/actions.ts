@@ -78,7 +78,7 @@ function fillTime(formData: FormData, now: number): number {
 }
 
 function sent(email: string): ContactState {
-  return { status: "success", email, replyTime: siteConfig.replyTime };
+  return { status: "success", email };
 }
 
 /** Spam is answered like a sent message and dropped; the log names the reason, never the message. */

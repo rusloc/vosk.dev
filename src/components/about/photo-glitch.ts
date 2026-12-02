@@ -12,7 +12,7 @@
  */
 
 export interface GlitchOptions {
-  durationMs?: number; // 500: the whole glitch, first frame to the clean one (owner, 12-02)
+  durationMs?: number; // 300: the whole glitch, first frame to the clean one (owner, 12-02, round 4: was 500)
   blocks?: number[]; // pixel block size per frame (CSS px); 0 = clean frame (the last)
   peak?: number; // the frame where the source switches to the new face
   maxShift?: number; // strip shift at full intensity (CSS px)
@@ -25,7 +25,7 @@ export interface GlitchOptions {
 }
 
 const DEFAULTS = {
-  durationMs: 500,
+  durationMs: 300,
   blocks: [8, 16, 24, 32, 24, 16, 8, 4, 0],
   peak: 4,
   maxShift: 45,

@@ -16,7 +16,7 @@ describe("contactSchema", () => {
       ...valid,
       email: "  a@example.com ",
       name: " Anna ",
-      topic: "ai-chat",
+      topic: "ai-agent",
       budget: "subscription",
       from: "pnl-suite",
       website: "",

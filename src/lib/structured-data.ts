@@ -86,11 +86,11 @@ export function homeGraph(): Record<string, unknown> {
  * the page links (LinkedIn, GitHub, YouTube once its URL is set) and the Microsoft Learn credential; Upwork left the
  * page on 12-02 and left here with it.
  */
-function personNode(): Record<string, unknown> {
+function personNode({ email = true } = {}): Record<string, unknown> {
   const { author } = siteConfig;
   // A bare platform root (YouTube until the owner gives the channel URL, 12-02) names no profile: kept out of `sameAs`.
   const profiles = about.contacts
-    .filter((c) => c.kind !== "email" && new URL(c.href).pathname !== "/")
+    .filter((c) => new URL(c.href).pathname !== "/")
     .map((c) => c.href);
   return {
     "@type": "Person",
@@ -102,7 +102,7 @@ function personNode(): Record<string, unknown> {
     url: absoluteUrl("en", "/about"),
     // The owner's photo (12-02).
     image: `${siteConfig.url}${about.photo.src}`,
-    email: `mailto:${siteConfig.contactEmail}`,
+    ...(email ? { email: `mailto:${siteConfig.contactEmail}` } : {}),
     knowsAbout: about.knowsAbout,
     sameAs: [...profiles, ...about.certifications.map((c) => c.verifyUrl)],
     worksFor: { "@id": ORG_ID },
@@ -117,14 +117,17 @@ function personNode(): Record<string, unknown> {
   };
 }
 
-/** `/about` structured data: a ProfilePage whose main entity is the Person, the same entity as the home graph's. */
+/**
+ * `/about` structured data: a ProfilePage whose main entity is the Person, the same entity as the home graph's. No
+ * email here: /about carries none anywhere (owner, 12-02, round 4); the home graph's Person keeps it.
+ */
 export function aboutGraph(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: absoluteUrl("en", "/about"),
     dateModified: about.updated,
-    mainEntity: personNode(),
+    mainEntity: personNode({ email: false }),
   };
 }
 

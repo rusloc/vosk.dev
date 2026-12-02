@@ -36,14 +36,18 @@ export function useConsentPending(): boolean {
 }
 
 /**
- * The /privacy page's "Change cookie choice" (R-06): forgets the choice, so the consent card shows again. Analytics
- * already loaded in this tab stays until the next page load.
+ * The privacy text's "Change cookie choice" (R-06): forgets the choice, so the consent card shows again. Analytics
+ * already loaded in this tab stays until the next page load. In the `#privacy` pop-up it also closes the pop-up, which
+ * would otherwise leave the card behind it, inert.
  */
 export function ChangeConsentButton({ label }: { label: string }) {
   return (
     <button
       type="button"
-      onClick={() => writeConsent(null)}
+      onClick={(e) => {
+        writeConsent(null);
+        e.currentTarget.closest("dialog")?.close();
+      }}
       className={`${cta.cta} ${cta.outline}`}
     >
       {label}

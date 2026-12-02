@@ -44,15 +44,15 @@ const aboutSchema = z
     services: z
       .array(z.object({ label: text, href: sitePath, kind: text }).strict())
       .length(4),
-    /** The profiles under the photo (LinkedIn, GitHub, YouTube once set) and the email, which the page shows under
-     * Contact now (click to copy, owner 12-02). No Upwork, no location. */
+    /** The profiles under the photo (LinkedIn, GitHub, YouTube once set). No email on /about (owner, 12-02, round 4),
+     * no Upwork, no location. */
     contacts: z
       .array(
         z
           .object({
             label: text,
             href: text,
-            kind: z.enum(["email", "linkedin", "github", "youtube"]),
+            kind: z.enum(["linkedin", "github", "youtube"]),
           })
           .strict(),
       )
@@ -129,7 +129,7 @@ export function parseAbout(raw: unknown): About {
   return aboutSchema.parse(raw);
 }
 
-const { social, clients, dp600Url, contactEmail, author } = siteConfig;
+const { social, clients, dp600Url, author } = siteConfig;
 /** `siteConfig.social.youtube`: the YouTube root until the owner gives the channel URL (12-02). */
 const youtube: string = social.youtube;
 
@@ -192,7 +192,6 @@ const ABOUT_SOURCE = {
       ? [{ label: "GitHub", href: social.github, kind: "github" }]
       : []),
     ...(youtube ? [{ label: "YouTube", href: youtube, kind: "youtube" }] : []),
-    { label: contactEmail, href: `mailto:${contactEmail}`, kind: "email" },
   ],
   ...(youtube ? { youtube } : {}),
   // In the owner's order (12-02, `siteConfig.clients`); each opens the company's site, as on the old page (11-27).

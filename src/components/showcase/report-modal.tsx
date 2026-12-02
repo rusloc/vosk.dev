@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Modal, WhenOpened, useModalState } from "@/components/dialog/modal";
 import { ga } from "@/lib/analytics";
-import { External } from "./icons";
 import s from "./showcase.module.css";
 
 type Format = "powerbi" | "web";
@@ -79,7 +78,7 @@ export function ReportModal({
         </>
       }
       // Every slot is drawn from the first frame; one that does not apply to the shown format is hidden, so switching
-      // format moves nothing (owner, 12-02).
+      // format moves nothing (owner, 12-02). No open-in-new-tab button (owner, 12-02, round 4).
       headerExtra={
         <div className={s.headerTools}>
           {both && (
@@ -121,19 +120,6 @@ export function ReportModal({
                 </button>
               ))}
             </div>
-          )}
-          {powerBi && (
-            <a
-              href={powerBi.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the report in a new tab"
-              aria-hidden={format !== "powerbi" || undefined}
-              inert={format !== "powerbi"}
-              className={`${s.iconLink} ${format === "powerbi" ? "" : s.slotOff}`}
-            >
-              <External />
-            </a>
           )}
         </div>
       }

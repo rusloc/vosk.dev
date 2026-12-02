@@ -16,8 +16,10 @@ import cta from "@/components/cta-button.module.css";
 import {
   contact,
   fill,
+  messageForTopic,
   withReplyTime,
   type ContactShowcaseMap,
+  type Topic,
 } from "@/lib/contact";
 import {
   FROM_PARAM,
@@ -45,6 +47,9 @@ import s from "./contact.module.css";
  * `?from={slug}` (a "Contact now" on a case study) shows the chip "About: {title}", preselects the topic and starts the
  * message, when the slug is a showcase in `showcases` (built from `lib/work.ts` by the page). Any valid slug still goes
  * to the owner's email as `from`; the raw query text is never shown.
+ *
+ * A topic pill puts its request template in the message (owner, 12-02, round 4) while the message is empty or still a
+ * template; the visitor's own text is kept (`messageForTopic`).
  */
 
 const IDLE: ContactState = { status: "idle" };
@@ -135,6 +140,16 @@ function FormRound({
     }
   }, [state]);
 
+  function pickTopic(topic: Topic) {
+    trackEvent("contact_topic", { topic });
+    const message = formRef.current?.elements.namedItem("message");
+    if (!(message instanceof HTMLTextAreaElement)) return;
+    const next = messageForTopic(message.value, topic);
+    if (next === null) return;
+    message.value = next;
+    if (errorOf("message")) check("message", next);
+  }
+
   function check(f: ContactErrorField, value: string) {
     const r = contactSchema.shape[f].safeParse(
       value === "" ? undefined : value,
@@ -201,7 +216,7 @@ function FormRound({
           {contact.sent.title}
         </h2>
         <p className={s.sentBody}>
-          <SentBody email={state.email} replyTime={state.replyTime} />
+          <SentBody email={state.email} />
         </p>
         <div className={s.sentLinks}>
           <Link href={contact.sent.primaryLink.href} className={s.sentPrimary}>
@@ -283,7 +298,7 @@ function FormRound({
                 value={t.value}
                 defaultChecked={values.topic === t.value}
                 className={s.pillInput}
-                onChange={() => trackEvent("contact_topic", { topic: t.value })}
+                onChange={() => pickTopic(t.value)}
               />
               <span className={s.pillFace}>{t.label}</span>
             </label>
@@ -486,10 +501,8 @@ function Field({
 }
 
 /** "I'll reply to **{email}** within {replyTime}. …", the address in bold. */
-function SentBody({ email, replyTime }: { email: string; replyTime: string }) {
-  const [before, after] = withReplyTime(contact.sent.body, replyTime).split(
-    "{email}",
-  );
+function SentBody({ email }: { email: string }) {
+  const [before, after] = withReplyTime(contact.sent.body).split("{email}");
   return (
     <>
       {before}

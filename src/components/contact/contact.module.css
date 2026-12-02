@@ -460,9 +460,92 @@ a.wayName:hover {
 }
 
 /* Copy: the site's white button (`.cta .outline`, the home "Showcase" button's size, no border; owner, 12-02, third
-   round). */
+   round). Click (round 4): "Copy" turns to a check + "Copied" for 1.5 s, the button pops and a glare crosses it once.
+   Both labels share one grid cell, the hidden one invisible, so the width never jumps. */
 .copy {
   flex: none;
+}
+
+.copyLabels {
+  display: grid;
+}
+
+.copyLabels > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.copyLabels > span[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+/* The glare: under the label, over the white (and over the blue fill on hover). */
+.copy::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(79, 70, 229, 0),
+    rgba(79, 70, 229, 0.22) 50%,
+    rgba(79, 70, 229, 0)
+  );
+  transform: translateX(calc(-100% - 1rem)) skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copied {
+    animation: copyPop 0.35s ease-out;
+  }
+
+  .copied::after {
+    animation: copyGlare 0.7s ease-in-out 0.1s;
+  }
+
+  .copied .copiedLabel svg {
+    animation: copyTick 0.35s ease-out;
+  }
+}
+
+@keyframes copyPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.94);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes copyGlare {
+  from {
+    transform: translateX(calc(-100% - 1rem)) skewX(-20deg);
+  }
+  to {
+    transform: translateX(calc(250% + 1rem)) skewX(-20deg);
+  }
+}
+
+@keyframes copyTick {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .steps {
@@ -495,21 +578,22 @@ a.wayName:hover {
   color: var(--c-text);
 }
 
-.available {
+/* The bold speed-and-quality block (owner, 12-02, round 4): a dark lead, the facts after it, a 3px rule on the left. */
+.promise {
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--c-success-text);
+  padding-left: 16px;
+  border-left: 3px solid var(--c-text);
+  font-size: var(--fs-bullet);
+  color: var(--c-text-2);
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--c-success);
+.promise b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-lede);
+  line-height: 1.3;
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
 }
 
 /* ---- Responsive ---- */
@@ -528,14 +612,16 @@ a.wayName:hover {
     --ct-top: 28px;
     --ct-bottom: 20px;
     --ct-stack: 22px;
-    --ct-gap: 18px;
+    --ct-gap: 16px;
     --ct-h1: 44px;
+    /* 104, not 120: the eight topic pills take two rows (12-02, round 4). */
+    --ct-msg: 104px;
   }
 
   /* The case-study chip adds a row: the message box and the gaps give it back. */
   .root:has(.chip) {
-    --ct-gap: 12px;
-    --ct-msg: 96px;
+    --ct-gap: 10px;
+    --ct-msg: 76px;
   }
 }
 
@@ -550,8 +636,8 @@ a.wayName:hover {
   }
 
   .root:has(.chip) {
-    --ct-gap: 10px;
-    --ct-msg: 80px;
+    --ct-gap: 8px;
+    --ct-msg: 72px;
   }
 
   .head {
@@ -576,7 +662,8 @@ a.wayName:hover {
   }
 
   .root:has(.chip) {
-    --ct-msg: 72px;
+    --ct-gap: 8px;
+    --ct-msg: 64px;
   }
 
   .head {

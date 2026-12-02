@@ -21,7 +21,7 @@ function trackOnce() {
 
 /**
  * The /about photo: the selfie, with the avatar stacked under a canvas. Hover (or focus, or a tap) glitches to the avatar
- * and back in 0.5 s (`photo-glitch.ts`); the avatar shows the YouTube pill at its foot when `youtube` is set. Without JS: the selfie alone,
+ * and back in 0.3 s (`photo-glitch.ts`); the avatar shows the YouTube pill at its foot when `youtube` is set. Without JS: the selfie alone,
  * the link still reachable by keyboard. Both images fill one square box, so nothing shifts (CLS 0).
  */
 export function GlitchPhoto({

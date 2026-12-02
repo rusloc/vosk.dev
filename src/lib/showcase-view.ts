@@ -1,6 +1,7 @@
 import {
   SHOWCASE_PAGES,
   assertNoPlaceholders,
+  costAndDelivery,
   defaultFaq,
   type ShowcasePage,
 } from "./showcase-pages";
@@ -128,6 +129,14 @@ export function buildShowcaseView(
     { label: "Client", value: s.client },
     ...(page.stack.length
       ? [{ label: "Stack", value: page.stack.join(" · ") }]
+      : []),
+    ...(page.size
+      ? [
+          {
+            label: "Estimated cost & delivery",
+            value: costAndDelivery(page.size, s.platform === "automation"),
+          },
+        ]
       : []),
     ...(page.glance ?? []),
   ].slice(0, 6);

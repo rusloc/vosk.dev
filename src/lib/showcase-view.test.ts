@@ -43,6 +43,15 @@ describe("the item view, for every showcase", () => {
         expect(row.value.trim(), `${s.slug}: ${row.label}`).not.toBe("");
         expect(row.value, s.slug).not.toMatch(/undefined|null/);
       }
+      // cost & delivery (owner, 12-02, round 4): the owner's starting prices and delivery terms
+      expect(
+        v.glance.find((r) => r.label === "Estimated cost & delivery")?.value,
+        s.slug,
+      ).toMatch(
+        s.platform === "automation"
+          ? /^from \$300 · from (6 hours|3 business days|1 business week)$/
+          : /^from \$(500|1,200|2,000) · from (6 hours|3 business days|1 business week)$/,
+      );
       expect(v.about, s.slug).toHaveLength(3);
       // test steps for an n8n demo only, in its #workflow pop-up (owner, 12-02: no Try-it strip)
       expect(v.tryIt, s.slug).toHaveLength(v.kind === "automation" ? 3 : 0);
@@ -53,6 +62,37 @@ describe("the item view, for every showcase", () => {
       if (v.kind === "automation")
         expect(v.workflowSteps.length, s.slug).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("prices by the owner's map: by size, any automation from $300 (owner, 12-02)", async () => {
+    const { costAndDelivery } = await import("./showcase-pages");
+    expect(costAndDelivery("small", false)).toBe("from $500 · from 6 hours");
+    expect(costAndDelivery("medium", false)).toBe(
+      "from $1,200 · from 3 business days",
+    );
+    expect(costAndDelivery("large", false)).toBe(
+      "from $2,000 · from 1 business week",
+    );
+    expect(costAndDelivery("large", true)).toBe(
+      "from $300 · from 1 business week",
+    );
+    const { view, all } = await loadAll();
+    const cost = (slug: string) =>
+      view
+        .buildShowcaseView(
+          all.find((s) => s.slug === slug)!,
+          {
+            webLive: true,
+            chat: null,
+          },
+        )
+        .glance.find((r) => r.label === "Estimated cost & delivery")?.value;
+    expect(cost("inbox-to-sheet-ai")).toBe("from $300 · from 6 hours");
+    expect(cost("ceo-digest")).toBe("from $300 · from 1 business week");
+    expect(cost("pnl-suite")).toBe("from $2,000 · from 1 business week");
+    expect(cost("freight-sales-report")).toBe(
+      "from $1,200 · from 3 business days",
+    );
   });
 
   it("maps platforms to kinds (owner, 12-02)", async () => {

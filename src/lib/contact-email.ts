@@ -1,3 +1,4 @@
+import { contact, withReplyTime } from "./contact";
 import type { LeadSource } from "./lead-source";
 import { siteConfig } from "./site";
 
@@ -237,16 +238,14 @@ export const autoReplySubject = `Got your message — ${siteConfig.author.name}`
 /**
  * The confirmation to the visitor. It never repeats anything the visitor typed, the message or the name (11-25 audit):
  * the form takes any address, so an echo would let a stranger mail their own text to someone else from this domain.
- * The handoff's "Hi {name}" and quoted message are left out for that reason. The reply time is said only when the owner
- * has set one (`siteConfig.replyTime`).
+ * The handoff's "Hi {name}" and quoted message are left out for that reason. The reply time is the page's
+ * (`contact.replyTime`, owner 12-02).
  */
 export function renderAutoReplyEmail(): { html: string; text: string } {
-  const { author, replyTime } = siteConfig;
+  const { author } = siteConfig;
   const site = siteConfig.url.replace(/\/$/, "");
   const workUrl = `${site}/work`;
-  const promise = replyTime
-    ? `Thanks for writing. I'll reply within ${replyTime}.`
-    : "Thanks for writing. I'll get back to you personally.";
+  const promise = `Thanks for writing. ${withReplyTime(contact.replySentence)}`;
 
   const text = [
     "Hi there,",

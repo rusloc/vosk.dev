@@ -118,9 +118,15 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   (`components/footer.tsx`; owner 12-02: Privacy back in the footer, "Available for new projects" shortened to
   "Available"). Not on `/lp/*`. The /about hero keeps the long "Available for new projects" (`lib/about.ts`); /about has
   no Privacy button any more. The home page must still fit with no scroll: check 1440×900, 1366×768, 390×844 and
-  360×740 after any change to it. The live chat launcher lifts above it.
+  360×740 after any change to it. The live chat launcher lifts above it. Privacy is in the row's muted colour, like the
+  ©, never the link blue; underline on hover (12-02, round 4).
+- **Privacy is a pop-up on the site pages (owner, 12-02, round 4):** `#privacy` on the shared Modal, mounted once in
+  `app/[locale]/layout.tsx` (`components/privacy/`); its text loads on open, shared with the page (`PrivacyBody`). One
+  delegated click listener turns every same-origin link to /privacy (footer, consent card, contact form) into the
+  pop-up, so those links stay plain `/privacy` hrefs. **The `/privacy` page stays:** the no-JS fallback, and the target
+  of the `/lp/*` pages (no pop-up there) and the Google Ads account.
 - **The consent card is a compact bottom-left toast, at most 400 px wide (12-02),** that never covers a hero CTA. It and
-  the `/lp/*` pages keep their own links to /privacy. "Change cookie choice" lives on /privacy.
+  the `/lp/*` pages keep their own links to /privacy. "Change cookie choice" is in the privacy text (page and pop-up).
 
 ## About page (owner's redesign, 2026-12-02)
 
@@ -128,10 +134,10 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   8 certifications): hero (name + the owner's subtitle in the H1, "Microsoft Fabric & Power BI consultant, data
   engineer, AI agents & n8n automations"; more air title > subtitle > body; the body is the owner's seven bold-lead
   points, verbatim, the first across and six in two columns; service links; "Contact now" + "Let's work together ›",
-  the email under Contact now: a click copies it and a "Copied" pill fades out over 2 s), then Clients (order X5 ›
+  **no email anywhere on /about**, not on the page nor in its JSON-LD, owner 12-02 round 4), then Clients (order X5 ›
   Realweb › ISS › eapteka › Citilink, Latin logos), then Certifications, split by hairlines. No "Available for new
   projects" on the page (owner, 12-02 round 2). The photo is the business selfie (pointer cursor); the hover glitch
-  (0.5 s, both faces cover-fitted to the whole frame) ends on the avatar, which carries a YouTube pill at its foot
+  (0.3 s since round 4, both directions, both faces cover-fitted to the whole frame) ends on the avatar, which carries a YouTube pill at its foot
   (`siteConfig.social.youtube`, the root until the owner gives the channel; a bare root stays out of `sameAs`) and
   returns on leave (`components/about/glitch-photo.tsx`). LinkedIn, GitHub and YouTube sit under the photo. Open
   since round 3 (owner to pick a fix): with 16 logos + 8 certs the page runs 80-90 px over; today's 5 + 1 fit. One server-rendered
@@ -243,11 +249,15 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
 - **A showcase page fits one screen, no scroll, on desktop (owner's redesign 2026-12-02, replaces the 11-25 / 11-27
   grid; spec `.log/report/page - showcase/SPEC.md`):** the back link (`components/back-link.tsx`, circle + "Back to
   showcase"; no visible breadcrumb, the BreadcrumbList JSON-LD stays, 12-02), then two columns from 1024 px. Left: chips,
-  H1, lede, three bullets, the CTA row ("Contact now", "Ask AI" / "Try the chat", "Read the full case study") and the
-  trust line. Right: the screenshot launcher and "At a glance". A bottom strip holds only "More:" with two related
+  H1, lede, three bullets, the CTA row ("Contact now" with "Free first call" centred under it, "Ask AI" / "Try the chat",
+  "See pricing" as the white `.cta .outline`; no "Available" and no case-study button, 12-02 round 4). Chips are all one
+  dimmed style, none black. Right: the screenshot launcher and "At a glance", which carries "Estimated cost & delivery"
+  (each item's `size` in `showcase-pages.ts`; owner-set prices, 12-02: small from $500, medium from $1,200, large from
+  $2,000, any `automation` entry from $300, not the /services tiers; and the owner's delivery terms: small from 6 hours, medium from 3 business days, large from 1 business week). A bottom strip holds only "More:" with two related
   items (no Try-it steps, 12-02; an n8n demo's test steps are at the top of its `#workflow` pop-up). Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
   a native `<dialog>` synced to the URL hash): `#report` (a "Power BI | Web report" switch for two-format reports; the
-  iframe is created only on open), `#workflow`, `#chat`, `#case-study`. "Contact now" opens the live chat when the chat
+  iframe is created only on open; no open-in-new-tab button in its header), `#workflow`, `#chat`, `#case-study` (no
+  trigger since round 4: it stays in the HTML as the page's long SEO text, a `#case-study` link opens it). "Contact now" opens the live chat when the chat
   is on, `/contact?from={slug}` otherwise (`components/livechat/contact-chat-link.tsx`), and the form sends `from` to
   the owner's email; the nav's "Message" stays a link to `/contact`. No "Open in n8n" link (the n8n server is never
   linked). Page copy beyond `work.ts` lives in `lib/showcase-pages.ts` (Zod `.strict()`); a `[bracketed]` placeholder

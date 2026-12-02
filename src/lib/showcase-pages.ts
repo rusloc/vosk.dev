@@ -29,7 +29,13 @@ const pageSchema = z
     stack: z.array(text).min(1).max(5),
     /** The case study's chips in order; the one naming the item's format is drawn dark. */
     pipeline: z.array(text).max(6).optional(),
-    /** At a glance rows after Format, Client and Stack (Similar project, Demo limits, Time to build). */
+    /**
+     * What the item took to build (owner, 12-02, round 4): its At a glance "Estimated cost & delivery" row. Small: one
+     * workflow or page set; medium: a report with its data model (or a pipeline with checks); large: a model, several
+     * pages and an AI chat or an agent pipeline. The owner confirms the picks.
+     */
+    size: z.enum(["small", "medium", "large"]).optional(),
+    /** At a glance rows after Format, Client, Stack and cost & delivery (Demo limits, Time to build). */
     glance: z
       .array(z.object({ label: text, value: text }).strict())
       .max(3)
@@ -109,6 +115,7 @@ const COST =
 
 const RAW: Record<string, unknown> = {
   "pnl-suite": {
+    size: "large",
     lede: "Budget vs actual P&L for a two-company group, a consumer goods maker and an e-commerce SaaS, in one report.",
     chips: ["Finance · P&L"],
     about: [
@@ -118,7 +125,6 @@ const RAW: Record<string, unknown> = {
     ],
     stack: ["PostgreSQL", "ETL", "AI chat"],
     pipeline: ["Source systems", "ETL", "PostgreSQL", "Web report", "AI chat"],
-    glance: [{ label: "Similar project", value: "$2,000–$12,000" }],
     todayNote: "15 November 2026",
     caseStudy: {
       howBuilt:
@@ -130,6 +136,7 @@ const RAW: Record<string, unknown> = {
     related: ["executive-dashboard", "freight-sales-report"],
   },
   "ceo-digest": {
+    size: "large",
     lede: "A manager asks about marketing, cash flow or clients in plain words and gets the figures in the chat, or as a report by email.",
     // the fixture's "AI chat" chip is in the kind chip ("n8n automation + AI chat")
     chips: ["SaaS · 50–200 staff"],
@@ -193,6 +200,7 @@ const RAW: Record<string, unknown> = {
     seoTitle: "Company data chat with email reports — n8n",
   },
   "inbox-to-sheet-ai": {
+    size: "small",
     pipeline: ["Gmail", "n8n", "LLM", "Google Sheets"],
     chips: ["Shared inbox"],
     stack: ["n8n", "LLM", "Gmail", "Google Sheets"],
@@ -233,6 +241,7 @@ const RAW: Record<string, unknown> = {
     ],
   },
   "invoice-pdf-parser": {
+    size: "medium",
     pipeline: ["Gmail", "n8n", "PDF text", "LLM", "Google Sheets"],
     chips: ["Accounts payable"],
     stack: ["n8n", "LLM", "Gmail", "Google Sheets"],
@@ -273,6 +282,7 @@ const RAW: Record<string, unknown> = {
     ],
   },
   "supplier-inbox": {
+    size: "large",
     pipeline: [
       "Emails and PDFs",
       "Content Understanding",
@@ -288,6 +298,7 @@ const RAW: Record<string, unknown> = {
     ],
   },
   "cash-flow-demo": {
+    size: "medium",
     pipeline: [
       "QuickBooks Online data",
       "PostgreSQL",
@@ -298,41 +309,75 @@ const RAW: Record<string, unknown> = {
     stack: ["PostgreSQL", "Custom JS", "Power BI"],
   },
   "freight-sales-report": {
+    size: "medium",
     pipeline: ["Client data", "Microsoft Fabric", "Power BI", "Web report"],
     chips: ["Logistics · sales"],
     stack: ["Power BI", "Microsoft Fabric", "Custom JS"],
   },
   "executive-dashboard": {
+    size: "large",
     pipeline: ["ETL", "Parquet", "Web report", "Power BI"],
     chips: ["Retail · KPIs"],
     stack: ["Parquet", "Custom JS", "Power BI"],
   },
   "online-sales-report": {
+    size: "large",
     pipeline: ["ETL", "PostgreSQL", "Power BI", "Web report", "AI chat"],
     chips: ["Lending · sales"],
     stack: ["PostgreSQL", "Power BI", "AI chat"],
   },
   "marketing-acquisition-dashboard": {
+    size: "large",
     pipeline: ["ETL", "PostgreSQL", "Power BI", "Web report", "AI chat"],
     chips: ["SaaS · marketing"],
     stack: ["PostgreSQL", "Power BI", "AI chat"],
   },
   "mining-time-utilization": {
+    size: "large",
     pipeline: ["ETL", "PostgreSQL", "Power BI", "Web report", "AI chat"],
     chips: ["Mining · operations"],
     stack: ["PostgreSQL", "Power BI", "AI chat"],
   },
   "finance-pl-overview": {
+    size: "medium",
     pipeline: ["ETL", "PostgreSQL", "Apache Superset"],
     chips: ["Finance · P&L"],
     stack: ["PostgreSQL", "Apache Superset"],
   },
   "online-sales-cube": {
+    size: "medium",
     pipeline: ["PostgreSQL", "Cube", "Web report"],
     chips: ["E-commerce · sales"],
     stack: ["PostgreSQL", "Cube", "Charts on this site"],
   },
 };
+
+/**
+ * At a glance "Estimated cost & delivery" (owner, 12-02, round 4). Delivery: the owner's terms, deliberately optimistic.
+ */
+const DELIVERY = {
+  small: "from 6 hours",
+  medium: "from 3 business days",
+  large: "from 1 business week",
+} as const;
+
+/**
+ * Starting prices, set by the owner (owner, 12-02): by size, and one price for every AI / n8n automation (a `work.ts`
+ * entry with `platform: "automation"`) whatever its size. Not the /services tiers.
+ */
+const PRICE = {
+  small: "$500",
+  medium: "$1,200",
+  large: "$2,000",
+  automation: "$300",
+} as const;
+
+export function costAndDelivery(
+  size: NonNullable<ShowcasePage["size"]>,
+  automation: boolean,
+): string {
+  return `from ${PRICE[automation ? "automation" : size]} · ${DELIVERY[size]}`;
+}
 
 /** Default FAQ (SPEC §6): the questions every item answers, by what it is. */
 export function defaultFaq(kind: "report" | "automation", twoFormats: boolean) {

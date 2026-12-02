@@ -134,8 +134,8 @@
   text-decoration-color: currentColor;
 }
 
-/* Under the photo (owner, 12-02): the profiles, centred on the photo's width (the email moved under Contact now in
-   round 3). */
+/* Under the photo (owner, 12-02): the profiles, centred on the photo's width. No email on /about (owner, 12-02, round
+   4). */
 .contacts {
   justify-content: center;
   gap: 4px 18px;
@@ -153,14 +153,12 @@
   text-underline-offset: 4px;
 }
 
-/* Contact now and "Let's work together" side by side, the email under Contact now (owner, 12-02, round 3). Contact
+/* Contact now and "Let's work together" side by side (owner, 12-02; no email under it since round 4). Contact
    now is the shared button (`.cta .flare`, cta-button.module.css): its look and size come from there. */
 .ctaRow {
   display: grid;
   grid-template-columns: auto auto;
-  grid-template-areas:
-    "contact work"
-    "email .";
+  grid-template-areas: "contact work";
   justify-content: start;
   align-items: center;
   gap: 6px 24px;
@@ -173,58 +171,6 @@
 
 .ctaRow > .textButton {
   grid-area: work;
-}
-
-.ctaRow > .emailWrap {
-  grid-area: email;
-}
-
-/* The email under Contact now (owner, 12-02, round 3): a click copies it and a "Copied" pill fades out beside it. */
-.emailWrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-small);
-}
-
-.email {
-  display: inline-block;
-  padding: 10px 0;
-  margin: -10px 0;
-  color: var(--c-link);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.email:hover {
-  color: var(--c-link-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.copiedSlot {
-  display: inline-flex;
-}
-
-.copied {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--c-text);
-  color: var(--c-bg);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  line-height: 1.5;
-  animation: copiedFade 2s ease-in forwards;
-}
-
-@keyframes copiedFade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
 }
 
 .textButton {
@@ -583,13 +529,12 @@
     width: 160px;
   }
 
-  /* One column: Contact now across, the email under it, then "Let's work together". */
+  /* One column: Contact now across, then "Let's work together". */
   .ctaRow {
     width: 100%;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "contact"
-      "email"
       "work";
   }
 
@@ -614,10 +559,5 @@
   .logoImg,
   .services a {
     transition: none;
-  }
-
-  /* Shown for the 2 s, then gone, without the fade. */
-  .copied {
-    animation: none;
   }
 }

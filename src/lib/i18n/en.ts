@@ -168,6 +168,9 @@ export const en = {
   // GA4 14 months (set 11-18, .log/coms). Update it when a form, a chat, a log line or the tracking changes.
   privacy: {
     title: "Privacy",
+    // The `#privacy` pop-up on the site pages (owner, 12-02, round 4): its close button and the line while it loads.
+    close: "Close",
+    loading: "Loading…",
     metaDescription:
       "Every place vosk.dev collects data: contact form, live chat, AI chats, analytics after consent, report embeds. Where it goes, how long it stays, and the logs.",
     lede: "Every place this site collects data, where it goes and how long it stays.",

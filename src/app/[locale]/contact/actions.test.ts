@@ -43,11 +43,7 @@ const IDLE: ContactState = { status: "idle" };
 const IP = "203.0.113.7";
 const VISITOR = "visitor@example.com";
 const VALID_MESSAGE = "Hello, I would like a dashboard.";
-const SENT: ContactState = {
-  status: "success",
-  email: VISITOR,
-  replyTime: siteConfig.replyTime,
-};
+const SENT: ContactState = { status: "success", email: VISITOR };
 const SERVER_ERROR = fill(contact.errors.server, {
   email: siteConfig.contactEmail,
 });
@@ -124,7 +120,7 @@ describe("submitContactForm — happy path", () => {
     await submit(
       validFields({
         name: "Anna",
-        topic: "powerbi",
+        topic: "fabric",
         budget: "2k-5k",
         from: "pnl-suite",
       }),
@@ -133,10 +129,10 @@ describe("submitContactForm — happy path", () => {
     const { subject, text, html } = ownerMail();
     const host = new URL(siteConfig.url).host;
     expect(subject).toBe(
-      `[${host}] Power BI / Fabric report — Anna · re: Management P&L report`,
+      `[${host}] Microsoft Fabric — Anna · re: Management P&L report`,
     );
     for (const line of [
-      "Topic:   Power BI / Fabric report",
+      "Topic:   Microsoft Fabric",
       "Budget:  $2,000–$5,000",
       `From:    Management P&L report (${siteConfig.url}/work/pnl-suite)`,
       "Name:    Anna",
@@ -389,11 +385,36 @@ describe("submitContactForm — validation", () => {
     });
   });
 
-  it("refuses a topic or budget outside the lists", async () => {
-    const result = await submit(validFields({ topic: "crypto" }));
+  it.each(["crypto", "ai-chat"])(
+    "refuses a topic outside the list (%s; ai-chat was retired 12-02)",
+    async (topic) => {
+      const result = await submit(validFields({ topic }));
+
+      expect(result).toMatchObject({ status: "error", error: "validation" });
+      expect(mocks.send).not.toHaveBeenCalled();
+    },
+  );
+
+  it("refuses a budget outside the list", async () => {
+    const result = await submit(validFields({ budget: "1m-plus" }));
 
     expect(result).toMatchObject({ status: "error", error: "validation" });
     expect(mocks.send).not.toHaveBeenCalled();
+  });
+
+  it("accepts each of the round-4 topics and names it in the owner's email", async () => {
+    const result = await submit(validFields({ topic: "git-cicd" }));
+
+    expect(result.status).toBe("success");
+    expect(ownerMail().text).toContain("Topic:   Git & CI/CD");
+  });
+
+  it("promises the owner's reply time in the visitor's copy", async () => {
+    await submit();
+
+    expect(visitorMail().text).toContain(
+      "Thanks for writing. I reply within a few hours.",
+    );
   });
 
   it("accepts a message of exactly 10 characters after trimming", async () => {

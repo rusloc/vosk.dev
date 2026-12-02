@@ -30,10 +30,9 @@ export const siteConfig = {
     { href: "/contact", label: "Contacts" },
   ],
   contactEmail: "vosk.dev@gmail.com",
-  // SEO spec T-06 (11-18): both stay empty until the owner gives them; empty = nothing on /contact. A call-booking
-  // link (Calendly / Cal.com) and the reply time to promise ("I reply within one working day").
+  // SEO spec T-06 (11-18): a call-booking link (Calendly / Cal.com); empty until the owner gives it = nothing on
+  // /contact. The reply time moved to `lib/contact.ts` (owner, 12-02: "a few hours").
   bookingUrl: "",
-  replyTime: "",
   // Real profile URLs only. The non-empty ones are also the Person's JSON-LD
   // `sameAs` in src/lib/structured-data.ts. An empty string renders the Contacts
   // row as a dull placeholder instead of a live link; a root URL like

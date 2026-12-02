@@ -107,13 +107,12 @@ export type ContactValues = Partial<
 >;
 
 /**
- * State shared by the Server Action and the form. `success` carries the address and the reply time the sent view names
- * (the server holds both: `siteConfig`); an error carries the values back, and a server or rate-limit error its banner
- * text, which names the owner's address.
+ * State shared by the Server Action and the form. `success` carries the address the sent view names; an error carries
+ * the values back, and a server or rate-limit error its banner text, which names the owner's address.
  */
 export type ContactState =
   | { status: "idle" }
-  | { status: "success"; email: string; replyTime: string }
+  | { status: "success"; email: string }
   | {
       status: "error";
       error: "validation" | "rate_limited" | "server";

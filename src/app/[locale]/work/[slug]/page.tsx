@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -277,7 +278,7 @@ export default async function ShowcasePage({ params }: Props) {
         <div className={s.grid}>
           <div className={s.left}>
             <ul className={s.chips} aria-label="About this item">
-              <li className={`${s.chip} ${s.chipKind}`}>
+              <li className={s.chip}>
                 <KindIcon kind={view.kind} />
                 {view.kindChip}
               </li>
@@ -300,8 +301,14 @@ export default async function ShowcasePage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {/* Contact now with "Free first call" centred under it, Ask AI / Try the chat, See pricing (owner, 12-02,
+                round 4: no "Available" here, no case-study button; the case study stays in the HTML in its
+                #case-study dialog below, for search). */}
             <div className={s.ctaRow}>
-              {contact("hero", "lg")}
+              <div className={s.contactGroup}>
+                {contact("hero", "lg")}
+                <span className={s.freeCall}>Free first call</span>
+              </div>
               {view.chat && (
                 <ModalTrigger
                   target="chat"
@@ -312,28 +319,14 @@ export default async function ShowcasePage({ params }: Props) {
                   {view.kind === "automation" ? "Try the chat" : t.askAi}
                 </ModalTrigger>
               )}
-              <ModalTrigger
-                target="case-study"
-                className={s.textButton}
-                {...ga("modal_open", slug, "case_study")}
-              >
-                Read the full case study
-              </ModalTrigger>
-            </div>
-            <p className={s.trust}>
-              <span className={s.available}>
-                <span className={s.dot} aria-hidden="true" />
-                {dict.footer.available}
-              </span>
-              <span>Free first call</span>
               <Link
                 href={pricingHref}
-                className={s.link}
+                className={`${cta.cta} ${cta.outline} ${s.pricing}`}
                 {...ga("pricing_click", slug, "hero")}
               >
-                See pricing →
+                See pricing
               </Link>
-            </p>
+            </div>
           </div>
 
           <div className={s.right}>
@@ -390,7 +383,23 @@ export default async function ShowcasePage({ params }: Props) {
                 {view.glance.map((row) => (
                   <div key={row.label} className={s.row}>
                     <dt>{row.label}</dt>
-                    <dd>{row.value}</dd>
+                    <dd>
+                      {/* A "a · b" value wraps only between its parts (cost & delivery, the stack), its dot ending the
+                          first line. */}
+                      {row.value.split(" · ").map((part, i, parts) =>
+                        parts.length === 1 ? (
+                          part
+                        ) : (
+                          <Fragment key={i}>
+                            {i > 0 && " "}
+                            <span className={s.part}>
+                              {part}
+                              {i < parts.length - 1 && " ·"}
+                            </span>
+                          </Fragment>
+                        ),
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -632,6 +641,8 @@ export default async function ShowcasePage({ params }: Props) {
         </Modal>
       )}
 
+      {/* The case study: no button opens it since 12-02 (round 4), but it stays server-rendered here, as the page's long
+          text for search, and a shared `#case-study` link still opens it. */}
       <Modal
         id="case-study"
         tone="warm"

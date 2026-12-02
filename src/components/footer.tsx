@@ -6,7 +6,8 @@ import styles from "./footer.module.css";
 
 /**
  * The site footer (owner, 12-02): one quiet row, "© VOSK {year}" · "Available" (green dot; the dot blinks and a glare
- * crosses the word each second, footer.module.css) · the Privacy link, in the link colour. The /about
+ * crosses the word each second, footer.module.css) · the Privacy link, in the row's muted colour like the © (owner, 12-02,
+ * round 4), underlined on hover; on site pages it opens the `#privacy` pop-up (components/privacy/). The /about
  * hero carries the long "Available for new projects". Not on the /lp/* landing pages, which have a layout of their own.
  * The live chat launcher lifts above it (components/livechat/live-chat.tsx finds it as `body > footer`).
  */
@@ -32,7 +33,7 @@ export function SiteFooter({
         {/* The padding a negative margin takes back gives the link a 44 px tap target without a taller row. */}
         <Link
           href={localizedPath(locale, "/privacy")}
-          className="text-primary -my-3 py-3 underline-offset-4 hover:underline"
+          className="-my-3 py-3 underline-offset-4 hover:underline"
         >
           {dict.footer.privacy}
         </Link>

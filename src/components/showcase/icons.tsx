@@ -53,12 +53,6 @@ export const Play = () => (
   </Svg>
 );
 
-export const External = () => (
-  <Svg>
-    <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
-  </Svg>
-);
-
 /** The kind chip's icon: bars for a report, linked nodes for a workflow, a spark for an agent. */
 export function KindIcon({ kind }: { kind: ItemKind }) {
   if (kind === "automation")

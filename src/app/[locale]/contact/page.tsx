@@ -6,7 +6,7 @@ import s from "@/components/contact/contact.module.css";
 import { interFontVariable } from "@/components/inter-font";
 import { JsonLd } from "@/components/json-ld";
 import { ga } from "@/lib/analytics";
-import { contact, fill, withReplyTime } from "@/lib/contact";
+import { contact, withReplyTime } from "@/lib/contact";
 import { contactShowcases } from "@/lib/contact-showcases";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -15,12 +15,12 @@ import { resolveLocale } from "@/lib/i18n/config";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const { author, contactEmail, replyTime, bookingUrl, social } = siteConfig;
+const { author, contactEmail, bookingUrl, social } = siteConfig;
 
-/** Spec §8. The reply-time clause is said only once the owner has set one (`siteConfig.replyTime`). */
+/** Spec §8, with the owner's reply time (12-02, round 4). */
 const SEO = {
   title: `Contact ${author.name} — Power BI & Fabric Consultant | ${siteConfig.name}`,
-  description: `Tell me about your Power BI, Microsoft Fabric, data engineering or n8n automation project. The first call is free${replyTime ? `; I reply within ${replyTime}` : ""}.`,
+  description: `Tell me about your Power BI, Microsoft Fabric, data engineering or n8n automation project. The first call is free; I reply within ${contact.replyTime}.`,
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -58,8 +58,7 @@ export default async function ContactPage({ params }: Props) {
               {contact.title}
             </h1>
             <p className={s.lede}>
-              {contact.intro}
-              {replyTime && ` ${fill(contact.replySentence, { replyTime })}`}
+              {contact.intro} {withReplyTime(contact.replySentence)}
             </p>
           </div>
           <ContactForm
@@ -115,16 +114,15 @@ export default async function ContactPage({ params }: Props) {
                   <span aria-hidden="true" className={s.stepNo}>
                     {i + 1}
                   </span>
-                  <span>{withReplyTime(step, replyTime)}</span>
+                  <span>{withReplyTime(step)}</span>
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* Always on: the site has no availability switch (the footer says "Available" on every page). */}
-          <p className={s.available}>
-            <span aria-hidden="true" className={s.dot} />
-            {a.available}
+          {/* Speed and quality, in the owner's words (12-02, round 4). */}
+          <p className={s.promise}>
+            <b>{contact.promise.lead}</b> {contact.promise.body}
           </p>
         </aside>
       </div>

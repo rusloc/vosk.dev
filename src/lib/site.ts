@@ -43,10 +43,15 @@ export const siteConfig = {
     github: "https://github.com/rusloc",
     linkedin: "https://www.linkedin.com/in/kirill-vosk/",
     upwork: "https://www.upwork.com/freelancers/~01a960a706057bdf85",
+    // The owner's YouTube channel (12-02): not known yet. Empty = no YouTube link under the /about photo and none in
+    // the Person's `sameAs`; set the channel URL here and both appear.
+    youtube: "",
   },
   // A credential, not a profile: kept out of `social`, which feeds the Person's `sameAs`.
-  // The /about "Worked with" column (owner, 11-27); each logo links to the domain the owner gave. Files in public/images/clients/, from each company's site (Citilink's from
-  // its Wikipedia page; the site sits behind a bot check); Realweb's white logo recoloured to the site's foreground.
+  // The /about Clients row, left to right in this order (owner, 12-02: X5 > Realweb > ISS > eapteka > Citilink); each
+  // logo links to the domain the owner gave. Files in public/images/clients/, from each company's site (Citilink's from
+  // its Wikipedia page; the site sits behind a bot check); Realweb's white logo recoloured to the site's foreground;
+  // eapteka's and Citilink's wordmarks redrawn in Latin letters (12-02), Citilink's Cyrillic tagline dropped.
   clients: [
     {
       name: "X5 Group",
@@ -56,11 +61,11 @@ export const siteConfig = {
       height: 42,
     },
     {
-      name: "eapteka",
-      url: "https://www.eapteka.ru",
-      logo: "/images/clients/eapteka.svg",
-      width: 228,
-      height: 56,
+      name: "Realweb",
+      url: "https://realweb.ru",
+      logo: "/images/clients/realweb.svg",
+      width: 126,
+      height: 38,
     },
     {
       name: "ISS Global Forwarding",
@@ -72,18 +77,18 @@ export const siteConfig = {
       height: 76,
     },
     {
+      name: "eapteka",
+      url: "https://www.eapteka.ru",
+      logo: "/images/clients/eapteka.svg",
+      width: 230,
+      height: 56,
+    },
+    {
       name: "Citilink",
       url: "https://www.citilink.ru",
       logo: "/images/clients/citilink.svg",
-      width: 195,
+      width: 178,
       height: 40,
-    },
-    {
-      name: "Realweb",
-      url: "https://realweb.ru",
-      logo: "/images/clients/realweb.svg",
-      width: 126,
-      height: 38,
     },
   ],
   dp600Url:

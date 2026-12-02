@@ -1051,7 +1051,7 @@ function Bubble({
                 type="button"
                 onClick={onRetry}
                 disabled={retryDisabled}
-                className="text-foreground cursor-pointer font-medium underline disabled:cursor-not-allowed disabled:opacity-60"
+                className="text-primary cursor-pointer font-medium underline disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {COPY.retry}
               </button>

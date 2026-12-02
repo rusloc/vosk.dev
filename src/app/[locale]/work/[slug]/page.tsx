@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import "@/app/page-tokens.css";
+import { BackLink } from "@/components/back-link";
 import { JsonLd } from "@/components/json-ld";
 import { JsReportLazy } from "@/components/js-report-lazy";
 import { ContactChatLink } from "@/components/livechat/contact-chat-link";
@@ -16,7 +17,6 @@ import { ChatPanelLazy } from "@/components/chat/chat-panel-lazy";
 import { interFontVariable } from "@/components/inter-font";
 import { SalesDashboardLazy } from "@/components/sales-dashboard-lazy";
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   KindIcon,
@@ -182,12 +182,15 @@ export default async function ShowcasePage({ params }: Props) {
   const contactHref = localizedPath(l, "/contact");
   const pricingHref = localizedPath(l, "/services");
 
-  /** "Contact now": the live chat when it is on, `/contact?from={slug}` otherwise (owner, 12-02). */
+  /**
+   * "Contact now": the live chat when it is on, `/contact?from={slug}` otherwise (owner, 12-02). The nav's black
+   * "Message" button with the white glare (owner, 12-02, second round: no orange).
+   */
   const contact = (location: string, size: "lg" | "sm") => (
     <ContactChatLink
       href={contactHref}
       from={slug}
-      className={`${cta.cta} ${cta.accent} ${s.contact}`}
+      className={`${cta.cta} ${cta.flare} ${size === "lg" ? cta.lg : cta.md} ${s.contact}`}
       {...ga("contact_click", slug, location)}
     >
       Contact now
@@ -200,7 +203,7 @@ export default async function ShowcasePage({ params }: Props) {
       {pricing && (
         <Link
           href={pricingHref}
-          className={`${cta.cta} ${cta.outline} ${s.outlineSm}`}
+          className={`${cta.cta} ${cta.outline} ${cta.md}`}
           {...ga("pricing_click", slug, location)}
         >
           See pricing
@@ -243,6 +246,7 @@ export default async function ShowcasePage({ params }: Props) {
   const step = (text: string) => (
     <RichText text={text} email={email} linkClassName={s.link} />
   );
+  const samples = showcase.platform === "automation" && showcase.test.samples;
 
   return (
     <div className={`home-hero ${interFontVariable} ${s.root}`}>
@@ -266,27 +270,9 @@ export default async function ShowcasePage({ params }: Props) {
       )}
 
       <div className={s.inner}>
-        <nav aria-label="Breadcrumb" className={s.crumbs}>
-          <Link href={localizedPath(l, "/work")} className={s.back}>
-            <ArrowLeft />
-            {t.title}
-          </Link>
-          <span className={s.trail}>
-            <span aria-hidden="true" className={s.divider}>
-              |
-            </span>
-            <Link href={localizedPath(l, "/")}>{t.breadcrumbHome}</Link>
-            <span aria-hidden="true">›</span>
-            <Link href={localizedPath(l, "/work")}>{t.title}</Link>
-            <span aria-hidden="true">›</span>
-            {/* Plain text until /work has a kind filter (gaps file). */}
-            <span>{kind.plural}</span>
-            <span aria-hidden="true">›</span>
-            <span className={s.current} aria-current="page">
-              {title}
-            </span>
-          </span>
-        </nav>
+        {/* One way back, not a crumb trail (owner, 12-02, second round). The BreadcrumbList JSON-LD above still
+            describes the Home → Showcase → title hierarchy this link walks up. */}
+        <BackLink href={localizedPath(l, "/work")} label={t.backToShowcase} />
 
         <div className={s.grid}>
           <div className={s.left}>
@@ -319,7 +305,7 @@ export default async function ShowcasePage({ params }: Props) {
               {view.chat && (
                 <ModalTrigger
                   target="chat"
-                  className={`${cta.cta} ${cta.outline} ${s.ask}`}
+                  className={`${cta.cta} ${cta.outline} ${cta.lg} ${s.ask}`}
                   {...ga("chat_open", slug)}
                 >
                   <Sparkle />
@@ -354,7 +340,7 @@ export default async function ShowcasePage({ params }: Props) {
             {media && (
               <ModalTrigger
                 target={media}
-                className={s.launcher}
+                className={`${cta.host} ${s.launcher}`}
                 aria-label={
                   view.kind === "automation"
                     ? `View the ${title} workflow in a pop-up`
@@ -385,7 +371,7 @@ export default async function ShowcasePage({ params }: Props) {
                     : ""}
                 </span>
                 <span
-                  className={`${s.pillPlay} ${view.kind === "automation" ? s.pillBottom : ""}`}
+                  className={`${cta.cta} ${s.pillPlay} ${view.kind === "automation" ? s.pillBottom : ""}`}
                 >
                   <Play />
                   {view.kind === "automation"
@@ -412,76 +398,26 @@ export default async function ShowcasePage({ params }: Props) {
           </div>
         </div>
 
-        <div className={s.strip}>
-          <ol aria-label={t.howToTestHeading} className={s.steps}>
-            {view.tryIt.map((item, i) => (
-              <li key={i}>
-                <span className={s.num} aria-hidden="true">
-                  {i + 1}
-                </span>
-                {item.action === "contact" ? (
-                  <ContactChatLink
-                    href={contactHref}
-                    from={slug}
-                    className={s.stepButton}
-                    {...ga("contact_click", slug, "try_it")}
-                  >
-                    {item.text}
-                  </ContactChatLink>
-                ) : (item.action === "media" && media) ||
-                  (item.action === "chat" && view.chat) ? (
-                  <ModalTrigger
-                    target={item.action === "chat" ? "chat" : media!}
-                    className={s.stepButton}
-                    {...(item.action === "chat"
-                      ? ga("chat_open", slug)
-                      : mediaGa)}
-                  >
-                    {step(item.text)}
-                  </ModalTrigger>
-                ) : (
-                  <span>{step(item.text)}</span>
-                )}
-              </li>
-            ))}
-            {showcase.platform === "automation" && showcase.test.samples && (
-              <li>
-                {/* Native <details>, no client JS; the list opens upwards from the strip. */}
-                <details className={s.samples}>
-                  <summary>{t.samplesLabel}</summary>
-                  <ul>
-                    {showcase.test.samples.map((sample, i) => (
-                      <li key={sample.href}>
-                        <a href={sample.href} download className={s.link}>
-                          {t.sampleName.replace("{n}", String(i + 1))}
-                        </a>{" "}
-                        <span className={s.dialogNote}>{sample.note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </li>
-            )}
-          </ol>
-          {related.length > 0 && (
-            <nav aria-label={t.relatedTitle} className={s.more}>
-              <span className={s.moreLabel}>More:</span>
-              {related.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={localizedPath(l, `/work/${r.slug}`)}
-                  className={s.link}
-                  {...ga("select_content", r.slug, "related_showcase")}
-                >
-                  {r.title}
-                </Link>
-              ))}
-              <Link href={localizedPath(l, "/work")} className={s.all}>
-                All →
+        {/* The bottom strip: "More:" only (owner, 12-02, second round: the Try-it steps are gone; an n8n demo's test
+            steps live in its #workflow pop-up). */}
+        {related.length > 0 && (
+          <nav aria-label={t.relatedTitle} className={`${s.strip} ${s.more}`}>
+            <span className={s.moreLabel}>More:</span>
+            {related.map((r) => (
+              <Link
+                key={r.slug}
+                href={localizedPath(l, `/work/${r.slug}`)}
+                className={s.link}
+                {...ga("select_content", r.slug, "related_showcase")}
+              >
+                {r.title}
               </Link>
-            </nav>
-          )}
-        </div>
+            ))}
+            <Link href={localizedPath(l, "/work")} className={s.link}>
+              All →
+            </Link>
+          </nav>
+        )}
         {/* The data note (the site footer is shared; owner, 12-02: on the page itself). */}
         <p className={s.dataNote}>{dataNote}</p>
       </div>
@@ -548,6 +484,49 @@ export default async function ShowcasePage({ params }: Props) {
             </>
           }
         >
+          {view.tryIt.length > 0 && (
+            <div className={s.test}>
+              <h2 className={s.label}>{t.howToTestHeading}</h2>
+              <ol className={s.steps}>
+                {view.tryIt.map((item, i) => (
+                  <li key={i}>
+                    <span className={s.num} aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {item.action === "chat" && view.chat ? (
+                      <ModalTrigger
+                        target="chat"
+                        className={s.stepButton}
+                        {...ga("chat_open", slug)}
+                      >
+                        {step(item.text)}
+                      </ModalTrigger>
+                    ) : (
+                      <span>{step(item.text)}</span>
+                    )}
+                  </li>
+                ))}
+                {samples && (
+                  <li>
+                    {/* Native <details>, no client JS. */}
+                    <details className={s.samples}>
+                      <summary>{t.samplesLabel}</summary>
+                      <ul>
+                        {samples.map((sample, i) => (
+                          <li key={sample.href}>
+                            <a href={sample.href} download className={s.link}>
+                              {t.sampleName.replace("{n}", String(i + 1))}
+                            </a>{" "}
+                            <span className={s.dialogNote}>{sample.note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </li>
+                )}
+              </ol>
+            </div>
+          )}
           {view.workflowSteps.length > 0 && (
             <ol className={s.flow} aria-label="Workflow steps">
               {view.workflowSteps.map((w, i) => (
@@ -605,14 +584,7 @@ export default async function ShowcasePage({ params }: Props) {
                 <span className={s.dialogNote}>
                   {view.chatLimits ? `Limits: ${view.chatLimits}` : dataNote}
                 </span>
-                <ContactChatLink
-                  href={contactHref}
-                  from={slug}
-                  className={s.link}
-                  {...ga("contact_click", slug, "chat_modal")}
-                >
-                  Want this? Contact me →
-                </ContactChatLink>
+                {dialogCta("chat_modal")}
               </>
             }
           >

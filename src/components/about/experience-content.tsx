@@ -2,18 +2,17 @@ import type { About } from "@/lib/about";
 import s from "./experience.module.css";
 
 /**
- * The Experience pop-up's body (spec §7), rendered on the server so the text is in the initial HTML. Two columns from
- * 760px: the timeline left; how we'd work, tools and "Also" right; then every client and certification when the page
- * could not show them all. Absent facts render nothing (the owner's gaps, `lib/about.ts`).
+ * The "Let's work together" pop-up's body (spec §7, second round 12-02), rendered on the server so the text is in the
+ * initial HTML. Two columns from 760px: how we'd work (the four stages, each with a comment) left; the timing, the tools
+ * and "Also" right; then every certification when the page could not show them all. The client list left the pop-up on
+ * 12-02 (the page shows every logo). Absent facts render nothing (the owner's gaps, `lib/about.ts`).
  */
 export function ExperienceContent({
   about,
-  allClients,
   allCerts,
 }: {
   about: About;
-  /** True when the page shows "+N more" for the clients: the full list goes here. */
-  allClients: boolean;
+  /** True when the page shows "+N more" for the certifications: the full list goes here. */
   allCerts: boolean;
 }) {
   const also = [
@@ -23,24 +22,19 @@ export function ExperienceContent({
 
   return (
     <div className={s.body}>
-      <section
-        id="experience-timeline"
-        aria-labelledby="exp-h-experience"
-        className={s.main}
-      >
-        <h2 id="exp-h-experience" className={s.h2}>
-          Experience
+      <section aria-labelledby="exp-h-work" className={s.main}>
+        <h2 id="exp-h-work" className={s.h2}>
+          How we&apos;d work
         </h2>
-        <ol className={s.timeline}>
-          {about.experience.map((e) => (
-            <li key={e.company} className={s.entry}>
-              {e.years ? <span className={s.years}>{e.years}</span> : null}
+        <ol className={s.stages}>
+          {about.howWeWork.map((step, i) => (
+            <li key={step.title} className={s.stage}>
+              <span aria-hidden="true" className={s.num}>
+                {i + 1}
+              </span>
               <div>
-                <div className={s.what}>
-                  {e.role ? `${e.role} · ` : ""}
-                  {e.company}
-                </div>
-                {e.line ? <div className={s.line}>{e.line}</div> : null}
+                <div className={s.stageTitle}>{step.title}</div>
+                <p className={s.stageText}>{step.text}</p>
               </div>
             </li>
           ))}
@@ -48,18 +42,18 @@ export function ExperienceContent({
       </section>
 
       <div className={s.side}>
-        <section aria-labelledby="exp-h-work" className={s.block}>
-          <h2 id="exp-h-work" className={s.h2}>
-            How we&apos;d work
+        <section aria-labelledby="exp-h-timing" className={s.block}>
+          <h2 id="exp-h-timing" className={s.h2}>
+            Timing
           </h2>
-          <ol className={s.steps}>
-            {about.howWeWork.map((step) => (
-              <li key={step.title}>
-                <b>{step.title}.</b>
-                {step.text ? ` ${step.text}` : ""}
-              </li>
+          <dl className={s.timing}>
+            {about.timing.map((t) => (
+              <div key={t.label}>
+                <dt>{t.label}</dt>
+                <dd>{t.value}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </section>
 
         <section aria-labelledby="exp-h-tools" className={s.block}>
@@ -78,23 +72,6 @@ export function ExperienceContent({
           </section>
         ) : null}
       </div>
-
-      {allClients ? (
-        <section
-          id="experience-clients"
-          aria-labelledby="exp-h-clients"
-          className={s.full}
-        >
-          <h2 id="exp-h-clients" className={s.h2}>
-            All clients
-          </h2>
-          <ul className={s.names}>
-            {about.clients.map((c) => (
-              <li key={c.name}>{c.name}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
 
       {allCerts ? (
         <section

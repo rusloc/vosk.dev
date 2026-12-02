@@ -11,7 +11,7 @@ import { ContactChatLink } from "@/components/livechat/contact-chat-link";
 import { interFontVariable } from "@/components/inter-font";
 import s from "@/components/about/about.module.css";
 import cta from "@/components/cta-button.module.css";
-import { about, CERTS_ON_PAGE, CLIENTS_ON_PAGE, fitOnPage } from "@/lib/about";
+import { about, CERTS_ON_PAGE, fitOnPage } from "@/lib/about";
 import { ga } from "@/lib/analytics";
 import { buildMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/structured-data";
@@ -59,21 +59,20 @@ function Arrow() {
 }
 
 /**
- * Who is behind the site (owner-approved redesign, 12-02): one screen, one action (Contact now). The hero, then the
- * clients' logos, then the certifications; experience, how we'd work and the tools are in the Experience pop-up.
+ * Who is behind the site (owner-approved redesign, 12-02; second round the same day): one screen, one action (Contact
+ * now). The hero (the photo with the contacts under it), then the clients' logos, then the certifications; how we'd
+ * work, the timing and the tools are in the "Let's work together" pop-up.
  */
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   const l = resolveLocale(locale);
-  const clients = fitOnPage(about.clients, CLIENTS_ON_PAGE);
   const certs = fitOnPage(about.certifications, CERTS_ON_PAGE);
   const contactHref = localizedPath(l, "/contact");
-  // Two rows of logos (more than 8 cells) or of certifications (more than 4): the CSS tightens the spacing on short
+  // Two rows of logos (more than 8) or of certifications (more than 4 cells): the CSS tightens the spacing on short
   // desktop windows so the page still fits one screen.
-  const cells = (n: number, more: number) => n + (more > 0 ? 1 : 0);
   const dense =
-    cells(clients.shown.length, clients.more) > 8 ||
-    cells(certs.shown.length, certs.more) > 4;
+    about.clients.length > 8 ||
+    certs.shown.length + (certs.more > 0 ? 1 : 0) > 4;
 
   return (
     <div
@@ -84,17 +83,15 @@ export default async function AboutPage({ params }: Props) {
       <div className={s.container}>
         <section className={s.hero}>
           <div className={s.text}>
-            {about.available ? (
-              <p className={s.available}>
-                <span aria-hidden="true" className={s.dot} />
-                {about.availableLabel}
-              </p>
-            ) : null}
             <h1 className={s.h1}>
               {about.name}
               <span className={s.role}>{about.role}</span>
             </h1>
-            <p className={s.intro}>{about.intro}</p>
+            <div className={s.intro}>
+              {about.intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
             <nav aria-label="What I do" className={`${s.links} ${s.services}`}>
               {about.services.map((sv) => (
                 <a
@@ -110,14 +107,14 @@ export default async function AboutPage({ params }: Props) {
               <ContactChatLink
                 href={contactHref}
                 from="about"
-                className={`${cta.cta} ${cta.accent} ${s.contact}`}
+                className={`${cta.cta} ${cta.flare} ${s.contact}`}
                 {...ga("contact_click", undefined, "about_hero")}
               >
                 Contact now
                 <Arrow />
               </ContactChatLink>
               <ExperienceOpen className={s.textButton}>
-                Experience &amp; how I work
+                Let&apos;s work together
                 <svg
                   width="16"
                   height="16"
@@ -131,6 +128,16 @@ export default async function AboutPage({ params }: Props) {
                 </svg>
               </ExperienceOpen>
             </div>
+          </div>
+          <div className={s.photoCol}>
+            <GlitchPhoto
+              src={about.photo.src}
+              alt={about.photo.alt}
+              width={about.photo.width}
+              height={about.photo.height}
+              avatar={about.photo.avatar}
+              {...(about.youtube ? { youtube: about.youtube } : {})}
+            />
             <nav aria-label="Contacts" className={`${s.links} ${s.contacts}`}>
               {about.contacts.map((c) =>
                 c.kind === "email" ? (
@@ -154,7 +161,6 @@ export default async function AboutPage({ params }: Props) {
               )}
             </nav>
           </div>
-          <GlitchPhoto {...about.photo} />
         </section>
 
         <section aria-labelledby="about-clients" className={s.row}>
@@ -162,7 +168,7 @@ export default async function AboutPage({ params }: Props) {
             Clients
           </h2>
           <ul className={s.logos}>
-            {clients.shown.map((c) => {
+            {about.clients.map((c) => {
               const img = (
                 // eslint-disable-next-line @next/next/no-img-element -- small static logos (SVG): no optimiser needed
                 <img
@@ -187,13 +193,6 @@ export default async function AboutPage({ params }: Props) {
                 </li>
               );
             })}
-            {clients.more > 0 ? (
-              <li className={s.logo}>
-                <ExperienceOpen section="experience-clients" className={s.more}>
-                  +{clients.more} more
-                </ExperienceOpen>
-              </li>
-            ) : null}
           </ul>
         </section>
 
@@ -253,11 +252,7 @@ export default async function AboutPage({ params }: Props) {
       </div>
 
       <ExperienceDialog contactHref={contactHref}>
-        <ExperienceContent
-          about={about}
-          allClients={clients.more > 0}
-          allCerts={certs.more > 0}
-        />
+        <ExperienceContent about={about} allCerts={certs.more > 0} />
       </ExperienceDialog>
     </div>
   );

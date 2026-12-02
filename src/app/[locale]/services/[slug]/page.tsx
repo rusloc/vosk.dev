@@ -167,7 +167,7 @@ export default async function ServicePage({ params }: Props) {
         <p className="text-muted-foreground mt-2">{t.ctaBody}</p>
         <Link
           href={localizedPath(l, "/contact")}
-          className={`${cta.cta} ${cta.accent} mt-5`}
+          className={`${cta.cta} ${cta.flare} mt-5`}
           {...ga("cta_click", slug, "service_contact")}
         >
           {t.ctaContact}

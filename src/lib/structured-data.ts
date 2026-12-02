@@ -1,5 +1,5 @@
 import { absoluteUrl, siteConfig } from "./site";
-import { about, aboutPhotoIsMock } from "./about";
+import { about } from "./about";
 import { type Locale } from "./i18n/config";
 import type { Dictionary } from "./i18n/en";
 
@@ -83,8 +83,8 @@ export function homeGraph(): Record<string, unknown> {
 /**
  * The Person, one node with one `@id` wherever it is emitted (home graph, `/about`), built from the /about content
  * (`lib/about.ts`), so it says what that page shows. Every certification is a `hasCredential`. `sameAs` is the profiles
- * the page links (LinkedIn, GitHub) and the Microsoft Learn credential; Upwork left the page on 12-02 and left here
- * with it.
+ * the page links (LinkedIn, GitHub, YouTube once its URL is set) and the Microsoft Learn credential; Upwork left the
+ * page on 12-02 and left here with it.
  */
 function personNode(): Record<string, unknown> {
   const { author } = siteConfig;
@@ -96,13 +96,11 @@ function personNode(): Record<string, unknown> {
     "@id": PERSON_ID,
     name: author.name,
     jobTitle: author.jobTitle,
-    description: about.intro,
+    description: about.intro.join(" "),
     // The page about the person (SEO spec T-05), not the site root.
     url: absoluteUrl("en", "/about"),
-    // No `image` while the photo is the stand-in monogram (owner, 12-02): markup must not call it his photo.
-    ...(aboutPhotoIsMock
-      ? {}
-      : { image: `${siteConfig.url}${about.photo.src}` }),
+    // The owner's photo (12-02).
+    image: `${siteConfig.url}${about.photo.src}`,
     email: `mailto:${siteConfig.contactEmail}`,
     knowsAbout: about.knowsAbout,
     sameAs: [...profiles, ...about.certifications.map((c) => c.verifyUrl)],
@@ -333,31 +331,37 @@ export function serviceDetailGraph(
 }
 
 /**
- * ContactPage + the org's ContactPoint. `email` is the only channel here because
- * it is the only one visible on the page — the phone row was removed 08-07 and
- * `telephone` went with it, since markup that claims a channel the page does not
- * offer is exactly the mismatch this file exists to avoid.
+ * ContactPage (redesign 12-02, handoff `seo/jsonld-contact.json`): its main entity is the Person, by the same `@id` as
+ * /about's, with the email the page shows as a ContactPoint. Email is the only channel here because it is the only one
+ * the page offers (the phone row went 08-07, `telephone` with it). `availableLanguage` stays English, the site's one
+ * language: the bundle's `{{languages}}` is an owner gap (`.log/report/2026-12-02-contact-gaps.md`).
  */
 export function contactGraph(
   locale: Locale,
-  { name, description }: { name: string; description: string },
+  description: string,
 ): Record<string, unknown> {
-  const { contactEmail } = siteConfig;
+  const { contactEmail, author } = siteConfig;
+  const url = absoluteUrl(locale, "/contact");
 
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name,
+    url,
+    name: `Contact ${author.name}`,
     description,
-    url: absoluteUrl(locale, "/contact"),
     inLanguage: IN_LANGUAGE,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
-      "@id": ORG_ID,
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: author.name,
+      email: `mailto:${contactEmail}`,
+      url: absoluteUrl("en", "/about"),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         email: contactEmail,
+        url,
         areaServed: AREA_SERVED,
         availableLanguage: ["en"],
       },

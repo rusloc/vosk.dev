@@ -125,11 +125,16 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
 ## About page (owner's redesign, 2026-12-02)
 
 - Spec: `.log/report/page - about/SPEC.md`. One screen, no scroll at 1440×810 and 1280×720 (also with 16 client logos +
-  8 certifications): hero (name + role in the H1, intro, service links, "Contact now" + "Experience & how I work",
-  contacts), then Clients, then Certifications, split by hairlines. Photo with a hover glitch
-  (`components/about/glitch-photo.tsx`); Experience, way of working and tools in one server-rendered `#experience`
-  pop-up on the shared Modal. Content lives in `lib/about.ts` (Zod `.strict()`); a `[bracketed]` placeholder fails the
-  build. Person `@id` = `{site}/about#kirill`, the author of every showcase case study. No Upwork link, no location.
+  8 certifications): hero (name + role in the H1, the role naming AI & n8n; two intro paragraphs, what I build and
+  what I've built for clients; service links; "Contact now" + "Let's work together ›"), then Clients (order X5 ›
+  Realweb › ISS › eapteka › Citilink, Latin logos), then Certifications, split by hairlines. No "Available for new
+  projects" on the page (owner, 12-02 round 2). The photo is the business selfie; the hover glitch ends on the avatar,
+  which carries the YouTube link (`siteConfig.social.youtube`, hidden while empty) and returns on leave
+  (`components/about/glitch-photo.tsx`). LinkedIn, GitHub, YouTube and email sit under the photo. One server-rendered
+  `#experience` pop-up on the shared Modal, titled "Let's work together": four stages with comments, the owner's
+  timing (complex from 1 business week, medium from 3 business days, urgent from 6 hours), tools; no clients list.
+  Content lives in `lib/about.ts` (Zod `.strict()`); a `[bracketed]` placeholder fails the build. Person `@id` =
+  `{site}/about#kirill`, the author of every showcase case study. No Upwork link, no location.
 
 ## Ad landing pages — `/lp/*` (owner, 2026-11-20)
 
@@ -232,10 +237,11 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   An `automation` entry (11-16) is an n8n workflow: its text, then "How to test" on the live demo inbox, then one
   "n8n workflow" button that opens the canvas in the popup.
 - **A showcase page fits one screen, no scroll, on desktop (owner's redesign 2026-12-02, replaces the 11-25 / 11-27
-  grid; spec `.log/report/page - showcase/SPEC.md`):** breadcrumb, then two columns from 1024 px. Left: chips, H1, lede,
-  three bullets, the CTA row (orange "Contact now", "Ask AI" / "Try the chat", "Read the full case study") and the trust
-  line. Right: the screenshot launcher and "At a glance". A bottom strip holds three Try-it steps and "More:" with two
-  related items. Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
+  grid; spec `.log/report/page - showcase/SPEC.md`):** the back link (`components/back-link.tsx`, circle + "Back to
+  showcase"; no visible breadcrumb, the BreadcrumbList JSON-LD stays, 12-02), then two columns from 1024 px. Left: chips,
+  H1, lede, three bullets, the CTA row ("Contact now", "Ask AI" / "Try the chat", "Read the full case study") and the
+  trust line. Right: the screenshot launcher and "At a glance". A bottom strip holds only "More:" with two related
+  items (no Try-it steps, 12-02; an n8n demo's test steps are at the top of its `#workflow` pop-up). Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
   a native `<dialog>` synced to the URL hash): `#report` (a "Power BI | Web report" switch for two-format reports; the
   iframe is created only on open), `#workflow`, `#chat`, `#case-study`. "Contact now" opens the live chat when the chat
   is on, `/contact?from={slug}` otherwise (`components/livechat/contact-chat-link.tsx`), and the form sends `from` to
@@ -244,11 +250,14 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   fails the build; missing facts are left out, never invented. `details` is **three bullets of one sentence each**:
   what the report is about, its metrics, the tech under the hood (`work.test.ts` checks it); descriptions are 140–160
   characters. Measure 1440×900, 1280×800 and 1366×768 (no scroll) and 768 / 375 (order) after any change.
-- **Buttons (owner, 11-25):** one look, `components/cta-button.module.css`: black (`.cta`), orange (`.cta .accent`, which
-  replaced every blue button) and white with a border (`.cta .outline`, the secondary, e.g. "See pricing"); each one
-  hovers with the same blue slide. No `bg-primary` buttons on the site pages. The contact form's "Send message" is black
-  (owner, 11-26). On a showcase page and /about, "Contact now" is the page's only orange element (52 px, dark text,
-  12-02).
+- **Buttons (owner, 11-25; 12-02):** one look, `components/cta-button.module.css`: black (`.cta`, the nav "Message"
+  button, the benchmark), orange (`.cta .accent`, the consent card's Accept and the hidden booking link) and white with a
+  border (`.cta .outline`, the secondary, e.g. "See pricing"); each one hovers with the same blue slide. **Every black
+  button on the site pages is `.cta`** (Geist 500, 6 px radius, no border): only the size changes (`.lg` 52 px, `.md`
+  44 px, `.small` 28 px). Every "Contact now" / "Contact me" button is that black button plus `.flare`, a diagonal white
+  glare every 1 s (none under reduced motion); no orange on the showcase pages and /about. No `bg-primary` buttons on
+  the site pages. The contact form's "Send message" is black (owner, 11-26). **Links are `#4F46E5`** (`text-primary`,
+  `--c-link` on the token pages; 5.9:1 on the cream), text buttons too.
 - All pages are Server Components / statically rendered. `[slug]` routes use `generateStaticParams()`. Client components are the exception (contact form, theme toggle, mobile menu) — mark them `'use client'`.
 
 ## Available agents & skills

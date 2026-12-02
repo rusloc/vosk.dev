@@ -44,7 +44,8 @@ describe("the item view, for every showcase", () => {
         expect(row.value, s.slug).not.toMatch(/undefined|null/);
       }
       expect(v.about, s.slug).toHaveLength(3);
-      expect(v.tryIt, s.slug).toHaveLength(3);
+      // test steps for an n8n demo only, in its #workflow pop-up (owner, 12-02: no Try-it strip)
+      expect(v.tryIt, s.slug).toHaveLength(v.kind === "automation" ? 3 : 0);
       expect(v.faq.length, s.slug).toBeGreaterThanOrEqual(2);
       expect(v.faq.length, s.slug).toBeLessThanOrEqual(4);
       expect(v.chips.length, s.slug).toBeLessThanOrEqual(2);
@@ -85,16 +86,16 @@ describe("the item view, for every showcase", () => {
     expect(pbiOnly.glance[0]!.value).toBe("Power BI");
   });
 
-  it("hides the chat step without a chat, and keeps it with one", async () => {
+  it("keeps an n8n demo's test steps and gives a report none", async () => {
     const { view, all } = await loadAll();
     const pnl = all.find((s) => s.slug === "pnl-suite")!;
-    const off = view.buildShowcaseView(pnl, { webLive: true, chat: null });
-    expect(off.tryIt.some((t) => t.action === "chat")).toBe(false);
-    const on = view.buildShowcaseView(pnl, { webLive: true, chat: "report" });
-    expect(on.tryIt[1]).toEqual({
-      text: "Ask AI about any number",
-      action: "chat",
-    });
+    expect(
+      view.buildShowcaseView(pnl, { webLive: true, chat: "report" }).tryIt,
+    ).toEqual([]);
+    const digest = all.find((s) => s.slug === "ceo-digest")!;
+    expect(
+      view.buildShowcaseView(digest, { webLive: true, chat: "data" }).tryIt[0],
+    ).toEqual({ text: "Ask the chat a question", action: "chat" });
   });
 
   it("picks two related items: its own picks, then the same kind, never itself", async () => {

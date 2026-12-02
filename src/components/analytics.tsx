@@ -97,7 +97,7 @@ export function Analytics({ gtmId }: { gtmId?: string }) {
         I use analytics cookies to see what&apos;s useful and improve the site.{" "}
         <a
           href={localizedPath(defaultLocale, "/privacy")}
-          className="hover:text-foreground underline"
+          className="text-primary underline"
         >
           Privacy
         </a>

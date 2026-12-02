@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   about,
   CERTS_ON_PAGE,
-  CLIENTS_ON_PAGE,
   findPlaceholders,
   fitOnPage,
   parseAbout,
@@ -15,8 +14,8 @@ describe("/about content", () => {
 
   it("refuses a placeholder anywhere in the content", () => {
     const bad = structuredClone(about);
-    bad.experience[1] = { ...bad.experience[1]!, years: "[2019 – 2023]" };
-    expect(() => parseAbout(bad)).toThrow(/about\.experience\[1\]\.years/);
+    bad.howWeWork[2] = { ...bad.howWeWork[2]!, text: "[a demo every N days]" };
+    expect(() => parseAbout(bad)).toThrow(/about\.howWeWork\[2\]\.text/);
   });
 
   it("refuses an unknown field (strict schema)", () => {
@@ -29,8 +28,34 @@ describe("/about content", () => {
     expect(JSON.stringify(about)).not.toMatch(/turkey|istanbul/i);
   });
 
+  it("never says freelance (owner, 11-19)", () => {
+    expect(JSON.stringify(about)).not.toMatch(/freelanc/i);
+  });
+
   it("keeps the meta description near 155 characters", () => {
     expect(about.seo.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it("has a two-paragraph intro and a role that names AI and n8n (owner, 12-02)", () => {
+    expect(about.intro).toHaveLength(2);
+    expect(about.role).toMatch(/\bAI\b/);
+    expect(about.role).toMatch(/n8n/);
+  });
+
+  it("lists the clients in the owner's order (12-02)", () => {
+    expect(about.clients.map((c) => c.name)).toEqual([
+      "X5 Group",
+      "Realweb",
+      "ISS Global Forwarding",
+      "eapteka",
+      "Citilink",
+    ]);
+  });
+
+  it("links YouTube only with a channel URL, and then under the photo too", () => {
+    const yt = about.contacts.find((c) => c.kind === "youtube");
+    if (about.youtube) expect(yt?.href).toBe(about.youtube);
+    else expect(yt).toBeUndefined();
   });
 });
 
@@ -38,16 +63,16 @@ describe("fitOnPage", () => {
   const list = (n: number) => Array.from({ length: n }, (_, i) => i);
 
   it("shows everything up to the cap", () => {
-    expect(fitOnPage(list(16), CLIENTS_ON_PAGE)).toEqual({
-      shown: list(16),
+    expect(fitOnPage(list(8), CERTS_ON_PAGE)).toEqual({
+      shown: list(8),
       more: 0,
     });
   });
 
   it("past the cap keeps the last slot for '+N more'", () => {
-    const { shown, more } = fitOnPage(list(20), CLIENTS_ON_PAGE);
-    expect(shown).toHaveLength(15);
-    expect(more).toBe(5);
+    const { shown, more } = fitOnPage(list(20), CERTS_ON_PAGE);
+    expect(shown).toHaveLength(7);
+    expect(more).toBe(13);
     expect(fitOnPage(list(9), CERTS_ON_PAGE)).toEqual({
       shown: list(7),
       more: 2,

@@ -183,7 +183,7 @@ export function BlogList({
                       <Link
                         href={localizedPath(locale, `/blog/${post.slug}`)}
                         aria-label={`${post.title}`}
-                        className="bg-foreground text-background inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-opacity hover:opacity-90"
+                        className="bg-foreground text-background hover:bg-primary focus-visible:bg-primary inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
                       >
                         <svg
                           viewBox="0 0 24 24"

@@ -171,7 +171,7 @@ export const en = {
     metaDescription:
       "Every place vosk.dev collects data: contact form, live chat, AI chats, analytics after consent, report embeds. Where it goes, how long it stays, and the logs.",
     lede: "Every place this site collects data, where it goes and how long it stays.",
-    updated: "Updated 1 December 2026",
+    updated: "Updated 2 December 2026",
     intro:
       "Nothing else is collected. No ad trackers, and the fonts are served from this site, so no request goes to Google Fonts.",
     labels: {
@@ -184,7 +184,7 @@ export const en = {
     items: [
       {
         title: "Contact form",
-        what: "Your email, the subject and the message. Also the first page you opened here and the ad tags on that link (utm_*, gclid), if any.",
+        what: "Your email and message, and your name, topic and budget if you give them. Also the case study you came from, the first page you opened here and the ad tags on that link (utm_*, gclid), if any.",
         why: "To answer you.",
         where:
           "Emailed to my inbox through Resend; you get an automatic reply. The site keeps no copy. The first page and tags wait in your browser tab (sessionStorage, no cookie) and go only into that email.",
@@ -265,41 +265,6 @@ export const en = {
     ctaBody:
       "Tell me what the report should answer and where the data lives, and I'll tell you what it would take.",
     ctaContact: "Get in touch",
-  },
-  contact: {
-    title: "Contact",
-    metaTitle: "Contact a BI Consultant",
-    metaDescription:
-      "Get in touch about a Power BI, Fabric, automation or analytics project, by form or email. BI consultant in Turkey.",
-    // 11-17 (spec C9): where and when, from the owner's Upwork overview (docs/job/p1-guide.html)
-    intro:
-      "Send your business related message straight into my email box. I'm in Turkey, working remotely.",
-    // Shown only when `siteConfig.bookingUrl` is set (SEO spec T-06).
-    bookCall: "Book a 20-minute call",
-  },
-  form: {
-    emailLabel: "Email",
-    emailPlaceholder: "your contact email",
-    subjectLabel: "Subject",
-    subjectOptional: "(optional)",
-    subjectPlaceholder: "what is the request about",
-    messageLabel: "Message",
-    messagePlaceholder:
-      "Ask me about rates, availability, or an initial assessment.",
-    submit: "Send message",
-    sending: "Sending…",
-    // Field validation (used to build the Zod schema server-side).
-    invalidEmail: "Please enter a valid email address",
-    messageTooShort: "Please write at least 10 characters",
-    messageTooLong: "Message is too long",
-    // Server-action results (kept in sync with the action's message map).
-    success: "Thanks — your message is on its way. I'll get back to you soon.",
-    errorFields: "Please fix the highlighted fields.",
-    errorRateLimit:
-      "Too many messages in a short time. Please try again later.",
-    errorNotConfigured:
-      "The contact form isn't fully set up yet. Please email me directly at",
-    errorSendFailed: "Sorry — sending failed. Please email me directly at",
   },
   sendDialog: {
     open: "Message",
@@ -384,6 +349,7 @@ export const en = {
       anonymised: "Client report, anonymised data",
     },
     relatedTitle: "More case studies",
+    backToShowcase: "Back to showcase",
   },
   // The Cube-backed online-sales dashboard (components/sales-dashboard.tsx). `{period}` is
   // filled in by the component: "2025", or "Jan–Aug 2025" while the selected year is partial.

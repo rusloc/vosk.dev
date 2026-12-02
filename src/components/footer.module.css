@@ -1,0 +1,54 @@
+/* The footer's "Available" (owner, 12-02): each second the green dot blinks, then a diagonal glare runs left to right
+   across the word. The glare is a light band in the letters (background-clip: text), since a white sheen over the
+   cream would not show. Static under reduced motion. */
+
+.dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  .word {
+    background-image: linear-gradient(
+      110deg,
+      var(--muted-foreground) 0 42%,
+      #fff 50%,
+      var(--muted-foreground) 58% 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: glare 1s ease-in-out infinite;
+  }
+}
+
+@keyframes blink {
+  0%,
+  40%,
+  100% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes glare {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  90%,
+  100% {
+    background-position: 0 0;
+  }
+}

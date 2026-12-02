@@ -29,12 +29,6 @@ function Svg({
   );
 }
 
-export const ArrowLeft = () => (
-  <Svg>
-    <path d="M19 12H5M11 6l-6 6 6 6" />
-  </Svg>
-);
-
 export const ArrowRight = () => (
   <Svg size={18} strokeWidth={2.2}>
     <path d="M5 12h14M13 6l6 6-6 6" />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SOURCE_MAX, sourceFromUrl } from "./lead-source";
+import { SOURCE_MAX, contactFrom, sourceFromUrl } from "./lead-source";
 import { leadSourceSchema } from "./schema";
 
 describe("sourceFromUrl", () => {
@@ -52,5 +52,19 @@ describe("the contact page's `from` (owner, 12-02)", () => {
         leadSourceSchema.parse({ from: bad }).from,
         String(bad),
       ).toBeUndefined();
+  });
+});
+
+describe("contactFrom", () => {
+  it("reads a slug from the query string and never the raw text", () => {
+    expect(contactFrom("?from=pnl-suite&x=1")).toBe("pnl-suite");
+    for (const bad of [
+      "",
+      "?from=",
+      "?from=%3Cscript%3E",
+      "?from=PNL",
+      "?x=pnl",
+    ])
+      expect(contactFrom(bad), bad).toBeNull();
   });
 });

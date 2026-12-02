@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { about } from "@/lib/about";
 import { siteConfig } from "@/lib/site";
@@ -7,13 +9,15 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// The /about share card (spec §10): name and role on the page's cream. The spec wants the photo cropped in; until the
-// owner supplies it the right side is the same monogram tile as the page's stand-in photo (MOCK, see the gaps file).
+// The /about share card (spec §10): name and role on the page's cream, the owner's photo on the right (12-02). Satori
+// does not read WebP, so the card draws the JPEG copy (`about.photo.og`), read from `public/` when it is prerendered.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = `${about.name}, ${about.role}`;
 
-export default function AboutOgImage() {
+export default async function AboutOgImage() {
+  const photo = await readFile(join(process.cwd(), "public", about.photo.og));
+  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
   return new ImageResponse(
     <div
       style={{
@@ -46,34 +50,14 @@ export default function AboutOgImage() {
           {`${new URL(siteConfig.url).host}/about`}
         </div>
       </div>
-      <div
-        style={{
-          width: 380,
-          height: 380,
-          borderRadius: 32,
-          background: "#f1e6cd",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            width: 240,
-            height: 240,
-            borderRadius: 120,
-            background: "#1c1917",
-            color: "#fff8e7",
-            fontSize: 108,
-            fontWeight: 700,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          KV
-        </div>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws a plain img, next/image does not apply */}
+      <img
+        src={photoSrc}
+        alt=""
+        width={380}
+        height={380}
+        style={{ borderRadius: 32, objectFit: "cover" }}
+      />
     </div>,
     size,
   );

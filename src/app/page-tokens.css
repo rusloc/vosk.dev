@@ -19,10 +19,10 @@
   --c-text-2: #44403c; /* lede, body copy */
   --c-text-3: #57534e; /* secondary copy */
   --c-text-muted: #6b6358; /* labels, breadcrumb, footer */
-  --c-link: #4338ca; /* links, text buttons, focus ring */
-  --c-link-hover: #312e81;
+  --c-link: #4f46e5; /* links, text buttons, focus ring: the landing pages' blue (owner, 12-02), 5.9:1 on --c-bg */
+  --c-link-hover: #3730a3;
 
-  /* Colour: accent (10%; Contact now only) */
+  /* Colour: accent (10%; no longer on Contact now, which is the black site button since 12-02) */
   --c-accent: #ff9a1f;
   --c-on-accent: #1c1917; /* ALWAYS dark text on the accent */
   --c-ai: #e8590c; /* sparkle icon on Ask AI */

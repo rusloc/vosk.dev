@@ -6,6 +6,8 @@ import Link from "next/link";
  * with it; pair it with `breadcrumbGraph()`, which still describes the same
  * hierarchy this link walks up.
  *
+ * The label is a link, so it takes the link colour, `#4F46E5` (owner, 12-02).
+ *
  * `w-fit` is load-bearing: both call sites mount it inside a flex column, where
  * the default `align-items: stretch` would otherwise spread the link — and its
  * click target — across the full row.
@@ -14,9 +16,10 @@ export function BackLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="text-muted-foreground hover:text-foreground group inline-flex w-fit items-center gap-2 text-sm transition-colors"
+      className="text-primary group inline-flex w-fit items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
     >
-      <span className="bg-foreground text-background inline-flex h-8 w-8 items-center justify-center rounded-full transition-opacity group-hover:opacity-90">
+      {/* The black of the site's buttons, and their blue on hover (owner, 12-02). */}
+      <span className="bg-foreground text-background group-hover:bg-primary inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors">
         <svg
           viewBox="0 0 24 24"
           fill="none"

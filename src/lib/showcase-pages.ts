@@ -51,17 +51,12 @@ const pageSchema = z
       .max(8)
       .optional(),
     /**
-     * The bottom strip, three short steps; `{email}` becomes the demo address, `**…**` bold. A step with an `action`
-     * is a button: it opens the item's media dialog or its chat, or contacts. Default by kind.
+     * An n8n demo's three test steps, at the top of its #workflow pop-up (the page's Try-it strip went on 12-02);
+     * `{email}` becomes the demo address, `**…**` bold. A step with `action: "chat"` opens the chat. Other kinds have none.
      */
     tryIt: z
       .array(
-        z.union([
-          text,
-          z
-            .object({ text, action: z.enum(["media", "chat", "contact"]) })
-            .strict(),
-        ]),
+        z.union([text, z.object({ text, action: z.enum(["chat"]) }).strict()]),
       )
       .length(3)
       .optional(),
@@ -290,11 +285,6 @@ const RAW: Record<string, unknown> = {
       "gpt-5.4",
       "Content Understanding",
       "File search",
-    ],
-    tryIt: [
-      { text: "Open the agent run and pick an email", action: "media" },
-      "Watch triage, the fields read and the flags",
-      { text: "Ask the inbox a question", action: "media" },
     ],
   },
   "cash-flow-demo": {

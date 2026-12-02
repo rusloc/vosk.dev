@@ -148,7 +148,7 @@ export default async function PostPage({ params }: Props) {
               <span className="text-muted-foreground block text-xs">
                 {t.older}
               </span>
-              <span className="group-hover:text-primary transition-colors">
+              <span className="text-primary underline-offset-4 group-hover:underline">
                 {older.title}
               </span>
             </Link>
@@ -164,7 +164,7 @@ export default async function PostPage({ params }: Props) {
               <span className="text-muted-foreground block text-xs">
                 {t.newer}
               </span>
-              <span className="group-hover:text-primary transition-colors">
+              <span className="text-primary underline-offset-4 group-hover:underline">
                 {newer.title}
               </span>
             </Link>
@@ -184,7 +184,7 @@ export default async function PostPage({ params }: Props) {
               <li key={p.slug}>
                 <Link
                   href={localizedPath(l, `/blog/${p.slug}`)}
-                  className="text-muted-foreground hover:text-primary text-sm transition-colors"
+                  className="text-primary text-sm underline-offset-4 hover:underline"
                 >
                   {p.title}
                 </Link>

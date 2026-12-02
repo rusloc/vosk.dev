@@ -62,7 +62,7 @@ export function ShowcaseCard({
         href={href}
         aria-label={`Open “${title}”`}
         {...ga("select_content", slug, "showcase")}
-        className="bg-foreground text-background inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-full transition-opacity hover:opacity-90"
+        className="bg-foreground text-background hover:bg-primary focus-visible:bg-primary inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-full transition-colors"
       >
         <svg
           viewBox="0 0 24 24"

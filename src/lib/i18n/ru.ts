@@ -161,37 +161,6 @@ export const ru: Dictionary = {
       "Tell me what the report should answer and where the data lives, and I'll tell you what it would take.",
     ctaContact: "Get in touch",
   },
-  contact: {
-    title: "Контакты",
-    metaTitle: "Связаться с BI-аналитиком",
-    metaDescription:
-      "Напишите о проекте на Power BI, Superset или аналитике — через форму или почту. BI-аналитик на фрилансе, работаю с клиентами по всему миру.",
-    intro: "Отправьте деловое сообщение прямо мне на почту.",
-    bookCall: "Book a 20-minute call",
-  },
-  form: {
-    emailLabel: "Почта",
-    emailPlaceholder: "ваш email для связи",
-    subjectLabel: "Тема",
-    subjectOptional: "(необязательно)",
-    subjectPlaceholder: "о чём запрос",
-    messageLabel: "Сообщение",
-    messagePlaceholder:
-      "Спросите о ставках, доступности или первичной оценке проекта.",
-    submit: "Отправить",
-    sending: "Отправка…",
-    invalidEmail: "Введите корректный адрес почты",
-    messageTooShort: "Напишите хотя бы 10 символов",
-    messageTooLong: "Сообщение слишком длинное",
-    success: "Спасибо — ваше сообщение отправлено. Я скоро вам отвечу.",
-    errorFields: "Пожалуйста, исправьте отмеченные поля.",
-    errorRateLimit:
-      "Слишком много сообщений за короткое время. Попробуйте позже.",
-    errorNotConfigured:
-      "Форма обратной связи ещё не полностью настроена. Напишите мне напрямую на",
-    errorSendFailed:
-      "Извините — отправить не удалось. Напишите мне напрямую на",
-  },
   sendDialog: {
     open: "Написать",
     title: "Отправить сообщение",
@@ -265,6 +234,7 @@ export const ru: Dictionary = {
       anonymised: "Отчёт клиента, анонимизированные данные",
     },
     relatedTitle: "Другие кейсы",
+    backToShowcase: "Назад в портфолио",
   },
   salesDashboard: {
     filtersAria: "Фильтры дашборда",

@@ -19,35 +19,52 @@ function trackOnce() {
   trackEvent("photo_glitch");
 }
 
-/** The /about photo with its hover glitch (`photo-glitch.ts`) on a canvas overlay; the image alone without JS. */
+/**
+ * The /about photo: the selfie, with the avatar stacked under a canvas. Hover (or focus, or a tap) glitches to the avatar
+ * and back (`photo-glitch.ts`); the avatar shows the YouTube link when `youtube` is set. Without JS: the selfie alone,
+ * the link still reachable by keyboard. Both images fill one square box, so nothing shifts (CLS 0).
+ */
 export function GlitchPhoto({
   src,
   alt,
   width,
   height,
+  avatar,
+  youtube,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
+  avatar: string;
+  youtube?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const av = useRef<HTMLImageElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!box.current || !img.current || !canvas.current) return;
+    if (!box.current || !img.current || !av.current || !canvas.current)
+      return;
     const css = getComputedStyle(box.current);
     // The tints follow the page tokens; the module's own defaults are the same colours.
     const a = css.getPropertyValue("--c-accent").trim();
     const b = css.getPropertyValue("--c-link").trim();
-    return attachPhotoGlitch(box.current, img.current, canvas.current, {
-      ...(a ? { colorA: a } : {}),
-      ...(b ? { colorB: b } : {}),
-      onPlay: trackOnce,
-    });
+    return attachPhotoGlitch(
+      box.current,
+      img.current,
+      av.current,
+      canvas.current,
+      {
+        ...(a ? { colorA: a } : {}),
+        ...(b ? { colorB: b } : {}),
+        onPlay: trackOnce,
+      },
+    );
   }, []);
 
+  const sizes = "(min-width: 1024px) 300px, (min-width: 640px) 220px, 160px";
   return (
     <div ref={box} className={s.photo}>
       <Image
@@ -56,12 +73,43 @@ export function GlitchPhoto({
         alt={alt}
         width={width}
         height={height}
-        sizes="(min-width: 1024px) 300px, (min-width: 640px) 220px, 160px"
+        sizes={sizes}
         preload
         fetchPriority="high"
         className={s.photoImg}
       />
+      <Image
+        ref={av}
+        src={avatar}
+        alt=""
+        aria-hidden="true"
+        width={width}
+        height={height}
+        sizes={sizes}
+        loading="eager"
+        fetchPriority="low"
+        className={`${s.photoImg} ${s.avatarImg}`}
+      />
       <canvas ref={canvas} aria-hidden="true" className={s.photoCanvas} />
+      {youtube ? (
+        <a
+          href={youtube}
+          target="_blank"
+          rel="me noopener noreferrer"
+          className={s.yt}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+          YouTube
+        </a>
+      ) : null}
     </div>
   );
 }

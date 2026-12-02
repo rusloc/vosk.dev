@@ -50,7 +50,7 @@ export function itemKind(s: LocalizedShowcase): ItemKind {
   }
 }
 
-export type TryStep = { text: string; action?: "media" | "chat" | "contact" };
+export type TryStep = { text: string; action?: "chat" };
 
 export type ShowcaseView = {
   kind: ItemKind;
@@ -67,6 +67,7 @@ export type ShowcaseView = {
   glance: { label: string; value: string }[];
   screenshot?: { src: string; alt: string; pages?: number };
   reportPages: { label: string; key: string }[];
+  /** An n8n demo's test steps, shown in its #workflow pop-up; empty for every other kind (owner, 12-02: no Try-it strip). */
   tryIt: TryStep[];
   workflowSteps: NonNullable<ShowcasePage["workflowSteps"]>;
   chatLimits?: string;
@@ -132,23 +133,10 @@ export function buildShowcaseView(
   ].slice(0, 6);
 
   const report = kind === "powerbi" || kind === "web-report";
-  const tryIt: TryStep[] = page.tryIt
-    ? page.tryIt.map((t) => (typeof t === "string" ? { text: t } : t))
-    : report
-      ? [
-          { text: "Open the report", action: "media" },
-          chat
-            ? { text: "Ask AI about any number", action: "chat" }
-            : two
-              ? { text: "Compare Power BI and the web report", action: "media" }
-              : { text: "Explore its pages and filters", action: "media" },
-          { text: "Like it? Contact me", action: "contact" },
-        ]
-      : [
-          { text: "Open the workflow", action: "media" },
-          { text: "Read how it is built" },
-          { text: "Like it? Contact me", action: "contact" },
-        ];
+  const tryIt: TryStep[] =
+    kind === "automation" && page.tryIt
+      ? page.tryIt.map((t) => (typeof t === "string" ? { text: t } : t))
+      : [];
 
   const derived = `${s.title} — ${KIND[kind].short} demo`;
   const view: ShowcaseView = {

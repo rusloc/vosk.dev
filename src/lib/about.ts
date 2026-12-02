@@ -2,13 +2,14 @@ import { z } from "zod";
 import { siteConfig } from "./site";
 
 /**
- * The /about page's content (owner-approved redesign, 12-02; spec in `.log/report/page - about/SPEC.md`), validated
- * here once so the page, the Experience pop-up and the JSON-LD read one checked object.
+ * The /about page's content (owner-approved redesign, 12-02, second round the same day; spec in
+ * `.log/report/page - about/SPEC.md`), validated here once so the page, the "Let's work together" pop-up and the
+ * JSON-LD read one checked object.
  *
- * Only real facts. The owner's gaps (experience years / roles / lines, years in BI, languages, the review cadence, a
- * photo, badges) are left out, not invented: the optional fields below render nothing when absent, and the list of what
- * is missing is `.log/report/2026-12-02-about-gaps.md`. Profile URLs, the DP-600 link and the client logos come from
- * `siteConfig`, the one place they are kept.
+ * Only real facts. The owner's gaps (years in BI, languages, badges, the YouTube channel) are left out, not invented:
+ * the optional fields below render nothing when absent, and the list of what is missing is
+ * `.log/report/2026-12-02-about-gaps.md`. Profile URLs, the DP-600 link and the client logos come from `siteConfig`, the
+ * one place they are kept.
  *
  * A `[bracketed]` placeholder anywhere in the content fails the build (spec §12): `parseAbout` throws, and the page
  * evaluates this module while it is prerendered. `about.test.ts` checks the same in `pnpm test`.
@@ -25,34 +26,38 @@ const aboutSchema = z
     updated: isoDate,
     name: text,
     role: text,
-    intro: text,
-    /** Whether the hero shows `availableLabel`. */
-    available: z.boolean(),
-    availableLabel: text,
+    /** Two short paragraphs: what I build, then what I've built for clients. */
+    intro: z.array(text).length(2),
+    /** The selfie (square WebP), the avatar the hover glitch ends on (same size), and a JPEG for the share card
+     * (Satori does not read WebP). */
     photo: z
       .object({
         src: sitePath,
         alt: text,
         width: z.number().int().min(600),
         height: z.number().int().min(600),
+        avatar: sitePath,
+        og: sitePath,
       })
       .strict(),
     /** Exactly four text links under the intro. */
     services: z
       .array(z.object({ label: text, href: sitePath, kind: text }).strict())
       .length(4),
-    /** Email, LinkedIn, GitHub. No Upwork, no location (spec §3). */
+    /** Under the photo: the profiles (LinkedIn, GitHub, YouTube once set), then the email. No Upwork, no location. */
     contacts: z
       .array(
         z
           .object({
             label: text,
             href: text,
-            kind: z.enum(["email", "linkedin", "github"]),
+            kind: z.enum(["email", "linkedin", "github", "youtube"]),
           })
           .strict(),
       )
       .min(1),
+    /** The owner's YouTube channel, linked from the avatar. Absent: the glitch still ends on the avatar, no link. */
+    youtube: z.url().optional(),
     clients: z
       .array(
         z
@@ -82,22 +87,14 @@ const aboutSchema = z
           .strict(),
       )
       .min(1),
-    /** The pop-up's timeline. Only `company` is required: the rest renders when the owner supplies it. */
-    experience: z
-      .array(
-        z
-          .object({
-            years: text.optional(),
-            role: text.optional(),
-            company: text,
-            line: text.optional(),
-          })
-          .strict(),
-      )
-      .min(1),
+    /** The pop-up's stages, each with a comment. */
     howWeWork: z
-      .array(z.object({ title: text, text: text.optional() }).strict())
+      .array(z.object({ title: text, text: text }).strict())
       .length(4),
+    /** The pop-up's timing note (the owner's figures, 12-02). */
+    timing: z
+      .array(z.object({ label: text, value: text }).strict())
+      .min(1),
     tools: z.array(text).min(1),
     yearsInBI: text.optional(),
     languages: z.array(text).min(1).optional(),
@@ -134,22 +131,25 @@ export function parseAbout(raw: unknown): About {
 }
 
 const { social, clients, dp600Url, contactEmail, author } = siteConfig;
+/** Empty until the owner gives the channel (`siteConfig.social.youtube`). */
+const youtube: string = social.youtube;
 
 const ABOUT_SOURCE = {
   updated: "2026-12-02",
   name: author.name,
-  role: "Power BI & Microsoft Fabric consultant, data engineer",
-  intro:
-    "I build Power BI and Fabric reports, the data models and pipelines under them, plus n8n automations and AI chats that answer straight from your data.",
-  available: true,
-  availableLabel: "Available for new projects",
+  role: "Power BI & Microsoft Fabric consultant, data engineer, AI & n8n automations",
+  intro: [
+    "I build Power BI and Fabric reports, plus the data models and pipelines that keep them fresh. On top of that: n8n automations for reports, inboxes and invoices, and AI chats that answer straight from your data.",
+    "For clients I've built a sales report for an international freight forwarder and a report on where a coal mine's trucks and excavators spend their 24/7 hours. Both are live in Showcase, on anonymised data.",
+  ],
   photo: {
-    // MOCK (owner, 12-02: "mock the missing assets, I'll provide later"): a monogram tile, no face. Swap the file and
-    // this path for the real square photo (WebP, at least 600 x 600).
-    src: "/images/about/kirill-photo-mock.webp",
+    // The owner's photos (12-02), cropped square from the PNGs kept in `.log/report/page - about/assets/`.
+    src: "/images/about/kirill.webp",
     alt: "Kirill Vosk, Power BI and Microsoft Fabric consultant",
-    width: 600,
-    height: 600,
+    width: 1000,
+    height: 1000,
+    avatar: "/images/about/kirill-avatar.webp",
+    og: "/images/about/kirill-og.jpg",
   },
   // The spec links each to `/work?kind=…`; /work has no kind filter, so they go to the pages that exist.
   services: [
@@ -159,15 +159,17 @@ const ABOUT_SOURCE = {
     { label: "AI chats over your data", href: "/work", kind: "ai-chat" },
   ],
   contacts: [
-    { label: contactEmail, href: `mailto:${contactEmail}`, kind: "email" },
     ...(social.linkedin
       ? [{ label: "LinkedIn", href: social.linkedin, kind: "linkedin" }]
       : []),
     ...(social.github
       ? [{ label: "GitHub", href: social.github, kind: "github" }]
       : []),
+    ...(youtube ? [{ label: "YouTube", href: youtube, kind: "youtube" }] : []),
+    { label: contactEmail, href: `mailto:${contactEmail}`, kind: "email" },
   ],
-  // Most recognisable first (spec §4); each opens the company's site, as on the old page (owner, 11-27).
+  ...(youtube ? { youtube } : {}),
+  // In the owner's order (12-02, `siteConfig.clients`); each opens the company's site, as on the old page (11-27).
   clients: clients.map((c) => ({
     name: c.name,
     logo: c.logo,
@@ -184,24 +186,31 @@ const ABOUT_SOURCE = {
       verifyUrl: dp600Url,
     },
   ],
-  experience: [
-    { role: "Independent consultant", company: "VOSK" },
-    ...clients.map((c) => ({ company: c.name })),
-  ],
+  // The owner's four stages (12-02). The comments are process copy that promises nothing the site does not already say
+  // (a free first consultation, a fixed-scope project or monthly hours, documentation and handover).
   howWeWork: [
     {
-      title: "Free first call",
-      text: "We look at your data and tools; I say what's possible.",
+      title: "You state the problem",
+      text: "Tell me what's slow, missing or done by hand. A message or a free first call is enough to start.",
     },
     {
-      title: "Fixed scope or subscription",
-      text: "A fixed-price project, or monthly hours from $1,500.",
+      title: "I assess it and offer a solution",
+      text: "I look at your data and tools and come back with the option that costs the least and ships the fastest: a fixed-scope project or monthly hours.",
     },
-    { title: "Build and review" },
     {
-      title: "Handover",
-      text: "Documentation and handover, so your team can run it.",
+      title: "You review",
+      text: "You check the plan and the price, ask questions and change what doesn't fit. Work starts when you agree.",
     },
+    {
+      title: "I build and deliver",
+      text: "I build it on your data, show progress as I go and hand it over with documentation, so your team can run it.",
+    },
+  ],
+  // The owner's figures (12-02).
+  timing: [
+    { label: "Complex solutions", value: "from 1 business week" },
+    { label: "Medium complexity", value: "from 3 business days" },
+    { label: "Urgent delivery", value: "from 6 hours" },
   ],
   tools: [
     "Microsoft Fabric",
@@ -240,11 +249,8 @@ const ABOUT_SOURCE = {
 
 export const about: About = parseAbout(ABOUT_SOURCE);
 
-/** True while the photo is the stand-in tile: no `image` in the JSON-LD for it. */
-export const aboutPhotoIsMock = about.photo.src.includes("mock");
-
-/** On-page capacity (spec §4, §5): 16 logos, 8 certifications. */
-export const CLIENTS_ON_PAGE = 16;
+/** On-page capacity (spec §5): 8 certifications, the rest in the pop-up. Every client logo shows (the pop-up has no
+ * client list since 12-02); past 8 they wrap to a second row. */
 export const CERTS_ON_PAGE = 8;
 
 /**

@@ -72,10 +72,14 @@ export function ReportModal({
       title={
         <>
           <span className={s.liveDot} aria-hidden="true" />
-          <span>{title}</span>
-          <span className={s.titleSub}>{sub[format]}</span>
+          <span className={s.titleText}>{title}</span>
+          <span className={`${s.titleSub} ${s.reportTitleSub}`}>
+            {sub[format]}
+          </span>
         </>
       }
+      // Every slot is drawn from the first frame; one that does not apply to the shown format is hidden, so switching
+      // format moves nothing (owner, 12-02).
       headerExtra={
         <div className={s.headerTools}>
           {both && (
@@ -95,8 +99,14 @@ export function ReportModal({
               ))}
             </div>
           )}
-          {format === "powerbi" && pages.length > 1 && (
-            <div role="tablist" aria-label="Report pages" className={s.tabs}>
+          {pages.length > 1 && (
+            <div
+              role="tablist"
+              aria-label="Report pages"
+              aria-hidden={format !== "powerbi" || undefined}
+              inert={format !== "powerbi"}
+              className={`${s.tabs} ${format === "powerbi" ? "" : s.slotOff}`}
+            >
               {pages.map((p) => (
                 <button
                   key={p.key}
@@ -112,13 +122,15 @@ export function ReportModal({
               ))}
             </div>
           )}
-          {format === "powerbi" && powerBi && (
+          {powerBi && (
             <a
               href={powerBi.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open the report in a new tab"
-              className={s.iconLink}
+              aria-hidden={format !== "powerbi" || undefined}
+              inert={format !== "powerbi"}
+              className={`${s.iconLink} ${format === "powerbi" ? "" : s.slotOff}`}
             >
               <External />
             </a>
@@ -140,19 +152,23 @@ export function ReportModal({
           </a>
         )}
       </p>
-      <WhenOpened>
-        <Frames
-          format={format}
-          title={title}
-          src={
-            powerBi &&
-            (page
-              ? `${powerBi.embedUrl}${powerBi.embedUrl.includes("?") ? "&" : "?"}pageName=${encodeURIComponent(page)}`
-              : powerBi.embedUrl)
-          }
-          web={web}
-        />
-      </WhenOpened>
+      {/* The 16:9 box is drawn with the dialog, so the dialog does not grow (and its header jump) when the report
+          mounts. */}
+      <div className={s.frame}>
+        <WhenOpened>
+          <Frames
+            format={format}
+            title={title}
+            src={
+              powerBi &&
+              (page
+                ? `${powerBi.embedUrl}${powerBi.embedUrl.includes("?") ? "&" : "?"}pageName=${encodeURIComponent(page)}`
+                : powerBi.embedUrl)
+            }
+            web={web}
+          />
+        </WhenOpened>
+      </div>
     </Modal>
   );
 }
@@ -178,7 +194,7 @@ function Frames({
   return (
     <>
       {src && seen.powerbi && (
-        <div className={s.frame} hidden={format !== "powerbi"}>
+        <div className={s.layer} hidden={format !== "powerbi"}>
           <iframe
             src={src}
             title={`Interactive ${title} report`}
@@ -187,7 +203,7 @@ function Frames({
         </div>
       )}
       {web && seen.web && (
-        <div className={s.frame} hidden={format !== "web"}>
+        <div className={s.layer} hidden={format !== "web"}>
           {/* closed: still mounted, so the report keeps its state */}
           <div className={s.frameFill} data-open={open || undefined}>
             {web}

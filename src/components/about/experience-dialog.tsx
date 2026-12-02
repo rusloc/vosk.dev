@@ -8,9 +8,10 @@ import cta from "@/components/cta-button.module.css";
 import { ga } from "@/lib/analytics";
 import s from "./experience.module.css";
 
-/** The pop-up's id and hash. The two section hashes open it too, scrolled to that section (spec §7). */
+/** The pop-up's id and hash (kept as `#experience` through the 12-02 rename, so shared links still open it). The section
+ * hash opens it too, scrolled to that section (spec §7); the clients' one went with the pop-up's client list (12-02). */
 const ID = "experience";
-const SECTIONS = ["experience-clients", "experience-certifications"] as const;
+const SECTIONS = ["experience-certifications"] as const;
 type Section = (typeof SECTIONS)[number];
 
 const isSection = (h: string): h is Section =>
@@ -24,7 +25,7 @@ function scrollToSection(section: Section) {
 }
 
 /**
- * "Experience & how I work" (spec §7): the site's Modal (`components/dialog/modal.tsx`), warm, 960px, its body rendered
+ * "Let's work together" (spec §7; was "Experience & how I work" until 12-02): the site's Modal (`components/dialog/modal.tsx`), warm, 960px, its body rendered
  * on the server and passed in as children. The Modal syncs `#experience`; the section hashes are this file's: on arrival
  * they open it (via `alsoOpenOn`) and scroll to the section, and closing drops them from the URL.
  */
@@ -59,7 +60,7 @@ export function ExperienceDialog({
   return (
     <Modal
       id={ID}
-      title="Experience & how I work"
+      title="Let's work together"
       maxWidth={960}
       tone="warm"
       alsoOpenOn={{ hashes: SECTIONS.map((h) => `#${h}`) }}
@@ -69,7 +70,7 @@ export function ExperienceDialog({
           <ContactChatLink
             href={contactHref}
             from="about"
-            className={`${cta.cta} ${cta.accent} ${s.contact}`}
+            className={`${cta.cta} ${cta.flare} ${s.contact}`}
             {...ga("contact_click", undefined, "about_modal")}
           >
             Contact now

@@ -1,22 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { contact, fill } from "@/lib/contact";
 import type { ContactState } from "@/lib/schema";
-import { en } from "@/lib/i18n/en";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Tests for the contact Server Action.
+ * Tests for the contact Server Action (the handoff's endpoint contract on the Resend transport).
  *
- * Mocked: `next/headers` (no request context in a unit run), `resend` (no real
- * mail), `@/lib/contact-config` (no env plumbing). Deliberately NOT mocked:
- * `@/lib/schema` and the i18n dictionaries — the Zod rules and the real message
- * catalogue are exactly what these tests are meant to exercise.
+ * Mocked: `next/headers` (no request context in a unit run), `resend` (no real mail, ever), `@/lib/contact-config` (no
+ * env plumbing). Deliberately NOT mocked: `@/lib/schema`, `@/lib/contact` and `@/lib/work`: the Zod rules, the copy and
+ * the showcase titles are what these tests exercise.
  *
- * Module state: `hits` (the rate-limit map) lives at module scope in
- * `actions.ts` and is unreachable from a test. Rather than papering over that by
- * giving every test a unique IP — which silently couples tests to each other's
- * hit counts and rots the moment someone reuses an address — each test gets a
- * fresh module registry via `vi.resetModules()` + a dynamic `import()`. Tests
- * are then free to reuse IPs and to assert on exact counts.
+ * The rate-limit map lives at module scope in `actions.ts`; each test gets a fresh module registry via
+ * `vi.resetModules()` + a dynamic `import()`, so tests can reuse IPs and assert exact counts.
  */
 
 const mocks = vi.hoisted(() => {
@@ -48,6 +43,14 @@ const IDLE: ContactState = { status: "idle" };
 const IP = "203.0.113.7";
 const VISITOR = "visitor@example.com";
 const VALID_MESSAGE = "Hello, I would like a dashboard.";
+const SENT: ContactState = {
+  status: "success",
+  email: VISITOR,
+  replyTime: siteConfig.replyTime,
+};
+const SERVER_ERROR = fill(contact.errors.server, {
+  email: siteConfig.contactEmail,
+});
 
 type Fields = Record<string, string>;
 
@@ -80,6 +83,10 @@ async function submit(fields: Fields = validFields()) {
   return action(IDLE, formData(fields));
 }
 
+/** The owner's notification (first send) and the visitor's copy (second). */
+const ownerMail = () => mocks.send.mock.calls[0]![0];
+const visitorMail = () => mocks.send.mock.calls[1]![0];
+
 beforeEach(() => {
   vi.resetModules();
   vi.clearAllMocks();
@@ -89,53 +96,86 @@ beforeEach(() => {
 });
 
 describe("submitContactForm — happy path", () => {
-  it("sends the notification and the auto-reply, and reports success", async () => {
-    const result = await submit(validFields({ subject: "Dashboard help" }));
+  it("sends the notification and the copy, and reports success with the address", async () => {
+    const result = await submit();
 
-    expect(result).toEqual({ status: "success", message: en.form.success });
+    expect(result).toEqual(SENT);
     expect(mocks.resendCtor).toHaveBeenCalledWith(CONFIG.apiKey);
     expect(mocks.send).toHaveBeenCalledTimes(2);
-    expect(mocks.send).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({ subject: "Contact: Dashboard help" }),
-    );
   });
 
-  it("falls back to a generated subject when the subject field is empty", async () => {
-    await submit(validFields({ subject: "" }));
-
-    expect(mocks.send).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({ subject: `New message from ${VISITOR}` }),
-    );
-  });
-
-  it("points the notification's replyTo at the visitor and the auto-reply's at the owner", async () => {
+  it("points the notification's replyTo at the visitor and the copy's at the owner", async () => {
     await submit();
 
     // Getting these backwards silently breaks every reply.
-    expect(mocks.send).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        from: CONFIG.from,
-        to: CONFIG.to,
-        replyTo: VISITOR,
+    expect(ownerMail()).toMatchObject({
+      from: CONFIG.from,
+      to: CONFIG.to,
+      replyTo: VISITOR,
+    });
+    expect(visitorMail()).toMatchObject({
+      from: CONFIG.from,
+      to: VISITOR,
+      replyTo: CONFIG.to,
+    });
+  });
+
+  it("puts every field, the topic and budget labels and the case study in the owner's email", async () => {
+    await submit(
+      validFields({
+        name: "Anna",
+        topic: "powerbi",
+        budget: "2k-5k",
+        from: "pnl-suite",
       }),
     );
-    expect(mocks.send).toHaveBeenNthCalledWith(
-      2,
-      expect.objectContaining({
-        from: CONFIG.from,
-        to: VISITOR,
-        replyTo: CONFIG.to,
-      }),
+
+    const { subject, text, html } = ownerMail();
+    const host = new URL(siteConfig.url).host;
+    expect(subject).toBe(
+      `[${host}] Power BI / Fabric report — Anna · re: Management P&L report`,
     );
+    for (const line of [
+      "Topic:   Power BI / Fabric report",
+      "Budget:  $2,000–$5,000",
+      `From:    Management P&L report (${siteConfig.url}/work/pnl-suite)`,
+      "Name:    Anna",
+      `Email:   ${VISITOR}`,
+      VALID_MESSAGE,
+    ])
+      expect(text).toContain(line);
+    expect(html).toContain("Management P&amp;L report");
+  });
+
+  it("falls back to 'New enquiry' and the email when there is no topic and no name", async () => {
+    await submit();
+
+    const host = new URL(siteConfig.url).host;
+    expect(ownerMail().subject).toBe(`[${host}] New enquiry — ${VISITOR}`);
+    expect(ownerMail().text).toContain("Topic:   —");
+    expect(ownerMail().text).toContain("From:    —");
+  });
+
+  it("never repeats the visitor's message or name in the copy", async () => {
+    await submit(validFields({ name: "Visit spam.example now" }));
+
+    const { subject, text, html } = visitorMail();
+    expect(subject).toBe(`Got your message — ${siteConfig.author.name}`);
+    expect(text + html).not.toContain(VALID_MESSAGE);
+    expect(text + html).not.toContain("spam.example");
+  });
+
+  it("cleans the message: control characters out, at most three line breaks in a row", async () => {
+    await submit(
+      validFields({ message: "Line one\u0007\r\n\r\n\r\n\r\n\r\nLine two  " }),
+    );
+
+    expect(ownerMail().text).toContain("Line one\n\n\nLine two\n");
   });
 });
 
 /** R-07: the source travels with the form and shows in the owner's email only. */
 describe("submitContactForm — lead source", () => {
-  // The spec's acceptance send: an ad click landing on a service page.
   const AD_CLICK = {
     landing_path: "/services/power-bi-consulting",
     utm_source: "google",
@@ -148,7 +188,7 @@ describe("submitContactForm — lead source", () => {
   it("shows landing page, source, campaign and keyword in the notification, and no click id", async () => {
     await submit(validFields(AD_CLICK));
 
-    const { html, text } = mocks.send.mock.calls[0]![0];
+    const { html, text } = ownerMail();
     for (const v of [
       "/services/power-bi-consulting",
       "google / cpc",
@@ -162,19 +202,12 @@ describe("submitContactForm — lead source", () => {
     expect(text + html).not.toContain(AD_CLICK.gclid);
   });
 
-  it("keeps the source out of the visitor's auto-reply", async () => {
+  it("keeps the source out of the visitor's copy", async () => {
     await submit(validFields(AD_CLICK));
 
-    const { html, text } = mocks.send.mock.calls[1]![0];
+    const { html, text } = visitorMail();
     expect(text + html).not.toContain("uae-test");
     expect(text + html).not.toContain("Landing page");
-  });
-
-  it("never repeats the visitor's message in the auto-reply", async () => {
-    await submit(validFields());
-
-    const { html, text } = mocks.send.mock.calls[1]![0];
-    expect(text + html).not.toContain(VALID_MESSAGE);
   });
 
   it("caps long values, drops unknown fields and still sends", async () => {
@@ -183,65 +216,105 @@ describe("submitContactForm — lead source", () => {
     );
 
     expect(result.status).toBe("success");
-    const { text } = mocks.send.mock.calls[0]![0];
+    const { text } = ownerMail();
     expect(text).toContain(`Campaign: ${"x".repeat(200)}\n`);
     expect(text).not.toContain("injected");
   });
 
-  it("names the showcase a Contact now came from, and drops a value that is not a slug", async () => {
-    await submit(validFields({ from: "pnl-suite" }));
-    expect(mocks.send.mock.calls[0]![0].text).toContain("Came from: pnl-suite");
+  it("names a page that is not a showcase by its slug, and drops a value that is not a slug", async () => {
+    await submit(validFields({ from: "about" }));
+    expect(ownerMail().text).toContain("From:    about\n");
 
     vi.clearAllMocks();
     mocks.send.mockResolvedValue({ data: { id: "msg_2" }, error: null });
-    await submit(validFields({ from: "<b>x</b>" }));
-    expect(mocks.send.mock.calls[0]![0].text).not.toContain("Came from");
+    const result = await submit(validFields({ from: "<b>x</b>" }));
+    expect(result.status).toBe("success");
+    expect(ownerMail().text).toContain("From:    —");
+    expect(ownerMail().text).not.toContain("<b>");
   });
 
   it("says 'not recorded' when the form carried no source", async () => {
     await submit();
 
-    expect(mocks.send.mock.calls[0]![0].text).toContain("Source: not recorded");
+    expect(ownerMail().text).toContain("Source: not recorded");
   });
 
   it("escapes a tag that carries markup", async () => {
     await submit(validFields({ utm_term: "<script>alert(1)</script>" }));
 
-    expect(mocks.send.mock.calls[0]![0].html).not.toContain("<script>");
+    expect(ownerMail().html).not.toContain("<script>");
   });
 });
 
-describe("submitContactForm — honeypot", () => {
-  it("reports success without sending anything when `company` is filled", async () => {
-    const result = await submit(validFields({ company: "Acme Bots Inc" }));
+describe("submitContactForm — spam", () => {
+  it("reports success without sending anything when the honeypot is filled", async () => {
+    const result = await submit(
+      validFields({ website: "https://bots.example" }),
+    );
 
-    // The result must be indistinguishable from a real success (don't tip off
-    // the bot), but no mail may leave the building.
-    expect(result).toEqual({ status: "success", message: en.form.success });
+    // Indistinguishable from a real success (don't tip off the bot), but no mail leaves.
+    expect(result).toEqual(SENT);
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("does not treat a whitespace-only `company` as a bot", async () => {
-    const result = await submit(validFields({ company: "   " }));
+  it("does not treat a whitespace-only honeypot as a bot", async () => {
+    const result = await submit(validFields({ website: "   " }));
 
     expect(result.status).toBe("success");
     expect(mocks.send).toHaveBeenCalledTimes(2);
   });
 
-  it.each(["500", "", "soon"])(
-    "sends nothing and reports success when the form was open too briefly (elapsed %j)",
+  it.each(["500", "soon"])(
+    "drops a form open too briefly (elapsed %j)",
     async (elapsed) => {
       const result = await submit(validFields({ elapsed }));
-      expect(result).toEqual({ status: "success", message: en.form.success });
+      expect(result).toEqual(SENT);
       expect(mocks.send).not.toHaveBeenCalled();
     },
   );
 
-  it("skips validation entirely when the honeypot trips", async () => {
-    const result = await submit({ email: "not-an-email", company: "bot" });
+  it("without JS, times the fill from the page's startedAt", async () => {
+    const action = await loadAction();
+    const noJs = (startedAt: number) => {
+      const fd = new FormData();
+      for (const [k, v] of Object.entries(validFields())) fd.set(k, v);
+      fd.set("startedAt", String(startedAt));
+      return fd;
+    };
 
-    expect(result).toEqual({ status: "success", message: en.form.success });
+    await action(IDLE, noJs(Date.now() - 1000));
     expect(mocks.send).not.toHaveBeenCalled();
+
+    const result = await action(IDLE, noJs(Date.now() - 60_000));
+    expect(result).toEqual(SENT);
+    expect(mocks.send).toHaveBeenCalledTimes(2);
+  });
+
+  it("drops a post with no timing at all", async () => {
+    const action = await loadAction();
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(validFields())) fd.set(k, v);
+
+    expect(await action(IDLE, fd)).toEqual(SENT);
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+
+  it("skips validation entirely when the honeypot trips", async () => {
+    const result = await submit({ email: "not-an-email", website: "bot" });
+
+    expect(result.status).toBe("success");
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+
+  it("drops a message with more than 5 links, and sends one with 5", async () => {
+    const links = (n: number) =>
+      Array.from({ length: n }, (_, i) => `https://x${i}.example`).join(" ");
+
+    expect(await submit(validFields({ message: links(6) }))).toEqual(SENT);
+    expect(mocks.send).not.toHaveBeenCalled();
+
+    await submit(validFields({ message: links(5) }));
+    expect(mocks.send).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -251,42 +324,75 @@ describe("submitContactForm — validation", () => {
       name: "malformed email",
       fields: validFields({ email: "not-an-email" }),
       field: "email" as const,
-      expected: en.form.invalidEmail,
+      expected: contact.errors.email,
+    },
+    {
+      name: "email with a line break",
+      fields: validFields({ email: "a@example.com\r\nBcc: x@example.com" }),
+      field: "email" as const,
+      expected: contact.errors.email,
+    },
+    {
+      name: "name with a line break",
+      fields: validFields({ name: "Anna\nBcc: x@example.com" }),
+      field: "name" as const,
+      expected: contact.errors.name,
     },
     {
       name: "message under 10 characters",
       fields: validFields({ message: "too short" }),
       field: "message" as const,
-      expected: en.form.messageTooShort,
+      expected: contact.errors.message,
     },
     {
       name: "message over 5000 characters",
       fields: validFields({ message: "a".repeat(5001) }),
       field: "message" as const,
-      expected: en.form.messageTooLong,
+      expected: contact.errors.messageTooLong,
     },
     {
-      // The schema trims before .min(10), so whitespace never counts as length.
+      // Trimmed before .min(10), so whitespace never counts as length.
       name: "message of nothing but whitespace",
       fields: validFields({ message: " ".repeat(40) }),
       field: "message" as const,
-      expected: en.form.messageTooShort,
+      expected: contact.errors.message,
+    },
+    {
+      name: "submission with no message field at all",
+      fields: { email: VISITOR },
+      field: "message" as const,
+      expected: contact.errors.message,
     },
   ])("rejects a $name", async ({ fields, field, expected }) => {
     const result = await submit(fields);
 
     expect(result.status).toBe("error");
-    expect(result.message).toBe(en.form.errorFields);
-    expect(result.fieldErrors?.[field]).toContain(expected);
+    if (result.status !== "error") return;
+    expect(result.error).toBe("validation");
+    expect(result.fields?.[field]).toBe(expected);
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("rejects a submission with no message field at all", async () => {
-    const result = await submit({ email: VISITOR });
+  it("sends the typed values back, so the form re-renders filled in", async () => {
+    const result = await submit(
+      validFields({ email: "nope", name: "Anna", topic: "automation" }),
+    );
 
-    expect(result.status).toBe("error");
-    expect(result.message).toBe(en.form.errorFields);
-    expect(result.fieldErrors?.message?.length).toBeGreaterThan(0);
+    expect(result).toMatchObject({
+      status: "error",
+      values: {
+        email: "nope",
+        name: "Anna",
+        topic: "automation",
+        message: VALID_MESSAGE,
+      },
+    });
+  });
+
+  it("refuses a topic or budget outside the lists", async () => {
+    const result = await submit(validFields({ topic: "crypto" }));
+
+    expect(result).toMatchObject({ status: "error", error: "validation" });
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
@@ -299,29 +405,57 @@ describe("submitContactForm — validation", () => {
 });
 
 describe("submitContactForm — rate limit", () => {
-  it("allows 5 submissions per IP and rejects the 6th", async () => {
+  const RATE_LIMITED = {
+    status: "error",
+    error: "rate_limited",
+    message: fill(contact.errors.rateLimited, {
+      email: siteConfig.contactEmail,
+    }),
+  };
+
+  it("allows 3 messages per IP an hour and refuses the 4th, keeping the values", async () => {
     const action = await loadAction();
 
-    for (let i = 0; i < 5; i++) {
-      const ok = await action(IDLE, formData(validFields()));
+    for (let i = 0; i < 3; i++) {
+      const ok = await action(
+        IDLE,
+        formData(validFields({ email: `v${i}@example.com` })),
+      );
       expect(ok.status).toBe("success");
     }
 
     const blocked = await action(IDLE, formData(validFields()));
-
-    expect(blocked).toEqual({
-      status: "error",
-      message: en.form.errorRateLimit,
+    expect(blocked).toMatchObject({
+      ...RATE_LIMITED,
+      values: { email: VISITOR },
     });
-    expect(mocks.send).toHaveBeenCalledTimes(10); // 5 × (notification + reply)
+    expect(mocks.send).toHaveBeenCalledTimes(6); // 3 × (notification + copy)
+  });
+
+  it("allows 5 messages per address a day across IPs and refuses the 6th", async () => {
+    const action = await loadAction();
+
+    for (let i = 0; i < 5; i++) {
+      setIp(`198.51.100.${i}`);
+      expect((await action(IDLE, formData(validFields()))).status).toBe(
+        "success",
+      );
+    }
+    setIp("198.51.100.99");
+    expect(
+      await action(
+        IDLE,
+        formData(validFields({ email: VISITOR.toUpperCase() })),
+      ),
+    ).toMatchObject(RATE_LIMITED);
   });
 
   it("does not limit a different IP because of the first IP's hits", async () => {
     const action = await loadAction();
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       setIp("198.51.100.1");
-      await action(IDLE, formData(validFields()));
+      await action(IDLE, formData(validFields({ email: `a${i}@example.com` })));
     }
 
     setIp("198.51.100.2");
@@ -333,30 +467,29 @@ describe("submitContactForm — rate limit", () => {
   it("keys off the first entry of a multi-hop x-forwarded-for chain", async () => {
     const action = await loadAction();
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       setIp("203.0.113.9, 70.41.3.18, 150.172.238.178");
-      await action(IDLE, formData(validFields()));
+      await action(IDLE, formData(validFields({ email: `b${i}@example.com` })));
     }
 
     setIp("203.0.113.9");
     const blocked = await action(IDLE, formData(validFields()));
 
-    expect(blocked.message).toBe(en.form.errorRateLimit);
+    expect(blocked).toMatchObject(RATE_LIMITED);
   });
 
   it("still works when x-forwarded-for is absent", async () => {
     setIp(null);
 
-    const result = await submit();
-
-    expect(result.status).toBe("success");
+    expect((await submit()).status).toBe("success");
   });
 
-  it("does not count invalid submissions against the limit", async () => {
+  it("does not count invalid or dropped submissions against the limit", async () => {
     const action = await loadAction();
 
     for (let i = 0; i < 10; i++) {
       await action(IDLE, formData(validFields({ email: "nope" })));
+      await action(IDLE, formData(validFields({ website: "bot" })));
     }
     const result = await action(IDLE, formData(validFields()));
 
@@ -365,14 +498,15 @@ describe("submitContactForm — rate limit", () => {
 });
 
 describe("submitContactForm — not configured", () => {
-  it("returns the fallback address when there is no API key", async () => {
+  it("returns the server error naming the owner's address when there is no API key", async () => {
     mocks.getContactConfig.mockReturnValue({ ...CONFIG, apiKey: undefined });
 
     const result = await submit();
 
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       status: "error",
-      message: `${en.form.errorNotConfigured} ${siteConfig.contactEmail}.`,
+      error: "server",
+      message: SERVER_ERROR,
     });
     expect(mocks.resendCtor).not.toHaveBeenCalled();
     expect(mocks.send).not.toHaveBeenCalled();
@@ -380,26 +514,27 @@ describe("submitContactForm — not configured", () => {
 });
 
 describe("submitContactForm — delivery failures", () => {
-  const sendFailed = `${en.form.errorSendFailed} ${siteConfig.contactEmail}.`;
+  const FAILED = {
+    status: "error",
+    error: "server",
+    message: SERVER_ERROR,
+    values: { email: VISITOR, message: VALID_MESSAGE },
+  };
 
-  it("reports failure when Resend returns an error object", async () => {
+  it("reports failure when Resend returns an error object, and sends no copy", async () => {
     mocks.send.mockResolvedValueOnce({
       data: null,
       error: { name: "validation_error", message: "domain not verified" },
     });
 
-    const result = await submit();
-
-    expect(result).toEqual({ status: "error", message: sendFailed });
-    expect(mocks.send).toHaveBeenCalledTimes(1); // no auto-reply after a failure
+    expect(await submit()).toMatchObject(FAILED);
+    expect(mocks.send).toHaveBeenCalledTimes(1);
   });
 
   it("reports failure without crashing when Resend throws", async () => {
     mocks.send.mockRejectedValueOnce(new Error("ECONNRESET"));
 
-    const result = await submit();
-
-    expect(result).toEqual({ status: "error", message: sendFailed });
+    expect(await submit()).toMatchObject(FAILED);
   });
 
   it("reports failure when the Resend constructor throws", async () => {
@@ -407,24 +542,19 @@ describe("submitContactForm — delivery failures", () => {
       throw new Error("Missing API key");
     });
 
-    const result = await submit();
-
-    expect(result).toEqual({ status: "error", message: sendFailed });
+    expect(await submit()).toMatchObject(FAILED);
   });
 
-  it("still succeeds when the best-effort auto-reply throws", async () => {
+  it("still succeeds when the best-effort copy throws", async () => {
     mocks.send
       .mockResolvedValueOnce({ data: { id: "msg_1" }, error: null })
       .mockRejectedValueOnce(new Error("recipient bounced"));
 
-    const result = await submit();
-
-    // The lead already reached the inbox — the confirmation is non-critical.
-    expect(result).toEqual({ status: "success", message: en.form.success });
+    expect(await submit()).toEqual(SENT);
     expect(mocks.send).toHaveBeenCalledTimes(2);
   });
 
-  it("still succeeds when the auto-reply returns an error object", async () => {
+  it("still succeeds when the copy returns an error object", async () => {
     mocks.send
       .mockResolvedValueOnce({ data: { id: "msg_1" }, error: null })
       .mockResolvedValueOnce({
@@ -432,26 +562,6 @@ describe("submitContactForm — delivery failures", () => {
         error: { name: "not_found", message: "nope" },
       });
 
-    const result = await submit();
-
-    expect(result).toEqual({ status: "success", message: en.form.success });
-  });
-});
-
-// The site is English-only. The three cases that asserted Russian responses,
-// Russian validation errors and a Russian rate-limit message were deleted with
-// the locale, not disabled — they covered behaviour that no longer exists. The
-// fallback cases below are what still matters: the hidden `locale` field is
-// visitor-supplied, so every value that is not a live locale must land on English.
-describe("submitContactForm — locale", () => {
-  it.each([
-    { name: "a retired locale", fields: validFields({ locale: "ru" }) },
-    { name: "an unknown locale", fields: validFields({ locale: "de" }) },
-    { name: "an absent locale", fields: validFields() },
-    { name: "an empty locale", fields: validFields({ locale: "" }) },
-  ])("falls back to English for $name", async ({ fields }) => {
-    const result = await submit(fields);
-
-    expect(result.message).toBe(en.form.success);
+    expect(await submit()).toEqual(SENT);
   });
 });

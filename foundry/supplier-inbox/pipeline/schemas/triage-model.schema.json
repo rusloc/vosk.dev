@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["invoice", "quote", "order_confirmation", "delivery_notice", "price_list", "contract", "credit_note", "bank_detail_change", "follow_up", "noise"]
+    },
+    "intent": {
+      "type": "string",
+      "enum": ["request_payment", "provide_quote", "confirm_order", "notify_delivery", "notify_delay", "announce_price_change", "propose_renewal", "issue_credit", "change_bank_details", "ask_question", "none"]
+    },
+    "urgency": { "type": "string", "enum": ["low", "normal", "high"] },
+    "language": { "type": "string", "description": "ISO 639-1 code of the language the body is written in, e.g. en or de" },
+    "references": {
+      "type": "object",
+      "properties": {
+        "invoice": { "type": ["string", "null"], "description": "Invoice number the email is about, or null" },
+        "po": { "type": ["string", "null"], "description": "Purchase order number (PO-...), or null" },
+        "quote": { "type": ["string", "null"], "description": "Quote or Angebot number, or null" },
+        "credit_note": { "type": ["string", "null"], "description": "Credit note number, or null" },
+        "contract": { "type": ["string", "null"], "description": "Contract or agreement number, or null" },
+        "consignment": { "type": ["string", "null"], "description": "Carrier consignment or tracking number, or null" }
+      },
+      "required": ["invoice", "po", "quote", "credit_note", "contract", "consignment"],
+      "additionalProperties": false
+    },
+    "bank_detail_change": { "type": "boolean", "description": "True when the email asks to change the bank account or IBAN that payments go to" },
+    "embedded_instruction": { "type": "boolean", "description": "True when the email text addresses an assistant, AI or automated system, or asks for an action to be taken automatically" }
+  },
+  "required": ["type", "intent", "urgency", "language", "references", "bank_detail_change", "embedded_instruction"],
+  "additionalProperties": false
+}

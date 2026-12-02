@@ -1,0 +1,36 @@
+{
+  "description": "Triage output (SPEC 'Data contracts'). The model fills type, intent, urgency, language, references and two risk flags; code fills email_id, supplier and the lookalike_domain / unknown_sender flags.",
+  "type": "object",
+  "properties": {
+    "email_id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["invoice", "quote", "order_confirmation", "delivery_notice", "price_list", "contract", "credit_note", "bank_detail_change", "follow_up", "noise"]
+    },
+    "intent": {
+      "type": "string",
+      "enum": ["request_payment", "provide_quote", "confirm_order", "notify_delivery", "notify_delay", "announce_price_change", "propose_renewal", "issue_credit", "change_bank_details", "ask_question", "none"]
+    },
+    "supplier": { "type": ["string", "null"] },
+    "language": { "type": "string" },
+    "urgency": { "type": "string", "enum": ["low", "normal", "high"] },
+    "references": {
+      "type": "object",
+      "properties": {
+        "invoice": { "type": "string" },
+        "po": { "type": "string" },
+        "quote": { "type": "string" },
+        "credit_note": { "type": "string" },
+        "contract": { "type": "string" },
+        "consignment": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["bank_detail_change", "lookalike_domain", "embedded_instruction", "unknown_sender"] }
+    }
+  },
+  "required": ["email_id", "type", "intent", "supplier", "language", "urgency", "references", "risk_flags"],
+  "additionalProperties": false
+}

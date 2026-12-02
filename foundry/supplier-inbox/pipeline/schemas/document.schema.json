@@ -1,0 +1,58 @@
+{
+  "description": "One read document after the adapter (SPEC 'Extracted document fields'). Header fields are {value, confidence, page, region}; line items and price-list rows are plain values, each line item with the lowest confidence of its cells and its page.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "email_id": { "type": "string" },
+    "analyzer": { "type": "string" },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": { "type": ["string", "number", "integer", "boolean", "null"] },
+          "confidence": { "type": ["number", "null"] },
+          "page": { "type": ["integer", "null"] },
+          "region": { "type": ["array", "null"], "items": { "type": "number" } }
+        },
+        "required": ["value", "confidence", "page", "region"],
+        "additionalProperties": false
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] },
+          "qty": { "type": ["number", "null"] },
+          "unit_price": { "type": ["number", "null"] },
+          "amount": { "type": ["number", "null"] },
+          "confidence": { "type": ["number", "null"] },
+          "page": { "type": ["integer", "null"] }
+        },
+        "required": ["sku", "description", "qty", "unit_price", "amount", "confidence", "page"],
+        "additionalProperties": false
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": "string" },
+          "description": { "type": ["string", "null"] },
+          "price_2026": { "type": ["number", "null"] },
+          "price_2027": { "type": ["number", "null"] }
+        },
+        "required": ["sku", "description", "price_2026", "price_2027"],
+        "additionalProperties": false
+      }
+    },
+    "min_confidence": { "type": ["number", "null"] },
+    "markdown": { "type": "string" }
+  },
+  "required": ["id", "email_id", "analyzer", "fields", "line_items", "rows", "min_confidence", "markdown"],
+  "additionalProperties": false
+}

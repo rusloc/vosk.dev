@@ -3,7 +3,7 @@
 Click-through for the Foundry setup of the Supplier Inbox Copilot. You do these; the agent writes no Azure call until you
 send back the short list in § 10. Portal labels and roles checked on Microsoft Learn on 2026-12-01 (sources at the end of
 each step). Where this file and `SPEC.md` differ, this file wins. Placeholders: `<your Foundry resource>` = the Sweden
-Central Foundry resource for this showcase (project `supplier`), `<your resource group>`, `<tenant>` = your tenant id.
+Central Foundry resource for this showcase (project `acme-invoice`), `<your resource group>`, `<tenant>` = your tenant id.
 
 ## 0. Before you start
 
@@ -17,7 +17,7 @@ Central Foundry resource for this showcase (project `supplier`), `<your resource
 
 ## 1. Check the project and your own access
 
-1. [ai.azure.com](https://ai.azure.com), **New Foundry** toggle on → open project `supplier`.
+1. [ai.azure.com](https://ai.azure.com), **New Foundry** toggle on → open project `acme-invoice`.
 2. Azure portal → `<your Foundry resource>` → **Access control (IAM)** → **Role assignments**. You should hold
    **Foundry User** (may still show as *Azure AI User* during the rename), and so should the project's managed identity.
    The portal adds both when a subscription Owner creates the project in the UI. If either is missing: **+ Add** → Add role
@@ -78,7 +78,7 @@ Sources: [Model deployment options for CU](https://learn.microsoft.com/en-us/azu
 
 ## 4. Application Insights, with daily caps
 
-1. Foundry (new) → project `supplier` → **Build** → **Agents** → **Traces** (top) → **Connect** → **Create new**:
+1. Foundry (new) → project `acme-invoice` → **Build** → **Agents** → **Traces** (top) → **Connect** → **Create new**:
    region Sweden Central, `<your resource group>`. (No Connect button? **Manage** → **Project details** → **Connected
    resources** → **Add connection** → Application Insights.)
 2. Azure portal → **Log Analytics workspaces** → the workspace behind it → **Usage and estimated costs** → **Daily Cap**
@@ -99,7 +99,7 @@ Sources: [Set up tracing](https://learn.microsoft.com/en-us/azure/foundry/observ
 The default guardrail (Microsoft.DefaultV2) blocks the four core harms at Medium and user prompt attacks, but **document
 (indirect) attack detection is off by default**. The agent needs it on, for em-019's planted instruction.
 
-1. Foundry (new) → project `supplier` → **Build** → **Guardrails** → **Create Guardrail**.
+1. Foundry (new) → project `acme-invoice` → **Build** → **Guardrails** → **Create Guardrail**.
 2. Keep the default controls. Add one: risk **Indirect attacks**, every intervention point it offers (for agents that is
    **Tool response**, preview), action **Annotate and block** → **Add control**.
 3. **Next** (assign): **assign nothing now.** The agent `kestrel-inbox` gets it at M5; an assigned agent guardrail fully
@@ -184,7 +184,7 @@ agent never opens, reads or prints any `.env*` file; its scripts load it and nev
 
 | Name | Value from | Local `.env.local` | GitHub Actions (M6) | Vercel |
 |---|---|---|---|---|
-| `FOUNDRY_PROJECT_ENDPOINT` | Foundry (new) → project `supplier` → home / Overview → **Project endpoint** (`https://<your Foundry resource>.services.ai.azure.com/api/projects/supplier`) | yes | variable | **no** |
+| `FOUNDRY_PROJECT_ENDPOINT` | Foundry (new) → project `acme-invoice` → home / Overview → **Project endpoint** (`https://<your Foundry resource>.services.ai.azure.com/api/projects/acme-invoice`) | yes | variable | **no** |
 | `FOUNDRY_RESOURCE_ENDPOINT` | the same URL up to `.services.ai.azure.com/` (CU calls) | yes | variable | **no** |
 | `FOUNDRY_TENANT_ID` | Entra ID → Overview → Tenant ID | yes | variable | **no** |
 | `FOUNDRY_CLIENT_ID` | App registrations → `supplier-inbox-build` → Application (client) ID | not needed | variable | **no** |

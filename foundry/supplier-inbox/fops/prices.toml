@@ -1,0 +1,40 @@
+# Rates in USD used by `plan` estimates and the ledger. A model with no row here can't be planned (the plan refuses),
+# so no paid call runs on an unknown price. Every rate is marked verified = false until the owner reads it off the
+# Azure price page for Sweden Central (on 2026-12-01 that page still showed "$-" placeholders for these rows).
+
+[models."gpt-5.4-nano"]
+input_per_1m = 0.20
+cached_input_per_1m = 0.02
+output_per_1m = 1.25
+source = "Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2026-03-17, Standard Global (read 2026-12-01)"
+verified = false
+
+[models."gpt-5.4-mini"]
+input_per_1m = 0.75
+cached_input_per_1m = 0.075
+output_per_1m = 4.50
+source = "Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2026-03-17, Standard Global (read 2026-12-01)"
+verified = false
+
+[models."text-embedding-3-large"]
+input_per_1m = 0.13
+cached_input_per_1m = 0.13
+output_per_1m = 0.0
+source = "list price, not checked on Azure; CU bills embeddings only for labelled training data, which this project has none of"
+verified = false
+
+[content_understanding]
+# Content extraction per 1,000 pages. Learn uses $5.00 / 1,000 pages (East US, 'illustration only') for layout-level
+# extraction; prebuilt-invoice and prebuilt-layout bill the Standard meter, PDFs count as image-based input. The basic
+# and minimal rates are set to the same value as an upper bound.
+document_pages_standard_per_1k = 5.00
+document_pages_basic_per_1k = 5.00
+document_pages_minimal_per_1k = 5.00
+contextualization_per_1m = 1.00          # standard rate stated on Learn; 1,000 tokens per page -> $1 / 1,000 pages
+contextualization_tokens_per_page = 1000
+# Field-extraction tokens per page on the completion deployment. Learn's prebuilt-invoice example with source and
+# confidence on: ~5,200 input and ~180 output tokens per page. The plan's worst case doubles both.
+field_input_tokens_per_page = 5200
+field_output_tokens_per_page = 180
+source = "learn.microsoft.com/azure/ai-services/content-understanding/pricing-explainer (updated 2026-11-10, read 2026-12-01)"
+verified = false

@@ -5,15 +5,30 @@ name = "supplier-inbox"
 version = "0.1.0"
 description = "Supplier Inbox Copilot: dataset, Foundry pipeline, agent and evals for the vosk.dev showcase"
 requires-python = ">=3.12,<3.13"
-# Exact pins, kept equal to requirements.lock (hashes) and tools/dataset/requirements.txt.
+# Exact top-level pins, kept equal to requirements.lock (which adds every transitive pin, with hashes).
+# Dataset pins are also in tools/dataset/requirements.txt.
 # pymupdf stays on 1.28.2: 2.x pulls onnxruntime, pymupdf4llm and five more as hard requirements (see the lock).
 dependencies = [
+  # dataset
   "charset-normalizer==3.5.3",
   "numpy==2.5.5",
   "pillow==13.0.0",
   "pymupdf==1.28.2",
   "reportlab==5.1.3",
+  # fops (M3): Entra auth, the project's OpenAI client, Content Understanding GA
+  "azure-identity==1.27.1",
+  "azure-ai-projects==2.11.0",
+  "openai==3.61.0",
+  "azure-ai-contentunderstanding==1.1.0",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
 
 [tool.setuptools]
 packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["fops/tests", "pipeline/tests"]
+pythonpath = ["."]
+addopts = "-q"

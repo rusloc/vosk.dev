@@ -1,0 +1,25 @@
+{
+  "description": "Supply agreements and their renewal terms, sent by suppliers to Kestrel Supply Co. Extracts the agreement identity and its renewal and notice terms.",
+  "baseAnalyzerId": "prebuilt-document",
+  "config": {
+    "returnDetails": false,
+    "enableOcr": true,
+    "enableLayout": true,
+    "enableFormula": false,
+    "tableFormat": "markdown",
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "KestrelContract",
+    "description": "One supply agreement or renewal notice.",
+    "fields": {
+      "number": { "type": "string", "description": "The agreement number as printed, for example FI-SA-2024-017." },
+      "supplier_name": { "type": "string", "description": "The legal name of the supplier party, as printed." },
+      "title": { "type": "string", "description": "The document title as printed at the top." },
+      "renewal_date": { "type": "date", "description": "The date the current term ends and the renewal starts (the Renewal Date), as stated." },
+      "notice_period_days": { "type": "number", "description": "The notice period for non-renewal, in days, as stated (for example sixty (60) days -> 60)." },
+      "auto_renews": { "type": "boolean", "description": "True when the agreement renews automatically unless notice is given." },
+      "price_clause_summary": { "type": "string", "description": "One sentence on how prices may change at renewal, using only what the document states." }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "description": "Supplier quotations (quotes, offers, Angebote) sent to Kestrel Supply Co., a building-materials distributor. Extracts the quotation header and its priced lines. Documents may be in English or German.",
+  "baseAnalyzerId": "prebuilt-document",
+  "config": {
+    "returnDetails": false,
+    "enableOcr": true,
+    "enableLayout": true,
+    "enableFormula": false,
+    "tableFormat": "markdown",
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "KestrelQuote",
+    "description": "One supplier quotation.",
+    "fields": {
+      "number": { "type": "string", "description": "The quotation number as printed, for example Q-118 or the Angebotsnummer." },
+      "date": { "type": "date", "description": "The date the quotation was issued." },
+      "valid_until": { "type": "date", "description": "The date until which the quotation is valid, as printed (Valid until, Gültig bis)." },
+      "supplier_name": { "type": "string", "description": "The legal name of the supplier that issued the quotation, as printed in its letterhead." },
+      "currency": { "type": "string", "description": "The ISO 4217 code of the currency the prices are in, for example EUR." },
+      "subtotal": { "type": "number", "description": "The net total before VAT (Subtotal, Zwischensumme)." },
+      "tax": { "type": "number", "description": "The VAT amount. 0 when no VAT is charged." },
+      "total": { "type": "number", "description": "The total including VAT (Total, Gesamtbetrag)." },
+      "line_items": {
+        "type": "array",
+        "description": "Every priced line of the quotation table, in order.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sku": { "type": "string", "description": "The supplier's item code (Item code, Art.-Nr.), for example AF-M8-60." },
+            "description": { "type": "string", "description": "The item description as printed." },
+            "qty": { "type": "number", "description": "The quantity (Qty, Menge)." },
+            "unit_price": { "type": "number", "description": "The net price per unit (Unit price, Einzelpreis)." },
+            "amount": { "type": "number", "description": "The net line amount (Amount, Gesamt)." }
+          }
+        }
+      }
+    }
+  }
+}

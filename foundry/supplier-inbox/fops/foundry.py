@@ -1,0 +1,213 @@
+"""The one door to Microsoft Foundry. Every call any showcase makes to Azure goes through this module.
+
+- Endpoints come from env names in fops.toml; nothing is hard-coded and nothing is printed.
+- Auth is Entra only: an Azure CLI token for the project's tenant (FOUNDRY_TENANT_ID; doctor checks
+  FOUNDRY_SUBSCRIPTION_ID against the profile), from an isolated CLI profile (AZURE_CONFIG_DIR, default ~/.azure-foundry). No API keys.
+- Free reads (token check, deployments, CU defaults, analyzer lookups) run any time.
+- Paid and write calls (Responses, CU analyze, CU analyzer create) run only when the CLI built this object with
+  allow_paid=True (after --go <digest>), only inside the ledger's spend cap, and each one is appended to the ledger.
+- Retries and timeouts are set here once: 2 retries, 60 s per HTTP call, 5 min per analyze operation.
+"""
+
+from __future__ import annotations
+
+import os
+import time
+from pathlib import Path
+from typing import Any, Callable
+
+from fops.config import Project
+from fops.ledger import Ledger
+from fops.prices import Prices, UnknownPrice
+
+AI_SCOPE = "https://ai.azure.com/.default"  # project data plane: Responses, deployments (SDK overview, Learn)
+CU_SCOPE = "https://cognitiveservices.azure.com/.default"  # Content Understanding REST 2025-11-01 security scheme
+RETRIES = 2
+HTTP_TIMEOUT_S = 60.0
+POLL_INTERVAL_S = 2
+OPERATION_TIMEOUT_S = 300
+
+
+class PaidCallRefused(RuntimeError):
+    pass
+
+
+def use_isolated_profile(project: Project) -> Path:
+    """Point this process, and every az it starts, at the project's own Azure CLI profile folder.
+
+    The owner's default profile (~/.azure) holds another work account; it is never read, used or switched.
+    AzureCliCredential runs `az account get-access-token` with a copy of os.environ, so it inherits this.
+    """
+    folder = project.azure_config_dir
+    os.environ["AZURE_CONFIG_DIR"] = str(folder)
+    return folder
+
+
+def make_credential(project: Project):
+    """Azure CLI sign-in from the isolated profile, pinned to the project's tenant.
+
+    Tenant only: `az account get-access-token` refuses --subscription and --tenant together ("Please specify only
+    one of subscription and tenant, not both", found 12-01 on the first real doctor run). The isolated profile holds
+    only the Foundry account, so the tenant picks it; doctor checks FOUNDRY_SUBSCRIPTION_ID against the profile.
+    Not DefaultAzureCredential: it can't take a tenant for its CLI step (azure-identity 1.27.1 raises on tenant_id).
+    """
+    from azure.identity import AzureCliCredential
+
+    use_isolated_profile(project)
+    return AzureCliCredential(tenant_id=project.require_env("tenant_id"), process_timeout=30)
+
+
+def as_dict(obj: Any) -> dict[str, Any]:
+    if obj is None:
+        return {}
+    if isinstance(obj, dict):
+        return obj
+    if hasattr(obj, "as_dict"):
+        return obj.as_dict()
+    if hasattr(obj, "model_dump"):
+        return obj.model_dump(mode="json")
+    return dict(obj)
+
+
+def error_code(exc: BaseException) -> str:
+    """Class, HTTP status and service error code only: service messages can echo request content."""
+    parts = [type(exc).__name__]
+    status = getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+    if status:
+        parts.append(str(status))
+    code = getattr(getattr(exc, "error", None), "code", None) or getattr(exc, "code", None)
+    if isinstance(code, str):
+        parts.append(code)
+    return " ".join(parts)
+
+
+class Foundry:
+    def __init__(
+        self,
+        project: Project,
+        prices: Prices,
+        *,
+        ledger: Ledger | None = None,
+        allow_paid: bool = False,
+        credential: Any = None,
+        projects_client: Any = None,
+        openai_client: Any = None,
+        cu_client: Any = None,
+    ):
+        self.project = project
+        self.prices = prices
+        self.ledger = ledger
+        self.allow_paid = allow_paid
+        self._credential = credential
+        self._projects = projects_client
+        self._openai = openai_client
+        self._cu = cu_client
+
+    # -- clients (lazy, so offline commands never import or touch Azure) --------------------------------------------
+    @property
+    def credential(self):
+        if self._credential is None:
+            self._credential = make_credential(self.project)
+        return self._credential
+
+    def projects(self):
+        if self._projects is None:
+            from azure.ai.projects import AIProjectClient
+
+            self._projects = AIProjectClient(
+                endpoint=self.project.require_env("project_endpoint"), credential=self.credential, retry_total=RETRIES
+            )
+        return self._projects
+
+    def openai(self):
+        """The project's OpenAI-compatible client: {project}/openai/v1, token scope https://ai.azure.com/.default."""
+        if self._openai is None:
+            self._openai = self.projects().get_openai_client(max_retries=RETRIES, timeout=HTTP_TIMEOUT_S)
+        return self._openai
+
+    def cu(self):
+        if self._cu is None:
+            from azure.ai.contentunderstanding import ContentUnderstandingClient
+
+            self._cu = ContentUnderstandingClient(
+                endpoint=self.project.require_env("resource_endpoint"),
+                credential=self.credential,
+                api_version=self.project.cu.get("api_version", "2025-11-01"),
+                polling_interval=POLL_INTERVAL_S,
+                retry_total=RETRIES,
+                connection_timeout=10,
+                read_timeout=HTTP_TIMEOUT_S,
+            )
+        return self._cu
+
+    # -- free, read-only --------------------------------------------------------------------------------------------
+    def token_seconds_left(self, scope: str) -> int:
+        return int(self.credential.get_token(scope).expires_on - time.time())
+
+    def list_deployments(self) -> list[dict[str, Any]]:
+        return [as_dict(d) for d in self.projects().deployments.list()]
+
+    def cu_defaults(self) -> dict[str, Any]:
+        return as_dict(self.cu().get_defaults())
+
+    def cu_analyzer(self, analyzer_id: str) -> dict[str, Any] | None:
+        from azure.core.exceptions import ResourceNotFoundError
+
+        try:
+            return as_dict(self.cu().get_analyzer(analyzer_id))
+        except ResourceNotFoundError:
+            return None
+
+    # -- paid / write -----------------------------------------------------------------------------------------------
+    def respond(self, *, stage: str, item: str, key: str, max_usd: float, request: dict[str, Any]) -> dict[str, Any]:
+        """One Responses API call. Returns the response as a plain dict. Priced by the deployment name."""
+        model = request["model"]
+
+        def call():
+            raw = as_dict(self.openai().responses.create(**request))
+            return raw, raw.get("usage") or {}
+
+        return self._guarded(stage, item, key, "responses.create", model, max_usd, call,
+                             lambda usage: self.prices.response_usd(model, usage))
+
+    def analyze(self, *, stage: str, item: str, key: str, analyzer_id: str, data: bytes, max_usd: float,
+                content_type: str = "application/pdf") -> dict[str, Any]:
+        """One CU analyzeBinary operation, polled to the end. Returns {result, usage, operation_id}."""
+
+        def call():
+            poller = self.cu().begin_analyze_binary(analyzer_id=analyzer_id, binary_input=data, content_type=content_type)
+            result = as_dict(poller.result(timeout=OPERATION_TIMEOUT_S))
+            usage = as_dict(poller.usage)
+            return {"result": result, "usage": usage, "operation_id": poller.operation_id}, usage
+
+        return self._guarded(stage, item, key, "cu.analyze", analyzer_id, max_usd, call, self.prices.cu_usd)
+
+    def create_analyzer(self, *, analyzer_id: str, definition: dict[str, Any], key: str) -> dict[str, Any]:
+        """Create or replace a custom analyzer. Learn names no charge for this; it's gated as a write all the same."""
+
+        def call():
+            poller = self.cu().begin_create_analyzer(analyzer_id=analyzer_id, resource=definition, allow_replace=True)
+            return as_dict(poller.result(timeout=OPERATION_TIMEOUT_S)), {}
+
+        return self._guarded("analyzers", analyzer_id, key, "cu.create_analyzer", analyzer_id, 0.0, call, lambda _: 0.0)
+
+    def _guarded(self, stage: str, item: str, key: str, op: str, target: str, max_usd: float,
+                 call: Callable[[], tuple[Any, dict[str, Any]]], cost: Callable[[dict[str, Any]], float]) -> Any:
+        if not self.allow_paid or self.ledger is None:
+            raise PaidCallRefused(f"{op} on {target} refused: print the plan, then pass its digest with --go")
+        self.ledger.authorize(max_usd)
+        entry = {"stage": stage, "item": item, "op": op, "target": target, "key": key}
+        started = time.monotonic()
+        try:
+            out, usage = call()
+        except Exception as exc:
+            ms = int((time.monotonic() - started) * 1000)
+            self.ledger.record(cost_usd=None, worst_usd=max_usd, **entry, status="error", error=error_code(exc), ms=ms)
+            raise
+        ms = int((time.monotonic() - started) * 1000)
+        try:
+            usd: float | None = cost(usage)
+        except (UnknownPrice, KeyError):
+            usd = None
+        self.ledger.record(cost_usd=usd, worst_usd=max_usd, **entry, status="ok", usage=usage, ms=ms)
+        return out

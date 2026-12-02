@@ -40,3 +40,19 @@ case-study titles map (generated from `src/lib/work.ts` by `src/lib/contact-show
 - A pill fills the message with a 2–4 line request template while the message is empty or still a template.
 - "What happens next" = the owner's four steps; the bold block under them: "Super speedy shipping, high-quality
   results." + the delivery times from the /about pop-up and the pipeline from the /about "Git & CI/CD" point.
+
+## Round 5 (owner, 2026-12-02)
+
+- The send button is "Message" (was "Send message"), orange with the glare: the shared `.cta .flare` Contact button.
+  CLAUDE.md "Buttons" updated to match (it said the contact form's send was black).
+- Every pill puts a whole message in the body, sendable with only an email: "Hi Kirill, I need a Power BI report. Can we
+  set up a quick call to talk it through?" (owner's example), the same shape for the other seven. No "…" blanks.
+- New ninth pill "Other" (value `other`, last): its template "Hey, I'd like to ask about: " puts the caret after the
+  colon when picked by mouse or touch (arrow keys through the pills do not pull focus). Sent untouched it is refused,
+  in the browser and by the Server Action: "Tell me what it's about."
+- The `?from=` case-study prefill is now a whole message too: "Hi Kirill, I saw the {title} demo and I'd like something
+  like it. Can we set up a quick call to talk it through?" (was "I saw the {title} demo. " with the caret after it).
+- "Other ways" sits on the "Contact" eyebrow's line on desktop (the aside's 32px / 20px top padding removed).
+- To fit nine pills in two rows, the pill side padding is 12px from 1024px up (16px on phones and tablets).
+- **Open, not mine to edit:** /privacy's contact-form item still says "Sent only when you press Send."
+  (`src/lib/i18n/en.ts`, privacy section): the button is "Message" now.

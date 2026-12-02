@@ -56,3 +56,14 @@ case-study titles map (generated from `src/lib/work.ts` by `src/lib/contact-show
 - To fit nine pills in two rows, the pill side padding is 12px from 1024px up (16px on phones and tablets).
 - **Open, not mine to edit:** /privacy's contact-form item still says "Sent only when you press Send."
   (`src/lib/i18n/en.ts`, privacy section): the button is "Message" now.
+
+## Round 6 (owner, 2026-12-02)
+
+- Every auto text (8 pills, "Other", the `?from=` case-study prefill) is its own: a greeting, what that client usually
+  wants for the topic, and its own closing ask; no two share a first or a last sentence (`contact.test.ts`). No prices,
+  no facts about the visitor. "Other" is unchanged without a name.
+- A Name that is not blank goes into the auto text ("Hi Kirill, Josh here. …", trimmed, one line, no `<>`, at most 60
+  characters). Typing or clearing the name re-renders a body nobody touched; an edited body is kept. The bare "Other"
+  opening is refused with any name in it.
+- The /contact aside's "Copy" label (`contact.aside.copy`) is gone: the address itself copies (other agent's change).
+- The footer's "Available" no longer has the glare across the word; the green dot still blinks.

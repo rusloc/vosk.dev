@@ -1,0 +1,52 @@
+{
+  "eyebrow": "Contact",
+  "title": "Let's talk about your data",
+  "intro": "The first call is free. Tell me what you report on today and where it hurts. I reply within {replyTime}.",
+  "replyTime": "[24 hours]",
+  "email": "vosk.dev@gmail.com",
+  "calendarUrl": "[Booking calendar URL, or null to hide the row]",
+  "linkedinUrl": "[LinkedIn URL]",
+  "topics": [
+    { "value": "powerbi", "label": "Power BI / Fabric report" },
+    { "value": "data-engineering", "label": "Data engineering" },
+    { "value": "automation", "label": "n8n automation" },
+    { "value": "ai-chat", "label": "AI chat on my data" },
+    { "value": "not-sure", "label": "Not sure yet" }
+  ],
+  "budgets": [
+    { "value": "not-sure", "label": "Not sure yet" },
+    { "value": "under-2k", "label": "Under $2,000" },
+    { "value": "2k-5k", "label": "$2,000–$5,000" },
+    { "value": "5k-12k", "label": "$5,000–$12,000" },
+    { "value": "12k-plus", "label": "$12,000+" },
+    { "value": "subscription", "label": "Monthly subscription (from $1,500)" }
+  ],
+  "placeholders": {
+    "name": "How should I address you?",
+    "email": "you@company.com",
+    "message": "Your data sources, the report or automation you have in mind, and any deadline."
+  },
+  "privacyNote": "I only use your email to reply.",
+  "nextSteps": [
+    "I reply within {replyTime} with a few questions.",
+    "A free 30-minute call to look at your data and tools.",
+    "A fixed quote, or a monthly plan from $1,500."
+  ],
+  "sent": {
+    "title": "Thanks, your message is in my inbox",
+    "body": "I'll reply to {email} within {replyTime}. A copy of your message is on its way to you.",
+    "primaryLink": { "label": "Browse the showcase while you wait →", "href": "/work" },
+    "resetLabel": "Send another message"
+  },
+  "errors": {
+    "email": "Enter a full email address so I can reply.",
+    "message": "Add a few words about what you need.",
+    "server": "Something went wrong, and your message wasn't sent. Try again, or email me at vosk.dev@gmail.com.",
+    "rateLimited": "You've sent a few messages already. Please email me directly at vosk.dev@gmail.com."
+  },
+  "prefill": {
+    "chip": "About: {title}",
+    "message": "I saw the {title} demo. ",
+    "topicByKind": { "powerbi": "powerbi", "web-report": "powerbi", "automation": "automation", "ai-chat": "ai-chat" }
+  }
+}

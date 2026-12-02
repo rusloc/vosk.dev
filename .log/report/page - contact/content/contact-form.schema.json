@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vosk.dev/schemas/contact-form.json",
+  "title": "Contact form payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["email", "message"],
+  "properties": {
+    "topic": { "type": "string", "enum": ["powerbi", "data-engineering", "automation", "ai-chat", "not-sure"] },
+    "name": { "type": "string", "maxLength": 100, "pattern": "^[^\\r\\n]*$" },
+    "email": { "type": "string", "format": "email", "maxLength": 254, "pattern": "^[^\\r\\n]*$" },
+    "message": { "type": "string", "minLength": 10, "maxLength": 5000 },
+    "budget": { "type": "string", "enum": ["not-sure", "under-2k", "2k-5k", "5k-12k", "12k-plus", "subscription"] },
+    "from": { "type": "string", "pattern": "^[a-z0-9-]{1,80}$" },
+    "website": { "type": "string", "maxLength": 0 },
+    "startedAt": { "type": "integer", "minimum": 0 }
+  }
+}

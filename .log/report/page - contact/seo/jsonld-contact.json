@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "url": "https://vosk.dev/contact",
+  "name": "Contact Kirill Vosk",
+  "description": "Tell me about your Power BI, Microsoft Fabric, data engineering or n8n automation project. The first call is free.",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://vosk.dev/about#kirill",
+    "name": "Kirill Vosk",
+    "email": "mailto:vosk.dev@gmail.com",
+    "url": "https://vosk.dev/about",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "vosk.dev@gmail.com",
+      "url": "https://vosk.dev/contact",
+      "availableLanguage": ["{{languages}}"]
+    }
+  }
+}

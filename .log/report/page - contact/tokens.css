@@ -1,0 +1,84 @@
+/* vosk.dev — design tokens for the Showcase item page.
+   Fonts: Inter 400 / 600 / 700 (self-host or Google Fonts with display=swap). */
+
+:root {
+  /* Colour: neutrals (60%) */
+  --c-bg: #fff8e7;            /* page background (theme-color) */
+  --c-surface: #fffdf6;       /* cards, At a glance, chips */
+  --c-surface-warm: #fff1d6;  /* CTA bands inside dialogs */
+  --c-surface-media: #f7f4ee; /* behind screenshots / iframe */
+  --c-white: #ffffff;         /* report & chat dialogs */
+
+  --c-border: #ecdfc4;        /* default 1px borders, dividers */
+  --c-border-soft: #f1e7d2;   /* row dividers inside cards */
+  --c-border-strong: #d9c9a8; /* outlined chips, inputs */
+  --c-border-media: #e3d4b5;  /* screenshot / dialog frame */
+
+  /* Colour: text (pass 4.5:1 on --c-bg) */
+  --c-text: #1c1917;          /* headings, primary text, dark buttons */
+  --c-text-2: #44403c;        /* lede, body copy */
+  --c-text-3: #57534e;        /* secondary copy */
+  --c-text-muted: #6b6358;    /* labels, breadcrumb, footer */
+  --c-link: #4338ca;          /* links, text buttons, focus ring */
+  --c-link-hover: #312e81;
+
+  /* Colour: accent (10%; Contact now only) */
+  --c-accent: #ff9a1f;
+  --c-on-accent: #1c1917;     /* ALWAYS dark text on the accent */
+  --c-ai: #e8590c;            /* sparkle icon on Ask AI */
+
+  /* Colour: status */
+  --c-success: #16a34a;       /* availability dot */
+  --c-success-text: #166534;
+  --c-success-bg: #e7f5ec;     /* sent-state check circle */
+  --c-error: #b42318;         /* field error border + message (5.9:1 on --c-bg) */
+
+  /* Form fields */
+  --field-h: 48px;
+  --field-bg: var(--c-surface);
+  --field-border: var(--c-border-strong);
+
+  --c-overlay: rgba(28, 25, 23, 0.62);
+
+  /* Type */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: 44px;      /* 32px under 640px */
+  --fs-lede: 18px;
+  --fs-body: 16px;
+  --fs-bullet: 15px;
+  --fs-small: 14px;
+  --fs-label: 13px;   /* chips, uppercase labels */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.1;
+  --lh-body: 1.5;
+  --ls-h1: -0.02em;
+  --ls-label: 0.08em;
+
+  /* Radii */
+  --r-btn: 10px;
+  --r-card: 14px;
+  --r-dialog: 16px;
+  --r-pill: 999px;
+
+  /* Spacing (8-pt grid, 4 for fine steps) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+
+  /* Sizes */
+  --container: 1280px;
+  --gutter: 32px;            /* 16px under 640px */
+  --btn-h: 52px;             /* primary row */
+  --btn-h-sm: 44px;          /* dialog footers, min tap target */
+
+  /* Elevation */
+  --shadow-media: 0 1px 2px rgba(28,25,23,.06), 0 10px 28px rgba(28,25,23,.08);
+  --shadow-cta: 0 2px 0 rgba(28,25,23,.12);
+  --shadow-pill: 0 6px 18px rgba(28,25,23,.25);
+  --shadow-dialog: 0 24px 64px rgba(0,0,0,.30);
+
+  /* Focus */
+  --focus-ring: 3px solid var(--c-link);
+  --focus-offset: 2px;
+}

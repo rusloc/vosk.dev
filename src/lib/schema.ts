@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUDGETS, TOPICS, contact } from "./contact";
+import { BUDGETS, TOPICS, contact, isBareTemplate } from "./contact";
 import { FROM_PATTERN, SOURCE_MAX } from "./lead-source";
 
 /**
@@ -42,7 +42,14 @@ export const contactSchema = z
     message: z
       .string(e.message)
       .transform(cleanMessage)
-      .pipe(z.string().min(10, e.message).max(5000, e.messageTooLong)),
+      .pipe(
+        z
+          .string()
+          .min(10, e.message)
+          .max(5000, e.messageTooLong)
+          // The "Other" pill's opening with nothing after it is an empty message (owner, 12-02, round 5).
+          .refine((m) => !isBareTemplate(m), e.messageOther),
+      ),
     budget: z.enum(BUDGETS).optional(),
     // The page a "Contact now" came from: a slug or nothing, never an error (an unknown value is dropped).
     from: z.string().regex(FROM_PATTERN).optional().catch(undefined),

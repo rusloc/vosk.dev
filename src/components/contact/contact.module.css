@@ -51,7 +51,7 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding-top: 32px;
+  /* No top padding: "Other ways" sits on the "Contact" eyebrow's line (owner, 12-02, round 5). */
 }
 
 /* ---- Focus: 3px link-colour ring, 2px offset ---- */
@@ -603,6 +603,11 @@ a.wayName:hover {
   .container {
     flex-wrap: nowrap;
   }
+
+  /* 12px, not 16px: the nine pills (round 5, "Other" added) keep to two rows in the 640px column. */
+  .pillFace {
+    padding: 0 12px;
+  }
 }
 
 /* Short desktop windows: tighter rhythm so the page fits with no scroll (spec §1, §6: ≥ 1280×720). Measured with the
@@ -645,7 +650,6 @@ a.wayName:hover {
   }
 
   .aside {
-    padding-top: 20px;
     gap: 24px;
   }
 }
@@ -664,6 +668,11 @@ a.wayName:hover {
   .root:has(.chip) {
     --ct-gap: 8px;
     --ct-msg: 64px;
+  }
+
+  /* Two lines of the case-study prefill fit the 64px box without a scrollbar. */
+  .root:has(.chip) .textarea {
+    padding-block: 8px;
   }
 
   .head {
@@ -685,10 +694,6 @@ a.wayName:hover {
   .aside {
     flex-basis: 100%;
     max-width: none;
-  }
-
-  .aside {
-    padding-top: 0;
   }
 }
 

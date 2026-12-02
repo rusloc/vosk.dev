@@ -16,7 +16,9 @@ import cta from "@/components/cta-button.module.css";
 import {
   contact,
   fill,
+  isBareTemplate,
   messageForTopic,
+  topicNeedsText,
   withReplyTime,
   type ContactShowcaseMap,
   type Topic,
@@ -48,8 +50,10 @@ import s from "./contact.module.css";
  * message, when the slug is a showcase in `showcases` (built from `lib/work.ts` by the page). Any valid slug still goes
  * to the owner's email as `from`; the raw query text is never shown.
  *
- * A topic pill puts its request template in the message (owner, 12-02, round 4) while the message is empty or still a
- * template; the visitor's own text is kept (`messageForTopic`).
+ * A topic pill puts its message in the body (owner, 12-02, rounds 4 and 5) while the body is empty or still a template;
+ * the visitor's own text is kept (`messageForTopic`). Every template but "Other" is a whole message, so a pill and an
+ * email are enough to send. "Other" opens a sentence: picked by pointer, it puts the caret after it (not when the
+ * keyboard's arrows move through the pills, which would pull focus out of the group).
  */
 
 const IDLE: ContactState = { status: "idle" };
@@ -99,6 +103,8 @@ function FormRound({
   const formRef = useRef<HTMLFormElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const openedAt = useRef(0);
+  // When a pill was last pressed by mouse or touch: only a pick right after it moves focus into the message ("Other").
+  const pointerPick = useRef(0);
   const params = useRef<Record<string, string>>({});
 
   const values = state.status === "error" ? state.values : {};
@@ -142,12 +148,19 @@ function FormRound({
 
   function pickTopic(topic: Topic) {
     trackEvent("contact_topic", { topic });
+    const byPointer = Date.now() - pointerPick.current < 1000;
     const message = formRef.current?.elements.namedItem("message");
     if (!(message instanceof HTMLTextAreaElement)) return;
     const next = messageForTopic(message.value, topic);
-    if (next === null) return;
-    message.value = next;
-    if (errorOf("message")) check("message", next);
+    if (next !== null) {
+      message.value = next;
+      // A whole message clears a "write something" error; the bare "Other" opening waits for the visitor's words.
+      if (errorOf("message") && !isBareTemplate(next)) check("message", next);
+    }
+    if (byPointer && topicNeedsText(topic)) {
+      message.focus();
+      message.setSelectionRange(message.value.length, message.value.length);
+    }
   }
 
   function check(f: ContactErrorField, value: string) {
@@ -291,7 +304,13 @@ function FormRound({
         <legend className={s.legend}>{l.topic}</legend>
         <div className={s.pills}>
           {contact.topics.map((t) => (
-            <label key={t.value} className={s.pill}>
+            <label
+              key={t.value}
+              className={s.pill}
+              onPointerDown={() => {
+                pointerPick.current = Date.now();
+              }}
+            >
               <input
                 type="radio"
                 name="topic"
@@ -359,8 +378,10 @@ function FormRound({
           className={`${s.input} ${s.textarea}`}
           {...invalid("ct-msg", errorOf("message"))}
           onBlur={(e) => {
-            if (e.currentTarget.value.trim() || errorOf("message"))
-              check("message", e.currentTarget.value);
+            const v = e.currentTarget.value;
+            // The bare "Other" opening is flagged on submit, not as the visitor moves on to the email.
+            if ((v.trim() && !isBareTemplate(v)) || errorOf("message"))
+              check("message", v);
           }}
           onChange={(e) => {
             if (errorOf("message")) check("message", e.currentTarget.value);
@@ -396,7 +417,7 @@ function FormRound({
         <button
           type="submit"
           disabled={pending}
-          className={`${cta.cta} ${s.send}`}
+          className={`${cta.cta} ${cta.flare} ${s.send}`}
         >
           {pending ? (
             <>

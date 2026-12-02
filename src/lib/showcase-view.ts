@@ -1,7 +1,7 @@
 import {
   SHOWCASE_PAGES,
   assertNoPlaceholders,
-  costAndDelivery,
+  estimate,
   defaultFaq,
   type ShowcasePage,
 } from "./showcase-pages";
@@ -124,18 +124,18 @@ export function buildShowcaseView(
             ? "Power BI"
             : "Web report";
 
+  const est = page.size && estimate(page.size, s.platform === "automation");
   const glance = [
     { label: "Format", value: format },
     { label: "Client", value: s.client },
     ...(page.stack.length
       ? [{ label: "Stack", value: page.stack.join(" · ") }]
       : []),
-    ...(page.size
+    // two rows, "Cost" and "Speed" (owner, 12-02, round 5; one "Estimated cost & delivery" row in round 4)
+    ...(est
       ? [
-          {
-            label: "Estimated cost & delivery",
-            value: costAndDelivery(page.size, s.platform === "automation"),
-          },
+          { label: "Cost", value: est.cost },
+          { label: "Speed", value: est.speed },
         ]
       : []),
     ...(page.glance ?? []),

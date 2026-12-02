@@ -128,9 +128,9 @@
   gap: var(--s-3);
   padding-top: 6px;
 }
-/* "Contact now", "Ask AI" and "See pricing" are the site's buttons (cta-button.module.css: `.cta .flare`,
-   `.cta .outline`) at the home "Showcase" button's size; Ask AI and See pricing are the white ones, with no border
-   (owner, 12-02, third round). "Free first call" sits under Contact now, centred on it (round 4). */
+/* "Contact now" and "Ask AI" are the site's buttons (cta-button.module.css: `.cta .flare`, `.cta .outline`) at the
+   home "Showcase" button's size; Ask AI is the white one, with no border (owner, 12-02, third round). "Free first call"
+   sits under Contact now, centred on it (round 4). "See pricing ›" is a text link (round 5). */
 .contactGroup {
   display: flex;
   flex-direction: column;
@@ -148,6 +148,22 @@
 .ask:hover svg,
 .ask:focus-visible svg {
   color: currentColor;
+}
+/* "See pricing ›": /about's "Let's work together ›" (link colour, semibold, the chevron, the darker blue on hover) at
+   the 14px the button had, as tall as the buttons so it centres on Contact now (owner, 12-02, round 5). */
+.pricing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.5rem;
+  color: var(--c-link);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pricing:hover {
+  color: var(--c-link-hover);
 }
 .textButton {
   min-height: var(--btn-h-sm);
@@ -478,6 +494,55 @@
   display: flex;
   flex-direction: column;
 }
+/* "Fullscreen" (owner, 12-02, round 5): `report-modal.tsx` puts `.reportStage` (the frame, and a bar shown only then) in
+   fullscreen; the frame then fills what the bar leaves and the report inside resizes with it. The header button keeps
+   one width whatever its label: both labels sit in one grid cell, the other one hidden. */
+.fullscreen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tabs ~ .fullscreen {
+  margin-left: 6px;
+}
+.fullscreenLabel {
+  display: inline-grid;
+}
+.fullscreenLabel > span {
+  grid-area: 1 / 1;
+}
+.stageBar {
+  display: none;
+}
+/* the page's stable scrollbar gutter (globals.css) would leave a 15px strip beside the fullscreen report */
+:global(html):has(.reportStage:fullscreen) {
+  scrollbar-gutter: auto;
+}
+.reportStage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface-media);
+}
+.reportStage:fullscreen > .stageBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 20px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+}
+.reportStage:fullscreen > .frame {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: 0;
+}
 .frame {
   position: relative;
   width: 100%;
@@ -710,8 +775,9 @@
   .glance {
     padding: 12px 18px;
   }
+  /* six rows for an n8n demo since Cost and Speed split (round 5): still one screen at 1366×768 */
   .row {
-    padding: 6px 0;
+    padding: 4px 0;
   }
   .strip {
     padding-top: 10px;
@@ -775,14 +841,9 @@
     flex-direction: column;
     align-items: stretch;
   }
-  /* a long label ("Estimated cost & delivery") wraps beside its value instead of pushing it out */
-  .row dt {
-    flex: 0 1 auto;
-  }
   .ctaRow .contactGroup,
   .ctaRow .contact,
-  .ctaRow .ask,
-  .ctaRow .pricing {
+  .ctaRow .ask {
     width: 100%;
   }
   .test {
@@ -808,6 +869,12 @@
     padding: 10px 16px;
     background: var(--c-surface-warm);
     font-size: var(--fs-small);
+  }
+  .reportBody .reportStage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
   .reportBody .frame,
   .chatBody {

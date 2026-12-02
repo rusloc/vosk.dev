@@ -20,6 +20,7 @@ import { SalesDashboardLazy } from "@/components/sales-dashboard-lazy";
 import {
   ArrowRight,
   Check,
+  Chevron,
   KindIcon,
   Play,
   Sparkle,
@@ -301,9 +302,9 @@ export default async function ShowcasePage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {/* Contact now with "Free first call" centred under it, Ask AI / Try the chat, See pricing (owner, 12-02,
-                round 4: no "Available" here, no case-study button; the case study stays in the HTML in its
-                #case-study dialog below, for search). */}
+            {/* Contact now with "Free first call" centred under it, Ask AI / Try the chat, the "See pricing ›" link
+                (owner, 12-02, round 4: no "Available" here, no case-study button; the case study stays in the HTML in
+                its #case-study dialog below, for search). */}
             <div className={s.ctaRow}>
               <div className={s.contactGroup}>
                 {contact("hero", "lg")}
@@ -319,12 +320,14 @@ export default async function ShowcasePage({ params }: Props) {
                   {view.kind === "automation" ? "Try the chat" : t.askAi}
                 </ModalTrigger>
               )}
+              {/* A text link like /about's "Let's work together ›", at the button's 14px (owner, 12-02, round 5). */}
               <Link
                 href={pricingHref}
-                className={`${cta.cta} ${cta.outline} ${s.pricing}`}
+                className={s.pricing}
                 {...ga("pricing_click", slug, "hero")}
               >
                 See pricing
+                <Chevron />
               </Link>
             </div>
           </div>
@@ -384,8 +387,7 @@ export default async function ShowcasePage({ params }: Props) {
                   <div key={row.label} className={s.row}>
                     <dt>{row.label}</dt>
                     <dd>
-                      {/* A "a · b" value wraps only between its parts (cost & delivery, the stack), its dot ending the
-                          first line. */}
+                      {/* A "a · b" value (the stack) wraps only between its parts, its dot ending the line. */}
                       {row.value.split(" · ").map((part, i, parts) =>
                         parts.length === 1 ? (
                           part

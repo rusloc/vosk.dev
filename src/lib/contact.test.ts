@@ -3,11 +3,15 @@ import {
   CONTACT_SOURCE,
   TOPICS,
   contact,
+  fill,
   findContactPlaceholders,
+  isBareTemplate,
   messageForTopic,
   parseContactContent,
+  topicNeedsText,
   withReplyTime,
 } from "./contact";
+import { contactSchema } from "./schema";
 import { contactShowcases } from "./contact-showcases";
 import { showcases } from "./work";
 
@@ -22,8 +26,14 @@ describe("/contact content", () => {
     ).toThrow(/placeholders/);
   });
 
-  it("keeps the prefill's trailing space, so the caret lands after the first sentence", () => {
-    expect(contact.prefill.message).toBe("I saw the {title} demo. ");
+  it("makes the case-study prefill a whole message, sendable with only an email (round 5)", () => {
+    const message = fill(contact.prefill.message, {
+      title: "Management P&L report",
+    });
+    expect(message).not.toContain("…");
+    expect(
+      contactSchema.safeParse({ email: "a@example.com", message }).success,
+    ).toBe(true);
   });
 
   it("promises the owner's reply time (12-02): within a few hours", () => {
@@ -35,13 +45,58 @@ describe("/contact content", () => {
     );
   });
 
-  it("has under 10 topic pills, each with a template that has a blank to fill", () => {
-    expect(TOPICS.length).toBeLessThan(10);
-    for (const t of contact.topics) {
-      expect(t.template, t.value).toContain("…");
-      expect(t.template.split("\n").length, t.value).toBeGreaterThanOrEqual(2);
-      expect(t.template.split("\n").length, t.value).toBeLessThanOrEqual(4);
+  it("has 9 topic pills, under 10, with Other last (round 5)", () => {
+    expect(TOPICS.length).toBe(9);
+    expect(TOPICS.at(-1)).toBe("other");
+    expect(contact.topics.map((t) => t.value)).toEqual([...TOPICS]);
+  });
+
+  it("gives every pill but Other a whole message: no blanks, sendable with only an email (round 5)", () => {
+    for (const t of contact.topics.filter((t) => !t.needsText)) {
+      expect(t.template, t.value).not.toMatch(/…|\.\.\./);
+      const r = contactSchema.safeParse({
+        email: "a@example.com",
+        topic: t.value,
+        message: t.template,
+      });
+      expect(r.success, t.value).toBe(true);
     }
+  });
+});
+
+describe("the Other pill (round 5)", () => {
+  const other = contact.topics.find((t) => t.value === "other")!;
+  const parse = (message: string) =>
+    contactSchema.safeParse({
+      email: "a@example.com",
+      topic: "other",
+      message,
+    });
+
+  it("opens a sentence with a trailing space for the caret, and only it needs text", () => {
+    expect(other.template).toBe("Hey, I'd like to ask about: ");
+    expect(TOPICS.filter(topicNeedsText)).toEqual(["other"]);
+  });
+
+  it("refuses the untouched opening, also trimmed, with its own error", () => {
+    for (const message of [
+      other.template,
+      other.template.trim(),
+      `  ${other.template}\n`,
+    ]) {
+      expect(isBareTemplate(message)).toBe(true);
+      const r = parse(message);
+      expect(r.success).toBe(false);
+      if (!r.success)
+        expect(r.error.issues[0]?.message).toBe(contact.errors.messageOther);
+    }
+  });
+
+  it("sends the opening once the visitor adds their words", () => {
+    expect(parse(`${other.template}a Looker Studio migration`).success).toBe(
+      true,
+    );
+    expect(isBareTemplate("We need a sales dashboard.")).toBe(false);
   });
 });
 
@@ -58,6 +113,13 @@ describe("messageForTopic (the pill's template)", () => {
     expect(messageForTopic(template("powerbi"), "automation")).toBe(
       template("automation"),
     );
+    expect(messageForTopic(template("powerbi"), "other")).toBe(
+      template("other"),
+    );
+    // The Other opening, even with its trailing space gone, is still a template.
+    expect(messageForTopic(template("other").trim(), "fabric")).toBe(
+      template("fabric"),
+    );
   });
 
   it("keeps the same template as it is (nothing to change)", () => {
@@ -70,7 +132,13 @@ describe("messageForTopic (the pill's template)", () => {
       messageForTopic(`${template("powerbi")} sales by region`, "fabric"),
     ).toBeNull();
     expect(
-      messageForTopic("I saw the Management P&L report demo. ", "powerbi"),
+      messageForTopic(`${template("other")}a migration`, "powerbi"),
+    ).toBeNull();
+    expect(
+      messageForTopic(
+        fill(contact.prefill.message, { title: "Management P&L report" }),
+        "powerbi",
+      ),
     ).toBeNull();
   });
 });

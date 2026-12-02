@@ -181,10 +181,10 @@
   padding: 0;
   border: 0;
   background: transparent;
-  /* Link-style text in the link colour (owner, 12-02). */
+  /* Link-style text in the link colour (owner, 12-02), one step down the type scale from --fs-body (round 5). */
   color: var(--c-link);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: var(--fs-bullet);
   font-weight: var(--fw-semibold);
   cursor: pointer;
 }

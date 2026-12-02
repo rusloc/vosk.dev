@@ -192,7 +192,7 @@ export const en = {
         where:
           "Emailed to my inbox through Resend; you get an automatic reply. The site keeps no copy. The first page and tags wait in your browser tab (sessionStorage, no cookie) and go only into that email.",
         kept: "In my mailbox until I delete it. The tab's note goes when the tab closes.",
-        consent: "Sent only when you press Send.",
+        consent: "Sent only when you press Message.",
       },
       {
         title: "Live chat",

@@ -11,7 +11,8 @@ import { z } from "zod";
  * lives here, `replyTime`. A `[bracketed]` string left in this copy throws, so `next build` fails.
  */
 
-// The whole stack, grouped (owner, 12-02 round 4): under 10 pills, Fabric first (owner's /about wording).
+// The whole stack, grouped (owner, 12-02 round 4): under 10 pills, Fabric first (owner's /about wording); "Other" last
+// (round 5).
 export const TOPICS = [
   "fabric",
   "powerbi",
@@ -21,6 +22,7 @@ export const TOPICS = [
   "automation",
   "ai-agent",
   "not-sure",
+  "other",
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 
@@ -46,8 +48,9 @@ const contentSchema = z
     /** "a few hours" (owner, 12-02): fills every `{replyTime}`, the page's and the visitor's email. */
     replyTime: text,
     /**
-     * Each pill and the request template it puts in an empty message (`messageForTopic`). Not trimmed: the template's
-     * lines end with "…" blanks the visitor fills in.
+     * Each pill and the message it puts in an empty body (`messageForTopic`): a whole message, sendable with only an
+     * email (owner, 12-02, round 5). `needsText`: the template only opens a sentence ("Other"), so alone it counts as an
+     * empty message (`isBareTemplate`). Not trimmed: that one ends with a space for the caret.
      */
     topics: z
       .array(
@@ -55,12 +58,8 @@ const contentSchema = z
           .object({
             value: z.enum(TOPICS),
             label: text,
-            // One string per line, joined with line breaks: 2 to 4 lines.
-            template: z
-              .array(z.string().min(1))
-              .min(2)
-              .max(4)
-              .transform((lines) => lines.join("\n")),
+            template: z.string().min(1).max(200),
+            needsText: z.literal(true).optional(),
           })
           .strict(),
       )
@@ -113,13 +112,15 @@ const contentSchema = z
         email: text,
         message: text,
         messageTooLong: text,
+        /** The "Other" opening sent with nothing after it (round 5). */
+        messageOther: text,
         name: text,
         server: text,
         rateLimited: text,
       })
       .strict(),
-    // Not trimmed: the message's trailing space puts the caret after "demo. ".
-    prefill: z.object({ chip: text, message: z.string().min(1) }).strict(),
+    // A whole message too (round 5), sendable with only an email.
+    prefill: z.object({ chip: text, message: text }).strict(),
   })
   .strict();
 
@@ -160,82 +161,63 @@ export const CONTACT_SOURCE = {
     "The first call is free. Tell me what you report on today and where it hurts.",
   replySentence: "I reply within {replyTime}.",
   replyTime: "a few hours",
+  // Each template is a whole message the visitor can send with only their email (owner, 12-02, round 5: "minimum
+  // friction and typing"). "Other" alone opens a sentence for their own words.
   topics: [
     {
       value: "fabric",
       label: "Microsoft Fabric",
-      template: [
-        "I need Microsoft Fabric for …",
-        "Data sources: …",
-        "What we use today: …",
-        "Deadline: …",
-      ],
+      template:
+        "Hi Kirill, I need help with Microsoft Fabric. Can we set up a quick call to talk it through?",
     },
     {
       value: "powerbi",
       label: "Power BI report",
-      template: [
-        "I need a Power BI report for …",
-        "Data sources: …",
-        "Who uses it: …",
-        "Deadline: …",
-      ],
+      template:
+        "Hi Kirill, I need a Power BI report. Can we set up a quick call to talk it through?",
     },
     {
       value: "custom-report",
       label: "Custom web report",
-      template: [
-        "I need a custom web report for …",
-        "Where it should live: …",
-        "Data sources: …",
-        "Deadline: …",
-      ],
+      template:
+        "Hi Kirill, I need a custom web report on our data. Can we set up a quick call to talk it through?",
     },
     {
       value: "data-engineering",
       label: "Data engineering",
-      template: [
-        "I need a pipeline / warehouse for …",
-        "Data sources: …",
-        "Where the data should land: …",
-        "How fresh it should be: …",
-      ],
+      template:
+        "Hi Kirill, we need a data pipeline or a warehouse. Can we set up a quick call to talk it through?",
     },
     {
       value: "git-cicd",
       label: "Git & CI/CD",
-      template: [
-        "I want Git & CI/CD for our …",
-        "How we deploy today: …",
-        "Team size: …",
-      ],
+      template:
+        "Hi Kirill, we want Git and CI/CD for our reports and data. Can we set up a quick call to talk it through?",
     },
     {
       value: "automation",
       label: "n8n automation",
-      template: [
-        "I want to automate …",
-        "Apps involved: …",
-        "How often it runs: …",
-      ],
+      template:
+        "Hi Kirill, I want to automate some routine work with n8n. Can we set up a quick call to talk it through?",
     },
     {
       value: "ai-agent",
       label: "AI agent & chat with data",
-      template: [
-        "I want an AI agent that …",
-        "Data it should use: …",
-        "Who asks the questions: …",
-      ],
+      template:
+        "Hi Kirill, I want an AI agent that answers questions from our data. Can we set up a quick call to talk it through?",
     },
     {
       value: "not-sure",
       label: "Not sure yet",
-      template: [
-        "Here's what I'm trying to fix: …",
-        "What we use today: …",
-        "Deadline: …",
-      ],
+      template:
+        "Hi Kirill, I'm not sure yet what I need for our data. Can we set up a quick call to figure it out?",
+    },
+    {
+      value: "other",
+      label: "Other",
+      // Trailing space: the caret lands after the colon and the visitor types right away.
+      template: "Hey, I'd like to ask about: ",
+      needsText: true,
     },
   ],
   budgets: [
@@ -253,7 +235,8 @@ export const CONTACT_SOURCE = {
     message: "Message",
     budget: "Budget",
     optional: "(optional)",
-    submit: "Send message",
+    // Owner, 12-02, round 5: "Message", orange.
+    submit: "Message",
     sending: "Sending…",
     privacy: "Privacy",
     removeChip: "Remove the case study reference",
@@ -302,6 +285,7 @@ export const CONTACT_SOURCE = {
     email: "Enter a full email address so I can reply.",
     message: "Add a few words about what you need.",
     messageTooLong: "Keep it under 5,000 characters, or email me directly.",
+    messageOther: "Tell me what it's about.",
     name: "Keep the name on one line, under 100 characters.",
     server:
       "Something went wrong, and your message wasn't sent. Try again, or email me at {email}.",
@@ -310,7 +294,8 @@ export const CONTACT_SOURCE = {
   },
   prefill: {
     chip: "About: {title}",
-    message: "I saw the {title} demo. ",
+    message:
+      "Hi Kirill, I saw the {title} demo and I'd like something like it. Can we set up a quick call to talk it through?",
   },
 };
 
@@ -337,8 +322,23 @@ export function messageForTopic(current: string, topic: Topic): string | null {
   const next = contact.topics.find((t) => t.value === topic)?.template;
   if (next === undefined) return null;
   const untouched =
-    current.trim() === "" || contact.topics.some((t) => t.template === current);
+    current.trim() === "" ||
+    contact.topics.some((t) => t.template.trim() === current.trim());
   return untouched && current !== next ? next : null;
+}
+
+/** True for a topic whose template only opens a sentence ("Other"): picking it puts the caret in the message. */
+export function topicNeedsText(topic: Topic): boolean {
+  return contact.topics.some((t) => t.value === topic && t.needsText);
+}
+
+/**
+ * True when the message is only an opening template with nothing after it ("Hey, I'd like to ask about:"): the schema
+ * refuses it as empty. Compared trimmed, since the schema trims the message first.
+ */
+export function isBareTemplate(message: string): boolean {
+  const m = message.trim();
+  return contact.topics.some((t) => t.needsText && t.template.trim() === m);
 }
 
 export function topicLabel(topic: Topic | undefined): string | undefined {

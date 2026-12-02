@@ -409,6 +409,42 @@ describe("submitContactForm — validation", () => {
     expect(ownerMail().text).toContain("Topic:   Git & CI/CD");
   });
 
+  it("sends a pill's template as it is, with only an email filled (round 5)", async () => {
+    const powerbi = contact.topics.find((t) => t.value === "powerbi")!;
+    const result = await submit({
+      email: VISITOR,
+      topic: "powerbi",
+      message: powerbi.template,
+    });
+
+    expect(result).toEqual(SENT);
+    expect(ownerMail().text).toContain("Topic:   Power BI report");
+  });
+
+  it("refuses the bare 'Other' opening and sends it with the visitor's words (round 5)", async () => {
+    const other = contact.topics.find((t) => t.value === "other")!;
+    const bare = await submit({
+      email: VISITOR,
+      topic: "other",
+      message: other.template,
+    });
+
+    expect(bare).toMatchObject({
+      status: "error",
+      error: "validation",
+      fields: { message: contact.errors.messageOther },
+    });
+    expect(mocks.send).not.toHaveBeenCalled();
+
+    const result = await submit({
+      email: VISITOR,
+      topic: "other",
+      message: `${other.template}a Looker Studio migration`,
+    });
+    expect(result).toEqual(SENT);
+    expect(ownerMail().text).toContain("Topic:   Other");
+  });
+
   it("promises the owner's reply time in the visitor's copy", async () => {
     await submit();
 

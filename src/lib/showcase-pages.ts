@@ -30,12 +30,12 @@ const pageSchema = z
     /** The case study's chips in order; the one naming the item's format is drawn dark. */
     pipeline: z.array(text).max(6).optional(),
     /**
-     * What the item took to build (owner, 12-02, round 4): its At a glance "Estimated cost & delivery" row. Small: one
+     * What the item took to build (owner, 12-02, round 4): its At a glance "Cost" and "Speed" rows. Small: one
      * workflow or page set; medium: a report with its data model (or a pipeline with checks); large: a model, several
      * pages and an AI chat or an agent pipeline. The owner confirms the picks.
      */
     size: z.enum(["small", "medium", "large"]).optional(),
-    /** At a glance rows after Format, Client, Stack and cost & delivery (Demo limits, Time to build). */
+    /** At a glance rows after Format, Client, Stack, Cost and Speed (Demo limits, Time to build). */
     glance: z
       .array(z.object({ label: text, value: text }).strict())
       .max(3)
@@ -353,7 +353,8 @@ const RAW: Record<string, unknown> = {
 };
 
 /**
- * At a glance "Estimated cost & delivery" (owner, 12-02, round 4). Delivery: the owner's terms, deliberately optimistic.
+ * At a glance "Speed" (owner, 12-02: round 4 "Estimated cost & delivery", split into "Cost" and "Speed" in round 5).
+ * The owner's delivery terms, deliberately optimistic.
  */
 const DELIVERY = {
   small: "from 6 hours",
@@ -372,11 +373,15 @@ const PRICE = {
   automation: "$300",
 } as const;
 
-export function costAndDelivery(
+/** The At a glance "Cost" and "Speed" values: "from $1,200", "from 3 business days". */
+export function estimate(
   size: NonNullable<ShowcasePage["size"]>,
   automation: boolean,
-): string {
-  return `from ${PRICE[automation ? "automation" : size]} · ${DELIVERY[size]}`;
+): { cost: string; speed: string } {
+  return {
+    cost: `from ${PRICE[automation ? "automation" : size]}`,
+    speed: DELIVERY[size],
+  };
 }
 
 /** Default FAQ (SPEC §6): the questions every item answers, by what it is. */

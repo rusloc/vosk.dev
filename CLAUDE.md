@@ -250,13 +250,15 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   grid; spec `.log/report/page - showcase/SPEC.md`):** the back link (`components/back-link.tsx`, circle + "Back to
   showcase"; no visible breadcrumb, the BreadcrumbList JSON-LD stays, 12-02), then two columns from 1024 px. Left: chips,
   H1, lede, three bullets, the CTA row ("Contact now" with "Free first call" centred under it, "Ask AI" / "Try the chat",
-  "See pricing" as the white `.cta .outline`; no "Available" and no case-study button, 12-02 round 4). Chips are all one
-  dimmed style, none black. Right: the screenshot launcher and "At a glance", which carries "Estimated cost & delivery"
-  (each item's `size` in `showcase-pages.ts`; owner-set prices, 12-02: small from $500, medium from $1,200, large from
+  "See pricing ›" as a text link styled like /about's "Let's work together ›" at 14 px, round 5; no "Available" and no
+  case-study button, 12-02 round 4). Chips are all one dimmed style, none black. Right: the screenshot launcher and "At a
+  glance", which carries two rows "Cost" and "Speed" (round 5; were one "Estimated cost & delivery" row)
+  (each item's `size` in `showcase-pages.ts`, `estimate()`; owner-set prices, 12-02: small from $500, medium from $1,200, large from
   $2,000, any `automation` entry from $300, not the /services tiers; and the owner's delivery terms: small from 6 hours, medium from 3 business days, large from 1 business week). A bottom strip holds only "More:" with two related
   items (no Try-it steps, 12-02; an n8n demo's test steps are at the top of its `#workflow` pop-up). Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
   a native `<dialog>` synced to the URL hash): `#report` (a "Power BI | Web report" switch for two-format reports; the
-  iframe is created only on open; no open-in-new-tab button in its header), `#workflow`, `#chat`, `#case-study` (no
+  iframe is created only on open; no open-in-new-tab button in its header; a "Fullscreen" button, round 5, puts the shown
+  format fullscreen through the Fullscreen API, not drawn where element fullscreen is not offered, e.g. iPhone Safari), `#workflow`, `#chat`, `#case-study` (no
   trigger since round 4: it stays in the HTML as the page's long SEO text, a `#case-study` link opens it). "Contact now" opens the live chat when the chat
   is on, `/contact?from={slug}` otherwise (`components/livechat/contact-chat-link.tsx`), and the form sends `from` to
   the owner's email; the nav's "Message" stays a link to `/contact`. No "Open in n8n" link (the n8n server is never
@@ -273,7 +275,7 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   one bordered button is the screenshot launcher's pill ("Open interactive report" / "View the workflow"): a 2 px ring
   in the site orange. Every "Contact now" / "Contact me" button is `.cta .flare`: the site orange (`--accent-rgb`,
   `#FF991C`), the benchmark's hover (the glare fades out under it), and a diagonal white glare under the label once
-  every 2 s (none under reduced motion). No `bg-primary` buttons on the site pages. The contact form's "Send message" is black (owner, 11-26). **Links are `#4F46E5`** (`text-primary`,
+  every 2 s (none under reduced motion). No `bg-primary` buttons on the site pages. The contact form's send button is "Message", orange with the glare (`.cta .flare`; owner, 12-02 round 5; was a black "Send message", 11-26). **Links are `#4F46E5`** (`text-primary`,
   `--c-link` on the token pages; 5.9:1 on the cream), text buttons too.
 - All pages are Server Components / statically rendered. `[slug]` routes use `generateStaticParams()`. Client components are the exception (contact form, theme toggle, mobile menu) — mark them `'use client'`.
 

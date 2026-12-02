@@ -95,6 +95,12 @@ Then: "re-write the LN article and site blog-post too", meaning the same punches
 |---|---|---|
 | 1. "I reply within {replyTime} with a few questions." 2. "A free 30-minute call to look at your data and tools." 3. "A fixed quote, or a monthly plan from $1,500." | 1. "I reply within a few hours." 2. "We schedule a free call." 3. "I suggest a rough solution right away and give an estimated cost." 4. "If you agree, I start building right away." | Steps are full first-person sentences about what happens fast ("right away" twice), not noun phrases about deliverables or prices; speed and a quick rough answer sell, the fine print (call length, price model) stays out. |
 
+## /contact pill templates, 2026-12-02 (round 5)
+
+| Draft (rejected) | Owner's feedback (verbatim) | What it teaches |
+|---|---|---|
+| 2–4 line request forms with "…" blanks per pill: "I need a Power BI report for …" / "Data sources: …" / "Who uses it: …" / "Deadline: …" | "fix the pre-fill on pill selection: prefill should NOT require any text fill in > the main idea is to help user contact me ASAP with minimum friction and typing; basically: select pill > text prefilled > user adds his email > 'Message' button hit". His example: "Hi Kirill, I need a Power BI report. Can we set up a quick call to talk it through?" | Copy the visitor sends on the owner's site is a whole, sendable message in one or two short sentences: greeting, the need, ask for a call. No forms, no blanks to fill: **minimum friction and typing** beats a detailed brief; details come on the call. The one exception, "Other", is an opening the visitor finishes ("Hey, I'd like to ask about: "). Button labels short too: "Send message" > "Message". |
+
 ## What the samples teach
 
 - **The owner is a Consultant, never a freelancer** (11-19): "Power BI and Microsoft Fabric consultant", "BI

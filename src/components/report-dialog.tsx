@@ -57,6 +57,9 @@ export function ReportDialog({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const dialog = useRef<HTMLDivElement>(null);
+  // Where the popup mounts: the body, or the native <dialog> this trigger sits in (a report inside the showcase
+  // page's modal, 12-02): outside it, the modal's top layer would cover the popup and make it inert.
+  const [host, setHost] = useState<Element | null>(null);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -69,10 +72,17 @@ export function ReportDialog({
 
   // A pop-up inside the report (a filter flyout, an info pop-up, a slide-over) closes itself first; Escape there must
   // not close the whole report as well.
-  useModal(open, () => setOpen(false), dialog);
+  useModal(open && host !== null, () => setOpen(false), dialog);
 
   return (
     <>
+      <span
+        hidden
+        ref={(el) => {
+          const at = el?.closest("dialog") ?? document.body;
+          if (el && at !== host) setHost(at);
+        }}
+      />
       {href ? (
         <a
           href={href}
@@ -101,6 +111,7 @@ export function ReportDialog({
       )}
 
       {open &&
+        host &&
         createPortal(
           <div
             className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-2 sm:p-4"
@@ -136,7 +147,7 @@ export function ReportDialog({
               </div>
             </div>
           </div>,
-          document.body,
+          host,
         )}
     </>
   );

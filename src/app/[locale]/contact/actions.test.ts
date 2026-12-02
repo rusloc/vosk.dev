@@ -188,6 +188,16 @@ describe("submitContactForm — lead source", () => {
     expect(text).not.toContain("injected");
   });
 
+  it("names the showcase a Contact now came from, and drops a value that is not a slug", async () => {
+    await submit(validFields({ from: "pnl-suite" }));
+    expect(mocks.send.mock.calls[0]![0].text).toContain("Came from: pnl-suite");
+
+    vi.clearAllMocks();
+    mocks.send.mockResolvedValue({ data: { id: "msg_2" }, error: null });
+    await submit(validFields({ from: "<b>x</b>" }));
+    expect(mocks.send.mock.calls[0]![0].text).not.toContain("Came from");
+  });
+
   it("says 'not recorded' when the form carried no source", async () => {
     await submit();
 

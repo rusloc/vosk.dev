@@ -1,4 +1,5 @@
 import { absoluteUrl, siteConfig } from "./site";
+import { about, aboutPhotoIsMock } from "./about";
 import { type Locale } from "./i18n/config";
 import type { Dictionary } from "./i18n/en";
 
@@ -14,7 +15,8 @@ type Tier = Dictionary["services"]["subscription"]["tiers"][number];
  * person and the site resolve to one entity.
  */
 const ORG_ID = `${siteConfig.url}/#org`;
-const PERSON_ID = `${siteConfig.url}/#person`;
+// The person's id is the /about page's (redesign spec §10, 12-02): the showcase pages name the same id as author.
+const PERSON_ID = `${siteConfig.url}/about#kirill`;
 const WEBSITE_ID = `${siteConfig.url}/#website`;
 
 // The site publishes one language. This was a `locale => tag` lookup while
@@ -32,8 +34,8 @@ const AREA_SERVED = "Worldwide";
  * every URL in this graph is the site origin and the language is the constant
  * above. The other builders still take one because they resolve per-page URLs.
  *
- * `sameAs` is every non-empty `siteConfig.social` URL — the same profiles the
- * Contacts card links with `rel="me"`. Person markup mirrors the byline the site shows
+ * The Person's `sameAs` is the profiles `/about` links with `rel="me"` (see
+ * `personNode`). Person markup mirrors the byline the site shows
  * publicly — blog authors and the per-post OG cards (required for policy
  * compliance). The Contacts card deliberately shows the first name only; the
  * full name is what this markup has to match: it is the H1 of `/about` and the byline of every post.
@@ -79,32 +81,52 @@ export function homeGraph(): Record<string, unknown> {
 }
 
 /**
- * The Person, one node with one `@id` wherever it is emitted (home graph, `/about`). The DP-600 credential is shown
- * on `/about` and `/contact` (SEO spec T-11, 11-19).
+ * The Person, one node with one `@id` wherever it is emitted (home graph, `/about`), built from the /about content
+ * (`lib/about.ts`), so it says what that page shows. Every certification is a `hasCredential`. `sameAs` is the profiles
+ * the page links (LinkedIn, GitHub) and the Microsoft Learn credential; Upwork left the page on 12-02 and left here
+ * with it.
  */
 function personNode(): Record<string, unknown> {
   const { author } = siteConfig;
+  const profiles = about.contacts
+    .filter((c) => c.kind !== "email")
+    .map((c) => c.href);
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: author.name,
     jobTitle: author.jobTitle,
+    description: about.intro,
     // The page about the person (SEO spec T-05), not the site root.
     url: absoluteUrl("en", "/about"),
-    sameAs: Object.values(siteConfig.social).filter(Boolean),
+    // No `image` while the photo is the stand-in monogram (owner, 12-02): markup must not call it his photo.
+    ...(aboutPhotoIsMock
+      ? {}
+      : { image: `${siteConfig.url}${about.photo.src}` }),
+    email: `mailto:${siteConfig.contactEmail}`,
+    knowsAbout: about.knowsAbout,
+    sameAs: [...profiles, ...about.certifications.map((c) => c.verifyUrl)],
     worksFor: { "@id": ORG_ID },
-    hasCredential: {
+    hasCredential: about.certifications.map((c) => ({
       "@type": "EducationalOccupationalCredential",
-      name: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
+      name: `${c.issuer} Certified: ${c.name}${c.code ? ` (${c.code})` : ""}`,
       credentialCategory: "certification",
-      url: siteConfig.dp600Url,
-    },
+      recognizedBy: { "@type": "Organization", name: c.issuer },
+      url: c.verifyUrl,
+      ...(c.issued ? { dateCreated: c.issued } : {}),
+    })),
   };
 }
 
-/** `/about` structured data: the Person alone, the same entity as the home graph's (SEO spec T-11). */
+/** `/about` structured data: a ProfilePage whose main entity is the Person, the same entity as the home graph's. */
 export function aboutGraph(): Record<string, unknown> {
-  return { "@context": "https://schema.org", ...personNode() };
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("en", "/about"),
+    dateModified: about.updated,
+    mainEntity: personNode(),
+  };
 }
 
 /**
@@ -344,9 +366,9 @@ export function contactGraph(
 }
 
 /**
- * CreativeWork for a /work/[slug] case study. The live report is an iframe —
- * opaque to crawlers — so this is the only machine-readable description of what
- * the page actually demonstrates.
+ * Article for a /work/[slug] showcase item (redesign 12-02, handoff `seo/jsonld-templates.json`). The live report is
+ * an iframe, opaque to crawlers, so this and the case study in the page's HTML are what a crawler reads. The author
+ * is the Person entity (`PERSON_ID`, the same node /about emits).
  */
 export function showcaseGraph(
   locale: Locale,
@@ -354,8 +376,10 @@ export function showcaseGraph(
     slug: string;
     title: string;
     description: string;
-    platform: string;
-    formats: string[]; // "Custom JS", "Power BI", "n8n": every format the page opens
+    kindLabel: string; // "Power BI", "Web report", "n8n automation", "AI agent"
+    keywords: readonly string[]; // the case study's pipeline
+    published: string;
+    updated: string;
     articleSlug?: string; // only when the page links the write-up
   },
 ): Record<string, unknown> {
@@ -363,31 +387,20 @@ export function showcaseGraph(
 
   return {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: showcase.title,
+    "@type": "Article",
+    headline: showcase.title,
     description: showcase.description,
-    url,
     image: `${url}/opengraph-image`,
+    url,
+    mainEntityOfPage: url,
+    datePublished: showcase.published,
+    dateModified: showcase.updated,
     inLanguage: IN_LANGUAGE,
-    creator: { "@id": PERSON_ID },
-    publisher: { "@id": ORG_ID },
+    about: showcase.kindLabel,
+    keywords: showcase.keywords.join(", "),
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
-    // An n8n showcase is a workflow, not a dashboard (11-17 SEO check)
-    ...(showcase.platform === "automation"
-      ? {
-          genre: "Workflow automation",
-          keywords: [...showcase.formats, "workflow automation", "AI"].join(
-            ", ",
-          ),
-        }
-      : {
-          genre: "Data visualization",
-          keywords: [
-            ...showcase.formats,
-            "dashboard",
-            "business intelligence",
-          ].join(", "),
-        }),
     ...(showcase.articleSlug
       ? {
           subjectOf: {
@@ -396,5 +409,20 @@ export function showcaseGraph(
           },
         }
       : {}),
+  };
+}
+
+/** FAQPage from a showcase's questions, the same ones its case study shows in `<details>`. */
+export function showcaseFaqGraph(
+  faq: readonly { q: string; a: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }

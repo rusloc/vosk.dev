@@ -17,6 +17,9 @@ Each brief names the files the agent may touch, the ones it must not (another ag
 
 ## The job flow — #1 priority, every day (owner, 2026-11-09)
 
+_**Paused by the owner, 2026-12-01** ("skip job search and stuff > paused for now"): no job steps, day sheets or job-first
+ranking until the owner resumes it. The routine below stands for when it does._
+
 Paying clients or a high-paid job come before all site work. **`docs/job/README.md`** is the routine, the
 `recruiter` skill (`.claude/skills/recruiter/`) the method, `.log/job/job-<date>.md` the day sheet. A day's first work
 is its job steps; site tasks rank by what they do for the funnel. The agent prepares, the owner sends. Never invent a
@@ -109,14 +112,24 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   on 11-19). Anything added to the hero must still fit the screen; check it in a headless browser at 1440×900,
   1366×768 and 390×844 before shipping.
 
-## Footer (owner, 2026-11-28; amended owner, 2026-12-01)
+## Footer (owner, 2026-11-28; amended owner, 2026-12-02)
 
-- **One short row on every site page:** "© VOSK {year}" and "Available for new projects"
-  (`components/footer.tsx`; removed 11-22, back 11-28). Not on `/lp/*`. The home page must still fit with no scroll:
-  check 1440×900, 1366×768, 390×844 and 360×740 after any change to it. The live chat launcher lifts above it.
-- **The Privacy link is not in the footer (owner, 2026-12-01):** it is a white outlined button (`.cta .outline`) at the
-  bottom of /about. The consent card and the `/lp/*` pages keep their own links to /privacy. "Change cookie choice"
-  lives on /privacy.
+- **One short row on every site page:** "© VOSK {year}" · a green dot and "Available" · a "Privacy" link to /privacy
+  (`components/footer.tsx`; owner 12-02: Privacy back in the footer, "Available for new projects" shortened to
+  "Available"). Not on `/lp/*`. The /about hero keeps the long "Available for new projects" (`lib/about.ts`); /about has
+  no Privacy button any more. The home page must still fit with no scroll: check 1440×900, 1366×768, 390×844 and
+  360×740 after any change to it. The live chat launcher lifts above it.
+- **The consent card is a compact bottom-left toast, at most 400 px wide (12-02),** that never covers a hero CTA. It and
+  the `/lp/*` pages keep their own links to /privacy. "Change cookie choice" lives on /privacy.
+
+## About page (owner's redesign, 2026-12-02)
+
+- Spec: `.log/report/page - about/SPEC.md`. One screen, no scroll at 1440×810 and 1280×720 (also with 16 client logos +
+  8 certifications): hero (name + role in the H1, intro, service links, "Contact now" + "Experience & how I work",
+  contacts), then Clients, then Certifications, split by hairlines. Photo with a hover glitch
+  (`components/about/glitch-photo.tsx`); Experience, way of working and tools in one server-rendered `#experience`
+  pop-up on the shared Modal. Content lives in `lib/about.ts` (Zod `.strict()`); a `[bracketed]` placeholder fails the
+  build. Person `@id` = `{site}/about#kirill`, the author of every showcase case study. No Upwork link, no location.
 
 ## Ad landing pages — `/lp/*` (owner, 2026-11-20)
 
@@ -218,19 +231,24 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   itself (`components/sales-dashboard.tsx`); it is hidden until `CUBE_API_URL` + `CUBE_API_SECRET` are set.
   An `automation` entry (11-16) is an n8n workflow: its text, then "How to test" on the live demo inbox, then one
   "n8n workflow" button that opens the canvas in the popup.
-- **A showcase page fits one screen, no scroll, on desktop (owner, 11-25):** the title and buttons across the top, then
-  one grid on **every** showcase (owner's sketch, 11-27): two equal columns from `lg`; row one "About" left, "Try it
-  yourself" right. The right cell is there on every page and holds nothing visible where a page has no steps (the
-  reports). Under "About", in the left column: the contact box ("Want this for your data? Message me."), then "More case
-  studies" (titles stacked). Its orange "Contact now" opens the live chat when the chat is on, `/contact` otherwise
-  (`components/livechat/contact-chat-link.tsx`); the nav's "Message" stays a link to `/contact`. n8n pages keep the
-  white flare on "Contact now". `details` is **three
-  bullets of one sentence each**: what the report is about, its metrics, the tech under the hood (`work.test.ts` checks
-  it). Measure at 1440×900 and 1366×768 after any change to a showcase's text.
+- **A showcase page fits one screen, no scroll, on desktop (owner's redesign 2026-12-02, replaces the 11-25 / 11-27
+  grid; spec `.log/report/page - showcase/SPEC.md`):** breadcrumb, then two columns from 1024 px. Left: chips, H1, lede,
+  three bullets, the CTA row (orange "Contact now", "Ask AI" / "Try the chat", "Read the full case study") and the trust
+  line. Right: the screenshot launcher and "At a glance". A bottom strip holds three Try-it steps and "More:" with two
+  related items. Everything long opens in a server-rendered pop-up on the shared Modal (`components/dialog/modal.tsx`,
+  a native `<dialog>` synced to the URL hash): `#report` (a "Power BI | Web report" switch for two-format reports; the
+  iframe is created only on open), `#workflow`, `#chat`, `#case-study`. "Contact now" opens the live chat when the chat
+  is on, `/contact?from={slug}` otherwise (`components/livechat/contact-chat-link.tsx`), and the form sends `from` to
+  the owner's email; the nav's "Message" stays a link to `/contact`. No "Open in n8n" link (the n8n server is never
+  linked). Page copy beyond `work.ts` lives in `lib/showcase-pages.ts` (Zod `.strict()`); a `[bracketed]` placeholder
+  fails the build; missing facts are left out, never invented. `details` is **three bullets of one sentence each**:
+  what the report is about, its metrics, the tech under the hood (`work.test.ts` checks it); descriptions are 140–160
+  characters. Measure 1440×900, 1280×800 and 1366×768 (no scroll) and 768 / 375 (order) after any change.
 - **Buttons (owner, 11-25):** one look, `components/cta-button.module.css`: black (`.cta`), orange (`.cta .accent`, which
   replaced every blue button) and white with a border (`.cta .outline`, the secondary, e.g. "See pricing"); each one
   hovers with the same blue slide. No `bg-primary` buttons on the site pages. The contact form's "Send message" is black
-  (owner, 11-26).
+  (owner, 11-26). On a showcase page and /about, "Contact now" is the page's only orange element (52 px, dark text,
+  12-02).
 - All pages are Server Components / statically rendered. `[slug]` routes use `generateStaticParams()`. Client components are the exception (contact form, theme toggle, mobile menu) — mark them `'use client'`.
 
 ## Available agents & skills

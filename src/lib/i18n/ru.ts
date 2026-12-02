@@ -1,5 +1,4 @@
 import { en, type Dictionary } from "./en";
-import { AUTHOR_NAME } from "../person";
 
 /**
  * Russian message catalog. Draft translations — pending a native/technical
@@ -39,7 +38,8 @@ export const ru: Dictionary = {
     ctaSecondary: "Цены",
   },
   footer: {
-    available: "Открыт для новых проектов",
+    available: "Свободен",
+    privacy: "Конфиденциальность",
   },
   services: {
     title: "Услуги",
@@ -147,44 +147,6 @@ export const ru: Dictionary = {
   },
   // English placeholder: Russian is not published. The English inventory itself, so the two never drift (12-01).
   privacy: en.privacy,
-  // English placeholder: Russian is not published (SEO spec, section 1).
-  about: {
-    title: "About",
-    metaTitle: `About ${AUTHOR_NAME}: Power BI & Fabric Consultant (DP-600)`,
-    metaDescription: `${AUTHOR_NAME}, Power BI and Microsoft Fabric consultant with the DP-600 certificate. Based in Turkey, working remotely.`,
-    lede: "Power BI and Microsoft Fabric consultant.",
-    body: [
-      "I build Power BI and Fabric reports, the data models and SQL under them, and the pipelines that keep them fresh. Around them: n8n automations for reports, inboxes and invoices, and AI chats that answer questions straight from your data.",
-      "I'm based in Turkey and work remotely.",
-    ],
-    stackTitle: "What I work with",
-    stack: [
-      "Microsoft Fabric",
-      "Power BI",
-      "MS SQL",
-      "PostgreSQL",
-      "dbt",
-      "n8n",
-      "AI-агенты",
-      "Онтологии",
-      "Семантические слои",
-      "ETL",
-      "ELT",
-    ],
-    credentialTitle: "Certificate",
-    credential:
-      "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
-    linkCertificate: "see certificate",
-    contactsTitle: "Contacts",
-    labelName: "Имя",
-    labelEmail: "Почта",
-    labelLinkedin: "LinkedIn",
-    labelUpwork: "Upwork",
-    labelGithub: "GitHub",
-    linkProfile: "смотреть профиль",
-    linkPending: "Скоро",
-    privacyLink: "Конфиденциальность",
-  },
   // English placeholder: Russian is not published.
   serviceDetail: {
     audienceTitle: "Who it's for",
@@ -271,8 +233,6 @@ export const ru: Dictionary = {
     title: "Портфолио",
     metaTitle: "Кейсы BI-дашбордов",
     breadcrumbHome: "Главная",
-    aboutHeading: "О проекте",
-    clientLabel: "Клиент",
     metaDescription:
       "Примеры работ, которые можно открыть вживую: дашборды Power BI и Fabric, автоматизации n8n, ИИ-агенты и чаты, инженерия данных, семантические слои и онтологии.",
     intro: {
@@ -287,17 +247,11 @@ export const ru: Dictionary = {
       ],
     },
     empty: "Кейсы скоро появятся.",
-    backToShowcase: "Назад в портфолио",
-    closeReport: "Закрыть отчёт",
-    openPowerBi: "Power BI",
-    openWebReport: "Веб-отчёт",
     askAi: "Спросить ИИ",
-    chatAppSlot: "Здесь ваше ПРИЛОЖЕНИЕ или BI-ОТЧЁТ",
     writeUp: "Разбор",
     dashboardLoading: "Загружаем живой дашборд…",
     dashboardError:
       "Не удалось загрузить дашборд. Попробуйте обновить страницу.",
-    openWorkflow: "Открыть флоу n8n",
     howToTestHeading: "Попробуйте сами",
     samplesLabel: "Образцы счетов",
     sampleName: "Счёт №{n}",
@@ -310,11 +264,6 @@ export const ru: Dictionary = {
       client: "Реальные операционные цифры, названия изменены",
       anonymised: "Отчёт клиента, анонимизированные данные",
     },
-    nextCta: "Нужно такое для ваших данных? Напишите мне.",
-    nextCtaBooking: "Запишитесь на бесплатный звонок или напишите мне.",
-    nextBook: "Бесплатный звонок",
-    nextContact: "Написать",
-    nextServices: "Цены",
     relatedTitle: "Другие кейсы",
   },
   salesDashboard: {

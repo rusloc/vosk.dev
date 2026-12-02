@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <!-- MOCK: a neutral stand-in until the owner's agent-run screenshot arrives (12-02). -->
+  <rect width="960" height="540" fill="#f7f4ee"/>
+  <rect x="38" y="38" width="300" height="464" rx="10" fill="#fff" stroke="#ece6da" stroke-width="2"/>
+  <g fill="#efeadf"><rect x="58" y="62" width="260" height="56" rx="6"/><rect x="58" y="132" width="260" height="56" rx="6"/><rect x="58" y="272" width="260" height="56" rx="6"/><rect x="58" y="342" width="260" height="56" rx="6"/><rect x="58" y="412" width="260" height="56" rx="6"/></g>
+  <rect x="58" y="202" width="260" height="56" rx="6" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+  <rect x="362" y="38" width="560" height="464" rx="10" fill="#fff" stroke="#ece6da" stroke-width="2"/>
+  <g fill="#e7e1d4"><rect x="390" y="66" width="110" height="28" rx="14"/><rect x="512" y="66" width="140" height="28" rx="14"/><rect x="664" y="66" width="110" height="28" rx="14"/><rect x="786" y="66" width="110" height="28" rx="14"/></g>
+  <g fill="#efeadf"><rect x="390" y="124" width="506" height="16" rx="3"/><rect x="390" y="156" width="420" height="16" rx="3"/><rect x="390" y="188" width="470" height="16" rx="3"/><rect x="390" y="236" width="506" height="120" rx="6"/></g>
+  <g fill="#c9c2b4"><rect x="390" y="386" width="150" height="32" rx="16"/><rect x="556" y="386" width="120" height="32" rx="16"/></g>
+</svg>

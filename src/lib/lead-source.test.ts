@@ -41,3 +41,16 @@ describe("leadSourceSchema", () => {
     expect(out).not.toHaveProperty("extra");
   });
 });
+
+describe("the contact page's `from` (owner, 12-02)", () => {
+  it("keeps a slug and drops anything else, never failing", () => {
+    expect(leadSourceSchema.parse({ from: "pnl-suite" }).from).toBe(
+      "pnl-suite",
+    );
+    for (const bad of ["PNL", "a b", "<x>", "-lead", "x".repeat(61), 7])
+      expect(
+        leadSourceSchema.parse({ from: bad }).from,
+        String(bad),
+      ).toBeUndefined();
+  });
+});

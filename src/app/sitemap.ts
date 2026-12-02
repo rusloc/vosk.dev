@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
+import { about } from "@/lib/about";
 import {
   getAllPosts,
   getAllTags,
@@ -41,7 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/work", lastModified: newestOf(SITE_UPDATED, ...indexable) },
     { path: "/services", lastModified: SITE_UPDATED },
     { path: "/contact", lastModified: SITE_UPDATED },
-    { path: "/about", lastModified: SITE_UPDATED },
+    // Its own date, the one its ProfilePage JSON-LD states (lib/about.ts).
+    { path: "/about", lastModified: newestOf(SITE_UPDATED, about) },
     // Service pages out of draft only (SEO spec T-04): a draft is noindex, and the sitemap lists no noindexed URL.
     ...getPublishedServices().map(({ slug }) => ({
       path: `/services/${slug}`,

@@ -1,0 +1,474 @@
+/* /about (owner-approved redesign, 12-02; spec: .log/report/page - about/SPEC.md). Colours, sizes and type come from
+   the shared page tokens (src/app/page-tokens.css, imported by the page); the few values only this page uses are set
+   on .root. Minimal rules: no filled cards, sections split by 1px hairlines, orange only on Contact now. */
+
+.root {
+  /* Vertical rhythm: the spec's 40px, shrinking on short desktop windows so the page still fits one screen. */
+  --about-gap: 40px;
+  --about-stack: 20px;
+  --about-photo: 300px;
+  --about-h1: 60px;
+  --about-row-pad: 24px;
+  --about-grid-gap: 20px;
+  --about-cell: 40px;
+  font-family: var(--font-inter), var(--font);
+  color: var(--c-text);
+  line-height: var(--lh-body);
+}
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--about-gap) var(--gutter) var(--about-gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--about-gap);
+}
+
+/* ---- Focus: 3px link-colour ring, 2px offset (spec §9) ---- */
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: 4px;
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 64px;
+}
+
+.text {
+  flex: 999 1 560px;
+  min-width: 0;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--about-stack);
+}
+
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--c-success-text);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-success);
+}
+
+.h1 {
+  margin: 0;
+  font-size: var(--about-h1);
+  line-height: 1.02;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+}
+
+.role {
+  display: block;
+  margin-top: 12px;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--c-text-3);
+}
+
+.intro {
+  margin: 0;
+  font-size: var(--fs-lede);
+  color: var(--c-text-2);
+}
+
+/* Text links whose 44px tap target (spec §9) comes from padding a negative margin takes back, so the row keeps the
+   drawn height. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.links a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+
+.services {
+  font-size: var(--fs-bullet);
+}
+
+.services a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-color: var(--c-border-strong);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms;
+}
+
+.services a:hover {
+  text-decoration-color: currentColor;
+}
+
+.contacts {
+  font-size: var(--fs-small);
+}
+
+.contacts a {
+  color: var(--c-text-3);
+  text-decoration: none;
+}
+
+.contacts a:hover {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 8px;
+}
+
+/* Contact now: the site's orange button (cta-button.module.css, `.cta .accent`: dark label, blue wipe on hover) at the
+   spec's size. Doubled class, so it wins over the shared module whichever stylesheet loads last. */
+.contact.contact {
+  height: var(--btn-h);
+  padding: 0 28px;
+  gap: 8px;
+  border-radius: var(--r-btn);
+  font-size: 17px;
+  font-weight: var(--fw-semibold);
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--btn-h-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.textButton:hover {
+  color: var(--c-link);
+}
+
+/* ---- Photo ---- */
+
+.photo {
+  position: relative;
+  flex: 0 1 var(--about-photo);
+  min-width: 200px;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--c-border-soft);
+  cursor: crosshair;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---- Clients and Certifications rows ---- */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-top: var(--about-row-pad);
+  border-top: 1px solid var(--c-border);
+}
+
+.label {
+  flex: 0 0 160px;
+  margin: 0;
+  padding-top: 8px;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-muted);
+}
+
+.labelCerts {
+  padding-top: 12px;
+}
+
+.logos,
+.certs {
+  flex: 1 1 600px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--about-grid-gap) 24px;
+}
+
+.logos {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+}
+
+.logo {
+  height: var(--about-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 4px more above and below than the cell, taken back by a negative margin: a 44px+ tap target in the same row. */
+.logo a {
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  max-width: 100%;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+
+.logoImg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 28px;
+  height: auto;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition:
+    filter 150ms,
+    opacity 150ms;
+}
+
+.logoTall {
+  max-height: 34px;
+}
+
+.logo a:hover .logoImg,
+.logo a:focus-visible .logoImg {
+  filter: none;
+  opacity: 1;
+}
+
+.more {
+  min-height: var(--btn-h-sm);
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-3);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--c-link);
+}
+
+.certs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.badge {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.badgeTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+}
+
+.certText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.certName {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.certMeta {
+  font-size: var(--fs-label);
+  color: var(--c-text-muted);
+}
+
+.cert:hover .certName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.certMore {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* ---- Short desktop windows: the same page, tighter, so it still fits one screen (spec §12: 1440 × 810 and
+   1280 × 720). The spacing follows the window height. `data-dense` is set by the page when the logos or the
+   certifications take two rows; then everything that is only air shrinks further, down to 1280 × 720. ---- */
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .root {
+    --about-gap: clamp(20px, calc(40px - (820px - 100vh) * 0.17), 40px);
+    --about-stack: clamp(12px, calc(20px - (820px - 100vh) * 0.08), 20px);
+    --about-photo: clamp(240px, 37.5vh, 300px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 1000px) {
+  .root[data-dense] {
+    --about-gap: clamp(12px, calc(13px + (100vh - 720px) * 0.112), 40px);
+    --about-stack: clamp(10px, calc(10px + (100vh - 720px) * 0.04), 20px);
+    --about-h1: clamp(46px, calc(46px + (100vh - 720px) * 0.064), 60px);
+    --about-row-pad: clamp(14px, calc(14px + (100vh - 720px) * 0.048), 24px);
+    --about-grid-gap: clamp(10px, calc(10px + (100vh - 720px) * 0.048), 20px);
+    --about-cell: 36px;
+  }
+}
+
+/* ---- Tablet: the photo above the text (spec §8) ---- */
+
+@media (max-width: 1023px) {
+  .hero {
+    justify-content: flex-start;
+  }
+
+  .text {
+    flex-basis: 100%;
+  }
+
+  .photo {
+    flex: 0 0 220px;
+    min-width: 0;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .label,
+  .labelCerts {
+    flex: none;
+    padding-top: 0;
+  }
+
+  .logos,
+  .certs {
+    flex: none;
+    width: 100%;
+  }
+
+  .logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Phone ---- */
+
+@media (max-width: 639px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .h1 {
+    font-size: 40px;
+  }
+
+  .role {
+    font-size: 20px;
+  }
+
+  .photo {
+    flex-basis: 160px;
+  }
+
+  .ctaRow {
+    width: 100%;
+  }
+
+  .contact.contact {
+    width: 100%;
+  }
+
+  .logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoImg,
+  .services a {
+    transition: none;
+  }
+}

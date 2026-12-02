@@ -4,6 +4,7 @@ import { env } from "./env";
 import type { Locale } from "./i18n/config";
 import { REPORT_DATA_ENV, type JsReport } from "./js-reports";
 import type { N8nFlow } from "./n8n-flows";
+import { isSupplierInboxEnabled } from "./supplier-inbox/config";
 
 /**
  * Work showcase data — client dashboards written up like case studies on /work.
@@ -24,13 +25,16 @@ import type { N8nFlow } from "./n8n-flows";
  *  - Automation → an n8n workflow, not a report (ADR-0002 amendment, 11-16): the page says what the flow does and
  *                how to try it on the live demo inbox, and the button opens the workflow's canvas, drawn from a
  *                sanitized copy of its JSON (data/n8n/) by n8n's <n8n-demo> component. The n8n server stays private.
+ *  - Agent      → an AI agent pipeline on Microsoft Foundry (ADR-0002 amendment, 12-01): the page says what it does and
+ *                how to try it, and the "Agent run" button opens a replay of recorded runs in the popup
+ *                (components/supplier-inbox/). Replay-only: the site holds no Azure credential (owner, 12-01).
  *
  * Server-only in effect: lib/cube.ts is, and this imports it. Every importer is a Server
  * Component, a Route Handler or the sitemap — a client component reaching for this file
  * now fails the build, which is the right answer.
  */
 export type ShowcasePlatform =
-  "power-bi" | "superset" | "cube" | "js" | "automation";
+  "power-bi" | "superset" | "cube" | "js" | "automation" | "agent";
 
 type ShowcaseBase<Text, Paragraphs> = {
   slug: string;
@@ -38,8 +42,9 @@ type ShowcaseBase<Text, Paragraphs> = {
   // owner's order (11-05: Cube, exec, P&L, mining, lender, marketing, oldest to newest), not history. 11-16: the n8n
   // showcases are dated between the reports, so every list page mixes both (4 cards a page).
   published: `${number}-${number}-${number}`;
-  // The sitemap `lastmod` of this case study's page (SEO spec T-14, 11-19). Bump it when the entry's copy or report
-  // changes; `/work` takes the newest of these.
+  // The sitemap `lastmod` of this case study's page (SEO spec T-14, 11-19) and the Article's dateModified. Bump it when
+  // the entry's copy, its page copy (lib/showcase-pages.ts) or its report changes; `/work` takes the newest of these.
+  // 12-02: every page, for the item page redesign.
   updated: `${number}-${number}-${number}`;
   title: Text;
   summary: Text; // concise — the list-card blurb
@@ -99,7 +104,17 @@ type ShowcaseOf<Text, Paragraphs> =
       // A data chat on the page (11-16): "Ask the data" opens it in the popup, with no report beside it; the route is
       // /api/chat/<chat>. An entry with a chat stays hidden until its server settings are in place (`showcases`).
       chat?: DataChat;
+    })
+  // An AI agent on Microsoft Foundry (12-01): "Agent run" opens its replay in the popup, and the page lists the steps
+  // to try it. Each agent is hidden until its own switch is on (`showcases`).
+  | (ShowcaseBase<Text, Paragraphs> & {
+      platform: "agent";
+      agent: AgentDemo;
+      steps: Paragraphs;
     });
+
+/** The agent showcases: each has its replay popup in components/<agent>/ and a seam in lib/<agent>/. */
+export type AgentDemo = "supplier-inbox";
 
 /** The data chats a showcase can carry: each has a route /api/chat/<name> (docs/ceo-digest/chat-and-email.md). */
 export type DataChat = "ceo-digest";
@@ -187,6 +202,13 @@ export function localize(s: Showcase, locale: Locale): LocalizedShowcase {
           })),
         },
       };
+    case "agent":
+      return {
+        ...base,
+        platform: s.platform,
+        agent: s.agent,
+        steps: s.steps[locale],
+      };
   }
 }
 
@@ -196,6 +218,7 @@ export const PLATFORM_LABEL: Record<ShowcasePlatform, string> = {
   cube: "Cube + Tremor",
   js: "Custom JS",
   automation: "n8n",
+  agent: "AI agent",
 };
 
 /** Placeholder marker — an entry still carrying this is not publishable. */
@@ -208,9 +231,44 @@ const UNSET_EMBED_ID = "REPLACE-WITH-EMBED-UUID";
  */
 const allShowcases: Showcase[] = [
   {
+    slug: "supplier-inbox",
+    published: "2026-12-01",
+    updated: "2026-12-02",
+    platform: "agent",
+    // The Supplier Inbox Copilot (foundry/supplier-inbox/, SPEC milestone 7; review decision 10, 12-01). Replay-only
+    // (owner, 12-01): the popup replays the pipeline and the agent's answers from lib/supplier-inbox/replay.ts, today
+    // the dataset's answer key (data/supplier-inbox/replay.json), later the recorded Foundry runs. Hidden until
+    // SUPPLIER_INBOX_ENABLED is "1" (`showcases` below). DRAFT copy, for the owner's review.
+    // SLOT (owner, later): the recorded video walkthrough and a "Request demo" button, beside "Agent run".
+    agent: "supplier-inbox",
+    data: "synthetic",
+    title: { en: "Supplier inbox copilot on Microsoft Foundry" },
+    summary: {
+      en: "AI reads a distributor's supplier emails and PDFs, checks invoices against quotes and flags what needs a person.",
+    },
+    description: {
+      en: "An AI agent on Microsoft Foundry reads a distributor's supplier emails and PDFs, checks invoices against quotes and flags late orders, price rises and fraud.",
+    },
+    client: { en: "Building-materials distributor, 45 staff" },
+    details: {
+      en: [
+        "A distributor's purchasing mailbox where AI reads every supplier email and PDF, so nobody keys invoices by hand.",
+        "Each email triaged, each PDF read into fields and line items, each case flagged: an overcharge, a duplicate, a late order, a bank-detail scam.",
+        "Under the hood: **Microsoft Foundry**, **gpt-5.4** models, **Content Understanding** for PDFs, a **file-search agent** and **evaluations**.",
+      ],
+    },
+    steps: {
+      en: [
+        "Open **Agent run** and pick one of eight supplier emails, from a clean invoice to a bank-detail scam.",
+        "Watch it go through the pipeline: triage, the fields read from the attached PDF, the case record and its flags.",
+        "Switch to **Ask the inbox** and pick a question: each answer names the emails and documents it rests on.",
+      ],
+    },
+  },
+  {
     slug: "ceo-digest",
     published: "2026-11-16",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "automation",
     // The Tidewell data chat + "email me this" (docs/ceo-digest/chat-and-email.md, 11-16): the chat answers on the site
     // (src/lib/ceo-digest/, /api/chat/ceo-digest); n8n starts only when a report is emailed. The canvas is the public
@@ -220,6 +278,10 @@ const allShowcases: Showcase[] = [
     workflow: "ceo-digest-email",
     chat: "ceo-digest",
     data: "synthetic",
+    // the search snippet from the page redesign's content (owner, 12-02)
+    description: {
+      en: "Ask a SaaS company's marketing, cash flow and client data in plain words; an n8n workflow emails the report. LLM calls only PostgreSQL functions.",
+    },
     title: {
       en: "Company data chat with reports by email",
       ru: "Чат по данным компании с отчётами на почту",
@@ -264,7 +326,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "inbox-to-sheet-ai",
     published: "2026-11-04",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "automation",
     // n8n workflow "Inbox to sheet (public demo)", live since 11-16 (docs/automation/README.md, Flow 0). Its public
     // copy is data/n8n/inbox-to-sheet.json: re-export it (scripts/n8n-export.ts) after every change in n8n.
@@ -299,7 +361,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "invoice-pdf-parser",
     published: "2026-11-02",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "automation",
     // n8n workflow "Invoice PDF to sheet (public demo)" (11-16), public copy in data/n8n/invoice-pdf-to-sheet.json.
     // The samples are synthetic, made for this page (public/samples/automation/).
@@ -348,7 +410,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "cash-flow-demo",
     published: "2026-11-26",
-    updated: "2026-11-26",
+    updated: "2026-12-02",
     // The Sline Cash Flow report (ACME until 12-01; owner, 11-26), built from the rusloc/pnl hand-off
     // (docs/cashflow/README.md): a statement of cash flows for a synthetic QuickBooks Online company. Data in Supabase
     // schema cashflow_demo through /api/cashflow; the page lists only once CASHFLOW_DATABASE_URL is set
@@ -362,7 +424,7 @@ const allShowcases: Showcase[] = [
     },
     data: "synthetic",
     description: {
-      en: "Cash flow statement of a small services company as a web report: opening to closing cash, operating, investing and financing activities, daily cash movements and every payment behind them.",
+      en: "Cash flow statement of a small services firm, in Power BI and as a web report: operating, investing and financing activities, daily cash and every payment.",
     },
     title: { en: "Cash flow demo" },
     summary: {
@@ -382,7 +444,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "freight-sales-report",
     published: "2026-11-24",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     // A client's report on anonymised data (owner, 11-24). Power BI: "Freight Sales Demo", published to web from
     // Fabric. Web report: components/freight over Parquet shipped in the build (public/data/freight/, owner 11-24; no
     // server route, so no env gate). No Ask AI for now (owner). docs/freight/README.md.
@@ -416,7 +478,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "pnl-suite",
     published: "2026-10-30",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "js",
     report: "pnl",
     data: "synthetic",
@@ -453,7 +515,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "executive-dashboard",
     published: "2026-10-29",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "js",
     report: "nordmark",
     // Production still reads the static public/data/nordmark files; the switch to nordmark_demo (/api/nordmark,
@@ -497,7 +559,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "online-sales-report",
     published: "2026-11-03",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "js",
     report: "mirelo",
     // Published-to-web Power BI flavour (owner, 11-03): the Mirelo Sales report, published 11-03
@@ -541,7 +603,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "marketing-acquisition-dashboard",
     published: "2026-11-05",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "js",
     report: "marketing",
     // The ACME Marketing report published to web from Fabric (owner, 11-05). The web flavour reads Supabase schema
@@ -585,7 +647,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "mining-time-utilization",
     published: "2026-10-31",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "js",
     report: "trucks",
     data: "client",
@@ -632,7 +694,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "finance-pl-overview",
     published: "2026-07-31",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "superset",
     data: "synthetic",
     description: {
@@ -668,7 +730,7 @@ const allShowcases: Showcase[] = [
   {
     slug: "online-sales-cube",
     published: "2026-09-21",
-    updated: "2026-11-25",
+    updated: "2026-12-02",
     platform: "cube",
     data: "synthetic",
     description: {
@@ -731,6 +793,9 @@ export const showcases: Showcase[] = allShowcases
           s.chat === undefined ||
           (isCeoDigestConfigured() && process.env.CHAT_ENABLED === "1")
         );
+      case "agent":
+        // the Supplier Inbox Copilot (12-01): off the site until the owner says go
+        return isSupplierInboxEnabled();
       case "js":
         // the cash flow demo (11-26) launched without a Power BI flavour, so until CASHFLOW_DATABASE_URL is set it stays off
         // the site (the other JS reports keep their pages either way). Its Power BI link came 12-01; the gate is kept.

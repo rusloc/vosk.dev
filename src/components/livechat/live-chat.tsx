@@ -599,6 +599,9 @@ export function LiveChat({ openFirst = false }: { openFirst?: boolean }) {
   // gutters). The consent card sits bottom-right: while it shows, whichever of the two would meet it is lifted above it.
   // The footer lifts the launcher too, a gap above its top border while it is on screen; the higher lift wins. The
   // lift follows the scroll directly, with no transition to lag behind it.
+  // On a phone (12-02) the card spans the width, and a launcher lifted above it lands on the page's full-width "Contact
+  // now": there the closed launcher steps aside until the visitor chooses. "Contact now" still opens the chat, and an
+  // open panel brings it back as its ✕.
   const base = 16;
   const launcherLeft = edge - LAUNCHER;
   const panelLeft = Math.max(16, edge - PANEL_WIDTH);
@@ -617,6 +620,7 @@ export function LiveChat({ openFirst = false }: { openFirst?: boolean }) {
     launcherBottom + LAUNCHER + GAP,
     aboveCard(panelLeft),
   );
+  const tucked = sheet && !open && aboveCard(launcherLeft) > 0;
   const [vvTop = 0, vvHeight = 0, layoutHeight = 0] = viewport
     ? viewport.split(":").map(Number)
     : [];
@@ -654,6 +658,7 @@ export function LiveChat({ openFirst = false }: { openFirst?: boolean }) {
     <>
       <div
         className="fixed z-[55]"
+        hidden={tucked}
         style={{
           left: launcherLeft,
           bottom: `calc(${launcherBottom}px + ${safe})`,

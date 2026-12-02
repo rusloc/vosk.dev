@@ -68,3 +68,22 @@ the general logic, then "How to test", then one "n8n workflow" button; the popup
 `<n8n-demo>` web component (`@n8n_io/n8n-demo-component`, rendered by n8n's hosted preview service), loaded only when
 it opens. The JSON is sanitized by `scripts/n8n-export.ts` (no credentials, ids, webhook ids or private host) and must be
 re-exported after each change to the live workflow.
+
+## Amendment — 2026-12-01: `agent`, an AI agent on Microsoft Foundry as a showcase
+
+The owner's decision 10 (`.log/report/2026-12-01-supplier-inbox-review.md`): the Supplier Inbox Copilot
+(`foundry/supplier-inbox/`) is a standard one-screen showcase at `/work/supplier-inbox`, not the spec's long
+`/showcase` page. The union gains a sixth kind, `platform: "agent"`, carrying `agent` (which demo: `"supplier-inbox"`;
+the delay desk would be the next) and `steps` ("Try it yourself", shown in the grid's right cell). Its one button,
+"Agent run", opens the popup with a replay of the pipeline (triage, documents beside their PDF, case record, flags) and
+of the agent's answers to six suggested questions (`components/supplier-inbox/`).
+
+**Replay-only** (owner, 12-01): no live run, no live question, no Azure credential in Vercel, no `/api/demo/*` route.
+The popup's data comes through one seam, `lib/supplier-inbox/replay.ts`, validated by a `.strict()` Zod schema
+(`lib/supplier-inbox/schema.ts`). Today it is the dataset's answer key, turned into `data/supplier-inbox/replay.json` by
+`scripts/supplier-inbox-fixture.ts` (source `"golden"`; the popup says so). The recorded Foundry runs, then the
+`supplier_inbox_demo` reader, replace it behind the same function with source `"recorded"`, with no change to the UI.
+The 17 synthetic attachment PDFs (1.0 MB) ship in `public/samples/supplier-inbox/`, like the n8n sample invoices.
+
+**Hidden until the owner says go:** the entry is filtered out of `showcases` unless `SUPPLIER_INBOX_ENABLED` is `"1"`
+at build, so the list, `generateStaticParams`, the sitemap and the 404 path follow, as with the other gated entries.

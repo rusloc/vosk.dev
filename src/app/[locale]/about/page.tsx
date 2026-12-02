@@ -1,203 +1,264 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { Container } from "@/components/container";
+import "@/app/page-tokens.css";
 import { JsonLd } from "@/components/json-ld";
-import { PageHeader } from "@/components/page-header";
+import { GlitchPhoto } from "@/components/about/glitch-photo";
+import { ExperienceContent } from "@/components/about/experience-content";
+import {
+  ExperienceDialog,
+  ExperienceOpen,
+} from "@/components/about/experience-dialog";
+import { ContactChatLink } from "@/components/livechat/contact-chat-link";
+import { interFontVariable } from "@/components/inter-font";
+import s from "@/components/about/about.module.css";
+import cta from "@/components/cta-button.module.css";
+import { about, CERTS_ON_PAGE, CLIENTS_ON_PAGE, fitOnPage } from "@/lib/about";
+import { ga } from "@/lib/analytics";
 import { buildMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/structured-data";
-import { siteConfig } from "@/lib/site";
-import { ga } from "@/lib/analytics";
-import cta from "@/components/cta-button.module.css";
 import { localizedPath, resolveLocale } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/dictionaries";
 
 type Props = { params: Promise<{ locale: string }> };
-
-/**
- * A profile row of the Contacts block. Until `siteConfig.social` holds a real URL it renders dull text: a link to a
- * platform's root would dead-end the visitor. `rel="me"` pairs with the Person's JSON-LD `sameAs`. Every row shares one
- * link text, so the `aria-label` names the platform (WCAG 2.5.3: it still contains the visible text).
- */
-function Profile({
-  url,
-  platform,
-  text,
-  pending,
-}: {
-  url: string;
-  platform: string;
-  text: string;
-  pending: string;
-}) {
-  if (!url) {
-    return <span className="text-muted-foreground/60 italic">{pending}</span>;
-  }
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="me noopener noreferrer"
-      aria-label={`${platform}: ${text}`}
-      className="text-primary hover:underline"
-    >
-      {text}
-    </a>
-  );
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const l = resolveLocale(locale);
-  const t = getDictionary(l).about;
-  // The title already names the person, so no "| Kirill Vosk" suffix (SEO spec T-05).
-  return buildMetadata({
-    title: t.metaTitle,
+  const m = buildMetadata({
+    title: about.seo.title,
     absoluteTitle: true,
-    description: t.metaDescription,
+    description: about.seo.description,
     path: "/about",
     locale: l,
+    // The page's own card (./opengraph-image.tsx): name and role.
+    images: [
+      {
+        url: "/about/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${about.name}, ${about.role}`,
+      },
+    ],
   });
+  return { ...m, openGraph: { ...m.openGraph, type: "profile" } };
 }
 
-/** Who is behind the site (SEO spec T-05, 11-18): the facts the spec allows, the credential, the profiles. */
+/** The arrow on Contact now. */
+function Arrow() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+/**
+ * Who is behind the site (owner-approved redesign, 12-02): one screen, one action (Contact now). The hero, then the
+ * clients' logos, then the certifications; experience, how we'd work and the tools are in the Experience pop-up.
+ */
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   const l = resolveLocale(locale);
-  const t = getDictionary(l).about;
-  const h2 = "text-lg font-semibold tracking-tight";
+  const clients = fitOnPage(about.clients, CLIENTS_ON_PAGE);
+  const certs = fitOnPage(about.certifications, CERTS_ON_PAGE);
+  const contactHref = localizedPath(l, "/contact");
+  // Two rows of logos (more than 8 cells) or of certifications (more than 4): the CSS tightens the spacing on short
+  // desktop windows so the page still fits one screen.
+  const cells = (n: number, more: number) => n + (more > 0 ? 1 : 0);
+  const dense =
+    cells(clients.shown.length, clients.more) > 8 ||
+    cells(certs.shown.length, certs.more) > 4;
 
   return (
-    <Container className="py-10 sm:py-12">
+    <div
+      className={`${interFontVariable} ${s.root}`}
+      data-dense={dense || undefined}
+    >
       <JsonLd data={aboutGraph()} />
-      {/* From lg, two columns (owner, 11-27): the text on the left, the clients' logos as a column on the right with no
-          heading. The column starts level with the name and its logos end on the container's right edge, the line of
-          the nav's "Message" button (the nav uses the same max-width and padding). One column below lg, the logos in
-          a wrapped row after the intro. */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-x-16">
-        <div className="lg:col-start-1">
-          <PageHeader title={siteConfig.author.name}>{t.lede}</PageHeader>
-        </div>
-
-        <div className="mt-6 max-w-prose space-y-4 lg:col-start-1">
-          {t.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-
-        {/* Logos at one height, muted until hover; each opens the company's site in a new tab (owner, 11-27). From lg
-            the first one is centred on the name's line (h-9 is the h1's line height), so it reads level with it.
-            Hover and keyboard focus (owner, 12-01): the logo grows 20 % from its centre in 200 ms, ease-out, and takes
-            its colours and a soft shadow. `scale` is a transform, so nothing around it moves; the gaps (2.5 rem across,
-            1.75 rem down the lg column) easily hold the 10 % each side grows. Tailwind's hover applies only
-            where the device can hover, so no sticky state on touch; reduced motion keeps the colour and drops the
-            scale. */}
-        <ul className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:flex-col lg:items-end lg:gap-y-7 lg:self-start">
-          {siteConfig.clients.map((c) => (
-            <li
-              key={c.name}
-              className="lg:first:flex lg:first:h-9 lg:first:items-center"
-            >
-              <a
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group focus-visible:outline-primary block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+      <div className={s.container}>
+        <section className={s.hero}>
+          <div className={s.text}>
+            {about.available ? (
+              <p className={s.available}>
+                <span aria-hidden="true" className={s.dot} />
+                {about.availableLabel}
+              </p>
+            ) : null}
+            <h1 className={s.h1}>
+              {about.name}
+              <span className={s.role}>{about.role}</span>
+            </h1>
+            <p className={s.intro}>{about.intro}</p>
+            <nav aria-label="What I do" className={`${s.links} ${s.services}`}>
+              {about.services.map((sv) => (
+                <a
+                  key={sv.kind}
+                  href={localizedPath(l, sv.href)}
+                  {...ga("service_link_click", sv.kind)}
+                >
+                  {sv.label}
+                </a>
+              ))}
+            </nav>
+            <div className={s.ctaRow}>
+              <ContactChatLink
+                href={contactHref}
+                from="about"
+                className={`${cta.cta} ${cta.accent} ${s.contact}`}
+                {...ga("contact_click", undefined, "about_hero")}
               >
-                <Image
+                Contact now
+                <Arrow />
+              </ContactChatLink>
+              <ExperienceOpen className={s.textButton}>
+                Experience &amp; how I work
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </ExperienceOpen>
+            </div>
+            <nav aria-label="Contacts" className={`${s.links} ${s.contacts}`}>
+              {about.contacts.map((c) =>
+                c.kind === "email" ? (
+                  <a
+                    key={c.kind}
+                    href={c.href}
+                    {...ga("email_click", undefined, "about")}
+                  >
+                    {c.label}
+                  </a>
+                ) : (
+                  <a
+                    key={c.kind}
+                    href={c.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                  >
+                    {c.label}
+                  </a>
+                ),
+              )}
+            </nav>
+          </div>
+          <GlitchPhoto {...about.photo} />
+        </section>
+
+        <section aria-labelledby="about-clients" className={s.row}>
+          <h2 id="about-clients" className={s.label}>
+            Clients
+          </h2>
+          <ul className={s.logos}>
+            {clients.shown.map((c) => {
+              const img = (
+                // eslint-disable-next-line @next/next/no-img-element -- small static logos (SVG): no optimiser needed
+                <img
                   src={c.logo}
                   alt={c.name}
-                  title={c.name}
                   width={c.width}
                   height={c.height}
-                  className={`${"tall" in c ? "h-10" : "h-8"} w-auto origin-center opacity-70 grayscale transition duration-200 ease-out group-hover:opacity-100 group-hover:drop-shadow-md group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:drop-shadow-md group-focus-visible:grayscale-0 motion-safe:group-hover:scale-120 motion-safe:group-focus-visible:scale-120`}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${s.logoImg}${c.tall ? ` ${s.logoTall}` : ""}`}
                 />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <section className="mt-10 max-w-prose lg:col-start-1">
-          <h2 className={h2}>{t.stackTitle}</h2>
-          <ul className="text-muted-foreground mt-3 flex flex-wrap gap-2 text-sm">
-            {t.stack.map((s) => (
-              <li
-                key={s}
-                className="border-border rounded-full border px-3 py-1"
-              >
-                {s}
+              );
+              return (
+                <li key={c.name} className={s.logo}>
+                  {c.href ? (
+                    <a href={c.href} target="_blank" rel="noopener noreferrer">
+                      {img}
+                    </a>
+                  ) : (
+                    img
+                  )}
+                </li>
+              );
+            })}
+            {clients.more > 0 ? (
+              <li className={s.logo}>
+                <ExperienceOpen section="experience-clients" className={s.more}>
+                  +{clients.more} more
+                </ExperienceOpen>
               </li>
-            ))}
+            ) : null}
           </ul>
         </section>
 
-        <section className="mt-10 max-w-prose lg:col-start-1">
-          <h2 className={h2}>{t.credentialTitle}</h2>
-          <p className="mt-3">
-            {t.credential}:{" "}
-            <a
-              href={siteConfig.dp600Url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {t.linkCertificate}
-            </a>
-          </p>
-        </section>
-
-        {/* Moved here from /contact (owner, 11-20). A two-column grid, so the label column sizes to the longest label. */}
-        <section className="mt-10 max-w-prose lg:col-start-1">
-          <h2 className={h2}>{t.contactsTitle}</h2>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-3 text-sm">
-            <dt className="text-muted-foreground">{t.labelName}</dt>
-            <dd className="font-medium">{siteConfig.author.firstName}</dd>
-
-            <dt className="text-muted-foreground">{t.labelEmail}</dt>
-            <dd>
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="text-primary hover:underline"
-                {...ga("email_click", undefined, "about")}
-              >
-                {siteConfig.contactEmail}
-              </a>
-            </dd>
-
-            {(
-              [
-                [t.labelLinkedin, siteConfig.social.linkedin],
-                [t.labelUpwork, siteConfig.social.upwork],
-                [t.labelGithub, siteConfig.social.github],
-              ] as const
-            ).map(([platform, url]) => (
-              <Fragment key={platform}>
-                <dt className="text-muted-foreground">{platform}</dt>
-                <dd>
-                  <Profile
-                    url={url}
-                    platform={platform}
-                    text={t.linkProfile}
-                    pending={t.linkPending}
-                  />
-                </dd>
-              </Fragment>
+        <section aria-labelledby="about-certs" className={s.row}>
+          <h2 id="about-certs" className={`${s.label} ${s.labelCerts}`}>
+            Certifications
+          </h2>
+          <ul className={s.certs}>
+            {certs.shown.map((c) => (
+              <li key={c.verifyUrl}>
+                <a
+                  href={c.verifyUrl}
+                  target="_blank"
+                  rel="noopener"
+                  title={`Verify ${c.name} on ${c.issuer}`}
+                  className={s.cert}
+                  {...ga("cert_verify_click", c.code ?? c.name)}
+                >
+                  {c.badge ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- a 48px badge
+                    <img
+                      src={c.badge}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className={s.badge}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={`${s.badge} ${s.badgeTile}`}
+                    >
+                      {c.code}
+                    </span>
+                  )}
+                  <span className={s.certText}>
+                    <span className={s.certName}>{c.name}</span>
+                    <span className={s.certMeta}>
+                      {c.issuer} · verify <span aria-hidden="true">↗</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </dl>
+            {certs.more > 0 ? (
+              <li className={s.certMore}>
+                <ExperienceOpen
+                  section="experience-certifications"
+                  className={s.more}
+                >
+                  +{certs.more} more
+                </ExperienceOpen>
+              </li>
+            ) : null}
+          </ul>
         </section>
-
-        {/* The site's link to /privacy (owner, 12-01: moved here from the footer). The consent card and the /lp pages
-            link to it too. */}
-        <div className="mt-10 lg:col-start-1">
-          <Link
-            href={localizedPath(l, "/privacy")}
-            className={`${cta.cta} ${cta.outline}`}
-          >
-            {t.privacyLink}
-          </Link>
-        </div>
       </div>
-    </Container>
+
+      <ExperienceDialog contactHref={contactHref}>
+        <ExperienceContent
+          about={about}
+          allClients={clients.more > 0}
+          allCerts={certs.more > 0}
+        />
+      </ExperienceDialog>
+    </div>
   );
 }

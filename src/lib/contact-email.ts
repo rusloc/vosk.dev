@@ -118,6 +118,8 @@ export function sourceRows(source: LeadSource = {}): [string, string][] {
   ];
   const present = tags.filter((r): r is [string, string] => Boolean(r[1]));
   return [
+    // The showcase or page whose "Contact now" opened the form (owner, 12-02).
+    ...(source.from ? [["Came from", source.from] as [string, string]] : []),
     ["Landing page", source.landing_path ?? "not recorded"],
     ...(present.length
       ? present

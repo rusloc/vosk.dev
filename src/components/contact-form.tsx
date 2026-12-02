@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { submitContactForm } from "@/app/[locale]/contact/actions";
 import { trackLead } from "@/components/analytics";
-import { readLandingSource } from "@/lib/lead-source";
+import { readContactFrom, readLandingSource } from "@/lib/lead-source";
 import type { ContactState } from "@/lib/schema";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -52,9 +52,14 @@ export function ContactForm({
 
   return (
     <form
-      // R-07: the tab's landing path and campaign tags go with the message, for the owner's email only.
+      // R-07: the tab's landing path and campaign tags go with the message, for the owner's email only; so does the
+      // page a "Contact now" came from (`?from=`, owner 12-02).
       action={(fd) => {
-        for (const [key, value] of readLandingSource()) fd.set(key, value);
+        for (const [key, value] of [
+          ...readLandingSource(),
+          ...readContactFrom(),
+        ])
+          fd.set(key, value);
         fd.set("elapsed", String(Date.now() - openedAt.current));
         formAction(fd);
       }}

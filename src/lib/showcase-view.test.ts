@@ -1,0 +1,139 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { assertNoPlaceholders, findPlaceholders } from "./showcase-pages";
+
+/**
+ * The showcase item page's view (redesign 12-02, SPEC `.log/report/page - showcase/`). Every gate is switched on so
+ * each entry, hidden or not, is built; `showcases` is computed when lib/work.ts loads, hence the fresh registry.
+ */
+async function loadAll() {
+  vi.resetModules();
+  const on: Record<string, string> = {
+    CEO_DIGEST_DATABASE_URL:
+      "postgres://reader:pw@db.example.test:5432/postgres",
+    N8N_DIGEST_WEBHOOK_URL: "https://n8n.example.test/webhook/digest",
+    N8N_DIGEST_WEBHOOK_SECRET: "s3cret-value",
+    CHAT_ENABLED: "1",
+    SUPPLIER_INBOX_ENABLED: "1",
+    CASHFLOW_DATABASE_URL: "postgres://r:pw@db.example.test:5432/postgres",
+    CUBE_API_URL: "https://cube.example.test/cubejs-api/v1",
+    CUBE_API_SECRET: "cube-secret",
+  };
+  for (const [k, v] of Object.entries(on)) vi.stubEnv(k, v);
+  const work = await import("./work");
+  const view = await import("./showcase-view");
+  const all = work.showcases.map((s) => work.localize(s, "en"));
+  return { work, view, all };
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe("the item view, for every showcase", () => {
+  it("builds with no placeholder, a short enough title and clean At a glance rows", async () => {
+    const { view, all } = await loadAll();
+    expect(all.length).toBeGreaterThan(10);
+    for (const s of all) {
+      const v = view.buildShowcaseView(s, { webLive: true, chat: null });
+      expect(`${v.seoTitle} | Kirill Vosk`.length, s.slug).toBeLessThanOrEqual(
+        60,
+      );
+      expect(v.glance.length, s.slug).toBeLessThanOrEqual(6);
+      for (const row of v.glance) {
+        expect(row.value.trim(), `${s.slug}: ${row.label}`).not.toBe("");
+        expect(row.value, s.slug).not.toMatch(/undefined|null/);
+      }
+      expect(v.about, s.slug).toHaveLength(3);
+      expect(v.tryIt, s.slug).toHaveLength(3);
+      expect(v.faq.length, s.slug).toBeGreaterThanOrEqual(2);
+      expect(v.faq.length, s.slug).toBeLessThanOrEqual(4);
+      expect(v.chips.length, s.slug).toBeLessThanOrEqual(2);
+      expect(v.caseStudy.pipeline.length, s.slug).toBeGreaterThan(0);
+      if (v.kind === "automation")
+        expect(v.workflowSteps.length, s.slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("maps platforms to kinds (owner, 12-02)", async () => {
+    const { view, all } = await loadAll();
+    const kind = (slug: string) =>
+      view.itemKind(all.find((s) => s.slug === slug)!);
+    expect(kind("freight-sales-report")).toBe("powerbi"); // js + Power BI
+    expect(kind("pnl-suite")).toBe("web-report"); // js, no Power BI link yet
+    expect(kind("online-sales-cube")).toBe("web-report");
+    expect(kind("ceo-digest")).toBe("automation");
+    expect(kind("supplier-inbox")).toBe("agent");
+  });
+
+  it("a two-format report says so, and a JS report whose data is not wired is Power BI only", async () => {
+    const { view, all } = await loadAll();
+    const freight = all.find((s) => s.slug === "freight-sales-report")!;
+    const both = view.buildShowcaseView(freight, { webLive: true, chat: null });
+    expect(both.powerBi && both.web).toBeTruthy();
+    expect(both.glance[0]).toEqual({
+      label: "Format",
+      value: "Power BI + web report",
+    });
+    expect(both.faq.map((f) => f.q)).toContain(
+      "Power BI or web report: which do I need?",
+    );
+    const pbiOnly = view.buildShowcaseView(freight, {
+      webLive: false,
+      chat: null,
+    });
+    expect(pbiOnly.web).toBe(false);
+    expect(pbiOnly.glance[0]!.value).toBe("Power BI");
+  });
+
+  it("hides the chat step without a chat, and keeps it with one", async () => {
+    const { view, all } = await loadAll();
+    const pnl = all.find((s) => s.slug === "pnl-suite")!;
+    const off = view.buildShowcaseView(pnl, { webLive: true, chat: null });
+    expect(off.tryIt.some((t) => t.action === "chat")).toBe(false);
+    const on = view.buildShowcaseView(pnl, { webLive: true, chat: "report" });
+    expect(on.tryIt[1]).toEqual({
+      text: "Ask AI about any number",
+      action: "chat",
+    });
+  });
+
+  it("picks two related items: its own picks, then the same kind, never itself", async () => {
+    const { view, all } = await loadAll();
+    for (const s of all) {
+      const r = view.relatedShowcases(s, all);
+      expect(r, s.slug).toHaveLength(2);
+      expect(
+        r.map((x) => x.slug),
+        s.slug,
+      ).not.toContain(s.slug);
+      expect(new Set(r.map((x) => x.slug)).size).toBe(2);
+    }
+    const pnl = all.find((s) => s.slug === "pnl-suite")!;
+    expect(view.relatedShowcases(pnl, all).map((x) => x.slug)).toEqual([
+      "executive-dashboard",
+      "freight-sales-report",
+    ]);
+    const inbox = all.find((s) => s.slug === "inbox-to-sheet-ai")!;
+    for (const r of view.relatedShowcases(inbox, all))
+      expect(view.itemKind(r)).toBe("automation");
+  });
+});
+
+describe("placeholders never ship (SPEC §7)", () => {
+  it("finds a bracketed placeholder anywhere in the content", () => {
+    expect(
+      findPlaceholders({
+        glance: [{ label: "Time to build", value: "[N weeks]" }],
+      }),
+    ).toEqual(["glance[0].value: [N weeks]"]);
+    expect(findPlaceholders({ a: "No brackets here", b: ["(fine)"] })).toEqual(
+      [],
+    );
+  });
+
+  it("fails outside dev (the build, the tests)", () => {
+    expect(() =>
+      assertNoPlaceholders({ faq: "Yes. [Which sources.]" }, "x"),
+    ).toThrow(/placeholder/);
+  });
+});

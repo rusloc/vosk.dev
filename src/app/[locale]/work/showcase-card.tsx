@@ -49,7 +49,8 @@ export function ShowcaseCard({
 
       {/* Middle — report illustration (hidden on small screens) */}
       <div className="hidden shrink-0 self-center md:block md:w-[130px] lg:w-[150px]">
-        {showcase.platform === "automation" ? (
+        {/* a flow, not a report: the n8n workflows and the agent pipelines (12-01) */}
+        {showcase.platform === "automation" || showcase.platform === "agent" ? (
           <FlowMock />
         ) : (
           <ReportMock metric={metric} />

@@ -75,7 +75,9 @@ function gtag(..._args: unknown[]) {
 /**
  * Consent-gated analytics. Renders nothing until the visitor accepts:
  * - no `gtmId` → no banner, no script (build-safe no-op before GA go-live);
- * - undecided → tiny bottom-right accept/decline card;
+ * - undecided → a compact bottom-left toast, at most 400 px wide, so it never covers a hero CTA (redesign specs,
+ *   12-02); the live chat launcher measures it and lifts above it where they would meet (on a phone, where it spans
+ *   the width, the closed launcher hides until the choice instead);
  * - accepted → inject GTM; declined → stay dark.
  */
 export function Analytics({ gtmId }: { gtmId?: string }) {
@@ -89,7 +91,7 @@ export function Analytics({ gtmId }: { gtmId?: string }) {
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className="border-border bg-background fixed right-4 bottom-16 z-[70] w-64 rounded-lg border p-3 text-xs shadow-lg md:bottom-4"
+      className="border-border bg-background fixed bottom-4 left-4 z-[70] w-[calc(100%-2rem)] max-w-[400px] rounded-lg border p-3 text-xs shadow-lg sm:flex sm:items-center sm:gap-3"
     >
       <p className="text-muted-foreground">
         I use analytics cookies to see what&apos;s useful and improve the site.{" "}
@@ -100,7 +102,7 @@ export function Analytics({ gtmId }: { gtmId?: string }) {
           Privacy
         </a>
       </p>
-      <div className="mt-2 flex justify-end gap-2">
+      <div className="mt-2 flex justify-end gap-2 sm:mt-0 sm:shrink-0">
         <button
           type="button"
           onClick={() => writeConsent("denied")}

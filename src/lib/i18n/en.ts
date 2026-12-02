@@ -50,7 +50,9 @@ export const en = {
     ctaSecondary: "Services & pricing",
   },
   footer: {
-    available: "Available for new projects",
+    // The footer row: © · Available · Privacy (owner, 12-02). The /about hero keeps the long line (lib/about.ts).
+    available: "Available",
+    privacy: "Privacy",
   },
   services: {
     title: "Services",
@@ -250,50 +252,6 @@ export const en = {
       "To see what I hold about you, get a copy or have it deleted, write to the same address.",
     changeChoice: "Change cookie choice",
   },
-  // /about (SEO spec T-05, 11-18). DRAFT, owner review: every line. Facts from the spec's section 2.3 only; years of
-  // experience, industries and a photo wait for the owner.
-  about: {
-    title: "About",
-    metaTitle: `About ${AUTHOR_NAME}: Power BI & Fabric Consultant (DP-600)`,
-    metaDescription: `${AUTHOR_NAME}, Power BI and Microsoft Fabric consultant with the DP-600 certificate. Based in Turkey, working remotely.`,
-    lede: "Power BI and Microsoft Fabric consultant.",
-    body: [
-      "I build Power BI and Fabric reports, the data models and SQL under them, and the pipelines that keep them fresh. Around them: n8n automations for reports, inboxes and invoices, and AI chats that answer questions straight from your data.",
-      "I'm based in Turkey and work remotely.",
-    ],
-    stackTitle: "What I work with",
-    stack: [
-      "Microsoft Fabric",
-      "Power BI",
-      "MS SQL",
-      "PostgreSQL",
-      "dbt",
-      "n8n",
-      "AI agents",
-      "Ontologies",
-      "Semantic layers",
-      "ETL",
-      "ELT",
-    ],
-    credentialTitle: "Certificate",
-    credential:
-      "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)",
-    linkCertificate: "see certificate",
-    // The contact details block (moved from /contact, owner 11-20).
-    contactsTitle: "Contacts",
-    labelName: "Name",
-    labelEmail: "Email",
-    labelLinkedin: "LinkedIn",
-    labelUpwork: "Upwork",
-    labelGithub: "GitHub",
-    // Link text for a profile row — the same for every platform; the row label
-    // names it, and the link's aria-label joins the two.
-    linkProfile: "see profile",
-    // Shown in place of a profile link until siteConfig.social holds a real URL.
-    linkPending: "Coming soon",
-    // The site's one link to /privacy, at the page's bottom (owner, 12-01: it left the footer).
-    privacyLink: "Privacy",
-  },
   // One service page, /services/<slug> (SEO spec T-04). The entries themselves are in src/lib/services.ts.
   serviceDetail: {
     audienceTitle: "Who it's for",
@@ -387,9 +345,6 @@ export const en = {
     title: "Showcase",
     metaTitle: "Dashboard & Automation Case Studies",
     breadcrumbHome: "Home",
-    aboutHeading: "About this project",
-    // The client type under a showcase title and on its card (owner, 11-15).
-    clientLabel: "Client",
     metaDescription:
       "Sample work to open live: Power BI and Fabric dashboards, n8n automations, AI agents and chats, data engineering, semantic layers and ontologies.",
     // The owner's words (11-26): a lead, then the topics in bold, split by " | ". Fixed copy, no longer built from the
@@ -406,27 +361,15 @@ export const en = {
       ],
     },
     empty: "Case studies coming soon.",
-    backToShowcase: "Back to showcase",
-    closeReport: "Close the report",
-    // A showcase with both flavours of the same report shows two buttons side by side, each
-    // opening its report in the popup (owner, 10-31; labels 11-03). Since 11-04 every showcase uses these two
-    // names: "Power BI" for a Power BI report, "Web report" for one drawn on the site.
-    openPowerBi: "Power BI",
-    openWebReport: "Web report",
     // The AI chat (ADR-0005, 11-06): a neon button that opens the web report with its chat up.
     askAi: "Ask AI",
-    // A data chat with no report of its own (the Tidewell showcase, 11-16): "Ask AI" opens it beside an empty slot that
-    // says where the client's app or report would sit (owner, 11-16).
-    chatAppSlot: "Your APP or BI REPORT here",
     writeUp: "Write-up",
     // Guest-token dashboards (Superset) mount client-side, so they need a wait state
     // and a visible failure — an embed that quietly renders nothing reads as a bug.
     dashboardLoading: "Loading the live dashboard…",
     dashboardError:
       "The dashboard couldn't be loaded. Try refreshing the page.",
-    // An n8n workflow showcase (11-16; order 11-16 owner): the button opens the canvas in the popup, then "Try it
-    // yourself" with the sample files in a dropdown, then "About this project".
-    openWorkflow: "Open n8n flow",
+    // An n8n workflow showcase (11-16; order 11-16 owner): "Try it yourself" with the sample files in a dropdown.
     howToTestHeading: "Try it yourself",
     samplesLabel: "Sample invoices",
     sampleName: "Invoice #{n}",
@@ -440,14 +383,6 @@ export const en = {
       client: "Real operating figures, names anonymised",
       anonymised: "Client report, anonymised data",
     },
-    // The foot of a showcase page (11-17 SEO check: no way on from a showcase but back). One sentence and the buttons
-    // (owner, 11-18). `nextCtaBooking` replaces `nextCta` once `siteConfig.bookingUrl` is set, with a "Book a free call"
-    // button in front.
-    nextCta: "Want this for your data? Message me.",
-    nextCtaBooking: "Book a free call or message me.",
-    nextBook: "Book a free call",
-    nextContact: "Contact now",
-    nextServices: "See pricing",
     relatedTitle: "More case studies",
   },
   // The Cube-backed online-sales dashboard (components/sales-dashboard.tsx). `{period}` is

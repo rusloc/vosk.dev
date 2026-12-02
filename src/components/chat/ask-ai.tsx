@@ -24,11 +24,6 @@ function SparkleLabel({ label }: { label: string }) {
   );
 }
 
-/** The "Ask AI" trigger for <ReportDialog>: the glowing pill and its sparkle (11-06). */
-export function askAiTrigger(label: string) {
-  return { className: styles.glow, content: <SparkleLabel label={label} /> };
-}
-
 /**
  * The same button at 30px, for a report's own header (Mirelo, 11-06); `"marketing"`: ACME Marketing's 32px buttons and
  * themes; `"pnl"`: the P&L's 36px toolbar buttons in the Ledger palette, the glow in the company colour (11-09);

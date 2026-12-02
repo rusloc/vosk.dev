@@ -16,14 +16,32 @@ export const SOURCE_PARAMS = [
   "gclid",
 ] as const;
 
-/** The form fields that carry the source: the landing path, then the parameters. */
-export const SOURCE_FIELDS = ["landing_path", ...SOURCE_PARAMS] as const;
+/**
+ * The page a "Contact now" came from (owner, 12-02): `/contact?from=pnl-suite`. Not a landing parameter: it belongs to
+ * the contact page's own URL, so the form reads it there (`readContactFrom`), not from the tab's stored source.
+ */
+export const FROM_PARAM = "from";
+/** A slug: lowercase letters, digits and hyphens, 60 characters at most. Anything else is dropped. */
+export const FROM_PATTERN = /^[a-z0-9][a-z0-9-]{0,59}$/;
+
+/** The form fields that carry the source: the landing path, then the parameters, then the contact page's `from`. */
+export const SOURCE_FIELDS = [
+  "landing_path",
+  ...SOURCE_PARAMS,
+  FROM_PARAM,
+] as const;
 export type LeadSource = Partial<
   Record<(typeof SOURCE_FIELDS)[number], string>
 >;
 
 export const SOURCE_MAX = 200;
 const STORAGE_KEY = "vosk.source";
+
+/** Browser: the contact page's `?from=` as a form field, when it is a slug; `[]` otherwise. */
+export function readContactFrom(): [string, string][] {
+  const from = new URLSearchParams(window.location.search).get(FROM_PARAM);
+  return from && FROM_PATTERN.test(from) ? [[FROM_PARAM, from]] : [];
+}
 
 /** The source of a landing URL: its path and the known parameters (trimmed, capped), never the full query string. */
 export function sourceFromUrl(url: URL): LeadSource {

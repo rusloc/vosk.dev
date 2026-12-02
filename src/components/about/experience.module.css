@@ -1,0 +1,155 @@
+/* The Experience pop-up's body and its sticky footer (spec §7). The dialog frame itself is the shared Modal. */
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 24px 32px 28px;
+  font-family: var(--font-inter), var(--font);
+  color: var(--c-text);
+  line-height: var(--lh-body);
+}
+
+.main {
+  flex: 999 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.side {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.full {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-border);
+  scroll-margin-top: 16px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* H2s styled as small uppercase labels */
+.h2 {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-muted);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.years {
+  flex: 0 0 104px;
+  font-size: var(--fs-label);
+  color: var(--c-text-muted);
+}
+
+.what {
+  font-weight: var(--fw-semibold);
+}
+
+.line {
+  font-size: var(--fs-small);
+  color: var(--c-text-3);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+.steps b {
+  color: var(--c-text);
+}
+
+.tools,
+.p {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+.tools {
+  line-height: 1.7;
+}
+
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+.names a {
+  color: var(--c-link);
+}
+
+.footer {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-inter), var(--font);
+  font-size: var(--fs-bullet);
+  color: var(--c-text-2);
+}
+
+/* The footer's Contact now: the orange button at the dialog-footer height. */
+.contact.contact {
+  height: var(--btn-h-sm);
+  padding: 0 22px;
+  border-radius: var(--r-btn);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 759px) {
+  .body {
+    padding: 20px 16px 24px;
+  }
+}

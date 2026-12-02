@@ -21,9 +21,11 @@ const SET: Record<(typeof KEYS)[number], string> = {
   CHAT_ENABLED: "1",
 };
 
-async function loadWork(env: Partial<typeof SET>) {
+/** `supplierInbox`: SUPPLIER_INBOX_ENABLED, the Supplier Inbox Copilot's own switch (12-01), off unless asked for. */
+async function loadWork(env: Partial<typeof SET>, supplierInbox = "") {
   vi.resetModules();
   for (const key of KEYS) vi.stubEnv(key, env[key] ?? "");
+  vi.stubEnv("SUPPLIER_INBOX_ENABLED", supplierInbox);
   return import("./work");
 }
 
@@ -80,6 +82,26 @@ describe("the ceo-digest showcase gate", () => {
   });
 });
 
+describe("the supplier inbox showcase gate (12-01)", () => {
+  it("is hidden everywhere while SUPPLIER_INBOX_ENABLED is unset or not 1", async () => {
+    for (const flag of ["", "0", "true"]) {
+      const work = await loadWork(SET, flag);
+      expect(work.getShowcase("supplier-inbox"), flag).toBeUndefined();
+      expect(work.getShowcaseSlugs()).not.toContain("supplier-inbox");
+      expect(work.getIndexableShowcaseSlugs()).not.toContain("supplier-inbox");
+    }
+  });
+
+  it("is listed as an agent entry with its steps once the switch is 1", async () => {
+    const work = await loadWork({}, "1");
+    expect(work.getShowcaseSlugs()).toContain("supplier-inbox");
+    expect(work.getIndexableShowcaseSlugs()).toContain("supplier-inbox");
+    const view = work.localize(work.getShowcase("supplier-inbox")!, "en");
+    expect(view).toMatchObject({ platform: "agent", agent: "supplier-inbox" });
+    expect(view.platform === "agent" && view.steps.length).toBe(3);
+  });
+});
+
 describe("the n8n canvas", () => {
   it("a flow whose export is missing reads as absent, not as a failure", async () => {
     const { hasN8nFlow } = await import("./n8n-flows");
@@ -91,12 +113,17 @@ describe("the n8n canvas", () => {
 });
 
 describe("search snippets (11-17 SEO check)", () => {
-  it("every listed showcase has a 120–160 character description and says where its figures come from", async () => {
-    const work = await loadWork(SET);
+  // 140–160 since the item page redesign (SPEC §11, 12-02); every entry, the gated ones included.
+  it("every listed showcase has a 140–160 character description and says where its figures come from", async () => {
+    vi.stubEnv(
+      "CASHFLOW_DATABASE_URL",
+      "postgres://r:pw@db.example.test:5432/postgres",
+    );
+    const work = await loadWork(SET, "1");
     for (const s of work.showcases) {
       const view = work.localize(s, "en");
       const text = view.description ?? view.summary;
-      expect(text.length, s.slug).toBeGreaterThanOrEqual(120);
+      expect(text.length, s.slug).toBeGreaterThanOrEqual(140);
       expect(text.length, s.slug).toBeLessThanOrEqual(160);
       expect(["synthetic", "client", "anonymised"], s.slug).toContain(
         view.data,
@@ -109,7 +136,7 @@ describe("showcase page text", () => {
   // Owner, 11-25: every page fits one screen, so each showcase says three things in one sentence each: what the report
   // is about, its metrics, the tech under the hood.
   it("has three one-sentence bullets per showcase", async () => {
-    const work = await loadWork(SET);
+    const work = await loadWork(SET, "1");
     const slugs = work.getShowcaseSlugs();
     expect(slugs.length).toBeGreaterThan(5);
     for (const slug of slugs) {

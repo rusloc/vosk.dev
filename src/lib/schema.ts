@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SOURCE_MAX } from "./lead-source";
+import { FROM_PATTERN, SOURCE_MAX } from "./lead-source";
 
 /** Locale-dependent validation messages injected into the schema. */
 export type ContactMessages = {
@@ -51,6 +51,8 @@ export const leadSourceSchema = z.object({
   utm_term: sourceValue,
   utm_content: sourceValue,
   gclid: sourceValue,
+  // The page a "Contact now" came from (owner, 12-02): a slug or nothing, never an error.
+  from: z.string().trim().regex(FROM_PATTERN).optional().catch(undefined),
 });
 
 export type ContactFieldErrors = Partial<Record<keyof ContactInput, string[]>>;

@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-<!-- next-id: CAND-007 -->
+<!-- next-id: CAND-008 -->
 
 # Candidates (CAND-NNN)
 
@@ -69,8 +69,19 @@ gradient) or add a modifier class to the module. Never `!important`.
 
 **Symptom:** The showcase launcher is one `<button>` (image + pill spans); a second pill for another dialog would nest buttons.
 **Cause:** Interactive content inside a button is invalid HTML; `.cta` owns `::before` and `overflow: hidden`, so the stretched-pseudo card trick is not available either.
-**Fix:** `div.launcher.launcherDuo` > a mouse-only image `ModalTrigger` (`tabIndex={-1}`, `aria-hidden`) + `.pillRow` (`pointer-events: none`) holding the real pill buttons (`pointer-events: auto`). Small per-step pop-ups on the page are a disclosure (`components/showcase/test-flow.tsx`), not the hash-synced Modal; step icons and copy are passed in as server-rendered nodes.
+**Fix:** (12-03, later the same day: now the only launcher, for every showcase kind; `launcherDuo` and the single-button branch are gone, pills come from a `Pill[]` list in the page) `div.launcher` > a mouse-only image `ModalTrigger` (`tabIndex={-1}`, `aria-hidden`) + `.pillRow` (`pointer-events: none`) holding the real pill buttons (`pointer-events: auto`). Small per-step pop-ups on the page are a disclosure (`components/showcase/test-flow.tsx`), not the hash-synced Modal; step icons and copy are passed in as server-rendered nodes.
 **Seen:** `src/app/[locale]/work/[slug]/page.tsx`, `src/components/showcase/showcase.module.css` (office-cost, uncommitted 12-03).
-**Confidence:** medium: checked in headless Edge at five widths, one page.
+**Confidence:** medium: checked in headless Edge at five widths, eight pages.
 **Expires:** 2027-03-03
+**Status:** candidate
+
+### CAND-007 · showcase page height budget and the default-worker test timeouts · 2026-12-03
+
+**Symptom:** (a) A 30px heading above the Try-it icon line put office-cost 21px over at 1366×768 and a two-line-H1 automation page 17px over at 1440×900. (b) `pnpm test` at default workers times out the same three heavy suites (marketing chat-metrics, mirelo chat-tools, trucks pinned; 5 s limit); they pass alone and with `--maxWorkers=4`.
+**Cause:** (a) The compact tier (`max-height: 840px`) has no spare height left on an automation page. (b) CPU contention on this machine, not the code under test.
+**Fix:** (a) Anything new in the left column goes beside something, not above it (`.tryIt` is a row from 1024px), or it does not fit; 1024×768 already overflows on automation pages (14–102px). (b) `pnpm exec vitest run --maxWorkers=4` to tell a timeout from a failure.
+**Seen:** `src/components/showcase/showcase.module.css` (uncommitted 12-03); three full runs.
+**Confidence:** low: one session.
+**Expires:** 2027-03-03
+**Related:** CAND-006
 **Status:** candidate

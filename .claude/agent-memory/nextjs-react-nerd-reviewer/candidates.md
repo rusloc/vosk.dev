@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-<!-- next-id: CAND-006 -->
+<!-- next-id: CAND-007 -->
 
 # Candidates (CAND-NNN)
 
@@ -62,5 +62,15 @@ gradient) or add a modifier class to the module. Never `!important`.
 **Fix:** Own GET in `src/app/api/office-cost/[...path]/route.ts` (30 s CDN cache) on `createReader` + `rateLimiter`; a `cacheControl` option on `artifactRoute` would remove the copy. Reader has no `fn_*` grants: tables and `registry` only, `submissions` by named columns (no `sender`).
 **Seen:** `src/app/api/office-cost/[...path]/route.ts`, `src/lib/office-cost/queries.ts` (uncommitted 12-03).
 **Confidence:** medium: built against the SQL files, never run against the live schema.
+**Expires:** 2027-03-03
+**Status:** candidate
+
+### CAND-006 · two pop-up buttons over one launcher image · 2026-12-03
+
+**Symptom:** The showcase launcher is one `<button>` (image + pill spans); a second pill for another dialog would nest buttons.
+**Cause:** Interactive content inside a button is invalid HTML; `.cta` owns `::before` and `overflow: hidden`, so the stretched-pseudo card trick is not available either.
+**Fix:** `div.launcher.launcherDuo` > a mouse-only image `ModalTrigger` (`tabIndex={-1}`, `aria-hidden`) + `.pillRow` (`pointer-events: none`) holding the real pill buttons (`pointer-events: auto`). Small per-step pop-ups on the page are a disclosure (`components/showcase/test-flow.tsx`), not the hash-synced Modal; step icons and copy are passed in as server-rendered nodes.
+**Seen:** `src/app/[locale]/work/[slug]/page.tsx`, `src/components/showcase/showcase.module.css` (office-cost, uncommitted 12-03).
+**Confidence:** medium: checked in headless Edge at five widths, one page.
 **Expires:** 2027-03-03
 **Status:** candidate

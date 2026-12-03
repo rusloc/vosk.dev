@@ -16,6 +16,7 @@ async function loadAll() {
     CHAT_ENABLED: "1",
     SUPPLIER_INBOX_ENABLED: "1",
     CASHFLOW_DATABASE_URL: "postgres://r:pw@db.example.test:5432/postgres",
+    OFFICE_COST_DATABASE_URL: "postgres://r:pw@db.example.test:5432/postgres",
     CUBE_API_URL: "https://cube.example.test/cubejs-api/v1",
     CUBE_API_SECRET: "cube-secret",
   };
@@ -49,7 +50,7 @@ describe("the item view, for every showcase", () => {
       const value = (label: string) =>
         v.glance.find((r) => r.label === label)?.value;
       expect(
-        s.platform === "automation"
+        s.platform === "automation" && s.slug !== "office-cost"
           ? [PRICE.automation.label]
           : [PRICE.small.label, PRICE.medium.label, PRICE.large.label],
         s.slug,
@@ -58,7 +59,10 @@ describe("the item view, for every showcase", () => {
       expect(value("Estimated cost & delivery"), s.slug).toBeUndefined();
       expect(v.about, s.slug).toHaveLength(3);
       // test steps for an n8n demo only, in its #workflow pop-up (owner, 12-02: no Try-it strip)
-      expect(v.tryIt, s.slug).toHaveLength(v.kind === "automation" ? 3 : 0);
+      // or, instead of them, the page's icon line (Office cost, 12-03)
+      expect(v.tryIt, s.slug).toHaveLength(
+        v.kind === "automation" && v.testFlow.length === 0 ? 3 : 0,
+      );
       expect(v.faq.length, s.slug).toBeGreaterThanOrEqual(2);
       expect(v.faq.length, s.slug).toBeLessThanOrEqual(4);
       expect(v.chips.length, s.slug).toBeLessThanOrEqual(2);
@@ -101,6 +105,11 @@ describe("the item view, for every showcase", () => {
     );
     expect(rows("ceo-digest")).toBe(
       row(PRICE.automation.label, DELIVERY.large),
+    );
+    // an automation that opts into its size (owner, 12-03): the medium floor, not the automation one
+    expect(rows("office-cost")).toBe(row(PRICE.medium.label, DELIVERY.medium));
+    expect(rows("invoice-pdf-parser")).toBe(
+      row(PRICE.automation.label, DELIVERY.medium),
     );
     expect(rows("pnl-suite")).toBe(row(PRICE.large.label, DELIVERY.large));
     expect(rows("freight-sales-report")).toBe(
@@ -149,6 +158,39 @@ describe("the item view, for every showcase", () => {
     expect(
       view.buildShowcaseView(digest, { webLive: true, chat: "data" }).tryIt[0],
     ).toEqual({ text: "Ask the chat a question", action: "chat" });
+  });
+
+  it("Office cost: the test is the page's icon line, and the cost FAQ agrees with its Cost row (owner, 12-03)", async () => {
+    const { view, all } = await loadAll();
+    const office = all.find((s) => s.slug === "office-cost")!;
+    const v = view.buildShowcaseView(office, { webLive: true, chat: null });
+    expect(v.tryIt).toEqual([]);
+    expect(v.testFlow.map((s) => s.label)).toEqual([
+      "Download",
+      "Fill in",
+      "Email",
+      "Reply",
+      "Report",
+    ]);
+    expect(v.testFlow[0]!.action).toBe("samples");
+    expect(v.testFlow.at(-1)!.action).toBe("report");
+    // one source: the entry's steps are the flow's descriptions
+    if (office.platform !== "automation") throw new Error("not an automation");
+    expect(office.test.steps).toEqual(v.testFlow.map((s) => s.text));
+    const cost = v.faq.find((f) => /cost/i.test(f.q))!.a;
+    expect(cost).toContain(PRICE.medium.label);
+    expect(cost.startsWith("A build like this is a medium project")).toBe(true);
+    // no web report: no step that opens it
+    const off = view.buildShowcaseView(office, { webLive: false, chat: null });
+    expect(off.testFlow.map((s) => s.action)).not.toContain("report");
+    // the other n8n demos keep their strip and the automation floor's answer
+    const parser = all.find((s) => s.slug === "invoice-pdf-parser")!;
+    const p = view.buildShowcaseView(parser, { webLive: true, chat: null });
+    expect(p.testFlow).toEqual([]);
+    expect(p.tryIt).toHaveLength(3);
+    expect(p.faq.find((f) => /cost/i.test(f.q))!.a).not.toContain(
+      "A build like this is",
+    );
   });
 
   it("picks two related items: its own picks, then the same kind, never itself", async () => {

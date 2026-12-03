@@ -5,7 +5,7 @@ import {
   defaultFaq,
   type ShowcasePage,
 } from "./showcase-pages";
-import type { LocalizedShowcase, PowerBiEmbed } from "./work";
+import type { LocalizedShowcase, PowerBiEmbed, TestFlowStep } from "./work";
 
 /**
  * What the showcase item page renders (redesign, 12-02), built from a `lib/work.ts` entry and its page copy
@@ -68,8 +68,13 @@ export type ShowcaseView = {
   glance: { label: string; value: string }[];
   screenshot?: { src: string; alt: string; pages?: number };
   reportPages: { label: string; key: string }[];
-  /** An n8n demo's test steps, shown in its #workflow pop-up; empty for every other kind (owner, 12-02: no Try-it strip). */
+  /**
+   * An n8n demo's test steps, shown in its #workflow pop-up; empty for every other kind (owner, 12-02: no Try-it
+   * strip), and for a demo whose test is the page's icon line (`testFlow`).
+   */
   tryIt: TryStep[];
+  /** The test as a line of icons under the bullets (owner, 12-03: Office cost); empty when the entry has none. */
+  testFlow: TestFlowStep[];
   workflowSteps: NonNullable<ShowcasePage["workflowSteps"]>;
   chatLimits?: string;
   todayNote?: string;
@@ -128,7 +133,9 @@ export function buildShowcaseView(
             ? "Power BI"
             : "Web report";
 
-  const est = page.size && estimate(page.size, s.platform === "automation");
+  // an automation is priced at the automation floor unless its page copy opts into its size (Office cost, 12-03)
+  const bySize = s.platform !== "automation" || !!page.priceBySize;
+  const est = page.size && estimate(page.size, !bySize);
   const glance = [
     { label: "Format", value: format },
     { label: "Client", value: s.client },
@@ -146,8 +153,13 @@ export function buildShowcaseView(
   ].slice(0, 6);
 
   const report = kind === "powerbi" || kind === "web-report";
+  // a step that opens the web report is dropped while the report cannot open
+  const testFlow =
+    s.platform === "automation"
+      ? (s.test.flow ?? []).filter((step) => step.action !== "report" || web)
+      : [];
   const tryIt: TryStep[] =
-    kind === "automation" && page.tryIt
+    kind === "automation" && page.tryIt && testFlow.length === 0
       ? page.tryIt.map((t) => (typeof t === "string" ? { text: t } : t))
       : [];
 
@@ -168,6 +180,7 @@ export function buildShowcaseView(
     screenshot: page.screenshot,
     reportPages: powerBi ? (page.reportPages ?? []) : [],
     tryIt,
+    testFlow,
     workflowSteps: page.workflowSteps ?? [],
     chatLimits: page.chatLimits,
     todayNote: page.todayNote,
@@ -177,7 +190,13 @@ export function buildShowcaseView(
       howBuilt: page.caseStudy?.howBuilt,
       results: page.caseStudy?.results ?? [],
     },
-    faq: page.faq ?? defaultFaq(report ? "report" : "automation", two),
+    faq:
+      page.faq ??
+      defaultFaq(
+        report ? "report" : "automation",
+        two,
+        page.priceBySize ? page.size : undefined,
+      ),
     seoTitle:
       page.seoTitle ?? (derived.length <= SUFFIX_ROOM ? derived : s.title),
     description: s.description ?? s.summary,

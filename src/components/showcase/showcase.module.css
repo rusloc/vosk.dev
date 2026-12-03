@@ -248,6 +248,49 @@
     0 0 14px rgba(var(--primary-rgb), 0.45),
     var(--shadow-pill);
 }
+/* Two pills on one line, "Workflow" and "Report" (an n8n flow with a web report; owner, 12-03): the launcher is a box,
+   not a button, the image a mouse-only button under the pills, and each pill a button with the same ring and its own
+   hover. */
+.launcherDuo {
+  cursor: default;
+}
+.launcherImage {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pillRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none; /* the gap between the pills still opens the workflow */
+}
+.pillRow .pillPlay.pillPlay {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  pointer-events: auto;
+}
+.launcherDuo:hover .pillPlay.pillPlay {
+  box-shadow:
+    0 0 0 2px rgb(var(--accent-rgb)),
+    var(--shadow-pill);
+}
+.launcherDuo .pillPlay.pillPlay:hover,
+.launcherDuo .pillPlay.pillPlay:focus-visible {
+  box-shadow:
+    0 0 0 2px rgb(var(--accent-rgb)),
+    0 0 14px rgba(var(--primary-rgb), 0.45),
+    var(--shadow-pill);
+}
 
 /* ---------- at a glance ---------- */
 .glance {
@@ -811,6 +854,9 @@
   .launcher {
     order: 4;
     max-width: 640px;
+  }
+  .testFlow {
+    order: 5;
   }
   .ctaRow {
     order: 5;

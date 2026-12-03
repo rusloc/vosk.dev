@@ -2,6 +2,7 @@
 
 ## Hot findings (last 30 days)
 
+- 2026-12-03 · CAND-006: two dialogs from one launcher = a box with a mouse-only image button and real pill buttons; an automation entry opts into size pricing with `priceBySize` and into the page icon line with `test.flow`.
 - 2026-12-03 · CAND-005: live report data needs its own short-cache route (`artifactRoute` keeps a day); an n8n showcase with a web report is `automation` + `report?: JsReport`.
 - 2026-11-27 · CAND-004: local check of the live chat needs its six env vars at build time; the consent card needs a stand-in element (no GTM id locally).
 - 2026-11-27 · PERF-003: a vendored `parquet-columns.ts` with a top-level hyparquet import puts 18 kB gz in every API-reading report popup; import it inside `readRows`. Nordmark's copy still has it (held work).
@@ -23,7 +24,7 @@
 - [Platform gotchas](platform-gotchas.md) — 4 entries · stalest 2026-08-01 · PG-NNN
 - [Perf hotspots](perf-hotspots.md) — 3 entries · stalest 2026-08-01 · PERF-NNN
 - [Security findings](security-findings.md) — 1 entry · stalest 2026-09-21 · SEC-NNN
-- [Candidates](candidates.md) — 5 awaiting second hit · CAND-NNN
+- [Candidates](candidates.md) — 6 awaiting second hit · CAND-NNN
 
 ## Open questions
 

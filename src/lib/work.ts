@@ -133,7 +133,70 @@ type AutomationTest<Text, Paragraphs> = {
   steps: Paragraphs;
   samplesLabel?: Text;
   samples?: { href: string; note: Text; name?: Text }[];
+  /**
+   * The same test as a line of icons on the page itself (owner, 12-03; `components/showcase/test-flow.tsx`): one per
+   * step the visitor takes, each opening a short description. An entry that has it shows no "Try it yourself" strip in
+   * its #workflow pop-up. `action: "samples"` lists the sample files in the step's pop-up, `"report"` adds the button
+   * that opens the web report.
+   */
+  flow?: TestFlowStep<Text>[];
 };
+
+/** The icons a test step can carry (drawn by `FlowIcon`, components/showcase/icons.tsx). */
+export type TestFlowIcon = "download" | "edit" | "mail" | "reply" | "report";
+
+export type TestFlowStep<Text = string> = {
+  icon: TestFlowIcon;
+  /** One or two words under the icon, and the button's name. */
+  label: Text;
+  /** The step's description: `**…**` bold, `{email}` the demo address. */
+  text: Text;
+  action?: "samples" | "report";
+};
+
+/**
+ * Office cost: the five steps of its test, the one source of that copy (the page's icon line, and `test.steps`).
+ * DRAFT wording from the earlier three steps, for the owner's review.
+ */
+const OFFICE_COST_FLOW: TestFlowStep<{ en: string }>[] = [
+  {
+    icon: "download",
+    label: { en: "Download" },
+    text: {
+      en: "Download the blank count sheet of office OF03 for November 2026, or a ready one to send as it is.",
+    },
+    action: "samples",
+  },
+  {
+    icon: "edit",
+    label: { en: "Fill in" },
+    text: {
+      en: "Type what you counted in the **Counted qty** column of the blank sheet.",
+    },
+  },
+  {
+    icon: "mail",
+    label: { en: "Email" },
+    text: {
+      en: "Email the file to {email} as an attachment: the demo takes 5 files a day from one address.",
+    },
+  },
+  {
+    icon: "reply",
+    label: { en: "Reply" },
+    text: {
+      en: "A reply brings the lines that differ from the CRM, or the sheet and cell of each problem.",
+    },
+  },
+  {
+    icon: "report",
+    label: { en: "Report" },
+    text: {
+      en: "Open the **web report** and pick the open month to see your count in the registry.",
+    },
+    action: "report",
+  },
+];
 
 /** The n8n demo inbox every live workflow reads, and the address its replies come from. */
 const DEMO_INBOX = "n8n.opc@gmail.com";
@@ -211,6 +274,12 @@ export function localize(s: Showcase, locale: Locale): LocalizedShowcase {
             note: x.note[locale],
             name: x.name?.[locale],
           })),
+          flow: s.test.flow?.map((x) => ({
+            icon: x.icon,
+            label: x.label[locale],
+            text: x.text[locale],
+            action: x.action,
+          })),
         },
       };
     case "agent":
@@ -272,13 +341,8 @@ const allShowcases: Showcase[] = [
     },
     test: {
       email: DEMO_INBOX,
-      steps: {
-        en: [
-          "Download the blank count sheet of office OF03 for November 2026 and type what you counted in the **Counted qty** column.",
-          "Email the file to {email} as an attachment: the demo takes 5 files a day from one address.",
-          "A reply brings the lines that differ from the CRM, or the sheet and cell of each problem; then open **Web report** and pick the open month.",
-        ],
-      },
+      steps: { en: OFFICE_COST_FLOW.map((step) => step.text.en) },
+      flow: OFFICE_COST_FLOW,
       samplesLabel: { en: "Sample files" },
       samples: [
         {

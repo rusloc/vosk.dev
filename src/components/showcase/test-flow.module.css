@@ -1,0 +1,206 @@
+/* A demo's test as a line of icons (test-flow.tsx; owner, 12-03). Page tokens (src/app/page-tokens.css); the line and
+   the rings are the site orange (`--accent-rgb`, globals.css). */
+
+.root {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* The row: each step after the first grows and draws the line that leads to it. The names hang under the icons
+   (absolute), so the bottom padding is their room. */
+.line {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0 22px;
+  list-style: none;
+}
+.step {
+  display: flex;
+  align-items: center;
+}
+.step:not(:first-child) {
+  flex: 1;
+}
+.step:not(:first-child)::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: rgb(var(--accent-rgb));
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid rgb(var(--accent-rgb));
+  border-radius: 50%;
+  background: var(--c-surface);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease;
+}
+/* hover, keyboard focus and the open step: the same enlargement */
+.button:hover .icon,
+.button:focus-visible .icon,
+.button[aria-expanded="true"] .icon {
+  transform: scale(1.2);
+  background: rgb(var(--accent-rgb));
+  color: var(--c-on-accent);
+}
+.name {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--c-text-muted);
+}
+/* the end names stay inside the line's box */
+.step:first-child .name {
+  left: 0;
+  transform: none;
+}
+.step:last-child .name {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.button:hover .name,
+.button:focus-visible .name,
+.button[aria-expanded="true"] .name {
+  color: var(--c-text);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The step's pop-up: over the page, under the line; it never moves the layout. */
+.panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 40px 14px 14px;
+  border: 1px solid var(--c-border-media);
+  border-radius: 12px;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-media), var(--shadow-pill);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--c-text-2);
+}
+.panel[hidden] {
+  display: none;
+}
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+.num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+  color: var(--c-on-accent);
+  font-size: 12px;
+}
+.panelBody p {
+  margin: 0;
+}
+.panelBody b {
+  color: var(--c-text);
+  font-weight: var(--fw-semibold);
+}
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--c-border-soft);
+  color: var(--c-text);
+}
+
+/* the sample files of a "download" step, and a step's own action */
+.files {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.files span {
+  color: var(--c-text-3);
+}
+.action {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-link);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+.action:hover {
+  color: var(--c-link-hover);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+  .button:hover .icon,
+  .button:focus-visible .icon,
+  .button[aria-expanded="true"] .icon {
+    transform: none;
+  }
+}

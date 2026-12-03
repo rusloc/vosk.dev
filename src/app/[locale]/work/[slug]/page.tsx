@@ -25,9 +25,12 @@ import {
   Play,
   Sparkle,
 } from "@/components/showcase/icons";
+import { FlowIcon } from "@/components/showcase/flow-icon";
 import { ReportModal } from "@/components/showcase/report-modal";
 import { RichText } from "@/components/showcase/rich-text";
 import s from "@/components/showcase/showcase.module.css";
+import { TestFlow } from "@/components/showcase/test-flow";
+import flow from "@/components/showcase/test-flow.module.css";
 import { SupersetEmbedLazy } from "@/components/superset-embed-lazy";
 import { SupplierInboxReplayLazy } from "@/components/supplier-inbox/replay-lazy";
 import cta from "@/components/cta-button.module.css";
@@ -258,6 +261,30 @@ export default async function ShowcasePage({ params }: Props) {
     <RichText text={text} email={email} linkClassName={s.link} />
   );
   const samples = showcase.platform === "automation" && showcase.test.samples;
+  // An n8n flow with a web report (Office cost, 12-03): the launcher carries two pills, "Workflow" and "Report".
+  const twoPills = media === "workflow" && view.web;
+  const launcherAlt =
+    view.screenshot?.alt ??
+    `Preview of the ${title} ${view.kind === "automation" ? "workflow" : view.kind === "agent" ? "agent" : "report"}`;
+  const launcherImage = (
+    <Image
+      src={view.screenshot?.src ?? MOCK_IMAGE[view.kind]}
+      alt={launcherAlt}
+      width={960}
+      height={540}
+      priority
+      unoptimized
+      sizes="(min-width: 1024px) 480px, 100vw"
+    />
+  );
+  const pillTop = (
+    <span className={s.pillTop}>
+      {view.kind === "powerbi" && view.web
+        ? "Power BI + web report"
+        : kind.label}
+      {view.screenshot?.pages ? ` · ${view.screenshot.pages} pages` : ""}
+    </span>
+  );
 
   return (
     <div className={`home-hero ${interFontVariable} ${s.root}`}>
@@ -311,6 +338,45 @@ export default async function ShowcasePage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {/* The demo's test as a line of icons, each opening its step (owner, 12-03): the entry's `test.flow`. Its
+                copy, the sample links and the icons are rendered here, on the server. */}
+            {view.testFlow.length > 0 && (
+              <TestFlow
+                label={t.howToTestHeading}
+                className={s.testFlow}
+                steps={view.testFlow.map((item) => ({
+                  label: item.label,
+                  icon: <FlowIcon name={item.icon} />,
+                  content: (
+                    <>
+                      <p>{step(item.text)}</p>
+                      {item.action === "samples" && samples && (
+                        <ul className={flow.files}>
+                          {samples.map((sample, i) => (
+                            <li key={sample.href}>
+                              <a href={sample.href} download className={s.link}>
+                                {sample.name ??
+                                  t.sampleName.replace("{n}", String(i + 1))}
+                              </a>{" "}
+                              <span>{sample.note}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.action === "report" && (
+                        <ModalTrigger
+                          target="report"
+                          className={flow.action}
+                          {...ga("report_open", slug, "web_report")}
+                        >
+                          Open the web report →
+                        </ModalTrigger>
+                      )}
+                    </>
+                  ),
+                }))}
+              />
+            )}
             {/* Contact now with "Free first call" centred under it, Ask AI / Try the chat, the "See pricing ›" link
                 (owner, 12-02, round 4: no "Available" here, no case-study button; the case study stays in the HTML in
                 its #case-study dialog below, for search). */}
@@ -329,17 +395,6 @@ export default async function ShowcasePage({ params }: Props) {
                   {view.kind === "automation" ? "Try the chat" : t.askAi}
                 </ModalTrigger>
               )}
-              {/* An n8n showcase with a web report of what the flow loads (Office cost, 12-03): the launcher opens the
-                  workflow, this opens the report. */}
-              {view.kind === "automation" && view.web && (
-                <ModalTrigger
-                  target="report"
-                  className={`${cta.cta} ${cta.outline} ${s.ask}`}
-                  {...ga("report_open", slug, "web_report")}
-                >
-                  Web report
-                </ModalTrigger>
-              )}
               {/* A text link like /about's "Let's work together ›", at the button's 14px (owner, 12-02, round 5). */}
               <Link
                 href={pricingHref}
@@ -353,7 +408,44 @@ export default async function ShowcasePage({ params }: Props) {
           </div>
 
           <div className={s.right}>
-            {media && (
+            {media && twoPills && (
+              // Two pop-ups, so two real buttons over the image, on one line (owner, 12-03). The image opens the
+              // workflow for a mouse only: out of the tab order and the accessibility tree, the "Workflow" pill is
+              // the same control with a name.
+              <div className={`${s.launcher} ${s.launcherDuo}`}>
+                <ModalTrigger
+                  target="workflow"
+                  className={s.launcherImage}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  {...mediaGa}
+                >
+                  {launcherImage}
+                </ModalTrigger>
+                {pillTop}
+                <div className={s.pillRow}>
+                  <ModalTrigger
+                    target="workflow"
+                    className={`${cta.cta} ${s.pillPlay}`}
+                    aria-label={`Workflow: view the ${title} workflow in a pop-up`}
+                    {...mediaGa}
+                  >
+                    <Play />
+                    Workflow
+                  </ModalTrigger>
+                  <ModalTrigger
+                    target="report"
+                    className={`${cta.cta} ${s.pillPlay}`}
+                    aria-label={`Report: open the ${title} web report in a pop-up`}
+                    {...ga("report_open", slug, "web_report")}
+                  >
+                    <FlowIcon name="report" size={16} />
+                    Report
+                  </ModalTrigger>
+                </div>
+              </div>
+            )}
+            {media && !twoPills && (
               <ModalTrigger
                 target={media}
                 className={`${cta.host} ${s.launcher}`}
@@ -366,26 +458,8 @@ export default async function ShowcasePage({ params }: Props) {
                 }
                 {...mediaGa}
               >
-                <Image
-                  src={view.screenshot?.src ?? MOCK_IMAGE[view.kind]}
-                  alt={
-                    view.screenshot?.alt ??
-                    `Preview of the ${title} ${view.kind === "automation" ? "workflow" : view.kind === "agent" ? "agent" : "report"}`
-                  }
-                  width={960}
-                  height={540}
-                  priority
-                  unoptimized
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                />
-                <span className={s.pillTop}>
-                  {view.kind === "powerbi" && view.web
-                    ? "Power BI + web report"
-                    : kind.label}
-                  {view.screenshot?.pages
-                    ? ` · ${view.screenshot.pages} pages`
-                    : ""}
-                </span>
+                {launcherImage}
+                {pillTop}
                 <span
                   className={`${cta.cta} ${s.pillPlay} ${view.kind === "automation" ? s.pillBottom : ""}`}
                 >
@@ -430,7 +504,7 @@ export default async function ShowcasePage({ params }: Props) {
         </div>
 
         {/* The bottom strip: "More:" only (owner, 12-02, second round: the Try-it steps are gone; an n8n demo's test
-            steps live in its #workflow pop-up). */}
+            steps live in its #workflow pop-up, or in the icon line above when the entry has one). */}
         {related.length > 0 && (
           <nav aria-label={t.relatedTitle} className={`${s.strip} ${s.more}`}>
             <span className={s.moreLabel}>More:</span>
@@ -523,6 +597,7 @@ export default async function ShowcasePage({ params }: Props) {
             </>
           }
         >
+          {/* "Try it yourself": not for an entry whose test is the page's icon line (`view.tryIt` is empty then). */}
           {view.tryIt.length > 0 && (
             <div className={s.test}>
               <h2 className={s.label}>{t.howToTestHeading}</h2>

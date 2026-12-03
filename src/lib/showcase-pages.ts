@@ -36,6 +36,11 @@ const pageSchema = z
      * pages and an AI chat or an agent pipeline. The owner confirms the picks.
      */
     size: z.enum(["small", "medium", "large"]).optional(),
+    /**
+     * An n8n demo priced by its `size` like a report, not at the automation floor (owner, 12-03: Office cost is a
+     * pipeline with its data model and a report). Its "Cost" row and its cost FAQ answer follow. Needs `size`.
+     */
+    priceBySize: z.literal(true).optional(),
     /** At a glance rows after Format, Client, Stack, Cost and Speed (Demo limits, Time to build). */
     glance: z
       .array(z.object({ label: text, value: text }).strict())
@@ -59,7 +64,8 @@ const pageSchema = z
       .optional(),
     /**
      * An n8n demo's three test steps, at the top of its #workflow pop-up (the page's Try-it strip went on 12-02);
-     * `{email}` becomes the demo address, `**…**` bold. A step with `action: "chat"` opens the chat. Other kinds have none.
+     * `{email}` becomes the demo address, `**…**` bold. A step with `action: "chat"` opens the chat. Other kinds have
+     * none, nor does an entry whose test is the page's icon line (`test.flow` in lib/work.ts: Office cost, 12-03).
      */
     tryIt: z
       .array(
@@ -282,8 +288,9 @@ const RAW: Record<string, unknown> = {
     ],
   },
   "office-cost": {
-    // a pipeline with checks, its data model and a report (the schema's "medium"); DRAFT, the owner confirms
+    // a pipeline with checks, its data model and a report (the schema's "medium"), priced as one (owner, 12-03)
     size: "medium",
+    priceBySize: true,
     pipeline: [
       "Excel by email",
       "n8n",
@@ -294,11 +301,6 @@ const RAW: Record<string, unknown> = {
     chips: ["Operations · stock"],
     stack: ["n8n", "PostgreSQL", "Excel", "Custom JS"],
     glance: [{ label: "Demo limits", value: "5 files/day per sender" }],
-    tryIt: [
-      "Download the OF03 count sheet and fill **Counted qty**",
-      "Email it to {email}",
-      "A reply brings the gaps, or the cell of each error",
-    ],
     workflowSteps: [
       {
         tag: "1 · Trigger",
@@ -403,7 +405,8 @@ const RAW: Record<string, unknown> = {
 /**
  * The At a glance "Cost" and "Speed" values (owner, 12-02: round 4 "Estimated cost & delivery", split in round 5), from
  * `lib/pricing.ts`, the same floors as the /services tiers: the price by size, and one price for every AI / n8n
- * automation (a `work.ts` entry with `platform: "automation"`) whatever its size; the delivery time by size.
+ * automation (a `work.ts` entry with `platform: "automation"`) whatever its size, unless its page copy says
+ * `priceBySize` (the caller then passes `automation: false`); the delivery time by size.
  */
 export function estimate(
   size: Size,
@@ -416,7 +419,12 @@ export function estimate(
 }
 
 /** Default FAQ (SPEC §6): the questions every item answers, by what it is. */
-export function defaultFaq(kind: "report" | "automation", twoFormats: boolean) {
+export function defaultFaq(
+  kind: "report" | "automation",
+  twoFormats: boolean,
+  /** An automation priced by its size (`priceBySize`): the cost answer leads with that floor. */
+  pricedAs?: Size,
+) {
   return kind === "report"
     ? [
         {
@@ -438,7 +446,12 @@ export function defaultFaq(kind: "report" | "automation", twoFormats: boolean) {
           q: "Can it run on my company's data?",
           a: "Yes. The first call is free.",
         },
-        { q: "What does a build like this cost?", a: COST },
+        {
+          q: "What does a build like this cost?",
+          a: pricedAs
+            ? `A build like this is a ${pricedAs} project: ${PRICE[pricedAs].label}. ${COST}`
+            : COST,
+        },
       ];
 }
 
@@ -471,4 +484,7 @@ export const SHOWCASE_PAGES: Readonly<Record<string, ShowcasePage>> =
   Object.fromEntries(
     Object.entries(RAW).map(([slug, raw]) => [slug, pageSchema.parse(raw)]),
   );
+for (const [slug, page] of Object.entries(SHOWCASE_PAGES))
+  if (page.priceBySize && !page.size)
+    throw new Error(`showcase-pages.ts: ${slug} has priceBySize but no size`);
 assertNoPlaceholders(SHOWCASE_PAGES, "SHOWCASE_PAGES");

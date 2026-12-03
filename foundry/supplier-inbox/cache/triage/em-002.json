@@ -1,0 +1,54 @@
+{
+  "key": "35fd15a510dbf58e55f3db54bb2e73af81702926aa7eee6699c8ab9411b9bb27",
+  "stage": "triage",
+  "item": "em-002",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:10+00:00",
+  "response": {
+    "id": "resp_04d24c0f482aca85016b115be549b88197b340c773dd6c3cfe",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1159,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 102,
+      "output_tokens_details": {
+        "reasoning_tokens": 30
+      },
+      "total_tokens": 1261
+    }
+  },
+  "model_output": {
+    "type": "quote",
+    "intent": "provide_quote",
+    "urgency": "normal",
+    "language": "en",
+    "references": {
+      "invoice": null,
+      "po": null,
+      "quote": "BT-Q-0457",
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-002",
+    "type": "quote",
+    "intent": "provide_quote",
+    "supplier": "Brightline Timber",
+    "language": "en",
+    "urgency": "normal",
+    "references": {
+      "quote": "BT-Q-0457"
+    },
+    "risk_flags": []
+  }
+}

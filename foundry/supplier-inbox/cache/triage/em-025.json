@@ -1,0 +1,55 @@
+{
+  "key": "76d7625363a50aa2ab4a5bcafe0e751164d78679d4c5f7c603749b5b25387c2b",
+  "stage": "triage",
+  "item": "em-025",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:41+00:00",
+  "response": {
+    "id": "resp_0d7f71eda6b43c7f016b115c04723487d19f8082f764ef3bbb",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1161,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 106,
+      "output_tokens_details": {
+        "reasoning_tokens": 30
+      },
+      "total_tokens": 1267
+    }
+  },
+  "model_output": {
+    "type": "invoice",
+    "intent": "request_payment",
+    "urgency": "normal",
+    "language": "en",
+    "references": {
+      "invoice": "FI-INV-0931",
+      "po": "PO-7752",
+      "quote": null,
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-025",
+    "type": "invoice",
+    "intent": "request_payment",
+    "supplier": "Fenwick Insulation",
+    "language": "en",
+    "urgency": "normal",
+    "references": {
+      "invoice": "FI-INV-0931",
+      "po": "PO-7752"
+    },
+    "risk_flags": []
+  }
+}

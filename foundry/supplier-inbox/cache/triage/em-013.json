@@ -1,0 +1,52 @@
+{
+  "key": "2a50a7c1deb927302a32a92da58fe02053b8096fe12892cac96df493cece2dcd",
+  "stage": "triage",
+  "item": "em-013",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:27+00:00",
+  "response": {
+    "id": "resp_08f30cca203dd915016b115bf597f08196acca2246701d95c3",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1181,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 94,
+      "output_tokens_details": {
+        "reasoning_tokens": 24
+      },
+      "total_tokens": 1275
+    }
+  },
+  "model_output": {
+    "type": "price_list",
+    "intent": "announce_price_change",
+    "urgency": "normal",
+    "language": "en",
+    "references": {
+      "invoice": null,
+      "po": null,
+      "quote": null,
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-013",
+    "type": "price_list",
+    "intent": "announce_price_change",
+    "supplier": "Dunmore Tools",
+    "language": "en",
+    "urgency": "normal",
+    "references": {},
+    "risk_flags": []
+  }
+}

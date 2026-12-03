@@ -62,15 +62,22 @@ we don't use: expect about zero.
 | Mapping (model or alias) | Deployment |
 |---|---|
 | `gpt-5.4-mini` | `gpt-5.4-mini` |
+| `gpt-4.1` | `gpt-4.1` |
 | `text-embedding-3-large` | `text-embedding-3-large` |
-| `prebuilt-analyzer-completion` | `gpt-5.4-mini` |
+| `prebuilt-analyzer-completion` | `gpt-4.1` |
 | `prebuilt-analyzer-completion-mini` | `gpt-5.4-mini` |
 | `prebuilt-analyzer-embedding` | `text-embedding-3-large` |
 
+- `prebuilt-analyzer-completion` is the alias `prebuilt-invoice` uses, and that analyzer accepts full-size models only
+  (gpt-4.1, gpt-5.x; no mini / nano). It points at `gpt-4.1` (owner, 12-03) until gpt-5.4 quota arrives; then change it
+  in `fops.toml` and re-run the command below.
+
 - If Studio shows only two drop-downs (completion, embedding), pick the two deployments above.
 - Alternative: skip this step and let the agent send the same mapping as one `PATCH /contentunderstanding/defaults`
-  (API `2025-11-01`) at the start of M3, as the build identity. It calls no model and costs nothing.
-- **Done when:** Studio shows the resource connected with both deployments mapped (or you told the agent to do it).
+  (API `2025-11-01`). It calls no model and costs nothing. **Done that way on 12-03:** the table lives in `fops.toml`
+  (`[content_understanding.expected_defaults]`); `python -m fops cu-defaults` prints current vs target and a digest,
+  `--go <digest>` sends the PATCH and logs it; `doctor` checks every key.
+- **Done when:** `doctor` shows every mapping above as ok (or Studio shows them).
 
 Sources: [Model deployment options for CU](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/models-deployments)
 (updated 2026-10-19); [CU service limits, supported models](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/service-limits)

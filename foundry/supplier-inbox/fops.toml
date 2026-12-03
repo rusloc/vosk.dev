@@ -22,7 +22,8 @@ subscription_id = "FOUNDRY_SUBSCRIPTION_ID"      # the project's subscription, p
 config_dir = "~/.azure-foundry"
 
 [models]                     # role -> deployment name: env var, else default (docs/m2-setup.md section 2)
-triage = { env = "MODEL_TRIAGE", default = "gpt-5.4-nano" }
+# triage: gpt-5.4-mini is temporary until Global Standard quota for gpt-5.4-nano arrives (owner requested 12-03)
+triage = { env = "MODEL_TRIAGE", default = "gpt-5.4-mini" }
 reason = { env = "MODEL_REASON", default = "gpt-5.4-mini" }
 embed = { env = "MODEL_EMBED", default = "text-embedding-3-large" }
 judge = { env = "MODEL_JUDGE", default = "gpt-5.4-mini" }
@@ -33,8 +34,20 @@ cap_usd_per_run = 1.0        # hard stop inside one run; raise per run with --ca
 [content_understanding]
 api_version = "2025-11-01"   # GA
 completion_model = "gpt-5.4-mini"   # CU model *name* in custom analyzers; CU defaults map it to a deployment
-expected_defaults = { "gpt-5.4-mini" = "gpt-5.4-mini", "text-embedding-3-large" = "text-embedding-3-large" }
+prebuilt_completion_alias = "prebuilt-analyzer-completion"  # the alias prebuilt-invoice uses (Learn, models-deployments)
 custom_analyzers = { "kestrel-quote" = "pipeline/analyzers/quote.json", "kestrel-contract" = "pipeline/analyzers/contract.json" }
+
+[content_understanding.expected_defaults]
+# CU default mapping, model name or prebuilt alias -> deployment name. `python -m fops cu-defaults` sets it (free PATCH
+# after a plan + digest); doctor checks every key. prebuilt-invoice takes full-size completion models only (live GET
+# 12-03: gpt-4.1, gpt-5.x, no mini / nano), so its alias goes to gpt-4.1 (owner 12-03) until gpt-5.4 quota arrives;
+# gpt-4.1 retires 2027-04-14. The model-name keys follow Learn's PATCH example (models-deployments, 2026-10-19).
+"gpt-5.4-mini" = "gpt-5.4-mini"
+"gpt-4.1" = "gpt-4.1"
+"text-embedding-3-large" = "text-embedding-3-large"
+"prebuilt-analyzer-completion" = "gpt-4.1"
+"prebuilt-analyzer-completion-mini" = "gpt-5.4-mini"
+"prebuilt-analyzer-embedding" = "text-embedding-3-large"
 
 [stages.triage]
 module = "pipeline.triage"

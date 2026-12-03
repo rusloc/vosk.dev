@@ -2,6 +2,7 @@
 
 Commands
   doctor                 free, read-only checks: env names, Azure CLI token for the tenant, deployments, CU defaults
+  cu-defaults            free GET + plan of the CU default model mapping; with --go <digest> one free PATCH
   plan [stage ...]       offline: every planned paid / write call per stage, pages, model, cost, what is cached
   run <stage>            dry run by default; with --go <digest> makes the plan's uncached calls
   triage | read-docs     shortcuts for `run triage` and `run read-docs`
@@ -21,7 +22,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from fops import config, doctor, ledger
+from fops import config, cu_defaults, doctor, ledger
 from fops.cache import Store
 from fops.context import Context
 from fops.plan import StagePlan, render
@@ -43,6 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", type=Path, help="folder with fops.toml (default: current folder or a parent)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor", help="free, read-only checks")
+    cud = sub.add_parser("cu-defaults", help="set the CU default model mapping from fops.toml (plan unless --go)")
+    cud.add_argument("--go", metavar="DIGEST", help="send the PATCH of the plan printed with this digest")
     pl = sub.add_parser("plan", help="planned paid calls per stage (offline)")
     pl.add_argument("stages", nargs="*")
     pl.add_argument("--json", action="store_true")
@@ -175,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
         project = config.load(args.project)
         if args.cmd == "doctor":
             return doctor.run(project, Prices.load())
+        if args.cmd == "cu-defaults":
+            return cu_defaults.run(project, Prices.load(), args.go)
         if args.cmd == "plan":
             return cmd_plan(project, args)
         if args.cmd in ("triage", "read-docs"):

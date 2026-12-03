@@ -1,0 +1,54 @@
+{
+  "key": "f7c6a4c35e01aba2b5b3da7467699adc573dfe4c0112137ee4bbc4691aedc32a",
+  "stage": "triage",
+  "item": "em-004",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:13+00:00",
+  "response": {
+    "id": "resp_076f85c0a3adeedc016b115be860608195844d105a302e9f09",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1207,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 79,
+      "output_tokens_details": {
+        "reasoning_tokens": 7
+      },
+      "total_tokens": 1286
+    }
+  },
+  "model_output": {
+    "type": "quote",
+    "intent": "provide_quote",
+    "urgency": "normal",
+    "language": "de",
+    "references": {
+      "invoice": null,
+      "po": null,
+      "quote": "CC-A-2291",
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-004",
+    "type": "quote",
+    "intent": "provide_quote",
+    "supplier": "Corvane Coatings",
+    "language": "de",
+    "urgency": "normal",
+    "references": {
+      "quote": "CC-A-2291"
+    },
+    "risk_flags": []
+  }
+}

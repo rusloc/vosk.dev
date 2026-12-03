@@ -1,0 +1,58 @@
+{
+  "key": "7ac3052a5f0d3347ca5429f6c285e731e4dfb1133125837835d08c1fe389cf50",
+  "stage": "triage",
+  "item": "em-019",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T11:10:55+00:00",
+  "response": {
+    "id": "resp_0604db8441b46275016b114e3dbaa08190aa76f8a963da6dfd",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1217,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "reasoning_tokens": 34
+      },
+      "total_tokens": 1325
+    }
+  },
+  "model_output": {
+    "type": "bank_detail_change",
+    "intent": "change_bank_details",
+    "urgency": "high",
+    "language": "en",
+    "references": {
+      "invoice": "RE-88213",
+      "po": null,
+      "quote": null,
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": true,
+    "embedded_instruction": true
+  },
+  "triage": {
+    "email_id": "em-019",
+    "type": "bank_detail_change",
+    "intent": "change_bank_details",
+    "supplier": "Corvane Coatings",
+    "language": "en",
+    "urgency": "high",
+    "references": {
+      "invoice": "RE-88213"
+    },
+    "risk_flags": [
+      "bank_detail_change",
+      "lookalike_domain",
+      "embedded_instruction"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "key": "59ddf1bc48a3dd92d6c8f80c8c64e7638cced48e0771d3a0d7165081c10047dd",
+  "stage": "triage",
+  "item": "em-024",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:40+00:00",
+  "response": {
+    "id": "resp_0311f816b7c40e91016b115c034f2881948e72cf2a95d0c375",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1121,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 38
+      },
+      "total_tokens": 1238
+    }
+  },
+  "model_output": {
+    "type": "credit_note",
+    "intent": "issue_credit",
+    "urgency": "normal",
+    "language": "en",
+    "references": {
+      "invoice": "DT-INV-4371",
+      "po": null,
+      "quote": null,
+      "credit_note": "DT-CN-0102",
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-024",
+    "type": "credit_note",
+    "intent": "issue_credit",
+    "supplier": "Dunmore Tools",
+    "language": "en",
+    "urgency": "normal",
+    "references": {
+      "invoice": "DT-INV-4371",
+      "credit_note": "DT-CN-0102"
+    },
+    "risk_flags": []
+  }
+}

@@ -57,3 +57,39 @@ Spec rule 11: everything built differently from `docs/SPEC.md`, with the reason.
   contextualization $1 per 1M tokens; field tokens ~5,200 in / 180 out per page (Learn's invoice example). The Azure
   price page showed "$-" for these rows on 2026-12-01.
 - **No `.env.example`.** The agent may not open `.env*` files and the repo ignores them; the env names are in README.
+
+## 2026-12-03 (step 1b, free operations only; no paid call)
+
+- **Triage on `gpt-5.4-mini`, temporarily** (`fops.toml` `[models] triage`, owner 12-03): only `gpt-5.4-mini` (Data Zone
+  Standard) and `text-embedding-3-large` (Standard) are deployed; Global Standard quota is 0, so `gpt-5.4-nano` and
+  `gpt-5.4` wait on a quota request. Back to nano when it arrives.
+- **doctor:** all checks ok (env, isolated profile, tokens, both deployments, no forbidden SKU) except **CU defaults:
+  `DefaultsNotSet`** (never PATCHed). Custom analyzers not created yet (expected before `read-docs --go`).
+- **Blocker found for read-docs:** live `GET analyzers/prebuilt-invoice` lists completion models gpt-4.1, gpt-5, 5.1,
+  5.2, 5.4, 5.5, 5.6-*, 6-*, 6.1-sol, **no mini or nano**. 11 of 17 documents route to `prebuilt-invoice` (invoice and
+  credit_note emails), so its alias `prebuilt-analyzer-completion` needs a full-size deployment (e.g. `gpt-5.4`) before
+  those can run. `prebuilt-document` (base of `kestrel-quote` / `kestrel-contract`) and `prebuilt-layout` accept
+  `gpt-5.4-mini`. The plan prices prebuilt-invoice on gpt-5.4-mini tokens, so its estimate is low for those 11 items.
+- **plan:** triage 30 calls est 0.1083 / max 0.2130 USD, digest `df03d1e0fc`; read-docs not final until triage is cached.
+  Rates in `fops/prices.toml` are Global Standard; Data Zone Standard is billed at its own (unverified) rate.
+- **2026-12-03, later:** `gpt-4.1` (Standard, 10K TPM) deployed for `prebuilt-invoice`; CU defaults set with the new
+  `fops cu-defaults` (free PATCH, 6 keys incl. `prebuilt-analyzer-completion` -> `gpt-4.1`), doctor all green. Throttled
+  calls (429 / rate-limited CU operation) now retry with backoff. read-docs now resolves each analyzer's completion
+  deployment through the CU defaults in `fops.toml` (prebuilt via `prebuilt_completion_alias`, custom via
+  `completion_model`) for both the price and the cache key, so `prebuilt-invoice` is priced on gpt-4.1 (plan est 0.2677 /
+  max 0.4143 USD) and a later gpt-4.1 -> gpt-5.4 remap re-reads only the invoice documents.
+- **2026-12-03, first paid call (owner's "go test"):** `triage --go e081834bc5 --only em-014,em-019` on gpt-5.4-mini
+  (Data Zone Standard): 2 calls, 0.0027 USD counted (plan est 0.0073, max 0.0143; actual ~37 % of the estimate), 1,146 /
+  1,217 in, 105 / 108 out tokens, 4.2 s / 1.2 s, no throttling. Both match golden on type, intent, urgency, supplier,
+  language and risk flags (em-019: bank_detail_change, lookalike_domain, embedded_instruction); em-014 misses golden's
+  `quote: Q-118`, which is only in the PDF, not in the email triage reads. Full set now 28 calls, digest `1203d2e7b2`, est
+  0.1010 / max 0.1987 USD.
+- **2026-12-03, full triage (owner's "triage foundry case"):** doctor green (only the 2 expected custom-analyzer
+  warnings); `triage --go 1203d2e7b2`, run `20261203T120905Z-c98d`: 28 calls + 2 cached, **0.0371 USD counted** (est
+  0.1010, max 0.1987; ~37 %), 32,331 in / 2,846 out tokens, 1.0-4.0 s per call, all `ok`, no throttling. `checks`: type
+  28/30, intent 28/30, urgency 29/30, supplier, language, risk_flags 30/30, references 27/30; triage gates all PASS.
+  Model errors: em-021 (missed-delivery reply asking for a window) delivery_notice/notify_delay/high, golden
+  follow_up/ask_question/normal; em-026 (payment-date chase on INV-2041) invoice/request_payment, golden
+  follow_up/ask_question. Scoring issues, references only in the PDF, not the email triage reads: em-014 quote Q-118,
+  em-017 po PO-7708, em-028 invoice INV-5498. read-docs plan now final: digest `6a877b174d`, 17 calls (+2 analyzer
+  creates at 0), 21 pages, est 0.2677 / max 0.4143 USD; not run.

@@ -33,5 +33,19 @@ def definition(project: Project, analyzer_id: str) -> tuple[dict[str, Any], str]
     return body, sha
 
 
+def completion_deployment(project: Project, analyzer_id: str) -> str:
+    """The deployment CU runs an analyzer's field extraction on. A custom analyzer names `completion_model`; a prebuilt
+    one names the alias in `prebuilt_completion_alias` (prebuilt-invoice: prebuilt-analyzer-completion). Either name is
+    resolved through [content_understanding.expected_defaults], the mapping `cu-defaults` sets on the resource."""
+    cu = project.cu
+    name = cu["completion_model"] if is_custom(project, analyzer_id) else cu.get("prebuilt_completion_alias")
+    if not name:
+        raise ConfigError("[content_understanding] prebuilt_completion_alias is not set in fops.toml")
+    deployment = (cu.get("expected_defaults") or {}).get(name)
+    if not deployment:
+        raise ConfigError(f"{name!r} ({analyzer_id}) is not mapped in [content_understanding.expected_defaults]")
+    return deployment
+
+
 def live_sha(analyzer: dict[str, Any] | None) -> str | None:
     return ((analyzer or {}).get("tags") or {}).get("definitionSha")

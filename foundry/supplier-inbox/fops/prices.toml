@@ -16,6 +16,15 @@ output_per_1m = 4.50
 source = "Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2026-03-17, Standard Global (read 2026-12-01)"
 verified = false
 
+[models."gpt-4.1"]
+# Mapped to CU's prebuilt-analyzer-completion (prebuilt-invoice) since 12-03, so the ledger can price its CU token usage
+# ("gpt-4.1-input" / "-output"). Deployed as regional Standard; these are the Global list rates.
+input_per_1m = 2.00
+cached_input_per_1m = 0.50
+output_per_1m = 8.00
+source = "OpenAI / Azure list price for gpt-4.1 (2025-04-14), Global; regional Standard may be higher, not checked"
+verified = false
+
 [models."text-embedding-3-large"]
 input_per_1m = 0.13
 cached_input_per_1m = 0.13

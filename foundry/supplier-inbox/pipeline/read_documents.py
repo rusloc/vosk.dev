@@ -4,7 +4,9 @@ Each attachment goes to an analyzer by its email's triage type (fops.toml [stage
 prebuilt-invoice for invoices and credit notes, the custom kestrel-quote / kestrel-contract analyzers (created from
 pipeline/analyzers/*.json when missing or changed), prebuilt-layout (markdown only) for everything else. Confidence and
 source grounding are on for the field analyzers only. Per document the cache keeps the markdown, the normalised fields
-and the analyzer's usage object, keyed by PDF bytes + analyzer + definition + API version + completion model.
+and the analyzer's usage object, keyed by PDF bytes + analyzer + definition + API version + the completion deployment
+that analyzer resolves to (fops.analyzers.completion_deployment: custom analyzers through `completion_model`, prebuilt
+ones through their CU alias, both via the CU defaults in fops.toml). Remapping one alias re-reads only its documents.
 """
 
 from __future__ import annotations
@@ -27,7 +29,8 @@ def route(triage_type: str, routes: dict[str, str]) -> str:
 
 
 def completion_model(ctx: Context, analyzer_id: str) -> str | None:
-    return None if analyzer_id in NO_MODEL else ctx.project.cu["completion_model"]
+    """The deployment that prices and keys this analyzer's documents; None when it calls no model."""
+    return None if analyzer_id in NO_MODEL else analyzers.completion_deployment(ctx.project, analyzer_id)
 
 
 def doc_key(ctx: Context, analyzer_id: str, pdf: bytes) -> str:
@@ -88,10 +91,12 @@ def plan(ctx: Context) -> StagePlan:
             cached=state.get("definitionSha") == sha, note="GET first, PUT only if missing or changed; no charge named on Learn",
         ))
     sp.calls += docs
+    used = sorted({c.target for c in docs if completion_model(ctx, c.target)})
     sp.notes.append(
-        f"CU API {ctx.project.cu.get('api_version')}; field analyzers use CU model {ctx.project.cu['completion_model']} "
-        "(mapped in CU defaults); prebuilt-layout has no model. Cost = pages (standard meter) + contextualization + "
-        "completion tokens per Learn's invoice example; max column doubles the tokens."
+        f"CU API {ctx.project.cu.get('api_version')}; completion deployment per analyzer (CU defaults in fops.toml): "
+        + ", ".join(f"{a} -> {completion_model(ctx, a)}" for a in used)
+        + "; prebuilt-layout has no model. Cost = pages (standard meter) + contextualization + completion tokens per "
+        "Learn's invoice example; max column doubles the tokens."
     )
     if estimated:
         sp.final = False

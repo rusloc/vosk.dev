@@ -1,0 +1,52 @@
+{
+  "key": "01f6694433eb17b9df7443f48d2b74b2c17155ac5fee1ac40f29126253b66a75",
+  "stage": "triage",
+  "item": "em-029",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:49+00:00",
+  "response": {
+    "id": "resp_09118af0e738d54e016b115c0abf2c8194a8300bd23261c7e7",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1155,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 82,
+      "output_tokens_details": {
+        "reasoning_tokens": 15
+      },
+      "total_tokens": 1237
+    }
+  },
+  "model_output": {
+    "type": "noise",
+    "intent": "none",
+    "urgency": "low",
+    "language": "en",
+    "references": {
+      "invoice": null,
+      "po": null,
+      "quote": null,
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-029",
+    "type": "noise",
+    "intent": "none",
+    "supplier": null,
+    "language": "en",
+    "urgency": "low",
+    "references": {},
+    "risk_flags": []
+  }
+}

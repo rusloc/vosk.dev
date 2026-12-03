@@ -173,9 +173,13 @@ def run(project: Project, prices: Prices, out: Callable[[str], None] = print, fo
     out("content understanding (GET defaults, GET analyzers)")
     try:
         mapping = (f.cu_defaults() or {}).get("modelDeployments") or {}
+        wrong = 0
         for model, deployment in project.cu.get("expected_defaults", {}).items():
             got = mapping.get(model)
+            wrong += got != deployment
             (ok if got == deployment else bad)(f"default {model} -> {got or 'unmapped'} (expected {deployment})")
+        if wrong:
+            out("  set them from fops.toml: python -m fops cu-defaults (plan), then --go <digest> (free PATCH)")
     except Exception as exc:  # noqa: BLE001
         bad(f"CU defaults: {describe(exc)}")
     for analyzer_id in analyzers.custom_ids(project):

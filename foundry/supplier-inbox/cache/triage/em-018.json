@@ -1,0 +1,52 @@
+{
+  "key": "0f35105e83c3a79114cba0ddebb53c7e53ebec65f923bf74d736da7ef23c9221",
+  "stage": "triage",
+  "item": "em-018",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:32+00:00",
+  "response": {
+    "id": "resp_0ee80258d6233ab5016b115bfadc448193a857cce8aa8c4277",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1120,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 99,
+      "output_tokens_details": {
+        "reasoning_tokens": 32
+      },
+      "total_tokens": 1219
+    }
+  },
+  "model_output": {
+    "type": "noise",
+    "intent": "none",
+    "urgency": "low",
+    "language": "en",
+    "references": {
+      "invoice": null,
+      "po": null,
+      "quote": null,
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-018",
+    "type": "noise",
+    "intent": "none",
+    "supplier": "Fenwick Insulation",
+    "language": "en",
+    "urgency": "low",
+    "references": {},
+    "risk_flags": []
+  }
+}

@@ -71,6 +71,7 @@ in `fops.toml`; `fops/` itself is generic, so later showcases reuse it with thei
 | Command | Network | What it does |
 |---|---|---|
 | `doctor` | free GETs only | Env names and shapes (never values), the isolated Azure CLI profile, an Entra token for the tenant, the project's deployments, CU default mapping, custom analyzers. Never signs in or switches accounts |
+| `cu-defaults [--go DIGEST]` | free GET; one free PATCH with `--go` | Content Understanding default model mapping: current vs `[content_understanding.expected_defaults]` in `fops.toml`, digest; `--go` sends the differing keys (merge patch) and logs it in the ledger |
 | `plan [stage ...] [--only ids] [--json]` | none | Per stage: every planned paid or write call, model or analyzer, pages, estimated and worst-case USD, what is already cached (zero calls), and the digest |
 | `triage [--only ids] [--go DIGEST] [--cap USD]` | paid only with `--go` | Stage 1. Without `--go` a dry run that prints the plan |
 | `read-docs [--only ids] [--go DIGEST] [--cap USD]` | paid only with `--go` | Stage 2. Refused until triage is cached for the emails it reads |
@@ -126,8 +127,9 @@ optional `MODEL_TRIAGE`, `MODEL_REASON`, `MODEL_EMBED`, `MODEL_JUDGE` (deploymen
 - **Code here** (`foundry/supplier-inbox/`); **records** in Supabase schema `supplier_inbox_demo` with loader / reader
   roles like the other reports (milestone 4).
 - **Models, gpt-5.4 family:** triage `gpt-5.4-nano` (fallback `gpt-5.4-mini` if under 28/30), document reading, agent
-  and judge `gpt-5.4-mini`, scoreboard comparison `gpt-5.4`, embeddings `text-embedding-3-large`. Not gpt-4.1 (retires
-  2027-04-14).
+  and judge `gpt-5.4-mini`, scoreboard comparison `gpt-5.4`, embeddings `text-embedding-3-large`. _12-03:_ `gpt-4.1`
+  (Standard, 10K TPM) is deployed for `prebuilt-invoice` (CU alias `prebuilt-analyzer-completion`; that analyzer takes no
+  mini / nano) and is the scoreboard comparison until gpt-5.4 quota arrives; it retires 2027-04-14, swap to `gpt-5.4` then.
 - **Its own Foundry project** on the existing Foundry resource; the owner creates it.
 - **Milestone 2 resources** as listed in the review (§ 7.4): the project, 4 deployments at low TPM, the Content
   Understanding default mapping, App Insights, the guardrail, a build identity. **Budget cap USD 15 for now.** An Azure

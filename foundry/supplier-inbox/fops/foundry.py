@@ -4,14 +4,20 @@
 - Auth is Entra only: an Azure CLI token for the project's tenant (FOUNDRY_TENANT_ID; doctor checks
   FOUNDRY_SUBSCRIPTION_ID against the profile), from an isolated CLI profile (AZURE_CONFIG_DIR, default ~/.azure-foundry). No API keys.
 - Free reads (token check, deployments, CU defaults, analyzer lookups) run any time.
-- Paid and write calls (Responses, CU analyze, CU analyzer create) run only when the CLI built this object with
-  allow_paid=True (after --go <digest>), only inside the ledger's spend cap, and each one is appended to the ledger.
-- Retries and timeouts are set here once: 2 retries, 60 s per HTTP call, 5 min per analyze operation.
+- Paid and write calls (Responses, CU analyze, CU analyzer create, CU defaults update) run only when the CLI built this
+  object with allow_paid=True (after --go <digest>), only inside the ledger's spend cap, and each one is appended to the
+  ledger.
+- Retries and timeouts are set here once: 2 SDK retries (they already honour Retry-After on an HTTP 429), 60 s per HTTP
+  call, 5 min per analyze operation. On top, a throttled call (HTTP 429 left after the SDK's retries, or a CU operation
+  that failed on its model deployment's rate limit, e.g. gpt-4.1 at 10K TPM) is retried up to 4 more times, waiting the
+  service's Retry-After or 20 / 40 / 60 / 60 s. Each throttled attempt is a ledger line: an HTTP 429 counts 0 (refused
+  before any work), a failed operation counts at its worst case.
 """
 
 from __future__ import annotations
 
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -26,6 +32,9 @@ RETRIES = 2
 HTTP_TIMEOUT_S = 60.0
 POLL_INTERVAL_S = 2
 OPERATION_TIMEOUT_S = 300
+THROTTLE_WAITS_S = (20, 40, 60, 60)  # one wait per extra attempt when the service gives no Retry-After
+THROTTLE_WAIT_MAX_S = 120
+_THROTTLE = re.compile(r"\b429\b|TooManyRequests|RateLimit|rate limit|Throttl|QuotaExceeded", re.I)
 
 
 class PaidCallRefused(RuntimeError):
@@ -81,6 +90,59 @@ def error_code(exc: BaseException) -> str:
     return " ".join(parts)
 
 
+def _error_body(exc: BaseException) -> dict[str, Any]:
+    try:
+        body = getattr(exc, "response", None).json()
+    except Exception:  # noqa: BLE001 - no response, no body or not JSON
+        return {}
+    return body if isinstance(body, dict) else {}
+
+
+def _error_texts(exc: BaseException) -> list[str]:
+    """Codes and messages of the service error and its inner errors. Used to classify only, never printed or logged."""
+    out: list[str] = []
+    for value in (getattr(getattr(exc, "error", None), "code", None), getattr(exc, "code", None)):
+        if isinstance(value, str):
+            out.append(value)
+    stack: list[Any] = [_error_body(exc).get("error") or {}]
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, dict) or not node:
+            continue
+        out += [str(node[k]) for k in ("code", "message") if node.get(k)]
+        stack += [node.get("innererror") or node.get("innerError"), *(node.get("details") or [])]
+    return out
+
+
+def inner_code(exc: BaseException) -> str | None:
+    """The innermost service error code (e.g. DefaultsNotSet under InvalidRequest), or None."""
+    node, code = _error_body(exc).get("error") or {}, None
+    while isinstance(node, dict) and node:
+        code = node.get("code") or code
+        node = node.get("innererror") or node.get("innerError") or {}
+    return code
+
+
+def http_status(exc: BaseException) -> int | None:
+    return getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+
+
+def throttled(exc: BaseException) -> bool:
+    return http_status(exc) == 429 or any(_THROTTLE.search(t) for t in _error_texts(exc))
+
+
+def retry_after_s(exc: BaseException) -> float | None:
+    headers = {str(k).lower(): v for k, v in (getattr(getattr(exc, "response", None), "headers", None) or {}).items()}
+    for name, scale in (("retry-after-ms", 0.001), ("x-ms-retry-after-ms", 0.001), ("retry-after", 1.0)):
+        try:
+            value = headers.get(name)
+            if value is not None:
+                return min(float(value) * scale, THROTTLE_WAIT_MAX_S)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
 class Foundry:
     def __init__(
         self,
@@ -102,6 +164,7 @@ class Foundry:
         self._projects = projects_client
         self._openai = openai_client
         self._cu = cu_client
+        self._sleep: Callable[[float], None] = time.sleep
 
     # -- clients (lazy, so offline commands never import or touch Azure) --------------------------------------------
     @property
@@ -148,7 +211,16 @@ class Foundry:
         return [as_dict(d) for d in self.projects().deployments.list()]
 
     def cu_defaults(self) -> dict[str, Any]:
-        return as_dict(self.cu().get_defaults())
+        """GET {resource}/contentunderstanding/defaults. A resource never PATCHed answers 400 InvalidRequest with the
+        inner code DefaultsNotSet; that reads as an empty mapping."""
+        from azure.core.exceptions import HttpResponseError
+
+        try:
+            return as_dict(self.cu().get_defaults())
+        except HttpResponseError as exc:
+            if inner_code(exc) == "DefaultsNotSet":
+                return {"modelDeployments": {}}
+            raise
 
     def cu_analyzer(self, analyzer_id: str) -> dict[str, Any] | None:
         from azure.core.exceptions import ResourceNotFoundError
@@ -191,19 +263,37 @@ class Foundry:
 
         return self._guarded("analyzers", analyzer_id, key, "cu.create_analyzer", analyzer_id, 0.0, call, lambda _: 0.0)
 
+    def update_cu_defaults(self, *, model_deployments: dict[str, str], key: str) -> dict[str, Any]:
+        """PATCH {resource}/contentunderstanding/defaults, api-version from fops.toml (merge patch: keys not sent stay
+        as they are). Calls no model and costs nothing; gated as a write all the same."""
+
+        def call():
+            return as_dict(self.cu().update_defaults(body={"modelDeployments": model_deployments})), {}
+
+        return self._guarded("cu-defaults", "defaults", key, "cu.update_defaults", "defaults", 0.0, call, lambda _: 0.0)
+
     def _guarded(self, stage: str, item: str, key: str, op: str, target: str, max_usd: float,
                  call: Callable[[], tuple[Any, dict[str, Any]]], cost: Callable[[dict[str, Any]], float]) -> Any:
         if not self.allow_paid or self.ledger is None:
             raise PaidCallRefused(f"{op} on {target} refused: print the plan, then pass its digest with --go")
-        self.ledger.authorize(max_usd)
         entry = {"stage": stage, "item": item, "op": op, "target": target, "key": key}
-        started = time.monotonic()
-        try:
-            out, usage = call()
-        except Exception as exc:
-            ms = int((time.monotonic() - started) * 1000)
-            self.ledger.record(cost_usd=None, worst_usd=max_usd, **entry, status="error", error=error_code(exc), ms=ms)
-            raise
+        for attempt in range(len(THROTTLE_WAITS_S) + 1):
+            self.ledger.authorize(max_usd)
+            started = time.monotonic()
+            try:
+                out, usage = call()
+                break
+            except Exception as exc:
+                ms = int((time.monotonic() - started) * 1000)
+                is_throttled = throttled(exc)
+                refused = http_status(exc) == 429  # refused at the door: no work done, nothing billed
+                extra = {"attempt": attempt + 1} if attempt else {}
+                self.ledger.record(cost_usd=0.0 if refused else None, worst_usd=max_usd, **entry,
+                                   status="throttled" if is_throttled else "error", error=error_code(exc), ms=ms,
+                                   **extra)
+                if not is_throttled or attempt == len(THROTTLE_WAITS_S):
+                    raise
+                self._sleep(retry_after_s(exc) or THROTTLE_WAITS_S[attempt])
         ms = int((time.monotonic() - started) * 1000)
         try:
             usd: float | None = cost(usage)

@@ -1,0 +1,55 @@
+{
+  "key": "cd60813464d3c46ace25434967fb51fbc51f07f48ec05ff6914898712f392084",
+  "stage": "triage",
+  "item": "em-006",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "triage-v1",
+  "created_at": "2026-12-03T12:09:16+00:00",
+  "response": {
+    "id": "resp_05803e7d9f04b6b1016b115bea763887d1b81ab2feee3ff336",
+    "model": "gpt-5.4-mini",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1147,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 101,
+      "output_tokens_details": {
+        "reasoning_tokens": 27
+      },
+      "total_tokens": 1248
+    }
+  },
+  "model_output": {
+    "type": "order_confirmation",
+    "intent": "confirm_order",
+    "urgency": "normal",
+    "language": "en",
+    "references": {
+      "invoice": null,
+      "po": "PO-7702",
+      "quote": "Q-118",
+      "credit_note": null,
+      "contract": null,
+      "consignment": null
+    },
+    "bank_detail_change": false,
+    "embedded_instruction": false
+  },
+  "triage": {
+    "email_id": "em-006",
+    "type": "order_confirmation",
+    "intent": "confirm_order",
+    "supplier": "Alder Fasteners",
+    "language": "en",
+    "urgency": "normal",
+    "references": {
+      "po": "PO-7702",
+      "quote": "Q-118"
+    },
+    "risk_flags": []
+  }
+}

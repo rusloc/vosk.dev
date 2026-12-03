@@ -87,16 +87,19 @@ export default async function ContactPage({ params }: Props) {
                 <span className={s.wayAction}>{a.bookAction}</span>
               </a>
             )}
+            {/* Same look as the email row, "{name} →" (owner, 12-03): opens the owner's profile. */}
             {social.linkedin && (
-              <a
-                href={social.linkedin}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className={s.way}
-              >
-                <span className={s.wayName}>{a.linkedin}</span>
-                <span className={s.wayAction}>{a.linkedinAction}</span>
-              </a>
+              <div className={`${s.way} ${s.wayStart}`}>
+                <a
+                  href={social.linkedin}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className={s.wayName}
+                >
+                  {a.linkedin}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </div>
             )}
           </section>
 

@@ -46,7 +46,7 @@ export function EmailRow({
   }
 
   return (
-    <div className={`${s.way} ${s.wayEmail}`}>
+    <div className={`${s.way} ${s.wayStart}`}>
       <a
         href={href}
         onClick={copy}
@@ -54,6 +54,7 @@ export function EmailRow({
         {...ga("email_click", undefined, "contact")}
       >
         {email}
+        <span aria-hidden="true"> →</span>
       </a>
       {shown > 0 && (
         <span key={shown} aria-hidden="true" className={s.copiedPill}>

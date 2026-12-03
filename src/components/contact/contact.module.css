@@ -461,8 +461,8 @@ a.wayName:hover {
 
 /* The email row: the address is the control (owner, 12-02, round 6). A click copies it and a small black "Copied"
    pill shows next to it, fading out over 3 s; nothing shows before the click. 24px tall, the address's line, so the
-   row never jumps. */
-.wayEmail {
+   row never jumps. The LinkedIn row has the same look, "{name} →" (owner, 12-03). */
+.wayStart {
   justify-content: flex-start;
 }
 

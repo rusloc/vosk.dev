@@ -98,7 +98,6 @@ const contentSchema = z
         book: text,
         bookAction: text,
         linkedin: text,
-        linkedinAction: text,
         next: text,
       })
       .strict(),
@@ -268,7 +267,6 @@ export const CONTACT_SOURCE = {
     book: "Book a free 30-min call",
     bookAction: "Calendar ↗",
     linkedin: "LinkedIn",
-    linkedinAction: "Message me ↗",
     next: "What happens next",
   },
   // The owner's four steps (12-02, round 4), grammar only.

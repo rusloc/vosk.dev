@@ -196,7 +196,7 @@ const ABOUT_SOURCE = {
   ],
   ...(youtube ? { youtube } : {}),
   // In the owner's order (12-02, `siteConfig.clients`); each opens the company's site, as on the old page (11-27);
-  // Evraz opens its LinkedIn page (owner, 12-03).
+  // ISS and Evraz open their LinkedIn pages (owner, 12-03).
   clients: clients.map((c) => ({
     name: c.name,
     logo: c.logo,

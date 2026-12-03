@@ -68,7 +68,8 @@ export const siteConfig = {
     },
     {
       name: "ISS Global Forwarding",
-      url: "https://iss-globalforwarding.com",
+      // Links to its LinkedIn posts, not its site (owner, 12-03).
+      url: "https://www.linkedin.com/company/iss-gf/posts/",
       logo: "/images/clients/iss.png",
       // small print in the logo: one step taller than the others
       tall: true,

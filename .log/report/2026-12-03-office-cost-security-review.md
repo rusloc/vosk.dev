@@ -321,3 +321,28 @@ The site never selects this column. **Fix (defence in depth):** a column grant o
 - The n8n server's real memory limit, and whether Extract From File runs in the main process on this version (it does
   in stock n8n). How the Gmail trigger behaves on bursts and after a crash.
 - Supabase-side timings: the PGlite figures are local. The only live timing is the 4.7 s cold month read.
+
+## Fixed 12-03 (findings 1 and 2, live in n8n)
+
+Owner's go ("Fix HIGHs now"). Edited through the n8n MCP, tested with pinned data, published. No email was sent and no
+real mail was processed.
+
+| Workflow | Rollback point (before) | Published (after) |
+|---|---|---|
+| Office cost revision `WvqlqQUoUOSgynbB` | `fe564b42-fed2-4029-a39f-a98def0dd0ed` | `b422a42c-8003-45a7-9044-b1a37c19ce89` |
+| Demo inbox router `NEWtvOtSGRoE3XK2` | `eef13be8-69e0-4910-ac6f-0218598e0366` (before the office-cost route: `704b701f-…`) | `c276c256-58a4-4360-8b80-49ef63944a0b` |
+
+- **Finding 1:** Extract From File reads only `A1:H2010`. "Pick the revision file" takes the attachment only if it is a
+  zip (`PK\x03\x04`) of at most 150 KB, at most 40 entries and 2 MB declared unpacked; otherwise the email is marked
+  read with no reply. "Under 5 MB?" is now "Under 300 KB?" (307,200). The file name loses control and bidi characters
+  and is cut to 80 characters before it is echoed or stored. Not done: the server-level `zlib` change (step 4).
+- **Finding 2, office-cost route only:** the router replies only when Gmail's topmost `Authentication-Results`
+  (authserv-id `mx.google.com`) has `dmarc=pass` with `header.from` equal to the From domain, the From holds one
+  address and any Reply-To is the same address. Auto-Submitted other than `no` and Precedence bulk/list/junk are only
+  marked read. At most 5 office-cost emails per sender and 150 office-cost replies in all per rolling 24 hours (router
+  static data); one "office cost limit" notice per sender per 24 hours. Both caps sit under the SQL guard (5 / 200), so
+  the SQL flood-guard reply cannot be reached from n8n. Unverified mail never reaches the sub-flow. The invoice and
+  email parser routes are unchanged (proved equal on a replay of old and new code).
+- Tests: n8n executions 43–48 (office cost) and 49 (router), plus a local harness of 27 routing cases.
+- Still open: findings 3–9, `sender_verified` in SQL (finding 4 step 3), the same rules for the other demos, and one
+  real end-to-end test email.

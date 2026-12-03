@@ -23,6 +23,13 @@ const SET: Record<(typeof KEYS)[number], string> = {
   CHAT_ENABLED: "1",
 };
 
+/** Office cost is listed only with its sheet route set (owner, 12-03 evening): its two settings, for the whole-list checks. */
+const OFFICE_COST_SHEET = {
+  OFFICE_COST_VISITOR_SHEET_ID: "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789-_abcd",
+  OFFICE_COST_TEMPLATE_SHEET_URL:
+    "https://docs.google.com/spreadsheets/d/1TemplateTemplateTemplate/edit?usp=sharing",
+};
+
 /** `supplierInbox`: SUPPLIER_INBOX_ENABLED, the Supplier Inbox Copilot's own switch (12-01), off unless asked for. */
 async function loadWork(env: Partial<typeof SET>, supplierInbox = "") {
   vi.resetModules();
@@ -107,16 +114,130 @@ describe("the supplier inbox showcase gate (12-01)", () => {
 describe("the office cost showcase gate (12-03)", () => {
   const URL = "postgres://r:pw@db.example.test:5432/postgres";
 
+  const SHEET = OFFICE_COST_SHEET;
+  const SHEET_ID = SHEET.OFFICE_COST_VISITOR_SHEET_ID;
+  const TEMPLATE = SHEET.OFFICE_COST_TEMPLATE_SHEET_URL;
+  const SUMMARY =
+    "https://docs.google.com/spreadsheets/d/1SummarySummarySummary/edit#gid=0";
+  /** The sheet route's settings (lib/env.ts): the entry is listed only with the first two set (owner, 12-03 evening). */
+  const stubSheet = (env: Partial<Record<string, string>>) => {
+    for (const key of [
+      "OFFICE_COST_VISITOR_SHEET_ID",
+      "OFFICE_COST_TEMPLATE_SHEET_URL",
+      "OFFICE_COST_SUMMARY_SHEET_URL",
+    ])
+      vi.stubEnv(key, env[key] ?? "");
+  };
+
+  describe("its test steps (owner, 12-03: visitors' rows go to a public sheet)", () => {
+    const flowWith = async (env: Partial<Record<string, string>>) => {
+      vi.stubEnv("OFFICE_COST_DATABASE_URL", URL);
+      stubSheet(env);
+      const work = await loadWork({});
+      const view = work.localize(work.getShowcase("office-cost")!, "en");
+      if (view.platform !== "automation") throw new Error("not an automation");
+      return view.test;
+    };
+
+    it("are the sheet path once the template link and the visitor sheet id are set", async () => {
+      const test = await flowWith({
+        OFFICE_COST_VISITOR_SHEET_ID: SHEET_ID,
+        OFFICE_COST_TEMPLATE_SHEET_URL: TEMPLATE,
+        OFFICE_COST_SUMMARY_SHEET_URL: SUMMARY,
+      });
+      expect(test.flow.map((s) => s.label)).toEqual([
+        "Template",
+        "Add rows",
+        "Email",
+        "Reply",
+        "Report",
+      ]);
+      expect(test.flow.map((s) => s.link?.href)).toEqual([
+        TEMPLATE,
+        undefined,
+        undefined,
+        SUMMARY,
+        undefined,
+      ]);
+      expect(test.flow.at(-1)!.action).toBe("report");
+      expect(test.flow.at(-1)!.text).toContain("Visitor counts");
+      expect(test.flow[2]!.text).toContain("{email}");
+      expect(test.steps).toEqual(test.flow.map((s) => s.text));
+      // the visitor sheet's id itself is never in the page's copy
+      expect(JSON.stringify(test)).not.toContain(SHEET_ID);
+
+      const noSummary = await flowWith({
+        OFFICE_COST_VISITOR_SHEET_ID: SHEET_ID,
+        OFFICE_COST_TEMPLATE_SHEET_URL: TEMPLATE,
+      });
+      expect(noSummary.flow.map((s) => s.link?.href)).toEqual([
+        TEMPLATE,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it("a sheet setting that is not a Google Sheets link or id fails loudly", async () => {
+      await expect(
+        flowWith({
+          OFFICE_COST_TEMPLATE_SHEET_URL:
+            "https://evil.example/spreadsheets/d/x",
+        }),
+      ).rejects.toThrow();
+      await expect(
+        flowWith({
+          OFFICE_COST_SUMMARY_SHEET_URL:
+            "http://docs.google.com/spreadsheets/d/x",
+        }),
+      ).rejects.toThrow();
+      await expect(
+        flowWith({ OFFICE_COST_TEMPLATE_SHEET_URL: "javascript:alert(1)" }),
+      ).rejects.toThrow();
+      await expect(
+        flowWith({ OFFICE_COST_VISITOR_SHEET_ID: "short" }),
+      ).rejects.toThrow();
+      await expect(
+        flowWith({ OFFICE_COST_VISITOR_SHEET_ID: `${SHEET_ID}/../x` }),
+      ).rejects.toThrow();
+    });
+  });
+
   it("is hidden everywhere while OFFICE_COST_DATABASE_URL is unset", async () => {
     vi.stubEnv("OFFICE_COST_DATABASE_URL", "");
+    stubSheet({ ...SHEET, OFFICE_COST_SUMMARY_SHEET_URL: SUMMARY });
     const work = await loadWork(SET, "1");
     expect(work.getShowcase("office-cost")).toBeUndefined();
     expect(work.getShowcaseSlugs()).not.toContain("office-cost");
     expect(work.getIndexableShowcaseSlugs()).not.toContain("office-cost");
   });
 
-  it("is listed once the reader URL is set, as an automation entry with a web report and its sample files", async () => {
+  // Owner, 12-03 evening: off the site until the Google Sheets route goes live, i.e. until its two settings are set.
+  it("is hidden everywhere while the reader URL is set but the sheet route is not, or only half of it", async () => {
+    for (const sheet of [
+      {},
+      { OFFICE_COST_TEMPLATE_SHEET_URL: TEMPLATE },
+      { OFFICE_COST_VISITOR_SHEET_ID: SHEET_ID },
+      {
+        OFFICE_COST_VISITOR_SHEET_ID: SHEET_ID,
+        OFFICE_COST_SUMMARY_SHEET_URL: SUMMARY,
+      },
+    ]) {
+      vi.stubEnv("OFFICE_COST_DATABASE_URL", URL);
+      stubSheet(sheet);
+      const work = await loadWork(SET, "1");
+      const set = JSON.stringify(Object.keys(sheet));
+      expect(work.getShowcase("office-cost"), set).toBeUndefined();
+      expect(work.showcases.map((s) => s.slug)).not.toContain("office-cost");
+      expect(work.getShowcaseSlugs(), set).not.toContain("office-cost");
+      expect(work.getIndexableShowcaseSlugs()).not.toContain("office-cost");
+    }
+  });
+
+  it("is listed once the reader URL and the sheet route are set, as an automation entry with a web report and its sample files", async () => {
     vi.stubEnv("OFFICE_COST_DATABASE_URL", URL);
+    stubSheet(SHEET);
     // nothing else: it does not depend on the chat or the other showcases' settings
     const work = await loadWork({});
     expect(work.getIndexableShowcaseSlugs()).toContain("office-cost");
@@ -171,6 +292,8 @@ describe("search snippets (11-17 SEO check)", () => {
       "OFFICE_COST_DATABASE_URL",
       "postgres://r:pw@db.example.test:5432/postgres",
     );
+    for (const [key, value] of Object.entries(OFFICE_COST_SHEET))
+      vi.stubEnv(key, value);
     const work = await loadWork(SET, "1");
     expect(work.getShowcaseSlugs()).toContain("office-cost");
     for (const s of work.showcases) {
@@ -193,6 +316,8 @@ describe("showcase page text", () => {
       "OFFICE_COST_DATABASE_URL",
       "postgres://r:pw@db.example.test:5432/postgres",
     );
+    for (const [key, value] of Object.entries(OFFICE_COST_SHEET))
+      vi.stubEnv(key, value);
     const work = await loadWork(SET, "1");
     const slugs = work.getShowcaseSlugs();
     expect(slugs).toContain("office-cost");

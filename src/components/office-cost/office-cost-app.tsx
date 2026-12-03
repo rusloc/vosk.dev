@@ -22,12 +22,16 @@ import {
 import { cn } from "@/lib/cn";
 import {
   GAP_STATUSES,
+  VISITOR_ARTIFACT,
   monthSchema,
   monthsSchema,
+  visitorCountsSchema,
   type GapStatus,
   type MonthDoc,
   type OfficeStatus,
   type RevisionFile,
+  type VisitorCountsDoc,
+  type VisitorVerdict,
 } from "@/lib/office-cost/schema";
 import {
   NO_FILTER,
@@ -37,18 +41,33 @@ import {
   monthTotals,
   type LineFilter,
 } from "@/lib/office-cost/shape";
+import { visitorSummary } from "@/lib/office-cost/visitor-counts";
 
 /**
  * The Office cost web report (docs/office-cost/README.md): head office's registry of the month-end stock counts,
  * checked against the CRM's book stock. Reads /api/office-cost/* (`months`, then one month per pick) and draws it with
  * the site's Tremor components; every figure comes from lib/office-cost/shape.ts. The month the offices are sending
  * now is live: a count emailed to the demo inbox shows up here after "Reload".
+ *
+ * A second source beside the database (owner, 12-03): the rows visitors emailed, which the flow writes to a public
+ * Google Sheet and never to the database. The route serves them as `visitor-counts`; they have a tab of their own,
+ * shown only while that source is switched on (the route answers 404 otherwise).
  */
 
 type Load<T> =
   | { status: "loading" }
-  | { status: "error"; message: string }
+  | { status: "error"; message: string; notFound: boolean }
   | { status: "ready"; data: T };
+
+/** A response the route refused, with its HTTP status. */
+class HttpError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
 
 /** One artifact of the report's route, parsed with its schema; refetched when `path` or `attempt` changes. */
 function useArtifact<T>(
@@ -68,12 +87,13 @@ function useArtifact<T>(
     fetch(`/api/office-cost/${path}`, { signal: ctrl.signal })
       .then((res) => {
         if (!res.ok)
-          throw new Error(
+          throw new HttpError(
             res.status === 503
               ? "The report's data is not connected yet."
               : res.status === 429
                 ? "Too many requests. Try again in a few minutes."
                 : "The data did not load.",
+            res.status,
           );
         return res.json();
       })
@@ -90,6 +110,7 @@ function useArtifact<T>(
           load: {
             status: "error",
             message: e instanceof Error ? e.message : "The data did not load.",
+            notFound: e instanceof HttpError && e.status === 404,
           },
         });
       });
@@ -135,6 +156,18 @@ const LINE_BADGE: Record<
   shortage: { label: "Shortage", variant: "error" },
   surplus: { label: "Surplus", variant: "default" },
   not_in_crm: { label: "Not in CRM", variant: "warning" },
+};
+
+const VERDICT_BADGE: Record<
+  VisitorVerdict,
+  { label: string; variant: NonNullable<BadgeProps["variant"]> }
+> = {
+  match: { label: "Match", variant: "success" },
+  short: { label: "Short", variant: "error" },
+  over: { label: "Over", variant: "default" },
+  unknown_sku: { label: "Unknown SKU", variant: "warning" },
+  not_stocked: { label: "Not stocked", variant: "warning" },
+  bad_row: { label: "Bad row", variant: "neutral" },
 };
 
 const FILE_BADGE: Record<
@@ -210,6 +243,7 @@ export function OfficeCostApp() {
     monthSchema,
     attempt,
   );
+  const visitors = useArtifact(VISITOR_ARTIFACT, visitorCountsSchema, attempt);
   const reload = () => setAttempt((a) => a + 1);
 
   return (
@@ -256,13 +290,23 @@ export function OfficeCostApp() {
         <Notice>Loading the month…</Notice>
       ) : (
         // keyed by month: the filters and the page size start over with each month
-        <Month key={doc.data.month} doc={doc.data} />
+        <Month key={doc.data.month} doc={doc.data} visitors={visitors} />
       )}
     </div>
   );
 }
 
-function Month({ doc }: { doc: MonthDoc }) {
+function Month({
+  doc,
+  visitors,
+}: {
+  doc: MonthDoc;
+  visitors: Load<VisitorCountsDoc>;
+}) {
+  // no tab while the answer is on its way (it would vanish again where the source is off) or the source is off
+  const visitorTab =
+    visitors.status === "ready" ||
+    (visitors.status === "error" && !visitors.notFound);
   const [filter, setFilter] = useState<LineFilter>(NO_FILTER);
   const [shown, setShown] = useState(PAGE);
   const totals = useMemo(() => monthTotals(doc), [doc]);
@@ -478,6 +522,14 @@ function Month({ doc }: { doc: MonthDoc }) {
             <TabsTrigger value="files">
               Files ({integer.format(doc.files.length)})
             </TabsTrigger>
+            {visitorTab && (
+              <TabsTrigger value="visitors">
+                Visitor counts
+                {visitors.status === "ready"
+                  ? ` (${integer.format(visitors.data.rows.length)})`
+                  : ""}
+              </TabsTrigger>
+            )}
           </TabsList>
 
           <TabsContent value="lines" className="mt-3 space-y-2">
@@ -699,8 +751,197 @@ function Month({ doc }: { doc: MonthDoc }) {
               </TableRoot>
             )}
           </TabsContent>
+
+          {visitorTab && (
+            <TabsContent value="visitors" className="mt-3 space-y-3">
+              {visitors.status === "ready" ? (
+                <VisitorCounts doc={visitors.data} />
+              ) : (
+                <p className="text-muted-foreground py-4 text-center text-sm">
+                  The visitor rows did not load. Press Reload to try again.
+                </p>
+              )}
+            </TabsContent>
+          )}
         </Tabs>
       </Card>
+    </>
+  );
+}
+
+/** Whole dollars unless there are cents to show. */
+const money = (cents: number) =>
+  (cents % 100 === 0 ? usd0 : usd2).format(cents / 100);
+const quantity = (n: number | null) => (n === null ? "—" : integer.format(n));
+/** "2026-12-03T14:20:05Z" → "12-03 14:20": the rows are a day old at most, and the column says UTC. */
+const shortStamp = (iso: string) => `${iso.slice(5, 10)} ${iso.slice(11, 16)}`;
+
+function VisitorCounts({ doc }: { doc: VisitorCountsDoc }) {
+  const [shown, setShown] = useState(PAGE);
+  const summary = useMemo(() => visitorSummary(doc.rows), [doc.rows]);
+  const stats = [
+    { label: "Rows", value: integer.format(summary.rows) },
+    { label: "Short", value: integer.format(summary.short) },
+    { label: "Over", value: integer.format(summary.over) },
+    {
+      label: "Diff cost",
+      value: money(summary.diffCents),
+      tone: summary.diffCents < 0 ? "text-red-700" : undefined,
+    },
+  ];
+
+  return (
+    <>
+      <p className="text-muted-foreground text-xs">
+        Rows visitors sent in the last 24 hours, checked by n8n against CRM book
+        stock. They live in a public Google Sheet, not in the database.
+      </p>
+      {!doc.ok ? (
+        <p className="text-muted-foreground py-4 text-center text-sm">
+          The visitor sheet did not answer. Press Reload in a minute.
+        </p>
+      ) : doc.rows.length === 0 ? (
+        <p className="text-muted-foreground py-4 text-center text-sm">
+          No visitor rows in the last 24 hours. Try it yourself: email a few
+          count rows to the demo inbox (the steps are on the page behind this
+          report), then press Reload.
+        </p>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+            <dl className="flex gap-6">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="text-muted-foreground text-xs font-medium">
+                    {stat.label}
+                  </dt>
+                  <dd
+                    className={cn(
+                      "text-lg font-semibold tracking-tight tabular-nums",
+                      stat.tone,
+                    )}
+                  >
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="min-w-0">
+              <p className="text-muted-foreground text-xs font-medium">
+                Diff cost by office
+              </p>
+              <ul className="mt-1 flex flex-wrap gap-1.5">
+                {summary.offices.map((o) => (
+                  <li
+                    key={o.officeCode}
+                    title={`${o.rows} rows · ${o.short} short · ${o.over} over`}
+                    className="border-border rounded-md border px-2 py-0.5 text-xs tabular-nums"
+                  >
+                    <span className="font-medium">{o.officeCode}</span>{" "}
+                    <span className={o.diffCents < 0 ? "text-red-700" : ""}>
+                      {money(o.diffCents)}
+                    </span>{" "}
+                    <span className="text-muted-foreground">
+                      · {integer.format(o.rows)} {o.rows === 1 ? "row" : "rows"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <TableRoot>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell>Time, UTC</TableHeaderCell>
+                  <TableHeaderCell>Office</TableHeaderCell>
+                  <TableHeaderCell>Month</TableHeaderCell>
+                  <TableHeaderCell>SKU</TableHeaderCell>
+                  <TableHeaderCell>Product</TableHeaderCell>
+                  <TableHeaderCell className="text-right">Book</TableHeaderCell>
+                  <TableHeaderCell className="text-right">
+                    Counted
+                  </TableHeaderCell>
+                  <TableHeaderCell className="text-right">
+                    Damaged
+                  </TableHeaderCell>
+                  <TableHeaderCell className="text-right">Diff</TableHeaderCell>
+                  <TableHeaderCell>Verdict</TableHeaderCell>
+                  <TableHeaderCell>Comment</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {doc.rows.slice(0, shown).map((r, i) => (
+                  // the browser gets no row id; the list is replaced whole on Reload and only grows at its end
+                  <TableRow key={i}>
+                    <TableCell
+                      className="py-1.5 align-top tabular-nums"
+                      title={stamp(r.receivedAt)}
+                    >
+                      {shortStamp(r.receivedAt)}
+                    </TableCell>
+                    <TableCell className="py-1.5 align-top">
+                      {r.officeCode}
+                    </TableCell>
+                    <TableCell className="py-1.5 align-top">
+                      {monthLabel(r.month)}
+                    </TableCell>
+                    <TableCell className="py-1.5 align-top tabular-nums">
+                      {r.sku}
+                    </TableCell>
+                    <TableCell className="max-w-56 min-w-36 py-1.5 align-top [overflow-wrap:anywhere] whitespace-normal">
+                      {r.product || "—"}
+                    </TableCell>
+                    <TableCell className="py-1.5 text-right align-top tabular-nums">
+                      {quantity(r.bookQty)}
+                    </TableCell>
+                    <TableCell className="py-1.5 text-right align-top tabular-nums">
+                      {quantity(r.countedQty)}
+                    </TableCell>
+                    <TableCell className="py-1.5 text-right align-top tabular-nums">
+                      {quantity(r.damagedQty)}
+                    </TableCell>
+                    <TableCell
+                      className={cn(
+                        "py-1.5 text-right align-top tabular-nums",
+                        (r.diffQty ?? 0) < 0 && "text-red-700",
+                      )}
+                      title={
+                        r.diffCents === null ? undefined : money(r.diffCents)
+                      }
+                    >
+                      {r.diffQty === null ? "—" : signed.format(r.diffQty)}
+                    </TableCell>
+                    <TableCell className="py-1.5 align-top">
+                      <Badge variant={VERDICT_BADGE[r.verdict].variant}>
+                        {VERDICT_BADGE[r.verdict].label}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="max-w-64 min-w-40 py-1.5 align-top [overflow-wrap:anywhere] whitespace-normal">
+                      {r.comment || "—"}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableRoot>
+          {doc.rows.length > shown && (
+            <button
+              type="button"
+              onClick={() => setShown((n) => n + PAGE)}
+              className={CONTROL}
+            >
+              Show {Math.min(PAGE, doc.rows.length - shown)} more
+            </button>
+          )}
+          {doc.truncated && (
+            <p className="text-muted-foreground text-xs">
+              The sheet holds more rows than the report reads; these are the
+              newest.
+            </p>
+          )}
+        </>
+      )}
     </>
   );
 }

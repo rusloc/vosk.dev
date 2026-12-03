@@ -124,7 +124,8 @@ export type DataChat = "ceo-digest";
 
 /**
  * "Try it yourself" for a live workflow. A step may say `{email}` (the demo address, as a mailto link). No sheet link on
- * the site: the public sheets are reached only from the workflow's reply email (owner, 11-16). `samples` are files in
+ * the site: the public sheets are reached only from the workflow's reply email (owner, 11-16); the one exception is
+ * Office cost's template and summary sheets (owner, 12-03), a step's `link`. `samples` are files in
  * public/ the visitor sends as the attachment, listed in their step's pop-up as "Invoice #n" plus a short `note`; a
  * flow whose samples are not invoices names each file (`name`) itself (Office cost, 12-03).
  */
@@ -152,51 +153,9 @@ export type TestFlowStep<Text = string> = {
   /** The step's description: `**…**` bold, `{email}` the demo address. */
   text: Text;
   action?: "samples" | "report" | "chat";
+  /** A public page the step sends the visitor to, opened in a new tab (Office cost's Google Sheets, 12-03). */
+  link?: { href: string; label: Text };
 };
-
-/**
- * Office cost: the five steps of its test, the one source of that copy (the page's icon line, and `test.steps`).
- * DRAFT wording from the earlier three steps, for the owner's review.
- */
-const OFFICE_COST_FLOW: TestFlowStep<{ en: string }>[] = [
-  {
-    icon: "download",
-    label: { en: "Download" },
-    text: {
-      en: "Download the blank count sheet of office OF03 for November 2026, or a ready one to send as it is.",
-    },
-    action: "samples",
-  },
-  {
-    icon: "edit",
-    label: { en: "Fill in" },
-    text: {
-      en: "Type what you counted in the **Counted qty** column of the blank sheet.",
-    },
-  },
-  {
-    icon: "mail",
-    label: { en: "Email" },
-    text: {
-      en: "Email the file to {email} as an attachment: the demo takes 5 files a day from one address.",
-    },
-  },
-  {
-    icon: "reply",
-    label: { en: "Reply" },
-    text: {
-      en: "A reply brings the lines that differ from the CRM, or the sheet and cell of each problem.",
-    },
-  },
-  {
-    icon: "report",
-    label: { en: "Report" },
-    text: {
-      en: "Open the **web report** and pick the open month to see your count in the registry.",
-    },
-    action: "report",
-  },
-];
 
 /**
  * The other n8n demos' tests (owner, 12-03: every automation page has the icon line). Each `text` is the entry's
@@ -359,6 +318,10 @@ export function localize(s: Showcase, locale: Locale): LocalizedShowcase {
             label: x.label[locale],
             text: x.text[locale],
             action: x.action,
+            link: x.link && {
+              href: x.link.href,
+              label: x.link.label[locale],
+            },
           })),
         },
       };
@@ -381,6 +344,73 @@ export const PLATFORM_LABEL: Record<ShowcasePlatform, string> = {
   agent: "AI agent",
 };
 
+/**
+ * Office cost, the sheet path (owner, 12-03): visitors' rows no longer reach the database. The visitor copies rows from
+ * a public template sheet, emails them, and the flow answers and writes them to a public sheet the web report reads
+ * (its "Visitor counts" tab, lib/office-cost/visitor-sheet.ts). These five steps are the one source of the test's copy
+ * (the page's icon line, and `test.steps`). The summary link is added when it is set.
+ * DRAFT wording, for the owner's review.
+ */
+function officeCostSheetFlow(
+  template: string,
+  summary: string | undefined,
+): TestFlowStep<{ en: string }>[] {
+  return [
+    {
+      icon: "sheet",
+      label: { en: "Template" },
+      text: {
+        en: "Open the template sheet: the columns the demo reads, with a few example rows.",
+      },
+      link: { href: template, label: { en: "Open the template sheet" } },
+    },
+    {
+      icon: "edit",
+      label: { en: "Add rows" },
+      text: {
+        en: "Copy it and add a few rows of your own: any of the 12 offices, a month, a SKU and what you counted.",
+      },
+    },
+    {
+      icon: "mail",
+      label: { en: "Email" },
+      text: {
+        en: "Email them to {email}: paste the rows in the message, or attach the Excel file. What you send is **public for 24 hours**, so no real data.",
+      },
+    },
+    {
+      icon: "reply",
+      label: { en: "Reply" },
+      text: {
+        en: "The reply brings an Excel file with each row checked against the CRM book stock, and a link to the public summary.",
+      },
+      ...(summary && {
+        link: { href: summary, label: { en: "Open the public summary" } },
+      }),
+    },
+    {
+      icon: "report",
+      label: { en: "Report" },
+      text: {
+        en: "Open the **web report** and its **Visitor counts** tab to see your rows beside the registry.",
+      },
+      action: "report",
+    },
+  ];
+}
+
+/**
+ * Office cost's sheet route is configured: the template link and the visitor sheet id are both set and valid
+ * (lib/env.ts). Without it the entry has no test steps and is not listed (`showcases` below).
+ */
+const OFFICE_COST_TEST_FLOW =
+  env.OFFICE_COST_TEMPLATE_SHEET_URL && env.OFFICE_COST_VISITOR_SHEET_ID
+    ? officeCostSheetFlow(
+        env.OFFICE_COST_TEMPLATE_SHEET_URL,
+        env.OFFICE_COST_SUMMARY_SHEET_URL,
+      )
+    : undefined;
+
 /** Placeholder marker — an entry still carrying this is not publishable. */
 const UNSET_EMBED_ID = "REPLACE-WITH-EMBED-UUID";
 
@@ -399,7 +429,7 @@ const allShowcases: Showcase[] = [
     // checks each file and loads it into Supabase schema office_cost_demo, and head office reads one registry: the
     // master Excel and the web report here (components/office-cost, /api/office-cost). The canvas is the flow's public
     // copy, data/n8n/office-cost.json (scripts/n8n-export.ts); until it is exported the pop-up has no canvas. Hidden
-    // until OFFICE_COST_DATABASE_URL is set (`showcases` below): set it once the data is loaded and the flow is live.
+    // until OFFICE_COST_DATABASE_URL and the sheet route's two settings are set (`showcases` below).
     // DRAFT copy, for the owner's review.
     workflow: "office-cost",
     report: "office-cost",
@@ -421,8 +451,8 @@ const allShowcases: Showcase[] = [
     },
     test: {
       email: DEMO_INBOX,
-      steps: { en: OFFICE_COST_FLOW.map((step) => step.text.en) },
-      flow: OFFICE_COST_FLOW,
+      steps: { en: (OFFICE_COST_TEST_FLOW ?? []).map((step) => step.text.en) },
+      flow: OFFICE_COST_TEST_FLOW ?? [],
       samples: [
         {
           href: "/samples/office-cost/office-cost-revision-OF03-2026-11.xlsx",
@@ -974,7 +1004,8 @@ const allShowcases: Showcase[] = [
  * CUBE_API_SECRET are both set: without them the detail page cannot be built at all.
  * An automation entry with a data chat is hidden until its reader URL and its n8n webhook URL and secret are all set
  * (lib/ceo-digest/config.ts) and CHAT_ENABLED is "1": without them the chat cannot answer or send, and the page has
- * nothing to show. An automation entry with a web report is hidden until that report's reader URL is set.
+ * nothing to show. An automation entry with a web report is hidden until that report's reader URL is set; Office cost
+ * also waits for its sheet route (OFFICE_COST_TEMPLATE_SHEET_URL and OFFICE_COST_VISITOR_SHEET_ID).
  * Filtering here (rather than at the call site) keeps the list page, generateStaticParams,
  * the sitemap and the 404 path automatically in sync.
  */
@@ -988,6 +1019,10 @@ export const showcases: Showcase[] = allShowcases
       case "cube":
         return isCubeConfigured();
       case "automation":
+        // Office cost is off the site until its Google Sheets route goes live (owner, 2026-12-03 evening: "hide
+        // warehouse demo case from the site for now"): listed only once the template link and the visitor sheet id are
+        // set too, which the owner does at go-live. Its email-only test steps went with this gate.
+        if (s.slug === "office-cost" && !OFFICE_COST_TEST_FLOW) return false;
         // and the chat itself must be on: the page's main button is Ask AI (11-17 SEO check); an entry with a web
         // report (Office cost, 12-03) stays off the site until its reader URL is set, like the cash flow demo
         return (

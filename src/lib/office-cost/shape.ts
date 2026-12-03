@@ -146,8 +146,34 @@ export const MAX_FILE_NAME = 80;
 export const MAX_ERROR_TEXT = 240;
 export const MAX_FILE_ERRORS = 20;
 
-const clip = (text: string, max: number) =>
-  text.length > max ? `${text.slice(0, max - 1)}…` : text;
+/**
+ * Control characters and the invisible direction marks (U+202E and its kin reorder what a reader sees), taken out of
+ * any text a visitor chose before it is shown (security review 12-03, finding 5). Written as code points, so no
+ * invisible character sits in this file: C0, DEL + C1, the Arabic letter mark, zero-width and direction marks,
+ * embeddings and overrides, word joiner to the isolates, the BOM.
+ */
+const UNSAFE_RANGES: readonly (readonly [number, number])[] = [
+  [0x00, 0x1f],
+  [0x7f, 0x9f],
+  [0x61c, 0x61c],
+  [0x200b, 0x200f],
+  [0x202a, 0x202e],
+  [0x2060, 0x2069],
+  [0xfeff, 0xfeff],
+];
+const hex = (code: number) => String.raw`\u{` + code.toString(16) + "}";
+const UNSAFE_CHARS = new RegExp(
+  `[${UNSAFE_RANGES.map(([from, to]) => `${hex(from)}-${hex(to)}`).join("")}]`,
+  "gu",
+);
+
+export const cleanText = (text: string) => text.replace(UNSAFE_CHARS, "");
+
+/** A visitor's text, cleaned and cut to `max` characters. */
+export function clip(text: string, max: number): string {
+  const clean = cleanText(text);
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+}
 
 /** A stored `errors` value as the UI lists it; anything that is not a `{sheet, cell, problem}` entry is dropped. */
 function fileErrors(raw: unknown): RevisionFile["errors"] {

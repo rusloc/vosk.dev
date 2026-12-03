@@ -130,3 +130,61 @@ export type MonthDoc = z.infer<typeof monthSchema>;
 
 /** The most gap lines one month's document carries (a month of the loaded data has a few hundred). */
 export const MAX_LINES = 2000;
+
+// ---------------------------------------------------------------- visitor counts (owner, 12-03)
+
+/**
+ * The second source, beside the database: rows visitors emailed to the demo, checked by the n8n flow against the CRM
+ * book stock and written to a public Google Sheet (never to the database), kept there for 24 hours. The route reads the
+ * sheet (visitor-sheet.ts), validates each row (visitor-counts.ts) and serves this document as `visitor-counts`.
+ */
+export const VISITOR_ARTIFACT = "visitor-counts";
+
+/**
+ * How the flow judged a row: equal to the book, below it, above it, a SKU the CRM does not list, a catalogue SKU the
+ * office did not stock that month, or unreadable.
+ */
+export const VISITOR_VERDICTS = [
+  "match",
+  "short",
+  "over",
+  "unknown_sku",
+  "not_stocked",
+  "bad_row",
+] as const;
+export type VisitorVerdict = (typeof VISITOR_VERDICTS)[number];
+
+/** A demo office code, OF01 to OF12. */
+export const officeCode = z.string().regex(/^OF(0[1-9]|1[0-2])$/);
+
+const visitorRowSchema = z
+  .object({
+    /** UTC, "YYYY-MM-DDTHH:MM:SSZ" */
+    receivedAt: z.string(),
+    officeCode,
+    month: monthParam,
+    sku: z.string(),
+    product: z.string(),
+    /** A quantity the flow could not read or look up is null. */
+    bookQty: z.number().int().nullable(),
+    countedQty: z.number().int().nullable(),
+    damagedQty: z.number().int().nullable(),
+    diffQty: z.number().int().nullable(),
+    diffCents: cents.nullable(),
+    verdict: z.enum(VISITOR_VERDICTS),
+    comment: z.string(),
+  })
+  .strict();
+export type VisitorRow = z.infer<typeof visitorRowSchema>;
+
+export const visitorCountsSchema = z
+  .object({
+    /** false: the sheet did not answer, or not in its agreed layout; `rows` is empty then. */
+    ok: z.boolean(),
+    /** The rows of the last 24 hours, newest first. The sender never leaves the server. */
+    rows: z.array(visitorRowSchema),
+    /** The sheet held more than the route reads. */
+    truncated: z.boolean(),
+  })
+  .strict();
+export type VisitorCountsDoc = z.infer<typeof visitorCountsSchema>;

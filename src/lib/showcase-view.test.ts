@@ -6,6 +6,9 @@ import { assertNoPlaceholders, findPlaceholders } from "./showcase-pages";
  * The showcase item page's view (redesign 12-02, SPEC `.log/report/page - showcase/`). Every gate is switched on so
  * each entry, hidden or not, is built; `showcases` is computed when lib/work.ts loads, hence the fresh registry.
  */
+const OFFICE_COST_TEMPLATE =
+  "https://docs.google.com/spreadsheets/d/1TemplateTemplateTemplate/edit?usp=sharing";
+
 async function loadAll() {
   vi.resetModules();
   const on: Record<string, string> = {
@@ -17,6 +20,9 @@ async function loadAll() {
     SUPPLIER_INBOX_ENABLED: "1",
     CASHFLOW_DATABASE_URL: "postgres://r:pw@db.example.test:5432/postgres",
     OFFICE_COST_DATABASE_URL: "postgres://r:pw@db.example.test:5432/postgres",
+    // Office cost is listed only with its sheet route set (owner, 12-03 evening)
+    OFFICE_COST_VISITOR_SHEET_ID: "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789-_abcd",
+    OFFICE_COST_TEMPLATE_SHEET_URL: OFFICE_COST_TEMPLATE,
     CUBE_API_URL: "https://cube.example.test/cubejs-api/v1",
     CUBE_API_SECRET: "cube-secret",
   };
@@ -184,13 +190,13 @@ describe("the item view, for every showcase", () => {
     const office = all.find((s) => s.slug === "office-cost")!;
     const v = view.buildShowcaseView(office, { webLive: true, chat: null });
     expect(v.testFlow.map((s) => s.label)).toEqual([
-      "Download",
-      "Fill in",
+      "Template",
+      "Add rows",
       "Email",
       "Reply",
       "Report",
     ]);
-    expect(v.testFlow[0]!.action).toBe("samples");
+    expect(v.testFlow[0]!.link?.href).toBe(OFFICE_COST_TEMPLATE);
     expect(v.testFlow.at(-1)!.action).toBe("report");
     // one source: the entry's steps are the flow's descriptions
     if (office.platform !== "automation") throw new Error("not an automation");

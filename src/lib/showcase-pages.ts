@@ -274,7 +274,7 @@ const RAW: Record<string, unknown> = {
     ],
     chips: ["Operations · stock"],
     stack: ["n8n", "PostgreSQL", "Excel", "Custom JS"],
-    glance: [{ label: "Demo limits", value: "5 files/day per sender" }],
+    glance: [{ label: "Demo limits", value: "5 emails/day per sender" }],
     workflowSteps: [
       {
         tag: "1 · Trigger",

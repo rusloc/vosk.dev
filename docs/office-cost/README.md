@@ -106,6 +106,98 @@ Pre-loaded months: all 24 months of CRM and counts are generated; the demo datab
 - `office_cost_n8n`: the flow's Postgres credential; executes only the ingest / reconcile / master functions
   (`SECURITY DEFINER`, like `ceo_digest_n8n`), no direct table writes.
 
+## Visitor counts in Google Sheets (12-03)
+
+**Owner's decision, 2026-12-03:** the database stays exactly as loaded and a visitor never writes to it. A visitor's
+counts go to a Google Sheet, written by the n8n flow; the flow only **reads** the CRM's book stock here to check them.
+Two files, written 12-03, **not applied yet** (the owner pastes both in the Supabase SQL editor as `postgres`):
+
+- **`006-book-stock-lookup.sql`** (any time; changes no table and no existing grant): two read functions for
+  `office_cost_n8n`, both `STABLE`, `SECURITY DEFINER`, `search_path = office_cost_demo, pg_temp`, `EXECUTE` revoked
+  from `PUBLIC`.
+  - `office_cost_demo.fn_book_stock(p_office text, p_month date, p_skus text[])` returns
+    `(office_code text, month date, sku text, product_name text, book_qty integer, unit_cost numeric, unit_cost_cents integer)`,
+    one row per SKU the CRM lists for that office and month, ordered by `sku`. `month` may be any day of the month.
+    SKUs are trimmed and upper-cased, a repeat comes back once. **A SKU is absent when it is unknown or when that
+    office does not stock it that month** (OF03 stocks 876 of 1,000 in Nov 2026; `SKU-00001` is not one). Refused
+    with `22023`: a null argument, an empty list, more than 50 SKUs, an unknown office, a month outside the loaded
+    range (Dec 2024 – Nov 2026). `unit_cost` is in currency units and reaches n8n as text; calculate with
+    `unit_cost_cents`.
+  - `office_cost_demo.fn_offices_skus(p_office text default null, p_month date default null)` returns
+    `(office_code, office_name, city, sku, product_name, category, unit)`, all text: offices x the SKUs each stocks, for
+    the Google template's dropdowns. Defaults: every office, the open month (9,846 rows; OF03 alone 876).
+- **`007-n8n-read-only.sql`** (**only at go-live, after the n8n switch**: the Excel route already writes to the sheet
+  and the daily purge call is out of the flow): revokes `fn_ingest_revision` and `fn_purge_tryit` from
+  `office_cost_n8n` and makes its sessions start read-only. Nothing is dropped. Re-run it after any re-run of 003 or
+  005 (both re-grant the two). With the purge gone, the owner clears the try-it once by hand
+  (`select office_cost_demo.fn_reset_tryit();`; 0 try-it files on 12-03), so no visitor address outlives its 30 days.
+
+**Checked 12-03, read-only on the project** (no DDL run): the lookup's query for OF03 x Nov 2026 returns `SKU-00002`
+35 / 3.13, `SKU-00003` 3 / 43.99, `SKU-00007` 2 / 15.06 and leaves out `SKU-00001`, `SKU-99999`, a null and a repeat;
+50 SKUs give 44 rows in 11 ms on the primary key; the function's body, run as an anonymous block, refuses each bad
+input with `22023`. Not proven until the paste: the function as created, and its grants. Database 385.0 MB
+(403,688,595 bytes, 77.0 %), this schema 57.4 MB: unchanged, and 006 / 007 add no rows.
+
+**Proofs after pasting 006** (as `postgres`; each block rolls back):
+
+```sql
+-- a. the lookup, as n8n: 3 rows (SKU-00002 35 / 3.13 / 313, SKU-00003 3 / 43.99 / 4399, SKU-00007 2 / 15.06 / 1506)
+begin; set local role office_cost_n8n;
+select * from office_cost_demo.fn_book_stock('of03 ', date '2026-11-30',
+  array['SKU-00002', ' sku-00003 ', 'SKU-00002', null, 'SKU-99999', 'SKU-00001', 'SKU-00007']);
+rollback;
+
+-- b. refusals, as n8n: 22023 each (run one at a time)
+begin; set local role office_cost_n8n;
+select * from office_cost_demo.fn_book_stock('OF99', date '2026-11-01', array['SKU-00002']);
+rollback;
+begin; set local role office_cost_n8n;
+select * from office_cost_demo.fn_book_stock('OF03', date '2026-12-01', array['SKU-00002']);
+rollback;
+begin; set local role office_cost_n8n;
+select * from office_cost_demo.fn_book_stock('OF03', date '2026-11-01',
+  (select array_agg('SKU-' || lpad(g::text, 5, '0')) from generate_series(1, 51) g));
+rollback;
+
+-- c. the catalogue, as n8n: 9846 and 12, then 876
+begin; set local role office_cost_n8n;
+select count(*), count(distinct office_code) from office_cost_demo.fn_offices_skus();
+select count(*) from office_cost_demo.fn_offices_skus('OF03');
+rollback;
+
+-- d. EXECUTE: eight names for n8n; 0 rows for everyone else; n8n still reads no table (42501)
+select p.proname from pg_proc p where p.pronamespace = 'office_cost_demo'::regnamespace
+  and has_function_privilege('office_cost_n8n', p.oid, 'execute') order by 1;
+select p.proname, r from pg_proc p
+cross join unnest(array['public', 'anon', 'authenticated', 'office_cost_reader', 'office_cost_loader']) r
+where p.pronamespace = 'office_cost_demo'::regnamespace and has_function_privilege(r, p.oid, 'execute');
+begin; set local role office_cost_n8n; select count(*) from office_cost_demo.crm_stock; rollback;
+```
+
+**Proofs after pasting 007** (go-live):
+
+```sql
+-- a. the writes are refused, as n8n: 42501 permission denied for function, each
+begin; set local role office_cost_n8n;
+select office_cost_demo.fn_ingest_revision('{"office_id":"OF03","month":"2026-11-30","file_name":"t.xlsx","sender":"visitor@example.org","layout_version":"v1","lines":[{"sku":"SKU-00002","counted_qty":1,"row":8}]}'::jsonb);
+rollback;
+begin; set local role office_cost_n8n; select office_cost_demo.fn_purge_tryit(); rollback;
+
+-- b. the reads still answer, as n8n: 3 rows, then 12 rows
+begin; set local role office_cost_n8n;
+select * from office_cost_demo.fn_book_stock('OF03', date '2026-11-01', array['SKU-00002', 'SKU-00003', 'SKU-00007']);
+select * from office_cost_demo.fn_month_status(date '2026-10-01');
+rollback;
+
+-- c. six names for n8n, all provolatile 's'; nothing was written (283); the read-only default is stored
+select p.proname, p.provolatile from pg_proc p where p.pronamespace = 'office_cost_demo'::regnamespace
+  and has_function_privilege('office_cost_n8n', p.oid, 'execute') order by 1;
+select count(*) from office_cost_demo.submissions;
+select rolconfig from pg_roles where rolname = 'office_cost_n8n';
+```
+
+After each paste: MCP `get_advisors(security)`, zero lints.
+
 ## Open
 
 - **Apply the SQL** (`data/office-cost/sql/` 001–004, MCP `execute_sql`, then the "right after apply" proofs and
@@ -120,3 +212,69 @@ Pre-loaded months: all 24 months of CRM and counts are generated; the demo datab
 - A try-it file's name and the text quoted in its errors come from a visitor: the web UI and the master Excel must
   treat them as untrusted text (or not show them for the open month).
 - The page's copy and its price row (automation floor or project size): the owner's call when the page is drafted.
+
+## Site: visitor counts tab
+
+_Owner, 2026-12-03: visitors' counts no longer touch the database. The database stays read-only for the site
+(`office_cost_reader`); the n8n flow writes visitors' rows to a public Google Sheet, kept 24 hours, and the web report
+reads both sources._
+
+- **Read:** `src/lib/office-cost/visitor-sheet.ts` fetches the sheet's `Counts` tab as CSV from
+  `https://docs.google.com/spreadsheets/d/{id}/gviz/tq?tqx=out:csv&headers=1&sheet=Counts`. No credential, no Google
+  SDK: the sheet is shared "anyone with the link can view". 4 s timeout, redirects refused (a sheet that stopped being
+  public redirects to a sign-in page), 1 MB cap, Google's answer kept 60 s in Next's data cache. It never throws: a
+  sheet that does not answer reads as "no rows".
+- **Column contract, in this order:** `received_at` (ISO UTC, `Z`) | `submission_id` | `office_code` (`OF01`…`OF12`) |
+  `month` (`YYYY-MM`) | `sku` | `product` | `book_qty` | `counted_qty` | `damaged_qty` | `diff_qty` | `diff_cost`
+  (**dollars**, the site turns it into cents) | `verdict` (`match` / `short` / `over` / `unknown_sku` / `not_stocked` /
+  `bad_row`) | `comment` | `sender` (masked; never sent to the browser). The header row is checked: with a tab name that
+  does not exist Google answers with the first tab. A quantity or cost the flow cannot give is an empty cell.
+  **Keep the cells plain text or plain numbers:** a date-formatted `received_at` or `month` fails the row, and in a
+  column of mostly numbers Google's CSV drops the text cells.
+- **Checks** (`visitor-counts.ts`, tests beside it): a row with any cell outside the contract is dropped, so are rows
+  older than 24 hours or stamped more than 10 minutes ahead; at most the newest 1,000 rows; control and direction
+  characters stripped, text cut (SKU 40, product 120, comment 300). Everything is shown as plain text.
+- **Route:** `/api/office-cost/visitor-counts`, 60 s at the CDN, 404 while the sheet id is unset. The whole route now
+  answers 404 to any query string (security review, finding 6), and a file's name and error text lose control and
+  direction characters too (finding 5, `clip()` in `shape.ts`).
+- **UI:** a "Visitor counts" tab in the report, beside Discrepancies and Files; absent while the source is off.
+- **Env (Vercel, all optional, none secret, server-only):** `OFFICE_COST_VISITOR_SHEET_ID` (the id between `/d/` and
+  `/edit`), `OFFICE_COST_TEMPLATE_SHEET_URL`, `OFFICE_COST_SUMMARY_SHEET_URL` (full `https://docs.google.com/spreadsheets/…`
+  links). The tab needs the id. "Try it yourself" on the page switches to the sheet steps (Template › Add rows › Email ›
+  Reply › Report) once the id and the template link are both set, at the next build; the summary link is added to the
+  Reply step when set. A malformed value fails the build.
+
+## n8n: visitor rows to Google Sheets
+
+_Built 2026-12-03 on n8n.vosk.dev, all inactive / unpublished until the owner's go. Spreadsheet ids are not in this
+repo; the owner has them (Vercel env above)._
+
+- **Two public Google Sheets** in the demo inbox account's Drive, made by the one-off flow "Office cost – create the two
+  sheets (one-off)":
+  - "Office cost – count template": tab `Count` (`Office | Month | SKU | Counted | Damaged | Comment`, header frozen and
+    protected, office dropdown OF01–OF12, month and SKU as text, four OF03 Nov 2026 example rows) and a protected tab
+    `Products` (SKU, product, unit). Anyone with the link can edit; editors cannot share. Scratch space only: nothing in
+    it is read automatically, and it is reset every hour.
+  - "Office cost – visitor counts": tab `Counts` (gid 0) with the fixed contract `received_at | submission_id |
+    office_code | month | sku | product | book_qty | counted_qty | damaged_qty | diff_qty | diff_cost | verdict |
+    comment | sender`, written only by n8n with RAW values (text columns text, integers, `diff_cost` in dollars with 2
+    decimals); tab `Summary` (gid 1): COUNTIFS/SUMIF table by office plus a pivot by office, month and verdict. Anyone
+    with the link can view. Verdicts: `match`, `short`, `over`, `not_stocked` (a catalogue SKU the CRM does not list for
+    that office and month), `unknown_sku`, `bad_row`. A row whose office is not OF01–OF12 is never written (the reply
+    still lists it).
+- **"Office cost – visitor rows"** (sub-flow): verified office-cost mail with no revision file and "office cost" in the
+  subject. Reads rows pasted in the body (Gmail's HTML table, or tab-separated text; header optional), at most 50,
+  checks each one, enforces 1,000 rows per rolling 24 hours (counted in the sheet; one notice per sender), reads book
+  stock with `fn_book_stock` (read-only; one query, the lookup passed as one comma-free string), appends to `Counts`,
+  replies with the rows as .xlsx and the sheet links. Comments: control and bidi characters stripped, 300 characters,
+  a leading `= + - @` gets `'`. Sender masked (`k***@gmail.com`). Successful runs are not saved.
+- **"Office cost revision – to Google Sheets"**: the prepared replacement of the live Excel route
+  (`WvqlqQUoUOSgynbB`, left as it is for rollback). Same file checks; any office; a rejected file gets the cells to fix;
+  an accepted file's counted lines (at most 50, those that differ from the file's Book qty column first) go to the
+  visitor rows flow. No `fn_ingest_revision`, no 30-day purge; the day-6 head-office registry run is kept (read-only).
+- **Router** (`NEWtvOtSGRoE3XK2`): a saved, unpublished draft adds the `office-cost-rows` route and points the Excel
+  route at the replacement. Same verification and caps as before (DMARC pass, 5 per sender, 150 replies a day).
+- **"Office cost – purge visitor rows"** (hourly): deletes `Counts` rows older than 24 hours and resets the template.
+- Go-live order: owner applies `006` (`fn_book_stock`) → one test of the visitor rows flow with the real lookup → publish visitor
+  rows, the Excel replacement and the purge flow → publish the router draft → unpublish the old Excel flow (before
+  `007` takes `fn_ingest_revision` and `fn_purge_tryit` from `office_cost_n8n`) → one real email per route.

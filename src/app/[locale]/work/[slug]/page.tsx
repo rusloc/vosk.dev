@@ -423,6 +423,18 @@ export default async function ShowcasePage({ params }: Props) {
                             ))}
                           </ul>
                         )}
+                        {item.link && (
+                          // inline-block: `.action` is a button's look, and its top margin needs a box
+                          <a
+                            href={item.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={flow.action}
+                            style={{ display: "inline-block" }}
+                          >
+                            {item.link.label} →
+                          </a>
+                        )}
                         {item.action === "report" && (
                           <ModalTrigger
                             target="report"

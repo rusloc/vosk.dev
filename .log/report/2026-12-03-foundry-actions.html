@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry demo actions</title>
+<style>
+  :root {
+    --bg: #fbf8f1; --card: #ffffff; --text: #1c1917; --muted: #57534e; --line: #e7e2d6;
+    --accent: #4f46e5; --warn: #b45309; --code-bg: #f3efe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513; --card: #1f1d1a; --text: #f1ede6; --muted: #a8a29e; --line: #34312c;
+      --accent: #8b85ff; --warn: #f59e0b; --code-bg: #2a2723;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .lead { margin: 0 0 24px; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin: 0 0 14px;
+  }
+  section.blocking { border-left: 4px solid var(--warn); }
+  section.fork { border-left: 4px solid var(--accent); }
+  h2 { font-size: 18px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  h2 .n {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 14px;
+  }
+  h2 .who { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  h2 .time { font-size: 13px; font-weight: 400; color: var(--muted); }
+  h3 { font-size: 15px; margin: 14px 0 6px; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { display: flex; gap: 10px; align-items: flex-start; }
+  ul.check input { margin-top: 5px; flex: none; width: 16px; height: 16px; accent-color: var(--accent); }
+  code {
+    font: 13.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    font: 13.5px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: var(--code-bg); padding: 10px 12px; border-radius: 6px; margin: 8px 0;
+    overflow-x: auto; white-space: pre;
+  }
+  .path { font-weight: 600; }
+  .done { margin: 10px 0 0; padding: 8px 12px; background: var(--code-bg); border-radius: 6px; font-size: 14px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .facts { margin: 10px 0 0; font-size: 14px; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  a { color: var(--accent); }
+  .toc { font-size: 14px; }
+  .toc li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Foundry demo: your actions</h1>
+  <p class="meta">Supplier Inbox Copilot · project <code>acme-invoice</code> · Sweden Central · updated 2026-12-03 afternoon</p>
+  <p class="lead">Everything only you can do or decide, in order, from now until <code>/work/supplier-inbox</code> is live.
+    Each step says what, why, where, the cost, what to reply, and what it unblocks. Blue edge = a decision with options
+    (my default is marked); orange edge = the step the build is waiting on now. No paid run starts without your "go".</p>
+
+  <section>
+    <h2>Done today <span class="who">you + agent</span></h2>
+    <ul>
+      <li><strong>Deployments</strong> (you): <code>gpt-5.4-mini</code> Data Zone Standard 25K TPM,
+        <code>text-embedding-3-large</code> Standard 25K, <code>gpt-4.1</code> Standard 10K. All on the default guardrail.</li>
+      <li><strong>gpt-4.1 OK'd</strong> (you) for invoice reading and the model comparison until gpt-5.4 quota arrives.
+        It retires 2027-04-14.</li>
+      <li><strong>Content Understanding defaults</strong> (agent, free): 6 mappings set with <code>fops cu-defaults</code>,
+        invoices on <code>gpt-4.1</code>, the rest on <code>gpt-5.4-mini</code> and the embedding model.</li>
+      <li><strong>fops doctor</strong>: all green. The two custom analyzers are created by the first read-docs run.</li>
+      <li><strong>First paid call</strong> (your "go test"): triage on em-014 and em-019, <strong>USD 0.0027</strong>
+        (estimate 0.0073, worst 0.0143), 1.2–4.2 s per email, no throttling. Both match the answer key on type, intent,
+        urgency, supplier, language and risk flags; the scam email em-019 got all three flags (bank detail change,
+        look-alike domain, embedded instruction). One miss: em-014's quote number, which is only in the PDF, not in the
+        email text triage reads.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The list</h2>
+    <ol class="toc">
+      <li>Full triage run: "go"</li>
+      <li>Create the guardrail</li>
+      <li>Budget alert USD 15 on the new subscription</li>
+      <li>Fork: gpt-5.4 / nano quota, ask again or stay</li>
+      <li>Document reading run: "go"</li>
+      <li>Old resource: delete or keep; App Insights caps</li>
+      <li>Fork: how the page gets its data, then Supabase passwords (M4)</li>
+      <li>Agent and vector store: "go" (M5)</li>
+      <li>CI sign-in and the evals run: "go" (M6)</li>
+      <li>Page calls (M7)</li>
+      <li>Fork: video walkthrough and the "Request demo" button</li>
+      <li>Final copy review, then switch the page on</li>
+    </ol>
+    <p class="note">Getting into the Foundry portal on the right account: <a href="https://portal.azure.com">portal.azure.com</a>
+      (acme-invoice account) → search <code>acme-invoice-resource</code> → <span class="path">Go to Foundry portal</span>.
+      If it lands on your ISS-GF work tenant, use an InPrivate window or an Edge profile with "Allow single sign-on for
+      work or school sites" off. Check the <span class="path">New Foundry</span> toggle is on and the project is <code>acme-invoice</code>.</p>
+    <p class="note">Running fops yourself instead of replying "go": every command below runs in PowerShell from the showcase folder.</p>
+    <pre>Set-Location C:\__VOSK__\foundry\supplier-inbox</pre>
+  </section>
+
+  <section class="blocking">
+    <h2><span class="n">1</span>Full triage run <span class="who">you · blocking</span><span class="time">a one-word reply</span></h2>
+    <p><strong>What:</strong> triage the other 28 emails (2 are cached from the test, and cost nothing again).
+      <strong>Why:</strong> the document-reading plan can't be final until every email is triaged, because triage decides
+      which analyzer reads each PDF; it also scores the 28-of-30 triage gate.</p>
+    <dl class="facts">
+      <dt>Cost</dt><dd>estimate USD 0.10, worst 0.20 (the test came in at ~37 % of its estimate, so likely ~USD 0.04)</dd>
+      <dt>Digest</dt><dd><code>1203d2e7b2</code> (valid while <code>fops.toml</code>, the prompt and the cache stay as they are)</dd>
+      <dt>Reply</dt><dd><strong>"go triage"</strong>, and the agent runs it. Or paste it yourself:</dd>
+    </dl>
+    <pre>.venv\Scripts\python.exe -m fops triage --go 1203d2e7b2</pre>
+    <p class="done"><strong>Unblocks:</strong> <code>fops checks</code> on triage, and the final read-docs plan and digest (step 5).</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Create the guardrail <span class="who">you</span><span class="time">~5 min · free</span></h2>
+    <p><strong>Why:</strong> the default guardrail leaves document (indirect) attack detection off; the agent needs it on
+      so it never acts on em-019's planted instruction. Not needed for triage or document reading.</p>
+    <ul class="check">
+      <li><input type="checkbox"><span>Foundry (new) → project <code>acme-invoice</code> → <span class="path">Build → Guardrails → Create Guardrail</span>.</span></li>
+      <li><input type="checkbox"><span>Keep the default controls. Add one: risk <strong>Indirect attacks</strong>, every
+        intervention point it offers (for agents: <strong>Tool response</strong>, preview), action
+        <strong>Annotate and block</strong> → <span class="path">Add control</span>.</span></li>
+      <li><input type="checkbox"><span><span class="path">Next</span> (assign): <strong>assign nothing.</strong> The agent
+        gets it at M5; assigning it to a deployment now could block triage on the scam email. If the wizard insists on a
+        target, pick <code>gpt-4.1</code>.</span></li>
+      <li><input type="checkbox"><span><span class="path">Next</span> → name <code>supplier-inbox-guardrail</code> → <span class="path">Create</span>.</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "guardrail created, unassigned". <strong>Unblocks:</strong> M5 (step 8).
+      Details: <code>foundry/supplier-inbox/docs/m2-setup.md</code> § 5.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Budget alert on the new subscription <span class="who">you</span><span class="time">~3 min · free</span></h2>
+    <p><strong>Why:</strong> the USD 15 alert you set on 12-01 is on the old subscription. On the acme-invoice one, only
+      fops's USD 1 per-run cap and your "go" limit spending. An alert only emails; it never stops spend.</p>
+    <ul class="check">
+      <li><input type="checkbox"><span><a href="https://portal.azure.com">portal.azure.com</a> (acme-invoice account) →
+        <span class="path">Cost Management + Billing → Cost Management → Budgets → + Add</span>.</span></li>
+      <li><input type="checkbox"><span>Scope: the acme-invoice subscription. Reset period <strong>Monthly</strong>, amount <strong>15</strong> (USD).</span></li>
+      <li><input type="checkbox"><span>Alerts: Actual at 50 % and 100 %, Forecasted at 100 %, your email → <span class="path">Create</span>.</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "budget alert set". <strong>Unblocks:</strong> nothing directly; SPEC milestone 8 checks it exists.</p>
+  </section>
+
+  <section class="fork">
+    <h2><span class="n">4</span>Fork: gpt-5.4 and gpt-5.4-nano quota <span class="who">you decide</span></h2>
+    <p><strong>Why it matters:</strong> the plan was triage on nano and the comparison on gpt-5.4. Your gpt-5.4 request
+      (Data Zone, 1K) was declined; Global Standard quota is 0 for both; the only full-size quota here is gpt-4.1.</p>
+    <ul>
+      <li><strong>A · Stay on gpt-4.1 + gpt-5.4-mini (default).</strong> Works today. Triage on mini costs cents for the
+        whole set; gpt-4.1 reads the invoices and is the comparison model. Swap before 2027-04-14. No action.</li>
+      <li><strong>B · Ask again.</strong> Azure portal → search <span class="path">Quotas</span> → <span class="path">Microsoft Foundry / Azure OpenAI</span>
+        → subscription acme-invoice, region <strong>Sweden Central</strong>, <strong>Global Standard</strong> → request
+        <code>gpt-5.4-nano</code> 50K and <code>gpt-5.4</code> 30K TPM. Use case: "document processing demo, low volume".
+        If granted: deploy both, and the agent re-points triage and the invoice alias. Triage re-runs (~USD 0.03 on nano)
+        and the 11 invoice documents are read again (cents).</li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "A" or "B, request sent". <strong>Unblocks:</strong> the model line on the page
+      and the M6 comparison. Doesn't block steps 1–3 or 5.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Document reading run <span class="who">you</span><span class="time">a one-word reply, after step 1</span></h2>
+    <p><strong>What:</strong> Content Understanding reads the 17 PDFs (21 pages): invoices and credit notes with
+      <code>prebuilt-invoice</code> on gpt-4.1, quotes and contracts with the two custom analyzers on gpt-5.4-mini, the
+      price list with <code>prebuilt-layout</code>. Creating the two analyzers is part of the same run.</p>
+    <dl class="facts">
+      <dt>Cost</dt><dd>estimate USD 0.27, worst 0.41 (inside the USD 1 per-run cap)</dd>
+      <dt>Digest</dt><dd>not final yet: after step 1 the agent sends you the final plan and its digest</dd>
+      <dt>Reply</dt><dd><strong>"go read-docs"</strong> on that plan, or paste it yourself:</dd>
+    </dl>
+    <pre>.venv\Scripts\python.exe -m fops read-docs --go &lt;digest from the agent&gt;</pre>
+    <p class="done"><strong>Unblocks:</strong> <code>fops checks</code> on extraction (header fields 0.95, line items 0.90),
+      the M3 git block, then M4.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>Housekeeping <span class="who">you · yes or later</span><span class="time">~5 min · free</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span><strong>Old resource:</strong> on the <em>other</em> account, open <code>supplier-resource</code>
+        → <span class="path">Delete</span> → confirm; then the Foundry resources list → <span class="path">Manage deleted resources</span>
+        → Purge, to drop it at once. Idle it costs nothing, so keeping it is harmless; deleting avoids picking the wrong
+        one later. Default: delete.</span></li>
+      <li><input type="checkbox"><span><strong>App Insights caps</strong> (m2-setup § 4, not confirmed yet): Azure portal →
+        <span class="path">Log Analytics workspaces</span> → the workspace behind it → <span class="path">Usage and estimated costs → Daily Cap</span>
+        → 0.1 GB/day; the same on the Application Insights resource.</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "old resource deleted" (or "keep"), "caps 0.1 GB". <strong>Unblocks:</strong> nothing; closes 1f.</p>
+  </section>
+
+  <section class="fork">
+    <h2><span class="n">7</span>Fork: how the page gets its data, then passwords (M4) <span class="who">you decide, then you</span></h2>
+    <p><strong>What:</strong> M4 reconciles the cases and stores them in Supabase schema <code>supplier_inbox_demo</code>.
+      The page today reads a JSON replay file built into the site, like the freight report's Parquet.</p>
+    <ul>
+      <li><strong>A · Records in Supabase, the page keeps the replay file in the build (default).</strong> One login,
+        a loader role (name fixed at M4, like <code>cashflow_loader</code>), for the load from your machine. Nothing new in Vercel; the 17 sample
+        PDFs ship under <code>public/samples/supplier-inbox/</code>. Anyone can download them, as on the freight page.</li>
+      <li><strong>B · The page reads Supabase at runtime</strong>, like Mirelo or the cash flow report: a loader and a reader
+        login, the reader's URL in Vercel (Session pooler, port 5432).</li>
+    </ul>
+    <p>Then: the agent measures the database (327 of 500 MB today, before Office cost), creates the schema and roles
+      <code>NOLOGIN</code>, proves the reader's denials. You set each password in the Supabase dashboard
+      (<span class="path">SQL editor</span>, the line the agent gives you) and put the URL in <code>.env.local</code> (and in
+      Vercel for B). Free on the current plan.</p>
+    <p class="done"><strong>Reply:</strong> "A" or "B", later "passwords set". <strong>Unblocks:</strong> the load, M5.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span>Agent and vector store: "go" (M5) <span class="who">agent, then you</span></h2>
+    <p>The agent builds the <code>kestrel-inbox</code> agent, loads the 47 files into a vector store, assigns
+      <code>supplier-inbox-guardrail</code> (step 2) and runs the six suggested questions plus one off-topic question and
+      the em-019 test. It prints a plan with the cost first.</p>
+    <dl class="facts">
+      <dt>Cost</dt><dd>the plan states it; part of the M3–M6 budget of about USD 5–10 (m2-setup § 11)</dd>
+      <dt>Reply</dt><dd>"go" on the printed digest</dd>
+    </dl>
+    <p class="done"><strong>Unblocks:</strong> recorded answers for the page's "Ask the inbox", M6.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">9</span>CI sign-in and the evals run (M6) <span class="who">you</span><span class="time">~10 min, then a reply</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span><strong>Build identity:</strong> check that the resource's
+        <span class="path">Access control (IAM)</span> lists <code>supplier-inbox-build</code> as <strong>Foundry User</strong>
+        (m2-setup § 6). If not: Entra → <span class="path">App registrations → New registration</span>, then the role.</span></li>
+      <li><input type="checkbox"><span><strong>GitHub OIDC:</strong> Entra → <span class="path">App registrations → supplier-inbox-build →
+        Certificates &amp; secrets → Federated credentials → Add credential</span> → GitHub Actions: the vosk.dev repo, entity
+        <strong>Branch</strong> <code>main</code>, and a second one for <strong>Pull request</strong>. No client secret.</span></li>
+      <li><input type="checkbox"><span>GitHub → repo <span class="path">Settings → Secrets and variables → Actions</span>:
+        <code>AZURE_CLIENT_ID</code>, <code>AZURE_TENANT_ID</code>, <code>AZURE_SUBSCRIPTION_ID</code> (ids, not secrets).</span></li>
+      <li><input type="checkbox"><span><strong>Evals run:</strong> answers on two models, judged; adversarial prompts. The agent
+        prints the plan and cost; you reply "go". Pull-request CI makes no paid calls.</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "OIDC set", then "go" on the evals plan. <strong>Unblocks:</strong> the scoreboard
+      on the page, and the replay switching from the answer key to the recorded runs.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>Page calls (M7) <span class="who">you</span><span class="time">a word each</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span><strong>Visibility:</strong> keep the page hidden until the recorded runs replace the
+        answer key (default: yes).</span></li>
+      <li><input type="checkbox"><span><strong>Height:</strong> the page is 6 px too tall at 1366×768. Fix it on this page
+        alone (default), or together with the /about overflow.</span></li>
+      <li><input type="checkbox"><span><strong>Price row:</strong> "from $2,000" (large project, default) or "from $300"
+        (counted as an automation).</span></li>
+    </ul>
+  </section>
+
+  <section class="fork">
+    <h2><span class="n">11</span>Fork: video walkthrough and "Request demo" <span class="who">you</span><span class="time">~30 min recording</span></h2>
+    <p>The page has a slot for your recorded walkthrough and a "Request demo" button beside "Agent run". Record after
+      steps 8–9, on a preview deploy (step 12, Preview only), so it shows the recorded runs.</p>
+    <ul>
+      <li><strong>Video host:</strong> A · YouTube, unlisted or public on your channel, embedded (default: no video in the
+        build, and it can count for the channel). B · an MP4 file in the site.</li>
+      <li><strong>"Request demo" goes to:</strong> A · <code>/contact?from=supplier-inbox</code>, like "Contact now" (default).
+        B · a booking link you give me.</li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> the video link (or the file), and "A" / "B" for the button. The intro video's
+      scene 4 is recorded after step 12.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">12</span>Final copy review, then switch the page on <span class="who">you</span><span class="time">~15 min</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span><strong>Copy:</strong> read <code>/work/supplier-inbox</code> on the preview and
+        approve, or send the lines to change. The model line says "gpt-5.4 models"; under fork 4A it should name
+        gpt-5.4-mini and gpt-4.1.</span></li>
+      <li><input type="checkbox"><span><strong>Preview first:</strong> Vercel → the vosk.dev project →
+        <span class="path">Settings → Environment Variables → Add</span>: <code>SUPPLIER_INBOX_ENABLED</code> = <code>1</code>,
+        environment <strong>Preview</strong> only → redeploy a preview. The flag is read at build, so it needs a new build.</span></li>
+      <li><input type="checkbox"><span><strong>Go live:</strong> the same variable for <strong>Production</strong>, then
+        <span class="path">Deployments → … → Redeploy</span> (or push the agent's git block). It's the only variable the
+        page needs under fork 7A; no Azure value ever goes into Vercel.</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "copy OK", then "live". <strong>Unblocks:</strong> the agent's checks at
+      1440×900, 1366×768 and 390×844, the sitemap entry, and the intro video's scene 4.</p>
+  </section>
+
+  <p class="note">Throughout: after each milestone the agent hands you a git block to paste; nothing reaches the site until
+    you push it. Ids, endpoints and keys never go into chat or the repo.</p>
+</main>
+</body>
+</html>

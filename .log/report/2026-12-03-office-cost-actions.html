@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office cost actions</title>
+<style>
+  :root {
+    --bg: #fbf8f1; --card: #ffffff; --text: #1c1917; --muted: #57534e; --line: #e7e2d6;
+    --accent: #4f46e5; --warn: #b45309; --code-bg: #f3efe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513; --card: #1f1d1a; --text: #f1ede6; --muted: #a8a29e; --line: #34312c;
+      --accent: #8b85ff; --warn: #f59e0b; --code-bg: #2a2723;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .lead { margin: 0 0 24px; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin: 0 0 14px;
+  }
+  section.blocking { border-left: 4px solid var(--warn); }
+  section.fork { border-left: 4px solid var(--accent); }
+  h2 { font-size: 18px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  h2 .n {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 14px;
+  }
+  h2 .who { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  h2 .time { font-size: 13px; font-weight: 400; color: var(--muted); }
+  h3 { font-size: 15px; margin: 14px 0 6px; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { display: flex; gap: 10px; align-items: flex-start; }
+  ul.check input { margin-top: 5px; flex: none; width: 16px; height: 16px; accent-color: var(--accent); }
+  code {
+    font: 13.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    font: 13.5px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: var(--code-bg); padding: 10px 12px; border-radius: 6px; margin: 8px 0;
+    overflow-x: auto; white-space: pre;
+  }
+  .path { font-weight: 600; }
+  .done { margin: 10px 0 0; padding: 8px 12px; background: var(--code-bg); border-radius: 6px; font-size: 14px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .facts { margin: 10px 0 0; font-size: 14px; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  a { color: var(--accent); }
+  .toc { font-size: 14px; }
+  .toc li { margin: 2px 0; }
+  blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--line); color: var(--text); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Office cost demo: your actions</h1>
+  <p class="meta">Excel warehouse stock revision · schema <code>office_cost_demo</code> on Supabase <code>howpxpdnjjzdwqrgxkee</code> · n8n workflow <code>WvqlqQUoUOSgynbB</code> · updated 2026-12-03 evening</p>
+  <p class="lead">Everything only you can do or decide, in order, from now until <code>/work/office-cost</code> is live.
+    Each step says what, why, where, the cost, what to reply, and what it unblocks. Blue edge = a decision with options
+    (my default is marked); orange edge = the step the build is waiting on now. Nothing here costs money: Supabase free
+    plan, your own n8n server, the demo Gmail inbox.</p>
+
+  <section>
+    <h2>Done today <span class="who">agents</span></h2>
+    <ul>
+      <li><strong>Data and Excel:</strong> generator (seed 20261203): 12 offices × 1,000 SKUs × 24 months; the revision
+        layout, the samples (blank OF03, filled OF03, OF07 with errors, the October master) and a master template with a
+        real PivotTable, checked in Excel.</li>
+      <li><strong>SQL reviewed</strong> (001–004): hardening, RLS, grants and Data API exposure sound. Added
+        <code>fn_purge_tryit()</code> (30-day try-it delete, n8n can run it but not shorten it); <code>fn_reset_tryit</code>
+        takes an age; the loader may read the registry to check its totals. Dry-run on a local Postgres with the real rows:
+        every denial <code>42501</code>, loaded size <strong>57.5 MB</strong>.</li>
+      <li><strong>Supabase, half applied:</strong> database <strong>327.4 MB (65.5 %)</strong> before; <code>001</code> applied
+        (schema, five empty tables, the registry view); nobody but <code>postgres</code> can reach it, advisors zero lints.
+        <code>002</code> (the three logins) was declined by the permission check, so <code>003</code>/<code>004</code> wait.
+        After the load: about 385 MB (77 %), under the 450 MB line.</li>
+      <li><strong>Loader:</strong> <code>scripts/office-cost-load.ts</code> (refuses port 6543, measures the database first,
+        refuses past 450 MB, checks 20 figures against the manifest).</li>
+      <li><strong>n8n flow</strong> "Office cost revision (public demo)", inactive: validation of layout and every count
+        cell, reply with the cells to fix, reconcile, reply with the gaps plus a registry workbook, monthly head-office email
+        (day 6, 07:00 UTC), daily try-it purge (03:15 UTC), SPF/DKIM check (unverified senders only for OF03), visitor text
+        escaped. Tested on the samples: filled OF03 876 lines, 0 errors; OF07 → E19, E47 and B2 (unknown office).</li>
+      <li><strong>Web page</strong> <code>/work/office-cost</code>: workflow pop-up with try-it steps and samples, the web
+        report (month picker, office status, discrepancies, files), hidden until its database URL is set. Typecheck, lint,
+        2,081 tests and the build pass; no scroll at 1440×900, 1280×800, 1366×768.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The list</h2>
+    <ol class="toc">
+      <li>Fork: finish the database (A / B / C)</li>
+      <li>Three passwords, then the load</li>
+      <li>n8n Postgres credential, and the three nodes switched to it</li>
+      <li>Head-office address for the monthly email</li>
+      <li>Publish the workflow</li>
+      <li>Fork: the router edit, you or the agent</li>
+      <li>Live test: two emails</li>
+      <li>Vercel: switch the page on (last)</li>
+    </ol>
+    <p class="note">Then the <a href="#decisions">Decisions</a> section: master Excel, try-it purge, OF03 limits, price row,
+      size, copy sign-off, privacy line. They don't block steps 1–5.</p>
+  </section>
+
+  <section class="fork blocking">
+    <h2><span class="n">1</span>Fork: finish the database <span class="who">you decide · blocking</span><span class="time">a one-word reply, or ~5 min</span></h2>
+    <p><strong>Why:</strong> <code>002-roles.sql</code> creates the three logins (<code>office_cost_loader</code>,
+      <code>office_cost_reader</code>, <code>office_cost_n8n</code>, all <code>NOLOGIN</code> until step 2). The agent's
+      call was declined by the permission check; it didn't retry.</p>
+    <ul>
+      <li><strong>A · Allow it (default).</strong> Reply <strong>"apply 002–004"</strong>. The agent runs the three files
+        again; when the permission prompt appears, approve it.</li>
+      <li><strong>B · Run it yourself.</strong> Supabase dashboard → project <code>vosk.dev</code> →
+        <span class="path">SQL editor</span> → paste and run, in this order:
+        <code>data/office-cost/sql/002-roles.sql</code>, <code>003-functions.sql</code>, <code>004-comments.sql</code>. Reply "applied".</li>
+      <li><strong>C · Undo.</strong> <code>drop schema office_cost_demo cascade;</code> (no roles exist yet to drop).</li>
+    </ul>
+    <p>Then the agent runs the "right after apply" proofs (<code>data/office-cost/sql/README.md</code> § Proofs, 1–5):
+      each new role against other tenants' real rows (<code>mirelo_demo</code>, <code>cashflow_demo</code>, <code>qbo</code>,
+      <code>demo_sales</code>, <code>livechat</code>) → <code>42501</code>; n8n can't insert directly; anon / authenticated
+      have no usage; exactly six functions are n8n's; the role attributes; <code>get_advisors(security)</code> zero lints.
+      It also checks each function's body against the file, since the 32 KB <code>003</code> goes through by hand.</p>
+    <dl class="facts">
+      <dt>Cost</dt><dd>free</dd>
+      <dt>Reply</dt><dd>"apply 002–004" (A), "applied" (B) or "undo" (C)</dd>
+    </dl>
+    <p class="done"><strong>Unblocks:</strong> step 2 (the roles must exist before passwords).</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Three passwords, then the load <span class="who">you</span><span class="time">~10 min · free</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span>Generate three passwords, 32+ characters each (a password manager). They never go
+        into chat or the repo.</span></li>
+      <li><input type="checkbox"><span>Supabase → <span class="path">SQL editor</span>, once:</span></li>
+    </ul>
+    <pre>alter role office_cost_loader login password '&lt;generated, 32+ chars&gt;';
+alter role office_cost_reader login password '&lt;generated, 32+ chars&gt;';
+alter role office_cost_n8n    login password '&lt;generated, 32+ chars&gt;';</pre>
+    <ul class="check">
+      <li><input type="checkbox"><span>In <code>.env.local</code> add <code>OFFICE_COST_LOAD_DATABASE_URL</code>: the
+        <strong>Session pooler</strong> string from <span class="path">Connect</span>, port <strong>5432</strong> (a 6543 URL
+        is refused), user <code>office_cost_loader.howpxpdnjjzdwqrgxkee</code>, your password.</span></li>
+      <li><input type="checkbox"><span>PowerShell, from the repo root:</span></li>
+    </ul>
+    <pre>Set-Location C:\__VOSK__
+node --env-file=.env.local --import tsx scripts/office-cost-load.ts
+node --env-file=.env.local --import tsx scripts/office-cost-load.ts --verify</pre>
+    <p class="note">The loader prints the database size first and stops if the load would pass 450 MB. It loads the five
+      tables in one transaction and checks 20 figures against the manifest. A reload wipes whatever the try-it wrote.
+      Keep the reader's and n8n's strings for steps 3 and 8.</p>
+    <dl class="facts">
+      <dt>Cost</dt><dd>free (~58 MB of the 500 MB plan)</dd>
+      <dt>Reply</dt><dd>"loaded", plus the loader's last lines (row counts and checks; they hold no secret)</dd>
+    </dl>
+    <p class="done"><strong>Unblocks:</strong> the agent's "after the load" proofs (6–11: the reader reads October's
+      9,847 lines and can't write or see a sender; n8n's functions answer; the purge leaves the history alone; advisors
+      again), then steps 3 and 7.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>n8n Postgres credential <span class="who">you</span><span class="time">~5 min · free</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span><a href="https://n8n.vosk.dev">n8n.vosk.dev</a> → <span class="path">Overview →
+        Credentials → Create → Postgres</span>. Name it exactly <code>office-cost (office_cost_n8n)</code>.</span></li>
+      <li><input type="checkbox"><span>Host: the Supabase <strong>Session pooler</strong> host, port <strong>5432</strong>,
+        database <code>postgres</code>, user <code>office_cost_n8n.howpxpdnjjzdwqrgxkee</code>, the n8n password,
+        SSL <strong>require</strong> → <span class="path">Save</span> (the connection test should pass).</span></li>
+      <li><input type="checkbox"><span>Open the workflow <code>WvqlqQUoUOSgynbB</code> and pick that credential on its
+        <strong>three</strong> Postgres nodes: <span class="path">Load and reconcile</span>,
+        <span class="path">Read the month registry</span>, <span class="path">Delete try-it files older than 30 days</span>.
+        Save.</span></li>
+    </ul>
+    <p><strong>Watch out:</strong> n8n auto-attached the only Postgres credential it had, <strong>"Postgres account"</strong>
+      (another demo's login), to those three nodes, and the agent couldn't clear it. Switch all three before anything
+      runs. If one is missed, its calls should fail on permissions rather than leak data, but the flow won't work.</p>
+    <p class="done"><strong>Reply:</strong> "credential set". <strong>Unblocks:</strong> step 5.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Head-office address <span class="who">you</span><span class="time">~1 min · free</span></h2>
+    <p><strong>What:</strong> on day 6 of each month at 07:00 UTC the flow emails last month's registry and office status to
+      head office. The address sits in the node <span class="path">Last month, for head office</span>.</p>
+    <ul>
+      <li><strong>Default:</strong> the demo inbox, <code>n8n.opc@gmail.com</code>. Leave it.</li>
+      <li>Or your own address, to see the monthly email arrive; or disable that schedule branch for now.</li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "head office = default" (or the change you made). <strong>Unblocks:</strong> step 5.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Publish the workflow <span class="who">you</span><span class="time">one click</span></h2>
+    <p><strong>What:</strong> open <code>WvqlqQUoUOSgynbB</code> → <span class="path">Publish</span>. The router calls the
+      published version. Publishing also starts the <strong>daily purge at 03:15 UTC</strong> and the <strong>day-6
+      head-office email</strong>.</p>
+    <p class="note">Only after steps 2–4: the purge needs the credential, and the monthly email reads the loaded data.</p>
+    <p class="done"><strong>Reply:</strong> "published". <strong>Unblocks:</strong> step 6 (routing to an unpublished
+      sub-workflow would break every office-cost email).</p>
+  </section>
+
+  <section class="fork">
+    <h2><span class="n">6</span>Fork: the router edit <span class="who">you decide</span><span class="time">after step 5</span></h2>
+    <p><strong>Why:</strong> the "Demo inbox router" is the only Gmail poller on the demo inbox; a second trigger would race
+      it. It must send any email with an attachment named <code>office-cost-revision-*.xlsx</code> to this flow, and to
+      nothing else, checked before the invoice-sample rule. The agent was scoped not to touch other workflows.</p>
+    <ul>
+      <li><strong>A · The agent does it (default).</strong> Reply <strong>"edit router"</strong>; it makes the three changes
+        below through the n8n MCP and shows you the diff.</li>
+      <li><strong>B · You do it</strong> in the n8n editor:
+        <ol>
+          <li>Node <span class="path">Pick the flow</span>: after the attachment-count check, before the sample-invoice check, add:
+<pre>const OC = /^office-cost-revision-[^/]*\.xlsx$/i;
+const ocNorm = (n) =&gt; n.toLowerCase().replace(/\s*\(\d+\)(?=\.xlsx$)/, '').trim();
+if (names.some((n) =&gt; OC.test(ocNorm(n)))) return out('office-cost');</pre></li>
+          <li>Node <span class="path">Route the email</span>: add a <strong>sixth</strong> rule at the end (the existing
+            outputs keep their positions): <code>route == 'office-cost'</code>.</li>
+          <li>Connect it to a new <span class="path">Execute Workflow</span> node: workflow id <code>WvqlqQUoUOSgynbB</code>,
+            mode <strong>each</strong>, wait for sub-workflow <strong>on</strong>. Save.</li>
+        </ol>
+      </li>
+    </ul>
+    <p class="note">The router's own limits stay on top: 10 emails per sender per 24 h, at most 3 attachments.</p>
+    <p class="done"><strong>Reply:</strong> "edit router" (A) or "router done" (B). <strong>Unblocks:</strong> step 7.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>Live test: two emails <span class="who">you</span><span class="time">~10 min · free</span></h2>
+    <ul class="check">
+      <li><input type="checkbox"><span>From your own Gmail to <code>n8n.opc@gmail.com</code>, attach
+        <code>public/samples/office-cost/office-cost-revision-OF03-2026-11-filled.xlsx</code>. Expect the reply
+        <strong>"Revision accepted: OF03, 2026-11"</strong>: counted / match / shortage / surplus with values, the top 5
+        differences, and <code>office-cost-registry-2026-11.xlsx</code> attached.</span></li>
+      <li><input type="checkbox"><span>Then send <code>office-cost-revision-OF07-2026-11-errors.xlsx</code>. Expect
+        <strong>"Revision not accepted"</strong> naming <strong>B2</strong> (OF17 is not a known office),
+        <strong>E19</strong> ("12 pcs") and <strong>E47</strong> ("-3").</span></li>
+      <li><input type="checkbox"><span>In n8n → <span class="path">Executions</span> → the first run → node
+        <span class="path">Pick the revision file</span>: look at <code>verified</code>. If it's <code>false</code> for
+        your Gmail, Gmail didn't expose the authentication header, and every sender counts as unverified (only OF03 files
+        are taken; the try-it still works). Tell the agent either way.</span></li>
+      <li><input type="checkbox"><span>Clear the test, Supabase <span class="path">SQL editor</span> (as postgres):
+        <code>select office_cost_demo.fn_reset_tryit();</code></span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "test OK" with the <code>verified</code> value, or what came back.
+      <strong>Unblocks:</strong> step 8.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span>Vercel: switch the page on <span class="who">you · last</span><span class="time">~10 min</span></h2>
+    <p><strong>Why last:</strong> the page shows as soon as <code>OFFICE_COST_DATABASE_URL</code> is set, and the site can't
+      tell whether the n8n flow is live. Set it only after step 7 passes, and after the copy and price calls below.</p>
+    <ul class="check">
+      <li><input type="checkbox"><span><strong>Preview first:</strong> Vercel → the vosk.dev project →
+        <span class="path">Settings → Environment Variables → Add</span>: <code>OFFICE_COST_DATABASE_URL</code> = the
+        <strong>reader's</strong> Session pooler string (port 5432, user <code>office_cost_reader.howpxpdnjjzdwqrgxkee</code>),
+        environment <strong>Preview</strong> only → redeploy a preview.</span></li>
+      <li><input type="checkbox"><span>Open <code>/work/office-cost</code> on the preview: the web report loads November
+        and October.</span></li>
+      <li><input type="checkbox"><span><strong>Go live:</strong> the same variable for <strong>Production</strong>, then
+        <span class="path">Deployments → … → Redeploy</span> (or push the agent's git block).</span></li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "preview set", then "live". <strong>Unblocks:</strong> the agent's first live
+      read (the casts in <code>queries.ts</code> and the 15 s reader timeout on the registry view are unproven until then),
+      the checks at 1440×900, 1366×768 and 390×844, and the CLAUDE.md entry for the new variable and route.</p>
+  </section>
+
+  <h2 id="decisions" style="margin: 28px 0 12px;">Decisions</h2>
+
+  <section class="fork">
+    <h2>Master Excel: one sheet now, or the PivotTable <span class="who">you decide</span></h2>
+    <p>n8n's Code node here allows no modules (<code>zlib</code> and <code>exceljs</code> are blocked), so it can't fill the
+      template and keep its pivot. Today the flow sends a one-sheet "Registry" workbook in the template's 15 columns, money
+      in dollars.</p>
+    <ul>
+      <li><strong>A · One sheet for launch, pivot later (default).</strong> No change. The page's third bullet already says "a
+        master Excel registry" (changed 12-03); under B it can say "with a real PivotTable" again.</li>
+      <li><strong>B · The PivotTable version now.</strong> On the n8n server set <code>NODE_FUNCTION_ALLOW_BUILTIN=zlib</code>
+        (on the task-runner container if runners are external) and restart. The agent then adds one Code node (~80 lines,
+        the same method as <code>scripts/lib/office-cost/pivot.ts</code>) that fills the template; the pivot refreshes on
+        open. Building it on the site instead would need <code>exceljs</code> in production, which the devDependency rule forbids.</li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "A", or "B, zlib allowed".</p>
+  </section>
+
+  <section class="fork">
+    <h2>Try-it purge after 30 days <span class="who">you decide</span></h2>
+    <ul>
+      <li><strong>A · Delete everything after 30 days (default, built):</strong> the file's lines and the sender address.
+        OF03 shows "missing" for November again once a test ages out.</li>
+      <li><strong>B · Keep the counts, blank only the sender.</strong> OF03 keeps a submitted count; the address still goes.</li>
+    </ul>
+    <p class="note">The 30 days is one literal in <code>fn_purge_tryit</code> (<code>003-functions.sql</code>); changing it
+      means editing that line and re-running the file.</p>
+    <p class="done"><strong>Reply:</strong> "A" or "B".</p>
+  </section>
+
+  <section class="fork">
+    <h2>OF03 as the public try-it office <span class="who">you decide</span></h2>
+    <p>Any sender may submit for OF03 only: <strong>5 files per sender</strong> and <strong>200 in all</strong> per rolling
+      24 h; over the limit nothing is written and the sender gets a polite reply. <strong>Default: keep.</strong> To change,
+      edit the constants at the top of <code>fn_ingest_revision</code> in <code>003-functions.sql</code> and re-run it.</p>
+    <p class="done"><strong>Reply:</strong> "keep", or the new numbers / office.</p>
+  </section>
+
+  <section class="fork">
+    <h2>Price row and size <span class="who">you decide</span></h2>
+    <p>The entry is an n8n showcase, and today every one shows the automation floor. The page is drafted at size
+      <code>medium</code> (a pipeline with checks, its data model and a report).</p>
+    <ul>
+      <li><strong>A · Price by size (recommended):</strong> "Cost: from $1,200", "Speed: from 3 business days". A one-line
+        change in <code>src/lib/showcase-view.ts</code>; the price still comes from <code>src/lib/pricing.ts</code>.</li>
+      <li><strong>B · Automation floor (as built):</strong> "Cost: from $300". Low for a flow plus reconciliation, a master
+        Excel and a web report.</li>
+    </ul>
+    <p class="done"><strong>Reply:</strong> "A" or "B", and "medium OK" (or small / large).</p>
+  </section>
+
+  <section>
+    <h2>Page copy sign-off <span class="who">you</span></h2>
+    <dl class="facts">
+      <dt>Title</dt><dd>Office cost: month-end stock check</dd>
+      <dt>Lede</dt><dd>Twelve offices email their month-end stock counts in Excel; an n8n workflow checks each file against the CRM and reports the gaps.</dd>
+      <dt>Client</dt><dd>Company with 12 offices and warehouses</dd>
+      <dt>Description</dt><dd>An n8n workflow checks 12 offices' month-end Excel stock counts against CRM book stock, replies with every error or gap, and keeps one registry in PostgreSQL. (158 characters)</dd>
+    </dl>
+    <h3>Bullets</h3>
+    <ol>
+      <li>Twelve offices email their month-end stock count in one Excel layout, and head office stops checking each file
+        against the CRM by hand.</li>
+      <li>Which offices sent, were late, got rejected or are missing, and every line where the count differs from the book,
+        with the quantity and cost of the shortage or surplus.</li>
+      <li>Under the hood: an <strong>n8n</strong> workflow that checks each file and replies with the sheet and cell of
+        every problem, <strong>PostgreSQL</strong> for the reconciliation, a master Excel registry and this
+        web report.</li>
+    </ol>
+    <p class="note">Bullet 3 now says "a master Excel registry" (matches fork A); under fork B change it back to
+      "a master Excel with a real PivotTable". Chips: Operations · stock; stack n8n · PostgreSQL · Excel · Custom JS;
+      "Demo limits: 5 files/day per sender".</p>
+    <p class="done"><strong>Reply:</strong> "copy OK", or the lines to change.</p>
+  </section>
+
+  <section>
+    <h2>Privacy line (draft, not applied) <span class="who">you</span></h2>
+    <blockquote>If you try the Office cost demo by email, we keep the file's contents and your email address for 30 days,
+      then delete them automatically.</blockquote>
+    <p class="note">Under purge fork B: "…we keep your email address for 30 days; the counts stay in the demo data." It
+      goes into the privacy text (page and pop-up) only when the page goes live.</p>
+    <p class="done"><strong>Reply:</strong> "privacy line OK", or your wording.</p>
+  </section>
+
+  <section>
+    <h2>What's committed / not</h2>
+    <p>Nothing from this case is pushed: the generator, samples, SQL, loader, web page, wiring and the n8n export
+      (<code>data/n8n/office-cost.json</code>) are all local, and the main chat hands you the git block. Pushing changes
+      nothing visible: the page stays hidden until step 8. On Supabase only <code>001</code> exists (empty tables, no
+      grants); in n8n the workflow is inactive and unpublished.</p>
+  </section>
+
+  <p class="note">Throughout: passwords and connection strings never go into chat or the repo; only you open
+    <code>.env.local</code>.</p>
+</main>
+</body>
+</html>

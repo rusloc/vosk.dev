@@ -1,4 +1,4 @@
-<!-- next-id: CAND-007 -->
+<!-- next-id: CAND-009 -->
 
 # Candidates
 
@@ -56,3 +56,21 @@ Single-occurrence observations awaiting a second sighting.
 **Tags:** cdn, cache, empty-table, report-data, go-live, s-maxage
 **Promote-to:** defect-patterns.md on second sighting
 **Expires:** 2027-02-24
+
+### CAND-007 · RLS policy `using (current_user = '<role>')` wrecks row estimates · first seen 2026-12-03
+
+**Where:** data/office-cost/sql/002-roles.sql (policies on all five tables), seen on the loaded `office_cost_demo`
+**Why interesting:** the planner gives the `current_user =` test its default 0.5 % selectivity, so a month of 9,846 lines is planned as 51 rows; the site's registry group query ran 838 ms as the reader (merge join, 4 M pairs discarded) against 107 ms as postgres. Timing a reader query as postgres hides it.
+**Watch for:** the same policy shape in other `<report>_demo` schemas; always `explain analyze` under `set local role <reader>`
+**Tags:** rls, planner, selectivity, reader, explain
+**Promote-to:** defect-patterns.md on second sighting
+**Expires:** 2027-03-03
+
+### CAND-008 · Rejected public try-it files are stored under the claimed office / month · first seen 2026-12-03
+
+**Where:** data/office-cost/sql/003-functions.sql `fn_ingest_revision` (stranger for OF05, file for a closed month)
+**Why interesting:** a rejected visitor file flips another office from `missing` to `rejected` and adds a file to a closed month's list; denial proofs pass and still miss it
+**Watch for:** any public write path that keys a rejected record by attacker-claimed ids
+**Tags:** ingest, try-it, integrity, n8n, status
+**Promote-to:** security-findings.md on second sighting
+**Expires:** 2027-03-03

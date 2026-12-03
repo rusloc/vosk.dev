@@ -14,8 +14,9 @@
 - [test-infra-quirks.md](domain/test-infra-quirks.md) — 1 entry · 1/0/0 · hot: INFRA-001 · INFRA-NNN
 - [mock-conventions.md](domain/mock-conventions.md) — 1 entry · 1/0/0 · hot: MOCK-001 · MOCK-NNN
 - [security-findings.md](domain/security-findings.md) — 3 entries · 3/0/0 · hot: SEC-001, SEC-002, SEC-003 · SEC-NNN
-- [candidates.md](domain/candidates.md) — 5 awaiting second hit (CAND-001, 003, 004, 005, 006); CAND-002 promoted → DEF-001
+- [candidates.md](domain/candidates.md) — 7 awaiting second hit (CAND-001, 003–008); CAND-002 promoted → DEF-001
 - [coverage-map.md](domain/coverage-map.md) — last pass 2026-11-27 (livechat schema applied; acceptance A C D E F pass, B declined, G H I open)
+- MCP gate note (12-03): unqualified `update` / `delete` probes are declined even inside begin/rollback; prove those denials with a `where` clause from the start, or by `has_table_privilege`
 - [templates/](domain/templates/) — MOCK-001.server-action.ts
 
 ## Open questions

@@ -107,7 +107,9 @@ export function buildShowcaseView(
   const web =
     s.platform === "js"
       ? env.webLive
-      : s.platform === "cube" || s.platform === "superset";
+      : s.platform === "automation"
+        ? !!s.report && env.webLive // an n8n flow with a web report of what it loads (Office cost, 12-03)
+        : s.platform === "cube" || s.platform === "superset";
   const two = !!powerBi && web;
   const chat = env.chat;
 
@@ -115,7 +117,9 @@ export function buildShowcaseView(
     kind === "automation"
       ? chat === "data"
         ? "n8n workflow + AI chat"
-        : "n8n workflow"
+        : web
+          ? "n8n workflow + web report"
+          : "n8n workflow"
       : kind === "agent"
         ? "AI agent, recorded runs"
         : two

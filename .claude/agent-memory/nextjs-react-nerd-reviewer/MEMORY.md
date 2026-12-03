@@ -2,6 +2,7 @@
 
 ## Hot findings (last 30 days)
 
+- 2026-12-03 · CAND-005: live report data needs its own short-cache route (`artifactRoute` keeps a day); an n8n showcase with a web report is `automation` + `report?: JsReport`.
 - 2026-11-27 · CAND-004: local check of the live chat needs its six env vars at build time; the consent card needs a stand-in element (no GTM id locally).
 - 2026-11-27 · PERF-003: a vendored `parquet-columns.ts` with a top-level hyparquet import puts 18 kB gz in every API-reading report popup; import it inside `readRows`. Nordmark's copy still has it (held work).
 - 2026-11-16 · CAND-002: an optional build input (a JSON that may not exist yet) is a template-literal `import()`, not a literal one and not an `fs` check.
@@ -22,10 +23,11 @@
 - [Platform gotchas](platform-gotchas.md) — 4 entries · stalest 2026-08-01 · PG-NNN
 - [Perf hotspots](perf-hotspots.md) — 3 entries · stalest 2026-08-01 · PERF-NNN
 - [Security findings](security-findings.md) — 1 entry · stalest 2026-09-21 · SEC-NNN
-- [Candidates](candidates.md) — 4 awaiting second hit · CAND-NNN
+- [Candidates](candidates.md) — 5 awaiting second hit · CAND-NNN
 
 ## Open questions
 
+- 2026-12-03: `src/lib/office-cost/queries.ts` was never run against `office_cost_demo` (not loaded): first live read decides the casts and the 15 s timeout on the `registry` view.
 - 2026-08-01: `experimental.globalNotFound` is still experimental (since v15.4.0). Re-check on each Next minor whether the flag or its behavior changes.
 - 2026-09-21: `src/lib/cube.ts` parser + casts are written from Cube docs, never run against the live `/cubesql` endpoint. First live call decides: exact `column_type` strings, timestamp format, whether a sleeping deployment answers 5xx or a 200 `{"error":"Continue wait"}` (the latter is NOT retried today).
 - 2026-09-21: Should `CUBE_API_URL` / `CUBE_API_SECRET` move out of `env.ts` into `lib/cube.ts` per SEC-001? Deferred to owner.

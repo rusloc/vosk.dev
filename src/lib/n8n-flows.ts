@@ -8,7 +8,9 @@ export type N8nFlow =
   | "invoice-pdf-to-sheet"
   // The Tidewell "email me this" workflow (11-16). Its export may land after the code: until
   // data/n8n/ceo-digest-email.json exists, `hasN8nFlow` is false and the page leaves the canvas button out.
-  | "ceo-digest-email";
+  | "ceo-digest-email"
+  // The Office cost flow (12-03): month-end Excel counts checked against the CRM. Public copy: data/n8n/office-cost.json.
+  | "office-cost";
 
 /**
  * One workflow's JSON, as a chunk of its own, fetched only when asked for (the popup opening). The path is a pattern,

@@ -281,6 +281,54 @@ const RAW: Record<string, unknown> = {
       },
     ],
   },
+  "office-cost": {
+    // a pipeline with checks, its data model and a report (the schema's "medium"); DRAFT, the owner confirms
+    size: "medium",
+    pipeline: [
+      "Excel by email",
+      "n8n",
+      "PostgreSQL",
+      "Master Excel",
+      "Web report",
+    ],
+    chips: ["Operations · stock"],
+    stack: ["n8n", "PostgreSQL", "Excel", "Custom JS"],
+    glance: [{ label: "Demo limits", value: "5 files/day per sender" }],
+    tryIt: [
+      "Download the OF03 count sheet and fill **Counted qty**",
+      "Email it to {email}",
+      "A reply brings the gaps, or the cell of each error",
+    ],
+    workflowSteps: [
+      {
+        tag: "1 · Trigger",
+        title: "Email with a count",
+        text: "An office sends its month-end Excel count as an attachment.",
+      },
+      {
+        tag: "2 · Check",
+        title: "Layout and values",
+        text: "The office code, the month and every count cell are checked.",
+      },
+      {
+        tag: "3 · Reply",
+        title: "Rejected file",
+        text: "The reply names the sheet, the cell and the problem.",
+      },
+      {
+        tag: "4 · Data",
+        title: "Load and reconcile",
+        text: "Accepted counts go to PostgreSQL, against the CRM book stock.",
+      },
+      {
+        tag: "5 · Report",
+        title: "One registry",
+        text: "The office gets its gaps; head office the master Excel.",
+        emphasis: "final",
+      },
+    ],
+    related: ["invoice-pdf-parser", "cash-flow-demo"],
+  },
   "supplier-inbox": {
     size: "large",
     pipeline: [

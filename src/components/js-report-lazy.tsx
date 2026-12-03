@@ -26,6 +26,9 @@ const REPORTS: Record<
   cashflow: dynamic(() =>
     import("./cashflow/cashflow-app").then((m) => m.CashflowApp),
   ),
+  "office-cost": dynamic(() =>
+    import("./office-cost/office-cost-app").then((m) => m.OfficeCostApp),
+  ),
 };
 
 /**

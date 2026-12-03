@@ -83,8 +83,9 @@ export function generateStaticParams() {
 /** The env-dependent half of the view: whether the web flavour opens, and which chat the item has. */
 function viewOf(showcase: LocalizedShowcase): ShowcaseView {
   const chatOn = process.env.CHAT_ENABLED === "1";
-  const webLive =
-    showcase.platform === "js" ? isJsReportLive(showcase.report) : true;
+  // a JS report, or the web report of an n8n showcase (Office cost, 12-03)
+  const report = reportOf(showcase);
+  const webLive = report ? isJsReportLive(report) : true;
   const chat =
     showcase.platform === "js" &&
     CHAT_REPORTS.has(showcase.report) &&
@@ -124,6 +125,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : {}),
   });
   return { ...meta, openGraph: { ...meta.openGraph, type: "article" } };
+}
+
+/** The report drawn on the site, for the two platforms that carry one: a `js` entry, an `automation` entry with a web report. */
+function reportOf(showcase: LocalizedShowcase) {
+  return showcase.platform === "js" || showcase.platform === "automation"
+    ? showcase.report
+    : undefined;
 }
 
 /** The launcher's image until the owner's screenshot arrives (owner, 12-02: "mock the missing assets"). */
@@ -216,9 +224,10 @@ export default async function ShowcasePage({ params }: Props) {
   );
 
   // The web flavour, server-rendered as a lazy client component: nothing of it loads before the dialog opens.
+  const report = reportOf(showcase);
   const web =
-    showcase.platform === "js" && view.web ? (
-      <JsReportLazy report={showcase.report} chat={view.chat === "report"} />
+    report && view.web ? (
+      <JsReportLazy report={report} chat={view.chat === "report"} />
     ) : showcase.platform === "cube" ? (
       <div className="p-4 sm:p-6">
         <SalesDashboardLazy
@@ -318,6 +327,17 @@ export default async function ShowcasePage({ params }: Props) {
                 >
                   <Sparkle />
                   {view.kind === "automation" ? "Try the chat" : t.askAi}
+                </ModalTrigger>
+              )}
+              {/* An n8n showcase with a web report of what the flow loads (Office cost, 12-03): the launcher opens the
+                  workflow, this opens the report. */}
+              {view.kind === "automation" && view.web && (
+                <ModalTrigger
+                  target="report"
+                  className={`${cta.cta} ${cta.outline} ${s.ask}`}
+                  {...ga("report_open", slug, "web_report")}
+                >
+                  Web report
                 </ModalTrigger>
               )}
               {/* A text link like /about's "Let's work together ›", at the button's 14px (owner, 12-02, round 5). */}
@@ -434,7 +454,7 @@ export default async function ShowcasePage({ params }: Props) {
       </div>
 
       {/* ---------- the dialogs: rendered here, hidden until opened (SPEC §4, §9) ---------- */}
-      {media === "report" && (
+      {(media === "report" || (view.kind === "automation" && view.web)) && (
         <ReportModal
           id="report"
           title={title}
@@ -488,6 +508,14 @@ export default async function ShowcasePage({ params }: Props) {
                 >
                   Try the chat →
                 </ModalTrigger>
+              ) : view.web ? (
+                <ModalTrigger
+                  target="report"
+                  className={s.textButton}
+                  {...ga("report_open", slug, "web_report")}
+                >
+                  Open the web report →
+                </ModalTrigger>
               ) : (
                 <span className={s.dialogNote}>{dataNote}</span>
               )}
@@ -521,12 +549,15 @@ export default async function ShowcasePage({ params }: Props) {
                   <li>
                     {/* Native <details>, no client JS. */}
                     <details className={s.samples}>
-                      <summary>{t.samplesLabel}</summary>
+                      <summary>
+                        {showcase.test.samplesLabel ?? t.samplesLabel}
+                      </summary>
                       <ul>
                         {samples.map((sample, i) => (
                           <li key={sample.href}>
                             <a href={sample.href} download className={s.link}>
-                              {t.sampleName.replace("{n}", String(i + 1))}
+                              {sample.name ??
+                                t.sampleName.replace("{n}", String(i + 1))}
                             </a>{" "}
                             <span className={s.dialogNote}>{sample.note}</span>
                           </li>

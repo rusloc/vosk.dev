@@ -8,7 +8,9 @@ import { defineConfig } from "vitest/config";
  * The `@/` alias must mirror `tsconfig.json` `paths`, otherwise every import
  * in a test resolves to nothing.
  *
- * Two projects, because two kinds of test need opposite React builds:
+ * A third project, `office-cost`, is the generator's tests under `scripts/lib/office-cost/` (its own config).
+ *
+ * Two projects for `src/`, because two kinds of test need opposite React builds:
  *  - `server` (`*.test.ts`) sets the `react-server` condition, because
  *    `lib/content.ts` imports `server-only`, whose default export throws by design
  *    outside a Server Component. It has to go under `ssr.resolve` (both
@@ -42,6 +44,15 @@ export default defineConfig({
           name: "components",
           environment: "node",
           include: ["src/**/*.test.tsx"],
+        },
+      },
+      // The Office cost generator's tests (build scripts, outside `src/`; 12-03): they build the data, so 60 s.
+      {
+        test: {
+          name: "office-cost",
+          environment: "node",
+          include: ["scripts/lib/office-cost/**/*.test.ts"],
+          testTimeout: 60_000,
         },
       },
     ],

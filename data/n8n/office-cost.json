@@ -1,0 +1,770 @@
+{
+  "name": "Office cost revision (public demo)",
+  "nodes": [
+    {
+      "name": "Called by the inbox router",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "name": "Under 5 MB?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.sizeEstimate }}",
+              "rightValue": 5242880,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Download email with attachments",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.id }}",
+        "simple": false,
+        "options": {
+          "dataPropertyAttachmentsPrefixName": "attachment_",
+          "downloadAttachments": true
+        }
+      }
+    },
+    {
+      "name": "Pick the revision file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The first attachment named office-cost-revision-*.xlsx (a browser's second copy \"... (1).xlsx\" counts too).\nconst NAME = /^office-cost-revision-[^/]*\\.xlsx$/i;\nconst norm = (n) => String(n || '').replace(/\\s*\\(\\d+\\)(?=\\.xlsx$)/i, '').trim();\nconst m = $input.first();\nconst j = m.json;\nconst bin = m.binary || {};\nconst key = Object.keys(bin).find((k) => NAME.test(norm(bin[k].fileName)));\nconst sender = String((j.from && j.from.value && j.from.value[0] && j.from.value[0].address) || '').toLowerCase();\n// Is the From address real? Gmail's Authentication-Results must show DMARC, DKIM or SPF passing for the sender's own\n// domain. An unverified sender is treated as a visitor: its file is taken only for the try-it office (next check).\nconst domain = sender.split('@')[1] || '';\nconst h = (j.headers && j.headers['authentication-results']) || '';\nconst auth = (Array.isArray(h) ? h.join(' ') : String(h)).toLowerCase();\nconst verified = !!domain && (\n  auth.includes('dmarc=pass') && auth.includes('header.from=' + domain)\n  || auth.includes('dkim=pass') && (auth.includes('header.i=@' + domain) || auth.includes('header.d=' + domain))\n  || auth.includes('spf=pass') && auth.includes('smtp.mailfrom=' + sender)\n);\nreturn [{\n  json: { found: !!key, messageId: j.id, sender, verified, fileName: key ? norm(bin[key].fileName).slice(0, 200) : '' },\n  binary: key ? { data: bin[key] } : {},\n}];\n"
+      }
+    },
+    {
+      "name": "Has a revision file?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.found }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Read the Revision sheet",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        100
+      ],
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "data",
+        "options": {
+          "sheetName": "Revision",
+          "headerRow": false,
+          "includeEmptyCells": true,
+          "rawData": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Check the revision file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Checks one revision file against the layout contract and builds the payload for office_cost_demo.fn_ingest_revision.\n// Input: one item per row of sheet \"Revision\", each an array of the cells A..H. The database checks the rest (office code\n// known, sender allowed, month open, SKU in the product list, daily limits) and names the cell the same way.\nconst SHEET = 'Revision';\nconst HEADER_CELLS = { office_id: 'B2', month: 'B3', layout_version: 'H1' };\nconst HEADER_LABELS = [[2, 'Office code'], [3, 'Month'], [4, 'Counted by'], [5, 'Count date']];\nconst TABLE_HEADER_ROW = 7; // the Count table's header row; its first data row is 8\nconst COLUMNS = ['SKU', 'Product', 'Unit', 'Book qty', 'Counted qty', 'Damaged qty', 'Comment'];\nconst SKU_CODE = /^SKU-\\d{5}$/;\nconst MAX_QTY = 9999999;\nconst MAX_ERRORS = 50;\nconst TRY_IT_OFFICE = 'OF03';\n\nconst file = $('Pick the revision file').first().json;\nconst errors = [];\nconst flag = (cell, problem) => errors.push({ sheet: SHEET, cell, problem });\nconst text = (v) => (v === null || v === undefined ? '' : String(v).trim());\n\n// A count cell: empty, a whole number 0..9,999,999, or bad (kept as typed for the message).\nconst qty = (v) => {\n  const t = text(v);\n  if (t === '') return { empty: true, value: null };\n  const n = typeof v === 'number' ? v : /^\\d+$/.test(t) ? Number(t) : NaN;\n  return Number.isInteger(n) && n >= 0 && n <= MAX_QTY ? { ok: true, value: n } : { bad: true, value: null, shown: t.slice(0, 30) };\n};\n// The month cell is 'yyyy-mm' text; if Excel turned it into a date it arrives as a day serial number.\nconst monthOf = (v) =>\n  typeof v === 'number' && v > 20000 && v < 80000\n    ? new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000).toISOString().slice(0, 7)\n    : text(v).slice(0, 30);\n\nconst rows = $input.all().map((i) => i.json.row).filter((r) => Array.isArray(r));\nconst payload = { office_id: '', month: '', layout_version: null, file_name: file.fileName, sender: file.sender, cells: HEADER_CELLS };\n\nif (!rows.length) {\n  errors.push({ sheet: null, cell: null, problem: 'The file has no sheet named \"Revision\". Send the revision file in the layout it came in.' });\n} else {\n  // rows[i] is Excel row i + first. The used range starts at A1; the \"Office code\" label (A2) anchors it.\n  const anchor = rows.findIndex((r) => text(r[0]) === 'Office code');\n  const first = anchor >= 0 ? 2 - anchor : 1;\n  const cell = (letter, row) => (rows[row - first] || [])['ABCDEFGH'.indexOf(letter)];\n\n  payload.office_id = text(cell('B', 2)).toUpperCase().slice(0, 20);\n  payload.month = monthOf(cell('B', 3));\n  payload.layout_version = text(cell('H', 1)) || null;\n\n  HEADER_LABELS.forEach(([row, label]) => {\n    const found = text(cell('A', row));\n    if (found !== label) flag('A' + row, 'Expected \"' + label + '\" here, found \"' + found.slice(0, 30) + '\". Do not move the header block.');\n  });\n  COLUMNS.forEach((name, i) => {\n    const letter = 'ABCDEFG'[i];\n    const found = text(cell(letter, TABLE_HEADER_ROW));\n    if (found !== name) flag(letter + TABLE_HEADER_ROW, 'Column ' + letter + ' must be \"' + name + '\", found \"' + found.slice(0, 30) + '\". Do not add, delete, move or rename columns.');\n  });\n\n  // Lines are read only when the layout is right; otherwise every cell name would point at the wrong column.\n  if (!errors.length) {\n    const lines = [];\n    const firstRowOf = {};\n    const lastRow = first + rows.length - 1;\n    for (let r = TABLE_HEADER_ROW + 1; r <= lastRow; r++) {\n      const sku = text(cell('A', r)).toUpperCase();\n      const counted = qty(cell('E', r));\n      const damaged = qty(cell('F', r));\n      const comment = text(cell('G', r)).slice(0, 500) || null;\n      if (!sku && counted.empty && damaged.empty && !comment) continue; // an empty row\n      if (!sku) { flag('A' + r, 'SKU is empty. Do not delete SKUs: leave the count blank and say why in Comment.'); continue; }\n      if (!SKU_CODE.test(sku)) { flag('A' + r, 'SKU \"' + sku.slice(0, 30) + '\" is not a SKU code like SKU-00001.'); continue; }\n      if (firstRowOf[sku]) { flag('A' + r, 'SKU ' + sku + ' is listed more than once (first in row ' + firstRowOf[sku] + ').'); continue; }\n      firstRowOf[sku] = r;\n      if (counted.bad) flag('E' + r, 'Counted qty must be a whole number, 0 or more. Found \"' + counted.shown + '\".');\n      if (counted.empty && !comment) flag('E' + r, 'Counted qty is empty. Type the count, or say in Comment why it was not counted.');\n      if (damaged.bad) flag('F' + r, 'Damaged qty must be a whole number, 0 or more. Found \"' + damaged.shown + '\".');\n      if (counted.ok && damaged.ok && damaged.value > counted.value) flag('F' + r, 'Damaged qty (' + damaged.value + ') is more than Counted qty (' + counted.value + '): damaged units are part of the count.');\n      // A bad value goes on as empty, so the database does not report the same cell twice.\n      lines.push({ row: r, sku, counted_qty: counted.value, damaged_qty: damaged.value, comment });\n    }\n    payload.lines = lines; // left out when the layout is wrong: the database then says the table could not be read\n  }\n}\n\n// A From address Gmail could not verify (SPF/DKIM/DMARC) may be forged: such a file is taken only for the try-it office.\nif (!file.verified && payload.office_id && payload.office_id !== TRY_IT_OFFICE) {\n  errors.unshift({ sheet: null, cell: null, problem: 'Gmail could not verify the sender of this email (SPF/DKIM), so it is taken only for the demo office ' + TRY_IT_OFFICE + ', not ' + payload.office_id + '.' });\n}\npayload.errors = errors.slice(0, MAX_ERRORS);\nif (errors.length > MAX_ERRORS) payload.errors.push({ sheet: SHEET, cell: null, problem: '... and ' + (errors.length - MAX_ERRORS) + ' more problems in the file.' });\nreturn [{ json: { payload: JSON.stringify(payload), lines: (payload.lines || []).length, errors: payload.errors } }];\n"
+      }
+    },
+    {
+      "name": "Load and reconcile",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1680,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select office_cost_demo.fn_ingest_revision($1::jsonb) as result;",
+        "options": {
+          "queryReplacement": "={{ $json.payload }}"
+        }
+      }
+    },
+    {
+      "name": "Write the reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One reply per file: the cells to fix, or what the count found against the book. Anything from the file is escaped.\nconst PAGE = 'https://vosk.dev/work/office-cost';\nconst TOP = 5;\nconst res = $input.first().json.result || {};\nconst file = $('Pick the revision file').first().json;\nconst sent = JSON.parse($('Check the revision file').first().json.payload);\nconst accepted = res.status === 'accepted';\nconst month = String(sent.month || '').slice(0, 7);\n\nconst esc = (s) => String(s === null || s === undefined ? '' : s)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');\nconst usd = (cents) => {\n  const n = Math.abs(Math.round(Number(cents) || 0));\n  const whole = String(Math.floor(n / 100)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n  return (Number(cents) < 0 ? '-' : '') + '$' + whole + '.' + String(n % 100).padStart(2, '0');\n};\nconst FONT = \"font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;\";\nconst shell = (title, inner) => '<div style=\"background:#f3f4f6;padding:24px 12px;' + FONT + '\">'\n  + '<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;border-collapse:separate;\">'\n  + '<tr><td style=\"padding:24px 28px 8px;\"><div style=\"font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;\">vosk.dev &middot; n8n office cost demo</div>'\n  + '<h1 style=\"margin:6px 0 4px;font-size:22px;line-height:1.3;color:#111827;\">' + esc(title) + '</h1></td></tr>'\n  + '<tr><td style=\"padding:8px 28px 24px;\">' + inner + '</td></tr></table></div>';\nconst p = (html) => '<p style=\"margin:0 0 12px;font-size:14px;line-height:1.55;color:#1f2937;\">' + html + '</p>';\nconst TH = 'padding:8px 10px;font-size:12px;font-weight:600;color:#6b7280;text-align:left;background:#f9fafb;border-bottom:1px solid #e5e7eb;';\nconst TD = 'padding:8px 10px;font-size:13px;color:#1f2937;border-bottom:1px solid #f3f4f6;vertical-align:top;';\nconst table = (head, rows) => '<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"border-collapse:collapse;border:1px solid #e5e7eb;margin:8px 0 16px;\">'\n  + '<tr>' + head.map((h) => '<th style=\"' + TH + '\">' + esc(h) + '</th>').join('') + '</tr>'\n  + rows.map((r) => '<tr>' + r.map((c) => '<td style=\"' + TD + '\">' + c + '</td>').join('') + '</tr>').join('') + '</table>';\nconst foot = '<p style=\"margin:20px 0 0;font-size:12px;line-height:1.5;color:#6b7280;\">Sent automatically by an n8n workflow; the checks run in PostgreSQL. '\n  + 'Demo data: what you send is deleted after 30 days. <a href=\"' + PAGE + '\" style=\"color:#6b7280;\">How it works</a></p>';\n\nlet title;\nlet inner;\nif (accepted) {\n  const s = res.summary || {};\n  const top = (s.top || []).slice(0, TOP);\n  title = 'Revision accepted: ' + sent.office_id + ', ' + month;\n  inner = p('Your file <strong>' + esc(file.fileName) + '</strong> was loaded and checked against the CRM book stock.')\n    + table(['Lines', 'Count', 'Value'], [\n      ['Counted', esc(s.lines), ''],\n      ['Match the book', esc(s.match), ''],\n      ['Shortage', esc(s.shortage), esc(usd(-(s.shortage_value_cents || 0)))],\n      ['Surplus', esc(s.surplus), esc(usd(s.surplus_value_cents))],\n      ['Counted, not in the CRM', esc(s.not_in_crm), ''],\n      ['In the CRM, not counted', esc(s.not_counted), ''],\n    ])\n    + (top.length\n      ? p('<strong>Largest differences</strong> (top ' + top.length + ' by value)')\n        + table(['SKU', 'Product', 'Book', 'Counted', 'Diff', 'Value'], top.map((t) => [\n          esc(t.sku), esc(t.product_name), esc(t.book_qty === null ? '-' : t.book_qty), esc(t.counted_qty), esc(t.diff_qty), esc(usd(t.diff_value_cents)),\n        ]))\n      : p('Every counted line matches the book.'))\n    + p('Attached: the month registry head office gets (every office, every SKU) as Excel. In the demo it comes to you; in production it goes to head office.');\n} else {\n  const errs = res.errors || [];\n  title = 'Revision not accepted';\n  inner = p('Nothing from <strong>' + esc(file.fileName) + '</strong> was loaded. Fix the cells below and send the file again.')\n    + table(['Sheet', 'Cell', 'Problem'], errs.map((e) => [esc(e.sheet || '-'), esc(e.cell || '-'), esc(e.problem)]));\n}\nreturn [{ json: { accepted, run: 'office', month: month + '-01', html: shell(title, inner + foot) } }];\n"
+      }
+    },
+    {
+      "name": "Accepted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.accepted }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Read the month registry",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select $2::text as run, to_char($1::date, 'YYYY-MM') as month,\n  (select coalesce(json_agg(r), '[]'::json) from office_cost_demo.fn_month_registry($1::date) r) as registry,\n  (select coalesce(json_agg(s), '[]'::json) from office_cost_demo.fn_month_status($1::date) s) as offices;",
+        "options": {
+          "queryReplacement": "={{ $json.month }}, {{ $json.run }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "name": "Registry rows, money in dollars",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One item per office x SKU, in the master template's Registry columns (money in dollars, not cents).\nconst m = $input.first().json;\nconst dollars = (c) => (c === null || c === undefined ? null : c / 100);\nreturn (m.registry || []).map((g) => ({\n  json: {\n    month: String(g.month).slice(0, 10), office_id: g.office_id, office_name: g.office_name, city: g.city,\n    sku: g.sku, product_name: g.product_name, category: g.category, unit: g.unit, unit_cost: dollars(g.unit_cost_cents),\n    book_qty: g.book_qty, counted_qty: g.counted_qty, damaged_qty: g.damaged_qty, diff_qty: g.diff_qty,\n    diff_value: dollars(g.diff_value_cents), status: g.status,\n  },\n}));\n"
+      }
+    },
+    {
+      "name": "Registry as Excel",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "data",
+        "options": {
+          "sheetName": "Registry",
+          "compression": true,
+          "fileName": "=office-cost-registry-{{ $('Read the month registry').first().json.month }}.xlsx"
+        }
+      }
+    },
+    {
+      "name": "Head office run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Read the month registry').first().json.run }}",
+              "rightValue": "head_office",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Reply with the discrepancies",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        100
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "reply",
+        "messageId": "={{ $('Pick the revision file').first().json.messageId }}",
+        "emailType": "html",
+        "message": "={{ $('Write the reply').first().json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyToSenderOnly": true,
+          "senderName": "vosk.dev office cost demo",
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Reply with the cells to fix",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "reply",
+        "messageId": "={{ $('Pick the revision file').first().json.messageId }}",
+        "emailType": "html",
+        "message": "={{ $('Write the reply').first().json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyToSenderOnly": true,
+          "senderName": "vosk.dev office cost demo"
+        }
+      }
+    },
+    {
+      "name": "Mark email as read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3600,
+        400
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "markAsRead",
+        "messageId": "={{ $('Called by the inbox router').first().json.id }}"
+      },
+      "executeOnce": true
+    },
+    {
+      "name": "Day 6 of each month, 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        1920,
+        -260
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1,
+              "triggerAtDayOfMonth": 6,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Last month, for head office",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        -260
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ho-month",
+              "name": "month",
+              "value": "={{ $now.setZone('UTC').minus({ months: 1 }).startOf('month').toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "ho-run",
+              "name": "run",
+              "value": "head_office",
+              "type": "string"
+            },
+            {
+              "id": "ho-to",
+              "name": "to",
+              "value": "n8n.opc@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Write the head-office email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        -160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The month in one screen for head office: who sent, who is late or missing, and the money; the registry is attached.\nconst m = $('Read the month registry').first().json;\nconst offices = m.offices || [];\nconst esc = (s) => String(s === null || s === undefined ? '' : s)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');\nconst usd = (cents) => {\n  const n = Math.abs(Math.round(Number(cents) || 0));\n  return (Number(cents) < 0 ? '-' : '') + '$' + String(Math.floor(n / 100)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',') + '.' + String(n % 100).padStart(2, '0');\n};\nlet shortage = 0;\nlet surplus = 0;\n(m.registry || []).forEach((g) => {\n  if (g.status === 'shortage') shortage += g.diff_value_cents;\n  if (g.status === 'surplus') surplus += g.diff_value_cents;\n});\nconst count = (s) => offices.filter((o) => o.status === s).length;\nconst TD = 'padding:6px 10px;font-size:13px;color:#1f2937;border-bottom:1px solid #f3f4f6;';\nconst rows = offices.map((o) => '<tr><td style=\"' + TD + '\">' + esc(o.office_id) + '</td><td style=\"' + TD + '\">' + esc(o.office_name)\n  + '</td><td style=\"' + TD + '\">' + esc(o.status) + '</td><td style=\"' + TD + '\">' + esc(o.files) + '</td></tr>').join('');\nconst html = '<div style=\"font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:640px;\">'\n  + '<h2 style=\"margin:0 0 8px;\">Office cost: ' + esc(m.month) + '</h2>'\n  + '<p style=\"font-size:14px;\">Sent on time ' + count('sent') + ', late ' + count('late') + ', rejected only ' + count('rejected') + ', missing ' + count('missing')\n  + '. Shortage ' + esc(usd(shortage)) + ', surplus ' + esc(usd(surplus)) + '.</p>'\n  + '<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;border:1px solid #e5e7eb;\"><tr><th style=\"' + TD + '\">Office</th><th style=\"' + TD + '\">Name</th><th style=\"' + TD + '\">Status</th><th style=\"' + TD + '\">Files</th></tr>' + rows + '</table>'\n  + '<p style=\"font-size:12px;color:#6b7280;\">Attached: the registry, every office x SKU, money in USD. Sent by an n8n workflow.</p></div>';\nreturn [{ json: { subject: 'Office cost: month-end registry ' + m.month, html }, binary: $input.first().binary }];\n"
+      }
+    },
+    {
+      "name": "Send the registry to head office",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3600,
+        -160
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Last month, for head office').first().json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "vosk.dev office cost demo",
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Every day, 03:15",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        700
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 3,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete try-it files older than 30 days",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        240,
+        700
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select office_cost_demo.fn_purge_tryit() as files_deleted;",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -380
+      ],
+      "parameters": {
+        "content": "## Office cost revision (public demo)\nCalled by the Demo inbox router when an email to the demo inbox carries an office-cost-revision-*.xlsx (other mail goes to the invoice and email parsers). One file per email.\n\n1. Reads sheet Revision and checks the layout (header labels, the Count table columns A-G in row 7) and every line: SKU code, duplicates, whole counts of 0 or more, damaged not above counted, a blank count needs a comment. A sender Gmail cannot verify (SPF/DKIM) is taken only for the demo office OF03.\n2. PostgreSQL (office_cost_demo.fn_ingest_revision, execute-only login) checks the office, sender, open month and SKU list, stores the file accepted or rejected and reconciles it against the CRM book stock.\n3. Rejected: a reply naming sheet, cell and problem. Accepted: the discrepancies, and the month registry as Excel.\n\nDay 6 of each month: the registry for last month goes to head office. Every day: try-it files older than 30 days are deleted. Limits (in SQL): 5 files per sender and 200 in all per 24 hours; OF03 takes files from anyone.",
+        "color": 7,
+        "width": 540,
+        "height": 560
+      }
+    },
+    {
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2380,
+        -400
+      ],
+      "parameters": {
+        "content": "### The master Excel\nn8n writes the registry as a one-sheet workbook (Convert to File). The master template with its PivotTable needs a zip step this n8n cannot run (no zlib in the Code node), so the pivot is not in this file yet.",
+        "color": 3,
+        "width": 400,
+        "height": 180
+      }
+    }
+  ],
+  "connections": {
+    "Called by the inbox router": {
+      "main": [
+        [
+          {
+            "node": "Under 5 MB?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Under 5 MB?": {
+      "main": [
+        [
+          {
+            "node": "Download email with attachments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark email as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download email with attachments": {
+      "main": [
+        [
+          {
+            "node": "Pick the revision file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick the revision file": {
+      "main": [
+        [
+          {
+            "node": "Has a revision file?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has a revision file?": {
+      "main": [
+        [
+          {
+            "node": "Read the Revision sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark email as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the Revision sheet": {
+      "main": [
+        [
+          {
+            "node": "Check the revision file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the revision file": {
+      "main": [
+        [
+          {
+            "node": "Load and reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load and reconcile": {
+      "main": [
+        [
+          {
+            "node": "Write the reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the reply": {
+      "main": [
+        [
+          {
+            "node": "Accepted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accepted?": {
+      "main": [
+        [
+          {
+            "node": "Read the month registry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply with the cells to fix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the month registry": {
+      "main": [
+        [
+          {
+            "node": "Registry rows, money in dollars",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registry rows, money in dollars": {
+      "main": [
+        [
+          {
+            "node": "Registry as Excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registry as Excel": {
+      "main": [
+        [
+          {
+            "node": "Head office run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Head office run?": {
+      "main": [
+        [
+          {
+            "node": "Write the head-office email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply with the discrepancies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the head-office email": {
+      "main": [
+        [
+          {
+            "node": "Send the registry to head office",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply with the discrepancies": {
+      "main": [
+        [
+          {
+            "node": "Mark email as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply with the cells to fix": {
+      "main": [
+        [
+          {
+            "node": "Mark email as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Day 6 of each month, 07:00": {
+      "main": [
+        [
+          {
+            "node": "Last month, for head office",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last month, for head office": {
+      "main": [
+        [
+          {
+            "node": "Read the month registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day, 03:15": {
+      "main": [
+        [
+          {
+            "node": "Delete try-it files older than 30 days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -24,7 +24,9 @@ export type JsReport =
   | "marketing"
   | "trucks"
   | "freight"
-  | "cashflow";
+  | "cashflow"
+  // Office cost (12-03): the web half of an n8n showcase (`platform: "automation"` with a `report`, lib/work.ts)
+  | "office-cost";
 
 /**
  * The query-string keys each report's state is encoded with. A showcase-page URL carrying one of them is a
@@ -38,6 +40,7 @@ export const REPORT_QUERY_KEYS: Record<JsReport, readonly string[]> = {
   trucks: TRUCKS_KEYS,
   freight: [], // no shared report links yet: its view does not travel in the URL
   cashflow: CASHFLOW_KEYS, // 2026-11-26
+  "office-cost": [], // its month and filters do not travel in the URL
 };
 
 /** Reports whose view travels in the URL hash: a shared link with one of these opens the popup as well. */
@@ -55,6 +58,7 @@ export const REPORT_DATA_ENV: Partial<Record<JsReport, string>> = {
   pnl: "PNL_DATABASE_URL", // 2026-11-09: the P&L rows moved to Supabase (pnl_demo)
   trucks: "TRUCKS_DATABASE_URL", // 2026-11-09
   cashflow: "CASHFLOW_DATABASE_URL", // 2026-11-26: cashflow_demo
+  "office-cost": "OFFICE_COST_DATABASE_URL", // 2026-12-03: office_cost_demo
   // nordmark: "NORDMARK_DATABASE_URL" returns with its Supabase go-live. Until then production reads the static
   // public/data/nordmark files, so the button stays on (11-16 hotfix: b539448 shipped this gate before the load).
 };

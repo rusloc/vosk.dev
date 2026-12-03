@@ -104,6 +104,9 @@ type ShowcaseOf<Text, Paragraphs> =
       // A data chat on the page (11-16): "Ask the data" opens it in the popup, with no report beside it; the route is
       // /api/chat/<chat>. An entry with a chat stays hidden until its server settings are in place (`showcases`).
       chat?: DataChat;
+      // A web report beside the workflow (Office cost, 12-03): what the flow loads, drawn on the site like a `js`
+      // report (lib/js-reports.ts); "Web report" opens it in the popup. Hidden until its reader URL is set (`showcases`).
+      report?: JsReport;
     })
   // An AI agent on Microsoft Foundry (12-01): "Agent run" opens its replay in the popup, and the page lists the steps
   // to try it. Each agent is hidden until its own switch is on (`showcases`).
@@ -122,13 +125,18 @@ export type DataChat = "ceo-digest";
 /**
  * "Try it yourself" for a live workflow. A step may say `{email}` (the demo address, as a mailto link). No sheet link on
  * the site: the public sheets are reached only from the workflow's reply email (owner, 11-16). `samples` are files in
- * public/ the visitor sends as the attachment, listed in a dropdown as "Invoice #n" plus a short `note`.
+ * public/ the visitor sends as the attachment, listed in a dropdown as "Invoice #n" plus a short `note`; a flow whose
+ * samples are not invoices names the dropdown (`samplesLabel`) and each file (`name`) itself (Office cost, 12-03).
  */
 type AutomationTest<Text, Paragraphs> = {
   email: string;
   steps: Paragraphs;
-  samples?: { href: string; note: Text }[];
+  samplesLabel?: Text;
+  samples?: { href: string; note: Text; name?: Text }[];
 };
+
+/** The n8n demo inbox every live workflow reads, and the address its replies come from. */
+const DEMO_INBOX = "n8n.opc@gmail.com";
 
 /** A Power BI report published to web, as the `power-bi` platform carries it. */
 export type PowerBiEmbed = { embedUrl: string; href: string };
@@ -193,12 +201,15 @@ export function localize(s: Showcase, locale: Locale): LocalizedShowcase {
         platform: s.platform,
         workflow: s.workflow,
         chat: s.chat,
+        report: s.report,
         test: {
           email: s.test.email,
           steps: s.test.steps[locale],
+          samplesLabel: s.test.samplesLabel?.[locale],
           samples: s.test.samples?.map((x) => ({
             href: x.href,
             note: x.note[locale],
+            name: x.name?.[locale],
           })),
         },
       };
@@ -230,6 +241,69 @@ const UNSET_EMBED_ID = "REPLACE-WITH-EMBED-UUID";
  * actual story — goal → data → what the dashboard changed.
  */
 const allShowcases: Showcase[] = [
+  {
+    slug: "office-cost",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    platform: "automation",
+    // Office cost (docs/office-cost/README.md, 12-03): 12 offices email their month-end stock count in Excel, the n8n flow
+    // checks each file and loads it into Supabase schema office_cost_demo, and head office reads one registry: the
+    // master Excel and the web report here (components/office-cost, /api/office-cost). The canvas is the flow's public
+    // copy, data/n8n/office-cost.json (scripts/n8n-export.ts); until it is exported the pop-up has no canvas. Hidden
+    // until OFFICE_COST_DATABASE_URL is set (`showcases` below): set it once the data is loaded and the flow is live.
+    // DRAFT copy, for the owner's review.
+    workflow: "office-cost",
+    report: "office-cost",
+    data: "synthetic",
+    description: {
+      en: "An n8n workflow checks 12 offices' month-end Excel stock counts against CRM book stock, replies with every error or gap, and keeps one registry in PostgreSQL.",
+    },
+    title: { en: "Office cost: month-end stock check" },
+    summary: {
+      en: "Twelve offices email their month-end stock counts in Excel; an n8n workflow checks each file against the CRM and reports the gaps.",
+    },
+    client: { en: "Company with 12 offices and warehouses" },
+    details: {
+      en: [
+        "Twelve offices email their month-end stock count in one Excel layout, and head office stops checking each file against the CRM by hand.",
+        "Which offices sent, were late, got rejected or are missing, and every line where the count differs from the book, with the quantity and cost of the shortage or surplus.",
+        "Under the hood: an **n8n** workflow that checks each file and replies with the sheet and cell of every problem, **PostgreSQL** for the reconciliation, a master Excel registry and this web report.",
+      ],
+    },
+    test: {
+      email: DEMO_INBOX,
+      steps: {
+        en: [
+          "Download the blank count sheet of office OF03 for November 2026 and type what you counted in the **Counted qty** column.",
+          "Email the file to {email} as an attachment: the demo takes 5 files a day from one address.",
+          "A reply brings the lines that differ from the CRM, or the sheet and cell of each problem; then open **Web report** and pick the open month.",
+        ],
+      },
+      samplesLabel: { en: "Sample files" },
+      samples: [
+        {
+          href: "/samples/office-cost/office-cost-revision-OF03-2026-11.xlsx",
+          name: { en: "Blank count sheet" },
+          note: { en: "office OF03, November 2026" },
+        },
+        {
+          href: "/samples/office-cost/office-cost-revision-OF03-2026-11-filled.xlsx",
+          name: { en: "Filled count sheet" },
+          note: { en: "25 lines differ from the book" },
+        },
+        {
+          href: "/samples/office-cost/office-cost-revision-OF07-2026-11-errors.xlsx",
+          name: { en: "Count sheet with errors" },
+          note: { en: "a wrong office code, text and a negative count" },
+        },
+        {
+          href: "/samples/office-cost/office-cost-master-2026-10.xlsx",
+          name: { en: "Master Excel" },
+          note: { en: "what head office gets, October 2026; not for sending" },
+        },
+      ],
+    },
+  },
   {
     slug: "supplier-inbox",
     published: "2026-12-01",
@@ -308,7 +382,7 @@ const allShowcases: Showcase[] = [
     },
     test: {
       // the address the report arrives from
-      email: "n8n.opc@gmail.com",
+      email: DEMO_INBOX,
       steps: {
         en: [
           'Open **Ask AI** and ask about marketing, cash flow or clients ("Which channel had the lowest CAC last month?").',
@@ -348,7 +422,7 @@ const allShowcases: Showcase[] = [
       ],
     },
     test: {
-      email: "n8n.opc@gmail.com",
+      email: DEMO_INBOX,
       steps: {
         en: [
           'Email {email} in any language and ask for something by a date ("the report by Friday?").',
@@ -383,7 +457,7 @@ const allShowcases: Showcase[] = [
       ],
     },
     test: {
-      email: "n8n.opc@gmail.com",
+      email: DEMO_INBOX,
       steps: {
         en: [
           "Download a sample invoice below (the companies are made up). Only these three are parsed; other mail goes to the inbox demo.",
@@ -774,7 +848,7 @@ const allShowcases: Showcase[] = [
  * CUBE_API_SECRET are both set: without them the detail page cannot be built at all.
  * An automation entry with a data chat is hidden until its reader URL and its n8n webhook URL and secret are all set
  * (lib/ceo-digest/config.ts) and CHAT_ENABLED is "1": without them the chat cannot answer or send, and the page has
- * nothing to show.
+ * nothing to show. An automation entry with a web report is hidden until that report's reader URL is set.
  * Filtering here (rather than at the call site) keeps the list page, generateStaticParams,
  * the sitemap and the 404 path automatically in sync.
  */
@@ -788,10 +862,12 @@ export const showcases: Showcase[] = allShowcases
       case "cube":
         return isCubeConfigured();
       case "automation":
-        // and the chat itself must be on: the page's main button is Ask AI (11-17 SEO check)
+        // and the chat itself must be on: the page's main button is Ask AI (11-17 SEO check); an entry with a web
+        // report (Office cost, 12-03) stays off the site until its reader URL is set, like the cash flow demo
         return (
-          s.chat === undefined ||
-          (isCeoDigestConfigured() && process.env.CHAT_ENABLED === "1")
+          (s.chat === undefined ||
+            (isCeoDigestConfigured() && process.env.CHAT_ENABLED === "1")) &&
+          (s.report === undefined || isJsReportLive(s.report))
         );
       case "agent":
         // the Supplier Inbox Copilot (12-01): off the site until the owner says go

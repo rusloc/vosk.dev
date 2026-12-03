@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-<!-- next-id: CAND-005 -->
+<!-- next-id: CAND-006 -->
 
 # Candidates (CAND-NNN)
 
@@ -53,4 +53,14 @@ gradient) or add a modifier class to the module. Never `!important`.
 **Seen:** `src/components/livechat/live-chat.tsx` (launcher moved bottom-left 11-27; it lifts above the card only where their boxes meet).
 **Confidence:** medium: one session.
 **Expires:** 2027-02-25
+**Status:** candidate
+
+### CAND-005 · live report data behind the shared artifact route · 2026-12-03
+
+**Symptom:** A report whose rows change at run time (Office cost: a visitor's emailed count) would show day-old data.
+**Cause:** `lib/report-data/route.ts` `artifactRoute` fixes `s-maxage=86400`: right for frozen snapshots only.
+**Fix:** Own GET in `src/app/api/office-cost/[...path]/route.ts` (30 s CDN cache) on `createReader` + `rateLimiter`; a `cacheControl` option on `artifactRoute` would remove the copy. Reader has no `fn_*` grants: tables and `registry` only, `submissions` by named columns (no `sender`).
+**Seen:** `src/app/api/office-cost/[...path]/route.ts`, `src/lib/office-cost/queries.ts` (uncommitted 12-03).
+**Confidence:** medium: built against the SQL files, never run against the live schema.
+**Expires:** 2027-03-03
 **Status:** candidate

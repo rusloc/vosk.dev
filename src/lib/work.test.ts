@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -102,6 +104,52 @@ describe("the supplier inbox showcase gate (12-01)", () => {
   });
 });
 
+describe("the office cost showcase gate (12-03)", () => {
+  const URL = "postgres://r:pw@db.example.test:5432/postgres";
+
+  it("is hidden everywhere while OFFICE_COST_DATABASE_URL is unset", async () => {
+    vi.stubEnv("OFFICE_COST_DATABASE_URL", "");
+    const work = await loadWork(SET, "1");
+    expect(work.getShowcase("office-cost")).toBeUndefined();
+    expect(work.getShowcaseSlugs()).not.toContain("office-cost");
+    expect(work.getIndexableShowcaseSlugs()).not.toContain("office-cost");
+  });
+
+  it("is listed once the reader URL is set, as an automation entry with a web report and its sample files", async () => {
+    vi.stubEnv("OFFICE_COST_DATABASE_URL", URL);
+    // nothing else: it does not depend on the chat or the other showcases' settings
+    const work = await loadWork({});
+    expect(work.getIndexableShowcaseSlugs()).toContain("office-cost");
+    const view = work.localize(work.getShowcase("office-cost")!, "en");
+    expect(view).toMatchObject({
+      platform: "automation",
+      workflow: "office-cost",
+      report: "office-cost",
+    });
+    if (view.platform !== "automation") throw new Error("not an automation");
+    // the same demo inbox as the other live workflows
+    const parser = work.localize(work.getShowcase("invoice-pdf-parser")!, "en");
+    expect(parser.platform === "automation" && parser.test.email).toBe(
+      view.test.email,
+    );
+    expect(view.test.samplesLabel).toBe("Sample files");
+    for (const sample of view.test.samples ?? []) {
+      expect(sample.name, sample.href).toBeTruthy();
+      expect(
+        existsSync(join(process.cwd(), "public", sample.href)),
+        sample.href,
+      ).toBe(true);
+    }
+  });
+
+  it("the other n8n showcases keep no web report and stay listed without it", async () => {
+    vi.stubEnv("OFFICE_COST_DATABASE_URL", "");
+    const work = await loadWork({});
+    const parser = work.localize(work.getShowcase("invoice-pdf-parser")!, "en");
+    expect(parser.platform === "automation" && parser.report).toBeUndefined();
+  });
+});
+
 describe("the n8n canvas", () => {
   it("a flow whose export is missing reads as absent, not as a failure", async () => {
     const { hasN8nFlow } = await import("./n8n-flows");
@@ -109,6 +157,7 @@ describe("the n8n canvas", () => {
     expect(await hasN8nFlow("invoice-pdf-to-sheet")).toBe(true);
     // true once data/n8n/ceo-digest-email.json is exported; either way the call must not throw
     expect(typeof (await hasN8nFlow("ceo-digest-email"))).toBe("boolean");
+    expect(typeof (await hasN8nFlow("office-cost"))).toBe("boolean");
   });
 });
 
@@ -119,7 +168,12 @@ describe("search snippets (11-17 SEO check)", () => {
       "CASHFLOW_DATABASE_URL",
       "postgres://r:pw@db.example.test:5432/postgres",
     );
+    vi.stubEnv(
+      "OFFICE_COST_DATABASE_URL",
+      "postgres://r:pw@db.example.test:5432/postgres",
+    );
     const work = await loadWork(SET, "1");
+    expect(work.getShowcaseSlugs()).toContain("office-cost");
     for (const s of work.showcases) {
       const view = work.localize(s, "en");
       const text = view.description ?? view.summary;
@@ -136,8 +190,13 @@ describe("showcase page text", () => {
   // Owner, 11-25: every page fits one screen, so each showcase says three things in one sentence each: what the report
   // is about, its metrics, the tech under the hood.
   it("has three one-sentence bullets per showcase", async () => {
+    vi.stubEnv(
+      "OFFICE_COST_DATABASE_URL",
+      "postgres://r:pw@db.example.test:5432/postgres",
+    );
     const work = await loadWork(SET, "1");
     const slugs = work.getShowcaseSlugs();
+    expect(slugs).toContain("office-cost");
     expect(slugs.length).toBeGreaterThan(5);
     for (const slug of slugs) {
       const { details } = work.localize(work.getShowcase(slug)!, "en");

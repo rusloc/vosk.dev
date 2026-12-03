@@ -67,6 +67,7 @@ describe("/about content", () => {
       "ISS Global Forwarding",
       "eapteka",
       "Citilink",
+      "Evraz",
     ]);
   });
 

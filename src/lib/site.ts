@@ -47,8 +47,8 @@ export const siteConfig = {
     youtube: "https://www.youtube.com/",
   },
   // A credential, not a profile: kept out of `social`, which feeds the Person's `sameAs`.
-  // The /about Clients row, left to right in this order (owner, 12-02: X5 > Realweb > ISS > eapteka > Citilink); each
-  // logo links to the domain the owner gave. Files in public/images/clients/, from each company's site (Citilink's from
+  // The /about Clients row, left to right in this order (owner, 12-02: X5 > Realweb > ISS > eapteka > Citilink; Evraz
+  // last, 12-03); each logo links to the domain the owner gave (Evraz: its LinkedIn page). Files in public/images/clients/, from each company's site (Citilink's from
   // its Wikipedia page; the site sits behind a bot check); Realweb's white logo recoloured to the site's foreground;
   // eapteka's and Citilink's wordmarks redrawn in Latin letters (12-02), Citilink's Cyrillic tagline dropped.
   clients: [
@@ -87,6 +87,15 @@ export const siteConfig = {
       url: "https://www.citilink.ru",
       logo: "/images/clients/citilink.svg",
       width: 178,
+      height: 40,
+    },
+    {
+      // Links to its LinkedIn page, not its site (owner, 12-03). Logo: Wikimedia Commons File:Evraz.svg (credited to
+      // Evraz, public-domain text logo), metadata stripped.
+      name: "Evraz",
+      url: "https://www.linkedin.com/company/evraz-group-sa/",
+      logo: "/images/clients/evraz.svg",
+      width: 258,
       height: 40,
     },
   ],

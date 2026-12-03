@@ -689,6 +689,12 @@ a.wayName:hover {
   .send {
     flex: 1 1 100%;
   }
+
+  /* No "What do you need?" pills on a phone: they took too much space (owner, 12-03). The topic is
+     optional; a `?from=` prefill still checks the hidden radio and sends it. */
+  .topics {
+    display: none;
+  }
 }
 
 /* Touch: 44px targets. */

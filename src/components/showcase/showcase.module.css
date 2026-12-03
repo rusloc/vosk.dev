@@ -120,6 +120,35 @@
   font-weight: var(--fw-semibold);
 }
 
+/* ---------- "Try it yourself": an n8n demo's test, a line of icons under the bullets (test-flow.tsx) ---------- */
+.tryIt {
+  width: 100%;
+  max-width: 420px;
+}
+.tryIt .label {
+  margin-bottom: 10px;
+}
+/* On the one-screen desktop the heading sits left of the line, centred on its 40px icons: a heading above it costs
+   30px, which the page does not have at 1366×768. */
+@media (min-width: 1024px) {
+  .tryIt {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 580px;
+  }
+  .tryIt .label {
+    flex: none;
+    margin: 0;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  .tryIt > div {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 /* ---------- CTA row ---------- */
 .ctaRow {
   display: flex;
@@ -128,9 +157,9 @@
   gap: var(--s-3);
   padding-top: 6px;
 }
-/* "Contact now" and "Ask AI" are the site's buttons (cta-button.module.css: `.cta .flare`, `.cta .outline`) at the
-   home "Showcase" button's size; Ask AI is the white one, with no border (owner, 12-02, third round). "Free first call"
-   sits under Contact now, centred on it (round 4). "See pricing ›" is a text link (round 5). */
+/* The row is "Contact now" and "See pricing ›", nothing else (owner, 12-03: Ask AI is a pill on the launcher).
+   "Contact now" is the site's button (cta-button.module.css: `.cta .flare`) at the home "Showcase" button's size;
+   "Free first call" sits under it, centred on it (12-02, round 4). "See pricing ›" is a text link (round 5). */
 .contactGroup {
   display: flex;
   flex-direction: column;
@@ -142,12 +171,9 @@
   line-height: 1.3;
   color: var(--c-text-3);
 }
+/* the sparkle beside "Ask AI" in the chat pop-up's title */
 .ask svg {
   color: var(--c-ai);
-}
-.ask:hover svg,
-.ask:focus-visible svg {
-  color: currentColor;
 }
 /* "See pricing ›": /about's "Let's work together ›" (link colour, semibold, the chevron, the darker blue on hover) at
    the 14px the button had, as tall as the buttons so it centres on Contact now (owner, 12-02, round 5). */
@@ -201,7 +227,6 @@
   border-radius: var(--r-card);
   overflow: hidden;
   background: var(--c-surface-media);
-  cursor: pointer;
   box-shadow: var(--shadow-media);
 }
 .launcher img {
@@ -223,37 +248,11 @@
   font-weight: var(--fw-semibold);
   color: var(--c-text);
 }
-/* The launcher's "Open interactive report" / "View the workflow": the site's black button (`.cta`, the home "Showcase"
-   button's size, its wipe run by the launcher's hover via `.host`), with a 2px ring in the site orange and a soft shadow
-   so it stands off a light or a dark screenshot. The only buttons with a border (owner, 12-02, third round).
-   Doubled class: placed over the image, whichever stylesheet loads last. */
-.pillPlay.pillPlay {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow:
-    0 0 0 2px rgb(var(--accent-rgb)),
-    var(--shadow-pill);
-}
-.pillPlay.pillBottom {
-  top: auto;
-  bottom: 16px;
-  transform: translateX(-50%);
-}
-.launcher:hover .pillPlay.pillPlay,
-.launcher:focus-visible .pillPlay.pillPlay {
-  box-shadow:
-    0 0 0 2px rgb(var(--accent-rgb)),
-    0 0 14px rgba(var(--primary-rgb), 0.45),
-    var(--shadow-pill);
-}
-/* Two pills on one line, "Workflow" and "Report" (an n8n flow with a web report; owner, 12-03): the launcher is a box,
-   not a button, the image a mouse-only button under the pills, and each pill a button with the same ring and its own
-   hover. */
-.launcherDuo {
-  cursor: default;
-}
+/* The launcher's pills, one or two on one line at the foot of the image ("Workflow", "Report", "Ask AI"; owner, 12-03):
+   the launcher is a box, not a button, the image a mouse-only button under the pills, and each pill the site's black
+   button (`.cta`, the home "Showcase" button's size) with its own hover, a 2px ring in the site orange and a soft
+   shadow so it stands off a light or a dark screenshot. The only buttons with a border (owner, 12-02, third round).
+   Doubled class: the ring wins whichever stylesheet loads last. */
 .launcherImage {
   display: block;
   width: 100%;
@@ -270,22 +269,16 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  pointer-events: none; /* the gap between the pills still opens the workflow */
+  pointer-events: none; /* the gap between the pills still opens the first pill's pop-up */
 }
-.pillRow .pillPlay.pillPlay {
-  position: relative;
-  left: auto;
-  top: auto;
-  transform: none;
+.pillPlay.pillPlay {
   pointer-events: auto;
-}
-.launcherDuo:hover .pillPlay.pillPlay {
   box-shadow:
     0 0 0 2px rgb(var(--accent-rgb)),
     var(--shadow-pill);
 }
-.launcherDuo .pillPlay.pillPlay:hover,
-.launcherDuo .pillPlay.pillPlay:focus-visible {
+.pillPlay.pillPlay:hover,
+.pillPlay.pillPlay:focus-visible {
   box-shadow:
     0 0 0 2px rgb(var(--accent-rgb)),
     0 0 14px rgba(var(--primary-rgb), 0.45),
@@ -342,89 +335,6 @@
   margin-top: auto;
   border-top: 1px solid var(--c-border);
   padding: 16px 0 8px;
-}
-/* ---------- an n8n demo's test steps, at the top of its #workflow pop-up ---------- */
-.test {
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--c-border);
-  background: var(--c-surface);
-}
-.steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-  font-size: var(--fs-small);
-  color: var(--c-text-2);
-}
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-.num {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--c-text);
-  color: var(--c-bg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: var(--fw-bold);
-}
-.stepButton {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--c-link);
-  font-weight: var(--fw-semibold);
-  cursor: pointer;
-  min-height: 24px;
-}
-.stepButton:hover {
-  text-decoration: underline;
-}
-.samples {
-  position: relative;
-}
-.samples summary {
-  cursor: pointer;
-  color: var(--c-link);
-  font-weight: var(--fw-semibold);
-  list-style: none;
-}
-.samples summary::-webkit-details-marker {
-  display: none;
-}
-.samples ul {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 10;
-  width: max-content;
-  max-width: 300px;
-  margin: 0;
-  padding: 10px 12px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: 10px;
-  box-shadow: var(--shadow-media);
-}
-.samples li {
-  display: block;
 }
 .more {
   display: flex;
@@ -855,13 +765,13 @@
     order: 4;
     max-width: 640px;
   }
-  .testFlow {
-    order: 5;
-  }
   .ctaRow {
     order: 5;
   }
   .bullets {
+    order: 7;
+  }
+  .tryIt {
     order: 7;
   }
   .glance {
@@ -888,16 +798,8 @@
     align-items: stretch;
   }
   .ctaRow .contactGroup,
-  .ctaRow .contact,
-  .ctaRow .ask {
+  .ctaRow .contact {
     width: 100%;
-  }
-  .test {
-    padding: 12px 16px;
-  }
-  .steps {
-    flex-direction: column;
-    align-items: flex-start;
   }
   .titleSub {
     display: none;

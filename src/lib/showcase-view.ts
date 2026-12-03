@@ -51,8 +51,6 @@ export function itemKind(s: LocalizedShowcase): ItemKind {
   }
 }
 
-export type TryStep = { text: string; action?: "chat" };
-
 export type ShowcaseView = {
   kind: ItemKind;
   /** The dark first chip: the kind, "+ AI chat" for an automation with a chat. */
@@ -68,12 +66,7 @@ export type ShowcaseView = {
   glance: { label: string; value: string }[];
   screenshot?: { src: string; alt: string; pages?: number };
   reportPages: { label: string; key: string }[];
-  /**
-   * An n8n demo's test steps, shown in its #workflow pop-up; empty for every other kind (owner, 12-02: no Try-it
-   * strip), and for a demo whose test is the page's icon line (`testFlow`).
-   */
-  tryIt: TryStep[];
-  /** The test as a line of icons under the bullets (owner, 12-03: Office cost); empty when the entry has none. */
+  /** An n8n demo's test, "Try it yourself": a line of icons under the bullets (owner, 12-03); empty for other kinds. */
   testFlow: TestFlowStep[];
   workflowSteps: NonNullable<ShowcasePage["workflowSteps"]>;
   chatLimits?: string;
@@ -156,11 +149,7 @@ export function buildShowcaseView(
   // a step that opens the web report is dropped while the report cannot open
   const testFlow =
     s.platform === "automation"
-      ? (s.test.flow ?? []).filter((step) => step.action !== "report" || web)
-      : [];
-  const tryIt: TryStep[] =
-    kind === "automation" && page.tryIt && testFlow.length === 0
-      ? page.tryIt.map((t) => (typeof t === "string" ? { text: t } : t))
+      ? s.test.flow.filter((step) => step.action !== "report" || web)
       : [];
 
   const derived = `${s.title} — ${KIND[kind].short} demo`;
@@ -179,7 +168,6 @@ export function buildShowcaseView(
     glance,
     screenshot: page.screenshot,
     reportPages: powerBi ? (page.reportPages ?? []) : [],
-    tryIt,
     testFlow,
     workflowSteps: page.workflowSteps ?? [],
     chatLimits: page.chatLimits,

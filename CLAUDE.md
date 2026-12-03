@@ -262,12 +262,16 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
   side, "Power BI" and "Web report", each opening its report in the popup.
   The `cube` entry is not an embed: the page queries Cube server-side and draws the dashboard
   itself (`components/sales-dashboard.tsx`); it is hidden until `CUBE_API_URL` + `CUBE_API_SECRET` are set.
-  An `automation` entry (11-16) is an n8n workflow: its text, then "How to test" on the live demo inbox, then one
-  "n8n workflow" button that opens the canvas in the popup.
+  An `automation` entry (11-16) is an n8n workflow: its text, then a visible "Try it yourself" icon line (its
+  `test.flow`, required for every automation entry, 12-03), then the pills on the screenshot.
+  **Pills on the screenshot (owner, 12-03):** one row at the image's foot. Automation: "Workflow", plus "Report" when it
+  has a web report or "Ask AI" when it has a data chat. Report showcases: "Report", plus "Ask AI" when the chat is on.
+  The agent entry keeps "Watch the agent run".
 - **A showcase page fits one screen, no scroll, on desktop (owner's redesign 2026-12-02, replaces the 11-25 / 11-27
   grid; spec `.log/report/page - showcase/SPEC.md`):** the back link (`components/back-link.tsx`, circle + "Back to
   showcase"; no visible breadcrumb, the BreadcrumbList JSON-LD stays, 12-02), then two columns from 1024 px. Left: chips,
-  H1, lede, three bullets, the CTA row ("Contact now" with "Free first call" centred under it, "Ask AI" / "Try the chat",
+  H1, lede, three bullets, an automation entry's "Try it yourself", the CTA row, the same on every showcase (owner,
+  12-03: no Ask AI there, it is a pill on the screenshot): "Contact now" with "Free first call" centred under it and
   "See pricing ›" as a text link styled like /about's "Let's work together ›" at 14 px, round 5; no "Available" and no
   case-study button, 12-02 round 4). Chips are all one dimmed style, none black. Right: the screenshot launcher and "At a
   glance", which carries two rows "Cost" and "Speed" (round 5; were one "Estimated cost & delivery" row)

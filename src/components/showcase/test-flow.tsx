@@ -27,13 +27,11 @@ export type TestFlowItem = {
 
 export function TestFlow({
   steps,
-  label,
-  className,
+  labelledBy,
 }: {
   steps: readonly TestFlowItem[];
-  /** The line's accessible name, e.g. "Try it yourself". */
-  label: string;
-  className?: string;
+  /** The id of the visible heading that names the line ("Try it yourself", rendered by the page). */
+  labelledBy: string;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -64,14 +62,14 @@ export function TestFlow({
   return (
     <div
       ref={root}
-      className={`${s.root} ${className ?? ""}`}
+      className={s.root}
       onKeyDown={(e) => {
         if (e.key !== "Escape" || open === null) return;
         e.stopPropagation();
         close();
       }}
     >
-      <ol className={s.line} aria-label={label}>
+      <ol className={s.line} aria-labelledby={labelledBy}>
         {steps.map((step, i) => (
           <li key={step.label} className={s.step}>
             <button

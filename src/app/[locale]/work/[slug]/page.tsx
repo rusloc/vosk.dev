@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -137,6 +137,15 @@ function reportOf(showcase: LocalizedShowcase) {
     : undefined;
 }
 
+/** One of the launcher's buttons: the pop-up it opens, its visible label and its full accessible name. */
+type Pill = {
+  target: "workflow" | "report" | "chat";
+  label: string;
+  aria: string;
+  icon: ReactNode;
+  ga: ReturnType<typeof ga>;
+};
+
 /** The launcher's image until the owner's screenshot arrives (owner, 12-02: "mock the missing assets"). */
 const MOCK_IMAGE = {
   powerbi: "/images/work/mock-report.svg",
@@ -261,8 +270,52 @@ export default async function ShowcasePage({ params }: Props) {
     <RichText text={text} email={email} linkClassName={s.link} />
   );
   const samples = showcase.platform === "automation" && showcase.test.samples;
-  // An n8n flow with a web report (Office cost, 12-03): the launcher carries two pills, "Workflow" and "Report".
-  const twoPills = media === "workflow" && view.web;
+  const chatGa = ga("chat_open", slug);
+  const isReport = view.kind === "powerbi" || view.kind === "web-report";
+  // The launcher's pills, on one line over the screenshot (owner, 12-03): "Workflow" for an n8n flow, plus "Report"
+  // when it has a web report; "Report" for a report; "Ask AI" beside either when the item has a chat.
+  const pillSlots: (Pill | false)[] = [
+    media === "workflow" && {
+      target: "workflow",
+      label: "Workflow",
+      aria: `Workflow: view the ${title} workflow in a pop-up`,
+      icon: <Play />,
+      ga: mediaGa,
+    },
+    view.kind === "automation" &&
+      view.web && {
+        target: "report",
+        label: "Report",
+        aria: `Report: open the ${title} web report in a pop-up`,
+        icon: <FlowIcon name="report" size={16} />,
+        ga: ga("report_open", slug, "web_report"),
+      },
+    view.kind === "agent" && {
+      target: "report",
+      label: "Watch the agent run",
+      aria: `Watch the ${title} agent run in a pop-up`,
+      icon: <Play />,
+      ga: mediaGa,
+    },
+    isReport && {
+      target: "report",
+      label: "Report",
+      aria: `Report: open the interactive ${title} report in a pop-up`,
+      icon: <FlowIcon name="report" size={16} />,
+      ga: mediaGa,
+    },
+    !!view.chat && {
+      target: "chat",
+      label: t.askAi,
+      aria:
+        view.chat === "data"
+          ? `${t.askAi}: open the ${title} data chat in a pop-up`
+          : `${t.askAi}: open the ${title} report with its AI chat in a pop-up`,
+      icon: <Sparkle />,
+      ga: chatGa,
+    },
+  ];
+  const pills = pillSlots.filter((p): p is Pill => !!p);
   const launcherAlt =
     view.screenshot?.alt ??
     `Preview of the ${title} ${view.kind === "automation" ? "workflow" : view.kind === "agent" ? "agent" : "report"}`;
@@ -338,63 +391,70 @@ export default async function ShowcasePage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {/* The demo's test as a line of icons, each opening its step (owner, 12-03): the entry's `test.flow`. Its
-                copy, the sample links and the icons are rendered here, on the server. */}
+            {/* "Try it yourself": an n8n demo's test as a line of icons, each opening its step (owner, 12-03): the
+                entry's `test.flow`. Its copy, the sample links and the icons are rendered here, on the server. */}
             {view.testFlow.length > 0 && (
-              <TestFlow
-                label={t.howToTestHeading}
-                className={s.testFlow}
-                steps={view.testFlow.map((item) => ({
-                  label: item.label,
-                  icon: <FlowIcon name={item.icon} />,
-                  content: (
-                    <>
-                      <p>{step(item.text)}</p>
-                      {item.action === "samples" && samples && (
-                        <ul className={flow.files}>
-                          {samples.map((sample, i) => (
-                            <li key={sample.href}>
-                              <a href={sample.href} download className={s.link}>
-                                {sample.name ??
-                                  t.sampleName.replace("{n}", String(i + 1))}
-                              </a>{" "}
-                              <span>{sample.note}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.action === "report" && (
-                        <ModalTrigger
-                          target="report"
-                          className={flow.action}
-                          {...ga("report_open", slug, "web_report")}
-                        >
-                          Open the web report →
-                        </ModalTrigger>
-                      )}
-                    </>
-                  ),
-                }))}
-              />
+              <section className={s.tryIt} aria-labelledby="try-it">
+                <h2 id="try-it" className={s.label}>
+                  {t.howToTestHeading}
+                </h2>
+                <TestFlow
+                  labelledBy="try-it"
+                  steps={view.testFlow.map((item) => ({
+                    label: item.label,
+                    icon: <FlowIcon name={item.icon} />,
+                    content: (
+                      <>
+                        <p>{step(item.text)}</p>
+                        {item.action === "samples" && samples && (
+                          <ul className={flow.files}>
+                            {samples.map((sample, i) => (
+                              <li key={sample.href}>
+                                <a
+                                  href={sample.href}
+                                  download
+                                  className={s.link}
+                                >
+                                  {sample.name ??
+                                    t.sampleName.replace("{n}", String(i + 1))}
+                                </a>{" "}
+                                <span>{sample.note}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.action === "report" && (
+                          <ModalTrigger
+                            target="report"
+                            className={flow.action}
+                            {...ga("report_open", slug, "web_report")}
+                          >
+                            Open the web report →
+                          </ModalTrigger>
+                        )}
+                        {item.action === "chat" && view.chat && (
+                          <ModalTrigger
+                            target="chat"
+                            className={flow.action}
+                            {...chatGa}
+                          >
+                            {t.askAi} →
+                          </ModalTrigger>
+                        )}
+                      </>
+                    ),
+                  }))}
+                />
+              </section>
             )}
-            {/* Contact now with "Free first call" centred under it, Ask AI / Try the chat, the "See pricing ›" link
-                (owner, 12-02, round 4: no "Available" here, no case-study button; the case study stays in the HTML in
-                its #case-study dialog below, for search). */}
+            {/* Contact now with "Free first call" centred under it and the "See pricing ›" link, nothing else (owner,
+                12-03: Ask AI moved to the launcher; 12-02, round 4: no "Available" here, no case-study button; the case
+                study stays in the HTML in its #case-study dialog below, for search). */}
             <div className={s.ctaRow}>
               <div className={s.contactGroup}>
                 {contact("hero", "lg")}
                 <span className={s.freeCall}>Free first call</span>
               </div>
-              {view.chat && (
-                <ModalTrigger
-                  target="chat"
-                  className={`${cta.cta} ${cta.outline} ${s.ask}`}
-                  {...ga("chat_open", slug)}
-                >
-                  <Sparkle />
-                  {view.kind === "automation" ? "Try the chat" : t.askAi}
-                </ModalTrigger>
-              )}
               {/* A text link like /about's "Let's work together ›", at the button's 14px (owner, 12-02, round 5). */}
               <Link
                 href={pricingHref}
@@ -408,69 +468,36 @@ export default async function ShowcasePage({ params }: Props) {
           </div>
 
           <div className={s.right}>
-            {media && twoPills && (
-              // Two pop-ups, so two real buttons over the image, on one line (owner, 12-03). The image opens the
-              // workflow for a mouse only: out of the tab order and the accessibility tree, the "Workflow" pill is
+            {pills[0] && (
+              // Up to two pop-ups, so real buttons over the image, on one line (owner, 12-03). The image opens the
+              // first pill's pop-up for a mouse only: out of the tab order and the accessibility tree, that pill is
               // the same control with a name.
-              <div className={`${s.launcher} ${s.launcherDuo}`}>
+              <div className={s.launcher}>
                 <ModalTrigger
-                  target="workflow"
+                  target={pills[0].target}
                   className={s.launcherImage}
                   tabIndex={-1}
                   aria-hidden="true"
-                  {...mediaGa}
+                  {...pills[0].ga}
                 >
                   {launcherImage}
                 </ModalTrigger>
                 {pillTop}
                 <div className={s.pillRow}>
-                  <ModalTrigger
-                    target="workflow"
-                    className={`${cta.cta} ${s.pillPlay}`}
-                    aria-label={`Workflow: view the ${title} workflow in a pop-up`}
-                    {...mediaGa}
-                  >
-                    <Play />
-                    Workflow
-                  </ModalTrigger>
-                  <ModalTrigger
-                    target="report"
-                    className={`${cta.cta} ${s.pillPlay}`}
-                    aria-label={`Report: open the ${title} web report in a pop-up`}
-                    {...ga("report_open", slug, "web_report")}
-                  >
-                    <FlowIcon name="report" size={16} />
-                    Report
-                  </ModalTrigger>
+                  {pills.map((pill) => (
+                    <ModalTrigger
+                      key={pill.target}
+                      target={pill.target}
+                      className={`${cta.cta} ${s.pillPlay}`}
+                      aria-label={pill.aria}
+                      {...pill.ga}
+                    >
+                      {pill.icon}
+                      {pill.label}
+                    </ModalTrigger>
+                  ))}
                 </div>
               </div>
-            )}
-            {media && !twoPills && (
-              <ModalTrigger
-                target={media}
-                className={`${cta.host} ${s.launcher}`}
-                aria-label={
-                  view.kind === "automation"
-                    ? `View the ${title} workflow in a pop-up`
-                    : view.kind === "agent"
-                      ? `Watch the ${title} agent run in a pop-up`
-                      : `Open the interactive ${title} report in a pop-up`
-                }
-                {...mediaGa}
-              >
-                {launcherImage}
-                {pillTop}
-                <span
-                  className={`${cta.cta} ${s.pillPlay} ${view.kind === "automation" ? s.pillBottom : ""}`}
-                >
-                  <Play />
-                  {view.kind === "automation"
-                    ? "View the workflow"
-                    : view.kind === "agent"
-                      ? "Watch the agent run"
-                      : "Open interactive report"}
-                </span>
-              </ModalTrigger>
             )}
             <section className={s.glance} aria-labelledby="at-a-glance">
               <h2 id="at-a-glance" className={s.label}>
@@ -503,8 +530,8 @@ export default async function ShowcasePage({ params }: Props) {
           </div>
         </div>
 
-        {/* The bottom strip: "More:" only (owner, 12-02, second round: the Try-it steps are gone; an n8n demo's test
-            steps live in its #workflow pop-up, or in the icon line above when the entry has one). */}
+        {/* The bottom strip: "More:" only (owner, 12-02, second round: the Try-it steps are gone from it; an n8n
+            demo's test steps are the "Try it yourself" icon line above, 12-03). */}
         {related.length > 0 && (
           <nav aria-label={t.relatedTitle} className={`${s.strip} ${s.more}`}>
             <span className={s.moreLabel}>More:</span>
@@ -578,7 +605,7 @@ export default async function ShowcasePage({ params }: Props) {
                 <ModalTrigger
                   target="chat"
                   className={s.textButton}
-                  {...ga("chat_open", slug)}
+                  {...chatGa}
                 >
                   Try the chat →
                 </ModalTrigger>
@@ -597,53 +624,6 @@ export default async function ShowcasePage({ params }: Props) {
             </>
           }
         >
-          {/* "Try it yourself": not for an entry whose test is the page's icon line (`view.tryIt` is empty then). */}
-          {view.tryIt.length > 0 && (
-            <div className={s.test}>
-              <h2 className={s.label}>{t.howToTestHeading}</h2>
-              <ol className={s.steps}>
-                {view.tryIt.map((item, i) => (
-                  <li key={i}>
-                    <span className={s.num} aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    {item.action === "chat" && view.chat ? (
-                      <ModalTrigger
-                        target="chat"
-                        className={s.stepButton}
-                        {...ga("chat_open", slug)}
-                      >
-                        {step(item.text)}
-                      </ModalTrigger>
-                    ) : (
-                      <span>{step(item.text)}</span>
-                    )}
-                  </li>
-                ))}
-                {samples && (
-                  <li>
-                    {/* Native <details>, no client JS. */}
-                    <details className={s.samples}>
-                      <summary>
-                        {showcase.test.samplesLabel ?? t.samplesLabel}
-                      </summary>
-                      <ul>
-                        {samples.map((sample, i) => (
-                          <li key={sample.href}>
-                            <a href={sample.href} download className={s.link}>
-                              {sample.name ??
-                                t.sampleName.replace("{n}", String(i + 1))}
-                            </a>{" "}
-                            <span className={s.dialogNote}>{sample.note}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  </li>
-                )}
-              </ol>
-            </div>
-          )}
           {view.workflowSteps.length > 0 && (
             <ol className={s.flow} aria-label="Workflow steps">
               {view.workflowSteps.map((w, i) => (

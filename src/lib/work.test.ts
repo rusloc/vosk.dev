@@ -132,7 +132,6 @@ describe("the office cost showcase gate (12-03)", () => {
     expect(parser.platform === "automation" && parser.test.email).toBe(
       view.test.email,
     );
-    expect(view.test.samplesLabel).toBe("Sample files");
     for (const sample of view.test.samples ?? []) {
       expect(sample.name, sample.href).toBeTruthy();
       expect(

@@ -236,7 +236,6 @@ export const ru: Dictionary = {
     dashboardError:
       "Не удалось загрузить дашборд. Попробуйте обновить страницу.",
     howToTestHeading: "Попробуйте сами",
-    samplesLabel: "Образцы счетов",
     sampleName: "Счёт №{n}",
     workflowLoading: "Загружаем воркфлоу…",
     workflowError:

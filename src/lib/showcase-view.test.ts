@@ -58,11 +58,10 @@ describe("the item view, for every showcase", () => {
       expect(Object.values(DELIVERY), s.slug).toContain(value("Speed"));
       expect(value("Estimated cost & delivery"), s.slug).toBeUndefined();
       expect(v.about, s.slug).toHaveLength(3);
-      // test steps for an n8n demo only, in its #workflow pop-up (owner, 12-02: no Try-it strip)
-      // or, instead of them, the page's icon line (Office cost, 12-03)
-      expect(v.tryIt, s.slug).toHaveLength(
-        v.kind === "automation" && v.testFlow.length === 0 ? 3 : 0,
-      );
+      // "Try it yourself", the icon line under the bullets: every n8n demo, no other kind (owner, 12-03)
+      if (v.kind === "automation")
+        expect(v.testFlow.length, s.slug).toBeGreaterThanOrEqual(3);
+      else expect(v.testFlow, s.slug).toEqual([]);
       expect(v.faq.length, s.slug).toBeGreaterThanOrEqual(2);
       expect(v.faq.length, s.slug).toBeLessThanOrEqual(4);
       expect(v.chips.length, s.slug).toBeLessThanOrEqual(2);
@@ -148,23 +147,42 @@ describe("the item view, for every showcase", () => {
     expect(pbiOnly.glance[0]!.value).toBe("Power BI");
   });
 
-  it("keeps an n8n demo's test steps and gives a report none", async () => {
+  it("gives every n8n demo its test as an icon line, and a report none (owner, 12-03)", async () => {
     const { view, all } = await loadAll();
-    const pnl = all.find((s) => s.slug === "pnl-suite")!;
-    expect(
-      view.buildShowcaseView(pnl, { webLive: true, chat: "report" }).tryIt,
-    ).toEqual([]);
-    const digest = all.find((s) => s.slug === "ceo-digest")!;
-    expect(
-      view.buildShowcaseView(digest, { webLive: true, chat: "data" }).tryIt[0],
-    ).toEqual({ text: "Ask the chat a question", action: "chat" });
+    const flowOf = (slug: string, chat: "report" | "data" | null = null) =>
+      view.buildShowcaseView(
+        all.find((s) => s.slug === slug)!,
+        {
+          webLive: true,
+          chat,
+        },
+      ).testFlow;
+    expect(flowOf("pnl-suite", "report")).toEqual([]);
+    const digest = flowOf("ceo-digest", "data");
+    expect(digest.map((s) => s.label)).toEqual(["Ask", "Email me", "Report"]);
+    expect(digest[0]!.action).toBe("chat");
+    expect(flowOf("inbox-to-sheet-ai").map((s) => s.label)).toEqual([
+      "Email",
+      "Reply",
+      "Sheet",
+    ]);
+    const parser = flowOf("invoice-pdf-parser");
+    expect(parser.map((s) => s.label)).toEqual(["Download", "Email", "Reply"]);
+    expect(parser[0]!.action).toBe("samples");
+    // one source: each entry's steps are its flow's descriptions, and a step's label is unique (the line's React key)
+    for (const s of all) {
+      if (s.platform !== "automation") continue;
+      expect(s.test.steps, s.slug).toEqual(s.test.flow.map((x) => x.text));
+      expect(new Set(s.test.flow.map((x) => x.label)).size, s.slug).toBe(
+        s.test.flow.length,
+      );
+    }
   });
 
   it("Office cost: the test is the page's icon line, and the cost FAQ agrees with its Cost row (owner, 12-03)", async () => {
     const { view, all } = await loadAll();
     const office = all.find((s) => s.slug === "office-cost")!;
     const v = view.buildShowcaseView(office, { webLive: true, chat: null });
-    expect(v.tryIt).toEqual([]);
     expect(v.testFlow.map((s) => s.label)).toEqual([
       "Download",
       "Fill in",
@@ -183,11 +201,9 @@ describe("the item view, for every showcase", () => {
     // no web report: no step that opens it
     const off = view.buildShowcaseView(office, { webLive: false, chat: null });
     expect(off.testFlow.map((s) => s.action)).not.toContain("report");
-    // the other n8n demos keep their strip and the automation floor's answer
+    // the other n8n demos keep the automation floor's answer
     const parser = all.find((s) => s.slug === "invoice-pdf-parser")!;
     const p = view.buildShowcaseView(parser, { webLive: true, chat: null });
-    expect(p.testFlow).toEqual([]);
-    expect(p.tryIt).toHaveLength(3);
     expect(p.faq.find((f) => /cost/i.test(f.q))!.a).not.toContain(
       "A build like this is",
     );

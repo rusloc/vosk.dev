@@ -62,17 +62,6 @@ const pageSchema = z
       .array(z.object({ label: text, key: text }).strict())
       .max(8)
       .optional(),
-    /**
-     * An n8n demo's three test steps, at the top of its #workflow pop-up (the page's Try-it strip went on 12-02);
-     * `{email}` becomes the demo address, `**…**` bold. A step with `action: "chat"` opens the chat. Other kinds have
-     * none, nor does an entry whose test is the page's icon line (`test.flow` in lib/work.ts: Office cost, 12-03).
-     */
-    tryIt: z
-      .array(
-        z.union([text, z.object({ text, action: z.enum(["chat"]) }).strict()]),
-      )
-      .length(3)
-      .optional(),
     /** The workflow dialog's step cards (automation). */
     workflowSteps: z
       .array(
@@ -155,11 +144,6 @@ const RAW: Record<string, unknown> = {
     pipeline: ["Chat", "LLM agent", "PostgreSQL functions", "n8n", "Email"],
     glance: [{ label: "Demo limits", value: "2 emails/day, 3 per address" }],
     todayNote: "15 November 2026",
-    tryIt: [
-      { text: "Ask the chat a question", action: "chat" },
-      "Say **Email me this**",
-      "Report arrives from {email}",
-    ],
     workflowSteps: [
       {
         tag: "1 · Trigger",
@@ -211,11 +195,6 @@ const RAW: Record<string, unknown> = {
     chips: ["Shared inbox"],
     stack: ["n8n", "LLM", "Gmail", "Google Sheets"],
     glance: [{ label: "Demo limits", value: "10 emails/day per sender" }],
-    tryIt: [
-      "Email {email} a request with a date",
-      "A reply brings your row and the sheet link",
-      "The sheet is public: send nothing private",
-    ],
     workflowSteps: [
       {
         tag: "1 · Trigger",
@@ -252,11 +231,6 @@ const RAW: Record<string, unknown> = {
     chips: ["Accounts payable"],
     stack: ["n8n", "LLM", "Gmail", "Google Sheets"],
     glance: [{ label: "Demo limits", value: "3 PDFs, 5 MB, 10 emails/day" }],
-    tryIt: [
-      "Download a sample invoice",
-      "Email it to {email}",
-      "A reply brings what was read",
-    ],
     workflowSteps: [
       {
         tag: "1 · Trigger",

@@ -125,25 +125,25 @@ export type DataChat = "ceo-digest";
 /**
  * "Try it yourself" for a live workflow. A step may say `{email}` (the demo address, as a mailto link). No sheet link on
  * the site: the public sheets are reached only from the workflow's reply email (owner, 11-16). `samples` are files in
- * public/ the visitor sends as the attachment, listed in a dropdown as "Invoice #n" plus a short `note`; a flow whose
- * samples are not invoices names the dropdown (`samplesLabel`) and each file (`name`) itself (Office cost, 12-03).
+ * public/ the visitor sends as the attachment, listed in their step's pop-up as "Invoice #n" plus a short `note`; a
+ * flow whose samples are not invoices names each file (`name`) itself (Office cost, 12-03).
  */
 type AutomationTest<Text, Paragraphs> = {
   email: string;
   steps: Paragraphs;
-  samplesLabel?: Text;
   samples?: { href: string; note: Text; name?: Text }[];
   /**
-   * The same test as a line of icons on the page itself (owner, 12-03; `components/showcase/test-flow.tsx`): one per
-   * step the visitor takes, each opening a short description. An entry that has it shows no "Try it yourself" strip in
-   * its #workflow pop-up. `action: "samples"` lists the sample files in the step's pop-up, `"report"` adds the button
-   * that opens the web report.
+   * The same test as a line of icons on the page itself, under the bullets ("Try it yourself"; owner, 12-03;
+   * `components/showcase/test-flow.tsx`): one per step the visitor takes, each opening a short description.
+   * `action: "samples"` lists the sample files in the step's pop-up, `"report"` adds the button that opens the web
+   * report, `"chat"` the one that opens the data chat.
    */
-  flow?: TestFlowStep<Text>[];
+  flow: TestFlowStep<Text>[];
 };
 
-/** The icons a test step can carry (drawn by `FlowIcon`, components/showcase/icons.tsx). */
-export type TestFlowIcon = "download" | "edit" | "mail" | "reply" | "report";
+/** The icons a test step can carry (drawn by `FlowIcon`, components/showcase/flow-icon.tsx). */
+export type TestFlowIcon =
+  "chat" | "download" | "edit" | "mail" | "reply" | "report" | "sheet";
 
 export type TestFlowStep<Text = string> = {
   icon: TestFlowIcon;
@@ -151,7 +151,7 @@ export type TestFlowStep<Text = string> = {
   label: Text;
   /** The step's description: `**…**` bold, `{email}` the demo address. */
   text: Text;
-  action?: "samples" | "report";
+  action?: "samples" | "report" | "chat";
 };
 
 /**
@@ -195,6 +195,87 @@ const OFFICE_COST_FLOW: TestFlowStep<{ en: string }>[] = [
       en: "Open the **web report** and pick the open month to see your count in the registry.",
     },
     action: "report",
+  },
+];
+
+/**
+ * The other n8n demos' tests (owner, 12-03: every automation page has the icon line). Each `text` is the entry's
+ * earlier test step, word for word; like Office cost, the flow is the one source and `test.steps` is read from it.
+ */
+const CEO_DIGEST_FLOW: TestFlowStep<{ en: string; ru: string }>[] = [
+  {
+    icon: "chat",
+    label: { en: "Ask", ru: "Вопрос" },
+    text: {
+      en: 'Open **Ask AI** and ask about marketing, cash flow or clients ("Which channel had the lowest CAC last month?").',
+      ru: "Откройте **Спросить ИИ** и спросите о маркетинге, денежном потоке или клиентах («У какого канала был самый низкий CAC в прошлом месяце?»).",
+    },
+    action: "chat",
+  },
+  {
+    icon: "mail",
+    label: { en: "Email me", ru: "На почту" },
+    text: {
+      en: "Say **Email me this**, type your address and confirm the period.",
+      ru: "Напишите **«Пришли это на почту»**, укажите адрес и подтвердите период.",
+    },
+  },
+  {
+    icon: "report",
+    label: { en: "Report", ru: "Отчёт" },
+    text: {
+      en: 'In a minute or two the report arrives from {email}. **Synthetic data**, with "today" set to 15 November 2026. Limits: 2 emails a day per visitor, 3 per address.',
+      ru: "Через минуту-две отчёт придёт с {email}. **Синтетические данные**, «сегодня» в них это 15 ноября 2026. Лимиты: 2 письма в день на посетителя, 3 на адрес.",
+    },
+  },
+];
+
+const INBOX_TO_SHEET_FLOW: TestFlowStep<{ en: string }>[] = [
+  {
+    icon: "mail",
+    label: { en: "Email" },
+    text: {
+      en: 'Email {email} in any language and ask for something by a date ("the report by Friday?").',
+    },
+  },
+  {
+    icon: "reply",
+    label: { en: "Reply" },
+    text: {
+      en: "In a minute or two a reply brings your row and a link to the public sheet.",
+    },
+  },
+  {
+    icon: "sheet",
+    label: { en: "Sheet" },
+    text: {
+      en: "Your email is at the top of that sheet. It's public, so send nothing private. Limits: 10 emails a day per sender, 3 attachments each.",
+    },
+  },
+];
+
+const INVOICE_PARSER_FLOW: TestFlowStep<{ en: string }>[] = [
+  {
+    icon: "download",
+    label: { en: "Download" },
+    text: {
+      en: "Download a sample invoice below (the companies are made up). Only these three are parsed; other mail goes to the inbox demo.",
+    },
+    action: "samples",
+  },
+  {
+    icon: "mail",
+    label: { en: "Email" },
+    text: {
+      en: "Email it to {email}: up to 3 attachments, 5 MB in all, 10 emails a day. Each attached sample is parsed.",
+    },
+  },
+  {
+    icon: "reply",
+    label: { en: "Reply" },
+    text: {
+      en: "In a minute or two a reply brings what was read and a link to the public sheet of the newest invoices.",
+    },
   },
 ];
 
@@ -268,13 +349,12 @@ export function localize(s: Showcase, locale: Locale): LocalizedShowcase {
         test: {
           email: s.test.email,
           steps: s.test.steps[locale],
-          samplesLabel: s.test.samplesLabel?.[locale],
           samples: s.test.samples?.map((x) => ({
             href: x.href,
             note: x.note[locale],
             name: x.name?.[locale],
           })),
-          flow: s.test.flow?.map((x) => ({
+          flow: s.test.flow.map((x) => ({
             icon: x.icon,
             label: x.label[locale],
             text: x.text[locale],
@@ -343,7 +423,6 @@ const allShowcases: Showcase[] = [
       email: DEMO_INBOX,
       steps: { en: OFFICE_COST_FLOW.map((step) => step.text.en) },
       flow: OFFICE_COST_FLOW,
-      samplesLabel: { en: "Sample files" },
       samples: [
         {
           href: "/samples/office-cost/office-cost-revision-OF03-2026-11.xlsx",
@@ -448,17 +527,10 @@ const allShowcases: Showcase[] = [
       // the address the report arrives from
       email: DEMO_INBOX,
       steps: {
-        en: [
-          'Open **Ask AI** and ask about marketing, cash flow or clients ("Which channel had the lowest CAC last month?").',
-          "Say **Email me this**, type your address and confirm the period.",
-          'In a minute or two the report arrives from {email}. **Synthetic data**, with "today" set to 15 November 2026. Limits: 2 emails a day per visitor, 3 per address.',
-        ],
-        ru: [
-          "Откройте **Спросить ИИ** и спросите о маркетинге, денежном потоке или клиентах («У какого канала был самый низкий CAC в прошлом месяце?»).",
-          "Напишите **«Пришли это на почту»**, укажите адрес и подтвердите период.",
-          "Через минуту-две отчёт придёт с {email}. **Синтетические данные**, «сегодня» в них это 15 ноября 2026. Лимиты: 2 письма в день на посетителя, 3 на адрес.",
-        ],
+        en: CEO_DIGEST_FLOW.map((step) => step.text.en),
+        ru: CEO_DIGEST_FLOW.map((step) => step.text.ru),
       },
+      flow: CEO_DIGEST_FLOW,
     },
   },
   {
@@ -487,13 +559,8 @@ const allShowcases: Showcase[] = [
     },
     test: {
       email: DEMO_INBOX,
-      steps: {
-        en: [
-          'Email {email} in any language and ask for something by a date ("the report by Friday?").',
-          "In a minute or two a reply brings your row and a link to the public sheet.",
-          "Your email is at the top of that sheet. It's public, so send nothing private. Limits: 10 emails a day per sender, 3 attachments each.",
-        ],
-      },
+      steps: { en: INBOX_TO_SHEET_FLOW.map((step) => step.text.en) },
+      flow: INBOX_TO_SHEET_FLOW,
     },
   },
   {
@@ -522,13 +589,8 @@ const allShowcases: Showcase[] = [
     },
     test: {
       email: DEMO_INBOX,
-      steps: {
-        en: [
-          "Download a sample invoice below (the companies are made up). Only these three are parsed; other mail goes to the inbox demo.",
-          "Email it to {email}: up to 3 attachments, 5 MB in all, 10 emails a day. Each attached sample is parsed.",
-          "In a minute or two a reply brings what was read and a link to the public sheet of the newest invoices.",
-        ],
-      },
+      steps: { en: INVOICE_PARSER_FLOW.map((step) => step.text.en) },
+      flow: INVOICE_PARSER_FLOW,
       samples: [
         {
           href: "/samples/automation/sample-invoice-eur-vat.pdf",

@@ -348,9 +348,9 @@ export const en = {
     dashboardLoading: "Loading the live dashboard…",
     dashboardError:
       "The dashboard couldn't be loaded. Try refreshing the page.",
-    // An n8n workflow showcase (11-16; order 11-16 owner): "Try it yourself" with the sample files in a dropdown.
+    // An n8n workflow showcase: "Try it yourself", the test steps under the bullets (owner, 12-03); a sample file
+    // with no name of its own is "Invoice #n".
     howToTestHeading: "Try it yourself",
-    samplesLabel: "Sample invoices",
     sampleName: "Invoice #{n}",
     workflowLoading: "Loading the workflow…",
     workflowError:

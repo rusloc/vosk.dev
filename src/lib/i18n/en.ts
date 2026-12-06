@@ -1,6 +1,14 @@
 import { AUTHOR_NAME } from "../person";
 import { FREE, PRICE } from "../pricing";
 
+/** A lede: one string is one paragraph, a list is one line per entry. */
+type Lede = string | readonly string[];
+/**
+ * Lede lines. The declared return type keeps `Lede` wide (a const would narrow to its value), so `ru` (unpublished)
+ * may still hold a single string.
+ */
+const lines = (...l: string[]): Lede => l;
+
 /**
  * English message catalog — the source of truth for the `Dictionary` shape.
  * `ru.ts` must satisfy the same type. Keys are grouped by surface (nav, home,
@@ -42,11 +50,14 @@ export const en = {
       em2: "data",
       tail: ".",
     },
-    // The headline is brand voice and names nothing searchable; this line is the
-    // page's only body copy, so it carries the query terms on its own.
-    // 11-17 (Upwork / site spec C1–C3, C11): the tools the showcase and the CV prove, automation named, one word per
-    // destination ("Showcase", "Services") as in the nav.
-    lede: "Microsoft Fabric, Power BI and data engineering solutions, n8n automations and AI agents, ontologies and semantic layers for your data. From raw to live data that you can see and chat with.",
+    // The owner's copy (12-06): three questions, each bundling two pains, then the promise; one line each. Power BI,
+    // Fabric, data engineering, BI and n8n are named on purpose (search words, owner).
+    lede: lines(
+      "Slow Power BI reports and a Fabric bill that keeps growing?",
+      "Three versions of one P&L and scattered Excel/CSV files?",
+      "Tons of data sources and an AI nobody controls?",
+      "Data engineering (DE) and Business Intelligence (BI) solutions with AI and n8n services on top that make your data trustworthy, reliable and controllable.",
+    ),
     cta: "Showcase",
     ctaSecondary: "Services & pricing",
   },

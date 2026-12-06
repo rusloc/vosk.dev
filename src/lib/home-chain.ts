@@ -45,7 +45,8 @@ const chainSchema = z
 export type HomeChain = z.infer<typeof chainSchema>;
 export type HomeChainItem = z.infer<typeof itemSchema>;
 
-/** The owner's copy, verbatim: design 12-06; the BI Solutions sub-line and every detail line rewritten the same day. */
+/** The owner's copy, verbatim: design 12-06, every sub-line and detail line rewritten the same day (item 04 renamed
+ * from "Semantics"; its id stays `semantics`, the GA `content_id`). */
 export const homeChain: HomeChain = chainSchema.parse({
   label: "What I build",
   items: [
@@ -54,44 +55,44 @@ export const homeChain: HomeChain = chainSchema.parse({
       title: "BI Solutions",
       sub: "Power BI, Fabric & Open source",
       lines: [
-        "single and bundled system of report",
-        "custom dashboard apps and visuals",
+        "a single report, a fix or a full system",
+        "migrations, tuning, custom Fabric apps",
       ],
       href: "/services",
     },
     {
       id: "data-modeling",
       title: "Data modeling",
-      sub: "Star schemas, DAX, KPI definitions",
+      sub: "Fast numbers people trust",
       lines: [
-        "RLS, DAX, TMDL and definitions",
-        "modeling, optimization and AI ready data",
+        "RLS, DAX, Power Query, KPI definitions",
+        "fast, lean models, AI- and Copilot-ready",
       ],
       href: "/services",
     },
     {
       id: "data-pipelines",
       title: "Data pipelines",
-      sub: "Fabric, dbt, ETL/ELT, SQL",
-      lines: ["ETL, ELT, data pipelines", "data quality, CI-CD, Git"],
+      sub: "All your data in one place",
+      lines: [
+        "APIs, Excel, CRM, ERP, emails, cloud",
+        "CI/CD, Git, warehouse & lakehouse",
+      ],
       href: "/services",
     },
     {
       id: "semantics",
-      title: "Semantics",
-      sub: "Semantic layers & ontologies",
-      lines: [
-        "semantic layers, dbt, SQL marts",
-        "ontologies and metrics vaults",
-      ],
+      title: "Metrics & semantics",
+      sub: "One source of truth",
+      lines: ["semantic layers, dbt, SQL marts", "ontologies & metric stores"],
       href: "/services",
     },
     {
       id: "ai-automation",
       title: "AI & automation",
-      sub: "n8n workflows & AI agents",
+      sub: "Less manual work, answers on demand",
       lines: [
-        "MS Foundry, custom multipurpose AI agent",
+        "MS Foundry, custom AI agents",
         "n8n, chat-with-data, routines automation",
       ],
       href: "/services",

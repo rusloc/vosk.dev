@@ -1,0 +1,378 @@
+/* The home hero's "What I build" chain. Sizes, curves and timings from the owner's mockup
+   (`.log/report/landing node chart/`); colours from the site tokens: ink = --foreground, muted = --muted-foreground,
+   chart / numbers / caret = --primary (#4F46E5), the core dot = the site orange --accent-rgb (#FF991C; the mockup's
+   #FF9F2E is a near match). Fonts: Geist for text, Geist Mono for numbers and details (the site's own). */
+
+.root {
+  display: none; /* phones and tablets: the hero alone (no room for a 400 px chart without scrolling) */
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  color: var(--foreground);
+}
+
+@media (min-width: 64rem) {
+  .root {
+    display: flex;
+  }
+}
+
+.label {
+  margin: 0;
+  padding-left: 116px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.chain {
+  position: relative;
+}
+
+.defs {
+  position: absolute;
+}
+
+/* The dotted distribution: one row of dots per 5 px, widened by the bell curve around the open item. */
+.hist {
+  position: absolute;
+  left: 0;
+  width: 93px;
+  pointer-events: none;
+}
+
+.bar {
+  position: absolute;
+  right: 0;
+  height: 3px;
+  background-image: radial-gradient(
+    circle,
+    var(--primary) 1.1px,
+    rgba(var(--primary-rgb), 0) 1.5px
+  );
+  background-size: 4px 3px;
+  background-repeat: repeat-x;
+  background-position: right center;
+  transition:
+    width 0.7s cubic-bezier(0.65, 0, 0.25, 1),
+    opacity 0.7s ease;
+}
+
+/* The goo: nodes, blob and splash drops share one SVG filter, so they melt into each other. */
+.goo {
+  position: absolute;
+  left: 54px;
+  top: -20px;
+  width: 80px;
+  pointer-events: none;
+}
+
+.gooIn {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 80px;
+}
+
+.node,
+.blob,
+.splash {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+
+.node {
+  left: 31px;
+  width: 18px;
+  height: 18px;
+}
+
+.blob,
+.core {
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.isOpen .blob,
+.isOpen .core {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.b1 {
+  left: 22px;
+  width: 36px;
+  height: 36px;
+  transition:
+    top 0.55s cubic-bezier(0.6, -0.45, 0.3, 1.45),
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.b2 {
+  left: 29px;
+  width: 22px;
+  height: 22px;
+  transition:
+    top 0.75s cubic-bezier(0.6, -0.45, 0.3, 1.45),
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.b3 {
+  left: 33px;
+  width: 14px;
+  height: 14px;
+  transition:
+    top 0.95s cubic-bezier(0.6, -0.45, 0.3, 1.45),
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.core {
+  position: absolute;
+  left: 88px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
+  pointer-events: none;
+  transition:
+    top 0.55s cubic-bezier(0.6, -0.45, 0.3, 1.45),
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.splash {
+  animation: 0.8s ease-out both;
+}
+
+.sa {
+  left: 34px;
+  width: 12px;
+  height: 12px;
+  animation-name: splash-a;
+  animation-delay: 0.4s;
+}
+
+.sb {
+  left: 35px;
+  width: 10px;
+  height: 10px;
+  animation-name: splash-b;
+  animation-delay: 0.43s;
+}
+
+.sc {
+  left: 35px;
+  width: 10px;
+  height: 10px;
+  animation-name: splash-c;
+  animation-delay: 0.46s;
+}
+
+.sd {
+  left: 36px;
+  width: 8px;
+  height: 8px;
+  animation-name: splash-d;
+  animation-delay: 0.49s;
+}
+
+@keyframes splash-a {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    transform: translate(22px, -16px) scale(0.8);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.2);
+  }
+}
+
+@keyframes splash-b {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    transform: translate(-20px, -10px) scale(0.7);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.2);
+  }
+}
+
+@keyframes splash-c {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    transform: translate(16px, 18px) scale(0.7);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.2);
+  }
+}
+
+@keyframes splash-d {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    transform: translate(-14px, 20px) scale(0.6);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.2);
+  }
+}
+
+/* The list: real links, one per row. */
+.list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  position: relative;
+  height: 60px;
+}
+
+.rowOpen {
+  height: 116px;
+}
+
+.sep {
+  position: absolute;
+  left: 94px;
+  right: 0;
+  top: 62px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--accent-rgb)),
+    color-mix(in srgb, var(--foreground) 22%, transparent) 30%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.25s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.2s ease 0.05s;
+}
+
+.rowOpen .sep {
+  transform: scaleX(1);
+  opacity: 1;
+  transition:
+    transform 0.5s cubic-bezier(0.65, 0, 0.25, 1) 0.15s,
+    opacity 0.15s ease 0.15s;
+}
+
+.btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 17px 0 0 116px;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  transition: color 0.3s;
+}
+
+.rowOpen .num {
+  color: var(--primary);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sub {
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  padding-top: 14px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.line {
+  display: block;
+  min-height: 1.7em;
+  white-space: pre;
+}
+
+.caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-left: 1px;
+  vertical-align: -1px;
+  background: var(--primary);
+  animation: caret-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Reduced motion: final states only, no goo travel, splash, typing (the component skips it) or blink.
+   `!important` beats the more specific open-state rules and the bars' inline transition delays. */
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .splash {
+    display: none;
+  }
+}

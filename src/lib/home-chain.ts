@@ -8,8 +8,8 @@ import { z } from "zod";
  * only the type, so Zod stays out of the browser bundle.
  *
  * Exactly five items: each lines up with one of the five background bars of `components/home-backdrop.tsx`, and the
- * hovered item's bar is the one that lights up. Two detail lines at most and 40 characters each: the open panel is
- * 56 px tall and the lines do not wrap.
+ * hovered item's bar is the one that lights up. Two detail lines at most: the open panel is 56 px tall and the lines
+ * do not wrap.
  *
  * `/services` has no per-service anchors and the service pages are drafts (noindex, out of the hub), so every item
  * links to the plain /services page. Point an item at its own page once that page is out of draft.
@@ -25,7 +25,11 @@ const itemSchema = z
     id: z.string().regex(/^[a-z0-9-]+$/),
     title: text.max(24),
     sub: text.max(40),
-    /** Shown after a "› " marker the chart adds. */
+    /**
+     * Shown after a "› " marker the chart adds. 40 characters is the most that fits: the text column is 284 px (the
+     * 400 px chart less its 116 px indent), and 42 characters of 11 px Geist Mono (6.6 px each) plus the 6 px caret
+     * take 283.2 px. Measured 12-06 at 1024, 1280, 1366 and 1440 px.
+     */
     lines: z.array(text.max(40)).min(1).max(2),
     href: sitePath,
   })
@@ -41,17 +45,17 @@ const chainSchema = z
 export type HomeChain = z.infer<typeof chainSchema>;
 export type HomeChainItem = z.infer<typeof itemSchema>;
 
-/** The owner's copy from the design, verbatim. */
+/** The owner's copy, verbatim: design 12-06; the BI Solutions sub-line and every detail line rewritten the same day. */
 export const homeChain: HomeChain = chainSchema.parse({
   label: "What I build",
   items: [
     {
       id: "bi-solutions",
       title: "BI Solutions",
-      sub: "Power BI & Superset dashboards",
+      sub: "Power BI, Fabric & Open source",
       lines: [
-        "dashboards delivered end to end",
-        "row-level security · performance tuning",
+        "single and bundled system of report",
+        "custom dashboard apps and visuals",
       ],
       href: "/services",
     },
@@ -60,8 +64,8 @@ export const homeChain: HomeChain = chainSchema.parse({
       title: "Data modeling",
       sub: "Star schemas, DAX, KPI definitions",
       lines: [
-        "clean models the team uses daily",
-        "DAX measures & metric definitions",
+        "RLS, DAX, TMDL and definitions",
+        "modeling, optimization and AI ready data",
       ],
       href: "/services",
     },
@@ -69,10 +73,7 @@ export const homeChain: HomeChain = chainSchema.parse({
       id: "data-pipelines",
       title: "Data pipelines",
       sub: "Fabric, dbt, ETL/ELT, SQL",
-      lines: [
-        "Microsoft Fabric platforms",
-        "dbt models, tests, data-quality checks",
-      ],
+      lines: ["ETL, ELT, data pipelines", "data quality, CI-CD, Git"],
       href: "/services",
     },
     {
@@ -80,8 +81,8 @@ export const homeChain: HomeChain = chainSchema.parse({
       title: "Semantics",
       sub: "Semantic layers & ontologies",
       lines: [
-        "one meaning per metric",
-        "ontologies people and AI agents share",
+        "semantic layers, dbt, SQL marts",
+        "ontologies and metrics vaults",
       ],
       href: "/services",
     },
@@ -89,7 +90,10 @@ export const homeChain: HomeChain = chainSchema.parse({
       id: "ai-automation",
       title: "AI & automation",
       sub: "n8n workflows & AI agents",
-      lines: ["sort emails, move data between apps", "AI chats over your data"],
+      lines: [
+        "MS Foundry, custom multipurpose AI agent",
+        "n8n, chat-with-data, routines automation",
+      ],
       href: "/services",
     },
   ],

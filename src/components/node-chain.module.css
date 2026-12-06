@@ -30,6 +30,12 @@
 }
 
 .chain {
+  /* One vertical axis for the whole chart: the dotted column, the nodes, the goo and the orange core are all centred
+     on it, each derived from it (never its own left offset), so they cannot drift apart. */
+  --axis: 94px;
+  --dot-pitch: 4px; /* the dotted bars' tile width: one dot per tile, centred in it */
+  --goo-w: 80px; /* the goo box, wider than the nodes so the filter's blur and the splash drops have room */
+  --core: 12px;
   position: relative;
 }
 
@@ -37,11 +43,13 @@
   position: absolute;
 }
 
-/* The dotted distribution: one row of dots per 5 px, widened by the bell curve around the open item. */
+/* The dotted distribution: one row of dots per 5 px, widened by the bell curve around the open item. The bars grow
+   leftwards from the box's right edge, half a tile past the axis, so the rightmost dot of every bar (the vertical
+   dotted line when nothing is open) is centred on the axis. */
 .hist {
   position: absolute;
   left: 0;
-  width: 93px;
+  width: calc(var(--axis) + var(--dot-pitch) / 2);
   pointer-events: none;
 }
 
@@ -54,7 +62,7 @@
     var(--primary) 1.1px,
     rgba(var(--primary-rgb), 0) 1.5px
   );
-  background-size: 4px 3px;
+  background-size: var(--dot-pitch) 3px;
   background-repeat: repeat-x;
   background-position: right center;
   transition:
@@ -62,12 +70,13 @@
     opacity 0.7s ease;
 }
 
-/* The goo: nodes, blob and splash drops share one SVG filter, so they melt into each other. */
+/* The goo: nodes, blob and splash drops share one SVG filter, so they melt into each other. The box is centred on
+   the axis, and every shape in it is centred in the box (left + right 0, auto margins), whatever its size. */
 .goo {
   position: absolute;
-  left: 54px;
+  left: calc(var(--axis) - var(--goo-w) / 2);
   top: -20px;
-  width: 80px;
+  width: var(--goo-w);
   pointer-events: none;
 }
 
@@ -75,19 +84,21 @@
   position: absolute;
   left: 0;
   top: 20px;
-  width: 80px;
+  width: var(--goo-w);
 }
 
 .node,
 .blob,
 .splash {
   position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   border-radius: 50%;
   background: var(--foreground);
 }
 
 .node {
-  left: 31px;
   width: 18px;
   height: 18px;
 }
@@ -105,7 +116,6 @@
 }
 
 .b1 {
-  left: 22px;
   width: 36px;
   height: 36px;
   transition:
@@ -115,7 +125,6 @@
 }
 
 .b2 {
-  left: 29px;
   width: 22px;
   height: 22px;
   transition:
@@ -125,7 +134,6 @@
 }
 
 .b3 {
-  left: 33px;
   width: 14px;
   height: 14px;
   transition:
@@ -136,9 +144,9 @@
 
 .core {
   position: absolute;
-  left: 88px;
-  width: 12px;
-  height: 12px;
+  left: calc(var(--axis) - var(--core) / 2);
+  width: var(--core);
+  height: var(--core);
   border-radius: 50%;
   background: rgb(var(--accent-rgb));
   box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
@@ -154,7 +162,6 @@
 }
 
 .sa {
-  left: 34px;
   width: 12px;
   height: 12px;
   animation-name: splash-a;
@@ -162,7 +169,6 @@
 }
 
 .sb {
-  left: 35px;
   width: 10px;
   height: 10px;
   animation-name: splash-b;
@@ -170,7 +176,6 @@
 }
 
 .sc {
-  left: 35px;
   width: 10px;
   height: 10px;
   animation-name: splash-c;
@@ -178,7 +183,6 @@
 }
 
 .sd {
-  left: 36px;
   width: 8px;
   height: 8px;
   animation-name: splash-d;
@@ -255,7 +259,7 @@
 
 .sep {
   position: absolute;
-  left: 94px;
+  left: var(--axis); /* starts at the node's centre */
   right: 0;
   top: 62px;
   height: 1px;
@@ -346,8 +350,7 @@
 .caret {
   display: inline-block;
   width: 6px;
-  height: 11px;
-  margin-left: 1px;
+  height: 11px; /* no left margin: a 42-character line plus the caret just fit the column (see lib/home-chain.ts) */
   vertical-align: -1px;
   background: var(--primary);
   animation: caret-blink 1.6s ease-in-out infinite;

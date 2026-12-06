@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-<!-- next-id: CAND-008 -->
+<!-- next-id: CAND-011 -->
 
 # Candidates (CAND-NNN)
 
@@ -84,4 +84,49 @@ gradient) or add a modifier class to the module. Never `!important`.
 **Confidence:** low: one session.
 **Expires:** 2027-03-03
 **Related:** CAND-006
+**Status:** candidate
+
+### CAND-008 · a public Google Sheet as a report source · 2026-12-03
+
+**Symptom:** (a) A sheet read with `next: { revalidate: 60 }` hit Google on every request. (b) A wrong tab name still answered 200 CSV. (c) Local "off" check still showed the tab.
+**Cause:** (a) `dynamic = "force-dynamic"` on the route switches off the fetch data cache. (b) `gviz/tq?tqx=out:csv&sheet=<name>` answers with the FIRST tab when the name is missing; it also drops text cells in a mostly-number column. (c) Chrome honours `stale-while-revalidate` locally (Vercel strips it); a reused Edge profile served the last run's answer.
+**Fix:** (a) No `force-dynamic` on a GET that reads `req` (it is dynamic anyway); proven: 3 requests, 1 upstream hit. (b) Check the header row; empty quantity = null. `export?format=csv` needs a gid and redirects (307). (c) Delete the scratch Edge profile between runs. Test seam with no production code: `NODE_OPTIONS=--require mock.cjs` replacing `globalThis.fetch` before Next wraps it.
+**Seen:** `src/lib/office-cost/visitor-sheet.ts`, `src/app/api/office-cost/[...path]/route.ts` (uncommitted 12-03).
+**Confidence:** medium: reproduced locally on 16.x, not on Vercel.
+**Expires:** 2027-03-03
+**Related:** PG-004, CAND-005
+**Status:** candidate
+
+### CAND-009 · escapes for invisible characters get rewritten on the way to a file · 2026-12-03
+
+**Symptom:** A regex written as `​-‏…` landed in the file as the literal invisible characters (git showed the file as binary once).
+**Cause:** The shell / tool layer decodes `\uXXXX` in command text.
+**Fix:** Build such classes from code points (`UNSAFE_RANGES` in `src/lib/office-cost/shape.ts`), `String.fromCharCode` in tests; write multi-line edits as a script file, then run it.
+**Seen:** `src/lib/office-cost/shape.ts` (12-03). Earlier, same family: codebase-reviewer's 11-25 note that regex backslashes get mangled in heredocs and `node -e` (write scripts with the Write tool), now in `tools-here.md`; merged 2026-12-06, judge on the next hit whether it counts as the second sighting.
+**Confidence:** low: one session.
+**Expires:** 2027-03-03
+**Related:** tools-here.md
+**Status:** candidate
+
+### CAND-010 · pop-up data rides the lazy chunk, the page gets a stamp · 2026-12-04
+
+**Symptom:** A pop-up's data passed as a prop from the server page lands in every page view's RSC payload (~100 kB for the supplier inbox replay) though few open the pop-up.
+**Cause:** Props of a `next/dynamic` client component are serialised with the page, whatever the chunk split.
+**Fix:** The server seam validates the JSON with Zod at build and returns a small stamp; the `dynamic()` loader imports the component and a client-safe `replay-data.ts` together (`components/supplier-inbox/replay-lazy.tsx`). Data chunk 84 kB / 18 kB gz, page HTML unchanged.
+**Seen:** `src/lib/supplier-inbox/replay.ts`, `replay-data.ts` (12-04). Second sighting of CAND-008's last part too: `pricing-drift.test.ts` failed on a dollar figure in a code comment (`stages.tsx`).
+**Confidence:** low: one use.
+**Expires:** 2027-03-04
+**Related:** PERF-001, PERF-002, CAND-008
+**Status:** candidate
+
+### CAND-011 · home hero: text column width drives the topic line and headline shape; text sizes follow it (cqi) · 2026-12-06
+
+**Symptom:** With the node chain at 420 px the uppercase H1 line ("Complete data analytics and engineering consulting", 14 px, .14em, 512.6 px of text) wrapped at every desktop width; a 1024 px window (15 px scrollbar gutter, `scrollbar-gutter: stable`) gives a 513 px column, 0.4 px spare.
+**Cause:** The nav is 1024 px (976 content); the chart needs 400 px (116 axis room + 284 for 42 mono chars), the gap 48, so text = 528 max inside the nav's edges.
+**Fix:** (12-06 evening, owner "+10%") hero `lg:pl-[max(24px,50%-488px)]` = the nav's inset (padding % = page width), `lg:pr-[max(24px,50%-540px)]`: chart steps 52 px past the nav's right edge, text 580. Sizes `max(today, k·cqi)` on a `lg:@container` text column, so wrap is width-invariant. Check headline line texts, not just line count. (12-06 night) The lede is now line spans (`sm:block`, inline on phones): at 1280×720 the text block is 525 px in a 531 px box, 6 px spare: anything added to the hero must come out of it; 360×740 overflowed 22 px with block lines. (12-06 late, lede v6) Phones below 640 px now take `py-3` hero padding and `mt-8` above the buttons: 360×740 has 11 px spare, 1280×720 6.3 px (lede 6 rows); 375×667 overflows (not a checked size).
+**Seen:** `src/app/[locale]/page.tsx`, `components/node-chain.tsx` (12-06).
+**Confidence:** low: one use.
+**Expires:** 2027-03-06
+**Last-refined:** 2026-12-06
+**Related:** CAND-007
 **Status:** candidate

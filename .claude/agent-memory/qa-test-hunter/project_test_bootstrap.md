@@ -11,4 +11,6 @@ Test infrastructure landed 2026-08-01: Vitest 4 only (no jsdom, no React Testing
 
 **How to apply:** tests are co-located as `*.test.ts` next to their subject (there is no `__tests__` convention). Adding a DOM/component test means installing `jsdom` + `@testing-library/*` first — check with the user before doing so, since "don't install what you don't use" was an explicit constraint. The practical consequence: anything in `src/components/*` can only be *reported*, not pinned — the recommended route is lifting view logic into a pure `lib/*` module (GAP-001). See `domain/coverage-map.md` for what is still uncovered.
 
-**Expires:** 2026-11-01 (re-confirm the stack before assuming it is still Vitest-only).
+**Re-confirmed 2026-12-06 (dreamer):** `package.json` still has Vitest 4 and no jsdom / Testing Library / happy-dom; the suite count above is stale: 1,864 tests on 2026-11-27 (daily-2026-11-27). Count again with `pnpm test` before quoting it.
+
+**Expires:** 2027-03-01 (re-confirm the stack before assuming it is still Vitest-only).

@@ -1,5 +1,18 @@
 # Supabase Testing Patterns
 
+## Contents
+
+- The chainable-mock problem
+- Pattern 1: Extract a data-access layer (preferred)
+- Pattern 2: Local Supabase for integration tests
+- Pattern 3: A reusable chainable mock
+- Testing the SSR client
+- Testing Auth Flows
+- Testing RLS Policies
+- Realtime testing
+- Storage testing
+- Common Supabase test smells
+
 The Supabase JS client uses fluent chaining (`.from(...).select(...).eq(...).single()`), which makes naive mocking painful. This file covers the patterns that scale: a chainable mock factory, auth flow tests, RLS testing strategies, and the trap of testing only with the service role key.
 
 ---

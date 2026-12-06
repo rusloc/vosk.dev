@@ -7,13 +7,24 @@
 > history keeps them). Its companies list survives in `.log/report/2026-10-20-lead-engine-companies-export.html`.
 > Leads are tracked by hand now; there is no second project driven from this folder._
 
-## Delegate to subagents — priority rule (owner, 2026-11-27)
+## Delegate to subagents — critical priority rule (owner, 2026-11-27; amended 2026-12-04)
 
 **To prevent context rot, use subagents to the maximum.** Delegate all work (building, reading across files, checks,
 docs, logs) to subagents, in parallel where the parts are independent; the main chat is the managing flow: it scopes,
 briefs, assigns disjoint files to each agent, reviews their results and hands the owner the outcome and the git block.
 Each brief names the files the agent may touch, the ones it must not (another agent's), and whether it may build: one
 `pnpm build` / `next start` at a time.
+
+_Amended 2026-12-04 (owner): this is a critical rule, in force in every session, for main chat economy._
+
+- **Stays in the main chat:** talking to the owner and the decisions that are theirs; a look-up or an edit whose target
+  is already known and takes a few tool calls; appending to `.log/coms`.
+- **Each brief also says** what the agent may do beyond editing (apply, deploy, spend) and what to return: the
+  conclusion, the paths changed and the open questions, not file contents.
+- **Results are claims.** The main chat checks the part that matters (a diff, a test run, a count) before reporting
+  it to the owner as done.
+- **No double work.** What is handed to an agent is not repeated in the main chat while it runs.
+- **No named agent fits** → a general-purpose subagent, still not the main chat.
 
 ## The job flow — #1 priority, every day (owner, 2026-11-09)
 
@@ -87,6 +98,10 @@ open its Power BI publish-to-web link. Built 11-24: `docs/freight/README.md`.
   in `C:\__PBI\QBO\supabase\migrations\`, and the project's migration history is `qbo`'s alone.
   Before a real client's books go in, `qbo` moves to a project of its own (`.log/report/2026-10-18-client-data-privacy-flows.html`).
 - **`.mcp.json` is here**, scoped to this project — for the `demo_sales` seed and read-only checks.
+- **Supabase MCP calls go through `db-chef`** _(owner, 2026-12-04)_. Chef is the one agent with Supabase tools:
+  look-ups, SQL runs and applies. The main chat does not call `mcp__supabase__*` itself; it briefs chef and says in
+  the brief whether chef may apply. Chef applies with `execute_sql` from a numbered SQL file and has no
+  `apply_migration` (`schema_migrations` stays `qbo`'s).
 - ⚠️ **Free plan allows 2 active projects and both slots are used** (`yaga` + this one). `fabrigate`
   and `newsmate` are paused and can't be restored without pausing one.
 - **`demo_sales` is deliberately *not* a migration.** It is a drop-and-rebuild seed in
@@ -308,15 +323,46 @@ data/pnl/parquet/ → the P&L showcase's frozen data (Parquet + manifest; was pu
 
 ## Available agents & skills
 
-Sub-agents (`.claude/agents/`) are reusable helpers — route to them when useful, don't force it on a solo static site:
-- **archi** (web-app-architect) — architecture / stack / security decisions.
-- **nerd** (nextjs-react-nerd-reviewer) — React/Next.js implementation, review, perf.
-- **hunter** (qa-test-hunter) — tests, security, edge cases. Now also RLS policy audits.
-- **papa** (product-manager) — scope / prioritization.
-- **chef** (db-chef) — Postgres schema / RLS / grants on the shared Supabase project: the
-  `demo_sales` seed and `cube_reader`, the `<report>_demo` schemas and their loader / reader roles. The site has no database; `qbo` has its own chef in its repo.
+_Roster brought up to date 2026-12-04._ Sub-agents live in `.claude/agents/`; each keeps its own notes in
+`.claude/agent-memory/<agent>/`. **Pick the typed agent whose row fits; `general-purpose` is for work no row covers**
+(the log trail, docs, job sheets, research, one-off checks). A task that spans two rows is split into two briefs with
+disjoint files.
 
-Skills in `.claude/skills/` (design, front-end, QA, SEO, PM, etc.) are stack-agnostic — use them freely.
+| Say     | Agent                        | Owns in this repo                                                                                                                                                                                                                        |
+| ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nerd    | `nextjs-react-nerd-reviewer` | Building and reviewing the site: pages, layouts, components and styles under `src/app/` and `src/components/`, route handlers, perf. The default for a design round on a page. Also the code review of a diff (it has the Fallow skill) and the read-only audit of the whole codebase: speed, layout, duplication, what to refactor first. |
+| otto    | `ai-automation-engineer`     | n8n flows (`data/n8n/`, the n8n MCP server, `scripts/n8n-export.ts`), the Foundry showcases (`foundry/`), and the report chats (`src/lib/chat/`, `src/app/api/chat/*`, `scripts/chat-eval.ts`). Also which model fits which task, and embeddings and retrieval (the `ai-engineering` skill). Say whether it may change a live flow or spend on model runs. |
+| chef    | `db-chef`                    | Postgres schema / RLS / grants on the shared Supabase project: the `demo_sales` seed and `cube_reader`, the `<report>_demo` schemas and their loader / reader roles. The site has no database; `qbo` has its own chef in its repo. Owns the Supabase MCP: every look-up and every apply through it goes to chef. Say whether it may apply; without that it returns the SQL file and a plan.      |
+| hunter  | `qa-test-hunter`             | Tests, security, edge cases, RLS policy audits.                                                                                                                                                                                          |
+| archi   | `web-app-architect`          | Architecture / stack / security decisions.                                                                                                                                                                                               |
+| —       | `ga-gtm-admin`               | GA4 and GTM, through the `ga` and `gtm` MCP servers. Say whether it may write and whether it may publish; without that it returns a plan.                                                                                                |
+| dreamer | `dreamer`                    | Memory upkeep over `.log/`, agent memory and `.optima/`. Runs on its own after a confirmed day close and at the start of a day (any past day with logs and no dream file); the owner can also force a run ("run dreamer"). `dream-scout` is its log reader, not for direct use.                                                                             |
+
+**Skills** live in `.claude/skills/`: 18 folders (roster checked 2026-12-06). A preloaded skill is in its agent`s
+context from the start; any other is loaded by name with the Skill tool, by the main chat or by an agent. A skill
+that is not in the two tables below is not installed here.
+
+| Agent | Preloaded skills |
+| --- | --- |
+| `nextjs-react-nerd-reviewer` | `front-end-web-dev-guru`, `nextjs-react-code-reviewer`, `fallow-codebase-review`, `agent-memory`, `optima` |
+| `ai-automation-engineer` | `ai-engineering`, `agent-memory`, `optima` |
+| `db-chef` | `db-schema-architect`, `pg-sql-dev`, `agent-memory`, `optima` |
+| `qa-test-hunter` | `qa-testing-engineer`, `fallow-codebase-review`, `agent-memory`, `optima` |
+| `web-app-architect` | `web-app-architect`, `ui-ux-designer`, `agent-memory`, `optima` |
+| `ga-gtm-admin` | `optima`; it loads the `ga-gtm-admin` skill itself before its first GA or GTM call |
+| `dreamer` | `dream`, `agent-memory`, `optima` |
+| `dream-scout` | none |
+
+Every working agent preloads `optima` (since 2026-12-04): it runs the Optima start step at the start of a task and logs
+lessons that would hold in another project to `.optima/`. `dream-scout` is a read-only log reader and has none.
+
+| Skill loaded on demand | For |
+| --- | --- |
+| `recruiter` | the job flow (see above) |
+| `text-writer` | copy and docs in the owner`s voice (see Writing voice) |
+| `seo-site-optimizer` | technical SEO, metadata, structured data, Core Web Vitals |
+| `js-ts-webapp-review` | whole-codebase review: speed, layout, logical blocks, duplication |
+| `ga-gtm-admin`, `gtm-manager` | GA4 and GTM administration and API set-up, for the `ga-gtm-admin` agent |
 
 ## Conventions
 

@@ -3,7 +3,7 @@
 ## Collaboration
 
 - [Feedback: scope discipline](feedback_scope_discipline.md) — report bugs don't fix them; never `pnpm format`; tree is dirty, user edits concurrently
-- [Project: test bootstrap](project_test_bootstrap.md) — Vitest 4 node-only, 4 suites / 146 tests at 2026-09-27; components untestable; expires 2026-11-01
+- [Project: test bootstrap](project_test_bootstrap.md) — Vitest 4 node-only (re-confirmed 12-06), 1,864 tests at 2026-11-27; components untestable; expires 2027-03-01
 
 ## Domain
 
@@ -21,7 +21,7 @@
 
 ## Open questions
 
-- 2026-08-01: `src/lib/contact-email.ts` `escapeHtml` is the only barrier between visitor input and email HTML, and has zero tests — propose covering it next?
-- 2026-08-01: CLAUDE.md says invalid MDX frontmatter must "fail the build loudly" — unverified, `src/lib/content.ts` has no tests.
+- 2026-08-01 (still true 12-06: no test file names `escapeHtml`): `src/lib/contact-email.ts` `escapeHtml` is the only barrier between visitor input and email HTML, and has zero tests — propose covering it next?
+- 2026-08-01 (still true 12-06: no `content.test.ts`): CLAUDE.md says invalid MDX frontmatter must "fail the build loudly" — unverified, `src/lib/content.ts` has no tests.
 - 2026-09-27: `components/sales-dashboard.tsx` view logic (caption, `partialYear`, `Delta` tone, `monthLabel`) is unreachable by the node-only suite — lift into a pure `lib/` module (GAP-001), or accept it stays report-only?
 - 2026-11-27: live chat `store.ts` SQL is never executed by a test (the store is faked) — schema applied 11-27; add a Postgres-backed suite, or accept?

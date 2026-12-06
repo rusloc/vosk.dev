@@ -16,78 +16,31 @@ different from ordinary coding tasks, and the rest of this skill follows from th
 - **The agent inherits the user's Google permissions.** If they are admin on
   production, so are you.
 
-So: read before writing, show the plan before changing anything, and treat
-publish, delete and permission changes as actions that need an explicit yes.
+## When to use
+
+Any GA4 or GTM admin task: auditing or changing a GTM container, tracking an event from the site through GTM into GA4, creating or configuring a GA4 property, or connecting the GA and GTM MCP servers. The `ga-gtm-admin` agent loads this skill before its first GA or GTM call.
+
+Not for analysis of the collected data: reports are used here only to verify that an event arrived.
 
 ## 1. Find out what you can actually do
 
 MCP servers in this area change often and several unrelated servers share similar
-names. Tool names below are what to expect, not a guarantee - look at the tools
+names. Tool names in this skill are what to expect, not a guarantee - look at the tools
 actually connected in this session and read their schemas before relying on a name.
 
-### Google Analytics MCP (official, `googleanalytics/google-analytics-mcp`)
+Tool map, setup commands and auth troubleshooting: `references/mcp-servers.md`. In short:
 
-Local server, usually registered as `analytics-mcp` (`pipx run analytics-mcp`).
-It wraps the Admin API (read side) and the Data API.
-
-| Tool | Use |
-|---|---|
-| `get_account_summaries` | Accounts and properties the user can see. Start here to resolve a property ID. |
-| `get_property_details` | Time zone, currency, industry, create time for one property. |
-| `get_custom_dimensions_and_metrics` | What is already registered - check before proposing new ones. |
-| `list_google_ads_links` | Ads links on a property. |
-| `list_property_annotations` / `create_property_annotation` | Annotations. Create works only if the server was started with `--allow-write` and the credential has `analytics.edit`. |
-| `run_report`, `run_realtime_report`, `run_funnel_report` (sometimes `run_conversions_report`) | Data API reports. Realtime is how you verify a new event arrived. |
-
-**It is read-only for configuration.** It cannot create or change properties,
-streams, custom definitions or key events. For those, use section 4 (Admin API),
-or a third-party GA MCP server if one with write tools is connected. Say this
-plainly to the user rather than implying the MCP did the write.
-
-Google also documents a remote Data API MCP endpoint
-(`https://analyticsdata.googleapis.com/mcp/v1`). It is reporting only.
-
-### Google Tag Manager MCP (Stape, `stape-io/google-tag-manager-mcp-server`)
-
-There is no official Google GTM MCP server; Stape's is the widely used one.
-Remote endpoint `https://gtm-mcp.stape.ai/mcp`, normally bridged with
-`npx -y mcp-remote <url>` and Google OAuth in the browser. Full read/write.
-
-One tool per GTM resource, each taking an `action` argument (typically `list`,
-`get`, `create`, `update`, `remove`, plus resource-specific ones) and the ids of
-the parent resources:
-
-- Structure: `gtm_account`, `gtm_container`, `gtm_workspace`, `gtm_environment`, `gtm_user_permission`
-- Tagging: `gtm_tag`, `gtm_trigger`, `gtm_variable`, `gtm_built_in_variable`, `gtm_folder`, `gtm_template`, `gtm_gtag_config`
-- Release: `gtm_version`, `gtm_version_header`
-- Server-side containers: `gtm_client`, `gtm_transformation`, `gtm_zone`
-- Helpers: `gtm_auth_status`, `gtm_guide`, `gtag_destination`
-
-If `gtm_guide` exists, call it once at the start - it describes the server's own
-conventions and beats anything written here. If auth looks stale (permission
-errors on resources the user can open in the UI), the cached session under
-`~/.mcp-auth` is the usual cause; ask the user to clear it and reconnect.
-
-Other GTM servers (`gtm-mcp`, `mcp-for-gtm`, ...) expose flat names such as
-`get_containers` / `create_tag`. The concepts below are the same because they
-all wrap Tag Manager API v2.
-
-### Neither server connected
-
-Don't guess at IDs or pretend. Tell the user which server is missing and give the
-setup line:
-
-```bash
-# Google Analytics (needs Admin API + Data API enabled in a Google Cloud project)
-claude mcp add analytics-mcp --scope project \
-  -e GOOGLE_APPLICATION_CREDENTIALS=/path/to/credentials.json \
-  -e GOOGLE_PROJECT_ID=your-gcp-project -- pipx run analytics-mcp
-
-# Google Tag Manager (Stape, OAuth in browser on first use)
-claude mcp add gtm-mcp-server --scope project -- npx -y mcp-remote https://gtm-mcp.stape.ai/mcp
-```
-
-You can still produce a complete, reviewable change plan without a connection.
+- **Google Analytics MCP** (official, `googleanalytics/google-analytics-mcp`, usually registered as `analytics-mcp`).
+  **It is read-only for configuration.** It cannot create or change properties,
+  streams, custom definitions or key events. For those, use section 4 (Admin API),
+  or a third-party GA MCP server if one with write tools is connected. Say this
+  plainly to the user rather than implying the MCP did the write.
+- **Google Tag Manager MCP** (Stape, `stape-io/google-tag-manager-mcp-server`). Full read/write.
+  If `gtm_guide` exists, call it once at the start - it describes the server's own
+  conventions and beats anything written here.
+- **Neither server connected.** Don't guess at IDs or pretend. Tell the user which
+  server is missing and give the setup line (in the reference). You can still
+  produce a complete, reviewable change plan without a connection.
 
 ## 2. GTM model and container administration
 
@@ -139,9 +92,6 @@ Things the API does that surprise people:
 Rollback is publishing the previous version again - say so when you publish, and
 keep the previous live version id in your report.
 
-Prefer pausing a tag to removing it, and never remove a container, a version or a
-user permission without the user naming that exact object.
-
 ## 3. Marking (tagging) an event, end to end
 
 An event is only useful when all four layers exist: something fires on the site,
@@ -175,30 +125,8 @@ pushed keys, built-ins for click/form/page context, a constant for fixed values.
 Google tag (type `googtag`, holding the `G-...` measurement ID) already firing on
 all pages; check there is exactly one per measurement ID.
 
-Tag Manager API payload shapes, for servers that take raw objects:
-
-```json
-{ "name": "CE - generate_lead", "type": "customEvent",
-  "customEventFilter": [{ "type": "equals", "parameter": [
-    { "type": "template", "key": "arg0", "value": "{{_event}}" },
-    { "type": "template", "key": "arg1", "value": "generate_lead" } ] }] }
-```
-```json
-{ "name": "DLV - form_id", "type": "v", "parameter": [
-    { "type": "integer",  "key": "dataLayerVersion", "value": "2" },
-    { "type": "template", "key": "name", "value": "form_id" } ] }
-```
-```json
-{ "name": "GA4 - Event - generate_lead", "type": "gaawe",
-  "firingTriggerId": ["<trigger id>"],
-  "parameter": [
-    { "type": "template", "key": "eventName", "value": "generate_lead" },
-    { "type": "template", "key": "measurementIdOverride", "value": "G-XXXXXXX" },
-    { "type": "list", "key": "eventSettingsTable", "list": [
-      { "type": "map", "map": [
-        { "type": "template", "key": "parameter", "value": "form_id" },
-        { "type": "template", "key": "parameterValue", "value": "{{DLV - form_id}}" } ] } ] } ] }
-```
+Tag Manager API payload shapes, for servers that take raw objects (trigger, data layer
+variable, GA4 event tag): `references/gtm-payload-shapes.md`.
 
 If the container keeps the measurement ID in a constant variable, reference that
 instead of hard-coding `G-...`. For ecommerce events set `sendEcommerceData`
@@ -218,61 +146,31 @@ Realtime covers the last 30 minutes. Standard reports lag 24-48 hours, and a new
 custom dimension shows `(not set)` for anything collected before it existed - tell
 the user so they don't conclude it is broken.
 
-Leave consent settings on tags as you found them unless the user asks; you don't
-know their legal setup or how their consent banner behaves.
-
 ## 4. GA4 property administration
-
-```
-Account
-└── Property (numeric id, e.g. 123456789)
-    ├── Data streams (web → measurement ID G-..., iOS, Android)
-    ├── Custom dimensions / custom metrics
-    ├── Key events (formerly conversions)
-    ├── Data retention, Google Ads links, Measurement Protocol secrets
-    └── Access bindings (users and roles)
-```
 
 The property id (numeric) and the measurement id (`G-...`) are different things;
 APIs want `properties/<numeric id>`. Read with the MCP tools. Write with the
-Admin API, since the official MCP cannot:
+Admin API, since the official MCP cannot. Before any GA4 write, read
+`references/ga4-admin-api.md`: the property model, auth and scopes, the call for each
+task, and the limits and warnings to tell the user before they bite.
 
-```bash
-BASE=https://analyticsadmin.googleapis.com/v1beta
-AUTH=(-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
-      -H "x-goog-user-project: $GOOGLE_PROJECT_ID" -H "Content-Type: application/json")
-curl -sS "${AUTH[@]}" "$BASE/properties/123456789/keyEvents"        # read first
-```
+## Rules for every task
 
-The credential needs the `https://www.googleapis.com/auth/analytics.edit` scope
-(`gcloud auth application-default login --scopes=...analytics.edit,...cloud-platform`)
-and the Editor role on the property. If the token is read-only you get 403 -
-report that instead of retrying.
+- Read before writing, show the plan before changing anything, and treat
+  publish, delete and permission changes as actions that need an explicit yes.
+- Prefer pausing a tag to removing it, and never remove a container, a version or a
+  user permission without the user naming that exact object.
+- Leave consent settings on tags as you found them unless the user asks; you don't
+  know their legal setup or how their consent banner behaves.
 
-| Task | Call |
+## Which reference to read
+
+| Task | Read |
 |---|---|
-| Create property | `POST /properties` `{"parent":"accounts/<id>","displayName":"...","timeZone":"Europe/Moscow","currencyCode":"EUR","industryCategory":"TECHNOLOGY"}` |
-| Create web stream | `POST /properties/<id>/dataStreams` `{"type":"WEB_DATA_STREAM","displayName":"...","webStreamData":{"defaultUri":"https://example.com"}}` → response has `measurementId` |
-| Custom dimension | `POST /properties/<id>/customDimensions` `{"parameterName":"form_id","displayName":"Form ID","scope":"EVENT"}` (scope `USER` for user properties, `ITEM` for ecommerce items) |
-| Custom metric | `POST /properties/<id>/customMetrics` `{"parameterName":"...","displayName":"...","measurementUnit":"STANDARD","scope":"EVENT"}` |
-| Key event | `POST /properties/<id>/keyEvents` `{"eventName":"generate_lead","countingMethod":"ONCE_PER_EVENT"}` (`ONCE_PER_SESSION` for lead-type goals where repeats inflate counts) |
-| Retention | `PATCH /properties/<id>/dataRetentionSettings?updateMask=eventDataRetention` `{"eventDataRetention":"FOURTEEN_MONTHS"}` |
-| Rename / change property | `PATCH /properties/<id>?updateMask=displayName` |
-| Retire a dimension | `POST /properties/<id>/customDimensions/<cd>:archive` (they can't be deleted, and `parameterName` and `scope` can't be edited) |
-
-Things to tell the user before they bite:
-
-- New properties default to **2 months** of event retention; most people want 14.
-- Time zone and currency changes are not retroactive, so get them right at creation.
-- Standard properties cap at 50 event-scoped and 25 user-scoped custom dimensions,
-  50 custom metrics and 30 key events. Don't register high-cardinality values
-  (ids, full URLs, timestamps) as dimensions - they collapse into `(other)`.
-- `DELETE /properties/<id>` moves the property to trash for 35 days, then it is gone
-  with its data. Needs the user to name the property explicitly.
-- User access lives under `accessBindings` (v1alpha, `analytics.manage.users`
-  scope). Treat any grant or removal like a publish: explicit yes, exact email and role.
-- Limits and enum names shift over time. On a 400, read the error body and check
-  the Admin API reference rather than guessing variations.
+| Checking which GA or GTM MCP tools to expect and what each does; server setup commands; stale auth | `references/mcp-servers.md` |
+| Building a trigger, variable or GA4 event tag as a raw Tag Manager API object | `references/gtm-payload-shapes.md` |
+| Any GA4 write: property, data stream, custom dimension or metric, key event, retention, access; limits and warnings | `references/ga4-admin-api.md` |
+| Testing this skill (not read during a task) | `evals/audits-container-read-only/`, `evals/creates-ga4-property-and-stream/`, `evals/tags-lead-form-event/`: one eval case each, with `case.yaml` (expected outcome), `prompt.md` (the test prompt) and `graders/01-expected-output.md` (the grader) |
 
 ## 5. Reporting back
 

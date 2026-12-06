@@ -1,32 +1,31 @@
 ---
 name: fallow-codebase-review
-description: Use this skill whenever the user wants to review, audit, clean up, or analyze a TypeScript or JavaScript codebase using Fallow. Triggers include phrases like "review the codebase", "review this repo", "find dead code", "what's unused", "clean up imports", "find duplication", "find clones", "is this safe to delete", "audit this PR", "audit my branch", "what should I refactor", "find complexity hotspots", "find unused dependencies", "is package X used", "is export Y used", "check code health", "find circular dependencies", "find architecture violations", "find feature flags". Also trigger when the user mentions Fallow or fallow-mcp by name. Use this skill INSTEAD of reading files manually to look for unused code — Fallow does it deterministically across the whole module graph in milliseconds and will catch what manual reading misses. The Fallow MCP server is configured and exposes these tools: analyze, audit, check_changed, find_dupes, fix_preview, fix_apply, check_health, trace_export, trace_file, trace_dependency, trace_clone, project_info, feature_flags, list_boundaries, fallow_explain, plus runtime-coverage tools (check_runtime_coverage, get_hot_paths, get_blast_radius, get_importance, get_cleanup_candidates) when the user has a coverage dump.
+description: >
+  Use this skill whenever the user wants to review, audit, clean up, or analyze a TypeScript or JavaScript codebase
+  using Fallow. Triggers include "review the codebase", "find dead code", "what's unused", "clean up imports", "find
+  duplication", "find clones", "is this safe to delete", "audit this PR", "audit my branch", "what should I
+  refactor", "find complexity hotspots", "find unused dependencies", "is package X used", "is export Y used", "check
+  code health", "find circular dependencies", "find architecture violations", "find feature flags". Also trigger
+  when the user mentions Fallow or fallow-mcp by name. Use this skill INSTEAD of reading files manually to look for
+  unused code: Fallow does it deterministically across the whole module graph and catches what manual reading
+  misses. The Fallow MCP server is configured and exposes analysis, audit, duplication, health, trace and fix tools,
+  plus runtime-coverage tools when the user has a coverage dump.
 ---
 
 # Fallow codebase review
 
 Fallow is a deterministic static analyzer for TypeScript/JavaScript codebases. It builds a complete module graph and finds unused code, duplication, circular dependencies, complexity hotspots, and architecture-boundary violations across the entire repo. The MCP server exposes these analyses as typed tools — prefer them over manual file reading.
 
-## Reference files
+## When to use
 
-The skill ships four reference files in `references/`. Load the one that matches the kind of question you're answering — they're focused, scannable, and meant to be consulted on demand rather than memorized.
+Use to review, audit, clean up or analyze a TypeScript or JavaScript codebase with Fallow.
 
-- **`references/tools.md`** — full tool catalog. Read when you need exact parameters, output fields, or to pick between similar tools (e.g. `analyze` vs `check_changed`).
-- **`references/dead-code.md`** — how to interpret `analyze` / `check_changed` output. Read when reporting on the 16 dead-code issue types, deciding what's safe to remove, or explaining false-positive patterns.
-- **`references/duplication.md`** — how to interpret `find_dupes` / `trace_clone` output. Read when explaining clone groups vs clone families, picking a detection mode, or deciding whether to extract.
-- **`references/health.md`** — how to interpret `check_health` / `check_runtime_coverage` output. Read when explaining complexity (cyclomatic, cognitive, density), maintainability index, CRAP scores, hotspots, refactoring targets, or the 0–100 health score.
+## What this skill does not do
 
-When in doubt, load the relevant reference rather than guessing — the thresholds and interpretation tables are precise and not worth approximating.
-
-## Core principle: trace before delete
-
-Before suggesting deletion of ANY export, file, or dependency, ALWAYS call the matching trace tool first:
-
-- Deleting an export → `trace_export` with `file` and `export_name`. If the trace shows it's reachable from a re-export chain or framework entry point, do not suggest deletion.
-- Deleting a file → `trace_file` with the file path. If `is_entry_point: true` or `imported_by` is non-empty, do not suggest deletion.
-- Removing a dependency → `trace_dependency` with `package_name`. If `used_in_scripts: true` (build tools like `microbundle`, `vitest`, `tsx` invoked from `package.json` scripts or CI configs), do not suggest removal.
-
-Fallow's findings are usually right, but the trace step catches edge cases where a symbol is used in a way that looks dead at the call site (dynamic imports, framework conventions, build scripts).
+- **Architecture redesign decisions** — `list_boundaries` surfaces violations, but the user owns the architecture.
+- **Generating a coverage dump** — runtime-coverage tools require the user to provide a V8 directory, V8 JSON, or Istanbul `coverage-final.json`. This skill consumes those dumps but doesn't produce them.
+- **Type-level analysis** — Fallow is syntactic. Type-only dead code may slip through.
+- **Editing source files** — that's the agent's job using normal edit tools. This skill tells you what to fix; you write the edits.
 
 ## Tool selection guide
 
@@ -112,6 +111,31 @@ When the user has a V8 coverage directory, V8 JSON, or Istanbul `coverage-final.
 5. If the user's broader question is "what should I refactor", call `get_hot_paths` to focus refactoring effort on code that actually runs in production, not cold paths.
 6. Note: large coverage dumps can exceed the default 120s MCP timeout. If a runtime call times out, suggest the user raise `FALLOW_TIMEOUT_SECS` in their `.mcp.json` env block.
 
+## Core principle: trace before delete
+
+Before suggesting deletion of ANY export, file, or dependency, ALWAYS call the matching trace tool first:
+
+- Deleting an export → `trace_export` with `file` and `export_name`. If the trace shows it's reachable from a re-export chain or framework entry point, do not suggest deletion.
+- Deleting a file → `trace_file` with the file path. If `is_entry_point: true` or `imported_by` is non-empty, do not suggest deletion.
+- Removing a dependency → `trace_dependency` with `package_name`. If `used_in_scripts: true` (build tools like `microbundle`, `vitest`, `tsx` invoked from `package.json` scripts or CI configs), do not suggest removal.
+
+Fallow's findings are usually right, but the trace step catches edge cases where a symbol is used in a way that looks dead at the call site (dynamic imports, framework conventions, build scripts).
+
+## Auto-fix safety rules
+
+- Never call `fix_apply` proactively. Always preview first, get explicit user approval, then apply.
+- `fix_apply` only handles safe removals (unused exports, enum members, dependencies). It does not delete files or refactor.
+- After `fix_apply`, suggest the user run their formatter (Prettier / Biome / dprint) — Fallow doesn't clean whitespace.
+
+## Common false-positive patterns
+
+Double-check before reporting these as real problems:
+
+- **Framework-convention exports** (Next.js `metadata`, `generateMetadata`, default page exports, route handlers, layout files): if flagged as unused, set `include_entry_exports: true` and verify the framework plugin is active via `project_info`.
+- **Type-only `@types/*` packages** flagged as unused dependencies: usually intentional. Check if the package adds types to a JS-only dependency.
+- **Test fixtures, seed scripts, config helpers**: may show as "unused files" because they're tooling entry points, not app graph nodes. Check `project_info` to see if they should be declared as entries.
+- **Re-export barrels** (`index.ts`): an "unused export" warning here often means the barrel is the only thing using the symbol — `trace_export` shows whether the barrel itself is reachable.
+
 ## Output interpretation
 
 Each finding includes a structured `actions` array. The first non-`suppress-line` entry is the **primary suggestion**. Action types:
@@ -124,30 +148,19 @@ Each finding includes a structured `actions` array. The first non-`suppress-line
 
 **Prefer fixes in code over suppressions.** If suppressing is genuinely the right call, explain why in the same commit message.
 
-## Common false-positive patterns
-
-Double-check before reporting these as real problems:
-
-- **Framework-convention exports** (Next.js `metadata`, `generateMetadata`, default page exports, route handlers, layout files): if flagged as unused, set `include_entry_exports: true` and verify the framework plugin is active via `project_info`.
-- **Type-only `@types/*` packages** flagged as unused dependencies: usually intentional. Check if the package adds types to a JS-only dependency.
-- **Test fixtures, seed scripts, config helpers**: may show as "unused files" because they're tooling entry points, not app graph nodes. Check `project_info` to see if they should be declared as entries.
-- **Re-export barrels** (`index.ts`): an "unused export" warning here often means the barrel is the only thing using the symbol — `trace_export` shows whether the barrel itself is reachable.
-
-## Auto-fix safety rules
-
-- Never call `fix_apply` proactively. Always preview first, get explicit user approval, then apply.
-- `fix_apply` only handles safe removals (unused exports, enum members, dependencies). It does not delete files or refactor.
-- After `fix_apply`, suggest the user run their formatter (Prettier / Biome / dprint) — Fallow doesn't clean whitespace.
-
-## What this skill does not do
-
-- **Architecture redesign decisions** — `list_boundaries` surfaces violations, but the user owns the architecture.
-- **Generating a coverage dump** — runtime-coverage tools require the user to provide a V8 directory, V8 JSON, or Istanbul `coverage-final.json`. This skill consumes those dumps but doesn't produce them.
-- **Type-level analysis** — Fallow is syntactic. Type-only dead code may slip through.
-- **Editing source files** — that's the agent's job using normal edit tools. This skill tells you what to fix; you write the edits.
-
 ## Environment notes
 
 - Path strings in tool params should use forward slashes (`src/utils/money.ts`) on any OS — Fallow normalizes them.
 - The MCP server has a 120s default timeout. For very large codebases, the user may need to set `FALLOW_TIMEOUT_SECS=300` (or higher) in the `.mcp.json` env block.
 - A single `analyze` call returns the full picture (dead code + duplication + health) in one pass — more efficient than calling each separately when the user wants a broad review. Use `check_health` separately when they want depth on complexity specifically.
+
+## Which reference to read
+
+Load the one that matches the kind of question you're answering. When in doubt, load the relevant reference rather than guessing — the thresholds and interpretation tables are precise and not worth approximating.
+
+| Task                                                                                                                                                                                                                               | File                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Full tool catalog. Read when you need exact parameters, output fields, or to pick between similar tools (e.g. `analyze` vs `check_changed`).                                                                                       | `references/tools.md`       |
+| How to interpret `analyze` / `check_changed` output. Read when reporting on the 16 dead-code issue types, deciding what's safe to remove, or explaining false-positive patterns.                                                   | `references/dead-code.md`   |
+| How to interpret `find_dupes` / `trace_clone` output. Read when explaining clone groups vs clone families, picking a detection mode, or deciding whether to extract.                                                               | `references/duplication.md` |
+| How to interpret `check_health` / `check_runtime_coverage` output. Read when explaining complexity (cyclomatic, cognitive, density), maintainability index, CRAP scores, hotspots, refactoring targets, or the 0–100 health score. | `references/health.md`      |

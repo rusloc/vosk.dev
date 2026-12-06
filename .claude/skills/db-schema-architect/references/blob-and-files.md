@@ -6,6 +6,35 @@ The first principle: **Postgres is not a file store.** Storing BLOBs in `bytea` 
 
 ---
 
+## Table of contents
+
+1. [Essentials](#essentials)
+2. [Choosing a storage backend](#choosing-a-storage-backend)
+3. [The metadata-table pattern](#the-metadata-table-pattern)
+4. [The two upload patterns](#the-two-upload-patterns)
+5. [Audio and video specifics](#audio-and-video-specifics)
+6. [AI-generated artifacts](#ai-generated-artifacts)
+7. [Serving files](#serving-files)
+8. [When BLOBs in PG are actually OK](#when-blobs-in-pg-are-actually-ok)
+9. [RLS for files](#rls-for-files)
+10. [Backup and retention](#backup-and-retention)
+11. [Quick decision tree](#quick-decision-tree)
+
+---
+
+## Essentials
+
+- **Don't store BLOBs in Postgres.** Use Supabase Storage (S3-compatible, integrates with RLS), AWS S3, Cloudflare R2 (zero egress), or Backblaze B2.
+- **Always have a metadata table** (`files`, `attachments`, `media_assets`) with: `id`, `bucket`, `path`, `mime_type`, `size_bytes`, `checksum`, `uploaded_by`, `created_at`, plus a polymorphic-ish reference to whatever entity owns it.
+- **Two upload patterns**:
+  1. **Server-side upload** — client posts file to your API, you upload to storage, you write the metadata row. Safer, but double the bandwidth.
+  2. **Direct-to-storage with signed URL** — client gets a short-lived signed upload URL, uploads directly, then your API records the metadata. Faster, but you must validate the upload happened before trusting the metadata.
+- **Audio/video specifically** — store the original in cold/cheap storage (R2, S3 Glacier IR), generate transcoded versions for streaming on the fly or on upload. Track each variant as its own row in a `media_variants` table linked to the original.
+- **Lifecycle rules** — set bucket lifecycle policies (delete after N days, transition to cheaper storage class). Don't let unused files accumulate forever.
+- **Signed URLs everywhere** — never make user content world-readable unless it's truly public (e.g., product images for a public storefront). For private content, generate signed URLs with short TTLs from your API.
+
+---
+
 ## Choosing a storage backend
 
 | Backend              | Best for                                  | Notes                                                                                                                                                       |

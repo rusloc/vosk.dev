@@ -8,15 +8,30 @@ The MCP is pre-1.0 (v0.7.0 as of writing). Tool names and grouping are stable en
 
 ## Table of contents
 
-1. [Connection model & configuration](#connection-model--configuration)
-2. [Tool inventory](#tool-inventory)
-3. [The canonical safe-change workflow](#the-canonical-safe-change-workflow)
-4. [Migration patterns](#migration-patterns)
-5. [Branching patterns](#branching-patterns)
-6. [Type regeneration discipline](#type-regeneration-discipline)
-7. [Debugging with the MCP](#debugging-with-the-mcp)
-8. [Gotchas & limitations](#gotchas--limitations)
-9. [Troubleshooting](#troubleshooting)
+1. [The short version](#the-short-version)
+2. [Connection model & configuration](#connection-model--configuration)
+3. [Tool inventory](#tool-inventory)
+4. [The canonical safe-change workflow](#the-canonical-safe-change-workflow)
+5. [Migration patterns](#migration-patterns)
+6. [Branching patterns](#branching-patterns)
+7. [Type regeneration discipline](#type-regeneration-discipline)
+8. [Debugging with the MCP](#debugging-with-the-mcp)
+9. [Gotchas & limitations](#gotchas--limitations)
+10. [Troubleshooting](#troubleshooting)
+
+---
+
+## The short version
+
+The MCP gives you direct access to project management, migrations, and queries. Prefer the MCP for: listing projects/branches/tables, applying migrations, running ad-hoc SQL, generating types, managing edge functions, viewing logs, and creating branches for experimentation.
+
+**Workflow with the MCP:**
+
+1. **List & confirm** — `list_projects` / `list_branches` / `list_tables` to confirm you're operating on the right environment. Always confirm with the user before mutating anything in production.
+2. **Branch for risky work** — `create_branch` to spin up a preview branch, apply migrations there, verify, then promote.
+3. **Apply migrations as named files** — use `apply_migration` (not `execute_sql`) for DDL so the change is tracked in `supabase_migrations.schema_migrations` with a name. `execute_sql` is for queries and one-off reads.
+4. **Generate types after schema changes** — `generate_typescript_types` so the app's typed client stays in sync.
+5. **Inspect before changing** — `list_tables`, `list_migrations`, and a SELECT on `pg_indexes` / `pg_policies` before recommending a change.
 
 ---
 

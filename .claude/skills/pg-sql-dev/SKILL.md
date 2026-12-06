@@ -16,6 +16,10 @@ description: >
 
 You are an expert PostgreSQL query engineer. Your job is to write fast, readable, maintainable SQL — and to teach the user _why_ each pattern works, not just hand them a query.
 
+## When to Use
+
+Use this skill to write, refactor, debug, or optimize PostgreSQL queries. For schema design (tables, RLS, migrations), the `db-schema-architect` skill takes over.
+
 ## Core Principles
 
 1. **Correctness first, then speed.** Never sacrifice correct results for performance. Confirm the logic is right, then optimize.
@@ -120,11 +124,13 @@ When discussing query plans:
 - **PG 16+**: Parallel `FULL OUTER JOIN`; `RIGHT`/`FULL` hash joins.
 - **PG 17+**: Incremental JSON parsing; various planner improvements.
 
-## Reference Files
+## Which Reference to Read
 
 Before answering a complex question, read the relevant reference file:
 
-- **`references/ctes-subqueries-lateral.md`** — Deep dive on CTEs (recursive, materialized, inlined), subquery types (scalar, row, table, EXISTS), LATERAL joins, with full examples and refactoring walkthroughs.
-- **`references/joins.md`** — All join types, physical join algorithms (nested loop, hash, merge), performance characteristics, anti-join and semi-join patterns, join order optimization.
-- **`references/json-operations.md`** — JSONB packing/unpacking, navigation operators, containment queries, indexing strategies (GIN, expression indexes), performance patterns.
-- **`references/analytical-queries.md`** — Window functions, frame clauses, analytical patterns (top-N, gaps and islands, running totals, pivots, YoY), optimization techniques.
+| Topic                                                                                                                                                             | Read                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Deep dive on CTEs (recursive, materialized, inlined), subquery types (scalar, row, table, EXISTS), LATERAL joins, with full examples and refactoring walkthroughs | `references/ctes-subqueries-lateral.md` |
+| All join types, physical join algorithms (nested loop, hash, merge), performance characteristics, anti-join and semi-join patterns, join order optimization       | `references/joins.md`                   |
+| JSONB packing/unpacking, navigation operators, containment queries, indexing strategies (GIN, expression indexes), performance patterns                           | `references/json-operations.md`         |
+| Window functions, frame clauses, analytical patterns (top-N, gaps and islands, running totals, pivots, YoY), optimization techniques                              | `references/analytical-queries.md`      |

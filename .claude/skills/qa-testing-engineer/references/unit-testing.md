@@ -1,5 +1,19 @@
 # Unit Testing: Jest, Vitest & React Testing Library
 
+## Contents
+
+- Test File Structure
+- AAA: Arrange / Act / Assert
+- Table-Driven Tests with `it.each`
+- Async Testing
+- Fake Timers
+- Mocking with `vi.mock` / `jest.mock`
+- Spies vs. Mocks vs. Stubs
+- React Testing Library Essentials
+- Common Pitfalls
+- Coverage
+- Test Naming Cheatsheet
+
 Practical patterns for unit and component-level tests. Vitest and Jest share most of their API — examples use `vi.*`/`vitest` style; the Jest equivalent is the same with `jest.*` (or omitted, since Jest's globals don't need an import).
 
 ---

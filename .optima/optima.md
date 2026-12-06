@@ -75,3 +75,69 @@ Managed with `optima.py`. Do not hand-edit the meta line.
 - do: Set the cursor from pointerdown (the clicked cell) before focus, or only on :focus-visible; never scroll content inside a focus handler that a mouse click can trigger.
 - evidence: 2026-11-26 code read of a heatmap view, not reproduced in a browser
 - meta: status=suspected; seen=1; first=2026-11-26; last=2026-11-26; scope=general
+
+### O-0018 | gotcha | tooling | Long quoted heredocs in the Bash tool fail: 'unexpected EOF while looking for matching'
+- finding: On Windows Git Bash, Bash-tool commands that carried a long quoted heredoc (python or node scripts, Python string-replace edits of source files) with mixed quotes failed before running: 46 hits on 7 days, in main and 5 agent types. Short heredocs worked.
+- do: Write any script over ~30 lines with the Write tool to the scratchpad and run the file; edit source with the Edit tool, not a replace script piped through a heredoc.
+- evidence: dream.py friction 2026-11-09..2026-12-04: 46 cmd_fail 'unexpected EOF', samples 12-03 (oc_test.py, ui.py, pick.js)
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=dreamer
+
+### O-0019 | gotcha | tooling | A project-bound Vercel MCP rejects list_deployments when projectIds is passed
+- finding: With the Vercel MCP connected through a project-specific URL, list_deployments with projectIds returned 400 'Cannot specify both projectId and projectIds': the server already sets projectId.
+- do: Call list_deployments with only limit/target when the MCP URL is project-bound; pass no project id at all.
+- evidence: 7 tool_error hits, 6 sessions, 4 days, 2026-11-16..2026-12-02
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=dreamer
+
+### O-0020 | gotcha | web | prettier-plugin-tailwindcss trims the leading space of a concatenated class fragment
+- finding: Formatting collapsed the leading space in a conditional fragment like ' lg:p-5', so concatenation glued two classes ('sm:p-6lg:p-5') and the variant silently stopped applying. Seen twice in one month.
+- do: Give each branch a whole class string as a separate cn/clsx argument; never rely on a space at the start or end of a fragment. Grep the formatted file for glued variants.
+- evidence: daily 2026-11-26 (cash flow) and 2026-11-27 #bug 6
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=dreamer
+
+### O-0021 | gotcha | sql | text || a catalog "char" column fails with 42725 operator is not unique
+- finding: Concatenating text with pg_class.relkind (type "char") in a Postgres catalog query raised 42725 'operator is not unique: text || "char"'.
+- do: Cast "char" catalog columns (relkind, relpersistence, prokind) to text before concatenating: relkind::text.
+- evidence: qa-test-hunter RLS audits 2026-11-27 and 2026-12-03, Supabase execute_sql
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=dreamer
+
+### O-0022 | gotcha | tooling | An owner's 'go' relayed in a subagent brief does not pass the permission check
+- finding: A subagent's paid run was denied though the brief quoted the owner's 'ok go'; a chat reply also did not answer an open tool prompt. Only the owner's own message or the prompt itself counts as approval.
+- do: For paid, destructive or DDL steps, have the subagent prepare and return the exact command; the main session runs it after the owner's own 'go', or the owner answers the prompt.
+- evidence: daily 2026-12-02 (chat reply vs prompt) and 2026-12-03 #bug (read-docs --go denied in an agent)
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=dreamer
+
+### O-0023 | gotcha | tooling | The agent shell has no GitHub SSH key, so git fetch fails here
+- finding: git fetch in this repo's agent shell failed with 'Permission denied (publickey)': 13 hits on 3 days while checking what the owner had pushed.
+- do: Do not fetch. Read push state from the local origin/main ref after the owner's own push, or from Vercel list_deployments.
+- evidence: dream.py friction 2026-11-28..2026-12-03, 13 hits, main sessions
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=project; agent=dreamer
+
+### O-0024 | oops | web | Right-aligned dotted background sat half a tile off the axis it should trace
+- finding: A repeat-x radial-gradient dot tile, right-aligned in a box, draws its last dot half a tile inside the box edge. Box edge set to the node centre left the dotted line 2-3 px off the nodes; users saw it at 1.5 zoom.
+- do: Centre decorations on one CSS variable axis: extend a dotted box half a tile past it, centre shapes with left/right 0 + auto margins. Verify centres numerically, not by eye at DPR 1.
+- evidence: 12-06: rect delta 3 px before, 0.000 after; pixel centroid <=0.17 px at DPR 1/1.25/1.5/2
+- meta: status=suspected; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer
+
+### O-0025 | aha | web | Padding % aligns a wider block with a centred frame without vw
+- finding: A full-width block with padding-inline max(gutter, 50% - (frame content)/2) puts its content edge exactly on a centred max-width frame's edge: padding % is of the containing block, which excludes a reserved scrollbar gutter; 100vw does not.
+- do: To let one side of a hero outgrow the site frame, drop its max-width and set each side's padding from 50% minus half the frame; subtract the overhang on one side only. Never use 100vw for it.
+- evidence: 12 viewports DPR 1-2, text-to-logo edge delta 0.0 px at all; 1024 window layout 1009 (gutter 15), 2026-12-06
+- meta: status=suspected; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer
+
+### O-0026 | gotcha | tooling | Headless Edge with a relative --user-data-dir never opens its debug port
+- finding: Spawned from Node in Git Bash with --user-data-dir=./shots/profile-N, Edge never answered /json on the debug port within 30 s; the same args with an absolute C:/ path answered in under 4 s.
+- do: Pass headless Edge an absolute drive-letter --user-data-dir (and output dir) when driving it over CDP from a script.
+- evidence: two failed runs vs instant start with C:/... path, 2026-12-06
+- meta: status=suspected; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer
+
+### O-0027 | gotcha | code | A union-annotated const narrows to its value, so typeof on its object loses the union
+- finding: const x: string | string[] = [...] put in an object made typeof obj give string[], not the union; a sibling object typed as typeof obj then rejected a plain string (TS2322).
+- do: To keep a wide type inside an inferred object, return it from a function with a declared return type, e.g. const lines = (...l: string[]): Lede => l; avoid an as cast.
+- evidence: tsc --noEmit TS2322 on a sibling dictionary, fixed by the typed helper, 2026-12-06
+- meta: status=confirmed; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer
+
+### O-0028 | oops | code | A string edit that ended on a space glued two Tailwind classes; build stayed green
+- finding: An exact-replace edit whose old and new text both ended in a space lost that space, joining two classes into one unknown token (sm:py-10lg:max-w-none). tsc, eslint and next build all passed; prettier --check flagged it.
+- do: End edit strings on a non-space token, never at a space between classes. After editing a className, run prettier --check on the file or grep for glued variants before building.
+- evidence: 2026-12-06 hero edit; prettier diff showed the glued token; fixed and rebuilt
+- meta: status=suspected; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer

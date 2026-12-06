@@ -1,5 +1,20 @@
 # Next.js & React: Testing Patterns
 
+## Contents
+
+- Quick map: what to test where
+- Mocking `next/navigation`
+- Mocking `next/image` and `next/link`
+- Testing Custom Hooks
+- Testing Server Actions
+- Testing Route Handlers
+- Testing Middleware
+- Testing Server Components
+- Testing Suspense and Error Boundaries
+- Hydration Mismatches
+- React Query / SWR / Tanstack Query
+- Common Smells in Next.js Tests
+
 Next.js App Router introduces multiple boundaries (Server Components, Client Components, Server Actions, Route Handlers, middleware) that each demand a different testing approach. This file covers each, plus React-specific patterns (hooks, suspense, error boundaries, hydration).
 
 ---

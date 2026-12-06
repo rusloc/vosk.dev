@@ -1,5 +1,23 @@
 # Security Testing for Web Apps
 
+## Contents
+
+- OWASP Top 10 → test mapping
+- Cross-Site Scripting (XSS)
+- CSRF (Cross-Site Request Forgery)
+- IDOR (Insecure Direct Object Reference)
+- Authentication Tests
+- JWT Validation
+- Open Redirects
+- Rate Limiting
+- Security Headers
+- Cookie Flags
+- File Upload Validation
+- SSRF (Server-Side Request Forgery)
+- Webhook Signature Validation
+- What you can't unit-test
+- A useful "is this secure?" checklist for any new endpoint
+
 Security tests are the most important tests in your suite. The default question for any code that crosses a trust boundary: **"What if the input is malicious?"** This file maps OWASP categories to concrete test patterns for Next.js + Supabase + Vercel apps.
 
 If the code:

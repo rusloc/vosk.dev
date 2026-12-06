@@ -64,7 +64,7 @@ Render the sketch in whatever format fits the conversation: an ASCII box diagram
 
 ### Step 3 — Apply layout and hierarchy rules
 
-Reshape the skeleton using these rules (all drawn from proven practice — see `references/ui-ux-principles.md` for the full list):
+Reshape the skeleton using these rules (all drawn from proven practice — see `references/UI-UX-principles.md` for the full list):
 
 - **Information flows top-to-bottom, left-to-right.** Put the primary communication and primary action near the top and in the natural reading path. Don't hide the CTA below the fold without a strong reason.
 - **Navigation lives at the top.** Users expect it there.
@@ -90,22 +90,20 @@ Only after the skeleton and hierarchy are right, layer on visual discipline. Kee
 - **8-point (or 4-point) spacing grid.** All spacing values divisible by 8 or 4. No random 13px or 25px gaps.
 - **Restraint on effects.** No gradients, blurs, heavy shadows, or animations unless they add clarity or functionality. Avoid scrolljacking. Avoid infinite scroll if it traps users away from the footer.
 
-Reference `references/ui-ux-principles.md` for the full rules and the list of common mistakes to avoid.
+Reference `references/UI-UX-principles.md` for the full rules and the list of common mistakes to avoid.
 
-## Block-specific guidance
+## Which reference to read (block-specific guidance)
 
 Each of the five major block types has its own priorities and common traps. Read the relevant reference file when working on that block type — don't try to hold all of them in your head at once.
 
-- **Landing page** → `references/landing-page.md`
-  Priority: maximum clarity of what the product is + one unmissable call-to-action.
-- **Pricing / services page** → `references/pricing-services.md`
-  Priority: prices visible, tiers comparable, one recommended path visually dominant. Clean and super obvious beats clever.
-- **Contacts page / section** → `references/contacts-page.md`
-  Priority: make the preferred contact method obvious and frictionless.
-- **Audio / video player** → `references/audio-video-player.md`
-  Priority: transport controls (play/pause/seek) instantly recognizable; embed surface is the visual anchor of the block.
-- **Personal account / profile / settings** → `references/personal-account.md`
-  Priority: every option is findable; frequent actions are one click away; rare actions are organized but not hidden.
+| Block type                                | Read                               | Priority                                                                                                        |
+| ----------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Landing page**                          | `references/landing-page.md`       | Maximum clarity of what the product is + one unmissable call-to-action.                                         |
+| **Pricing / services page**               | `references/pricing-services.md`   | Prices visible, tiers comparable, one recommended path visually dominant. Clean and super obvious beats clever. |
+| **Contacts page / section**               | `references/contact-page.md`       | Make the preferred contact method obvious and frictionless.                                                     |
+| **Audio / video player**                  | `references/audio-video-player.md` | Transport controls (play/pause/seek) instantly recognizable; embed surface is the visual anchor of the block.   |
+| **Personal account / profile / settings** | `references/personal-account.md`   | Every option is findable; frequent actions are one click away; rare actions are organized but not hidden.       |
+| Any block (steps 3 and 5)                 | `references/UI-UX-principles.md`   | The full layout, color, typography and spacing rules and the list of common mistakes to avoid.                  |
 
 If the user's block type isn't in this list (e.g., a checkout flow, a search results page), apply the universal workflow above and lean on the general principles — the approach transfers.
 

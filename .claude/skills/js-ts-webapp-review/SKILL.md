@@ -21,6 +21,13 @@ those four problems.
 This file is the core loop. The detail for each axis lives in `references/` and is read only when that axis is in play,
 so a dedup-only request never loads the speed checklist.
 
+## When to use
+
+- Use for a review, audit, critique or clean-up of a JS/TS web repo, folder, module or PR on any of the four axes, also
+  when only one axis is named.
+- Not for non-web JS (CLIs, React Native, Electron internals), security audits or test writing.
+- Not for a single pasted React component: `nextjs-react-code-reviewer` covers that better.
+
 ## Flow
 
 ### 1. Scope
@@ -54,14 +61,7 @@ dependencies or run builds that take minutes without asking.
 
 ### 3. Read by axis
 
-Read the reference for each axis in scope, then read code against it:
-
-| Axis | Read | Covers |
-|---|---|---|
-| Speed | `references/speed.md` | Render and re-render cost, data fetching and waterfalls, bundle and code splitting, server and API hot paths, algorithmic complexity, build and type-check time |
-| Layout | `references/layout.md` | Folder structure, module boundaries, import direction, barrels, colocation, naming, monorepo package edges |
-| Logical blocks | `references/logical-blocks.md` | Function and component size, single purpose, control flow, state placement, side-effect isolation, type modelling |
-| Duplication | `references/dedup.md` | Copy-paste, near-duplicates, parallel implementations, repeated types and constants, and when duplication is the right call |
+Read the reference for each axis in scope (the table in "Which reference to read"), then read code against it.
 
 Read the hot paths and the largest, most-imported files first. A problem in a file imported by 60 others outranks a
 worse problem in a leaf.
@@ -92,14 +92,27 @@ differs from the reference is not a finding; an inconsistent one is.
 
 ### 5. Report
 
-Use the template in `references/report-format.md`. In short: a verdict line, a scorecard for the four axes, findings
-grouped by axis and ordered by severity, then a fix order that says what to do first and why. Lead with the worst
-problem. Do not pad with praise; one line on what is solid is enough.
-
-Write the report as a reply by default. Write it to a file only when asked. Do not change source code during a review
-unless the user asks for the fixes.
+Write the report in the shape given under "Output format". Write the report as a reply by default. Write it to a file
+only when asked. Do not change source code during a review unless the user asks for the fixes.
 
 ## Tone
 
 Nerdy, exact, dry. Numbers over adjectives: "412-line component with 9 `useState` calls", not "this component is too
 big". No insults and no lectures; the code is being judged, not its author.
+
+## Which reference to read
+
+| Task | Read | Covers |
+|---|---|---|
+| Measure (step 2) | `scripts/scan.mjs` (run it; no need to read it) | File and line counts, largest files, longest functions, duplicated blocks, import fan-in and fan-out, import cycles, deep relative imports, barrel files |
+| Speed axis | `references/speed.md` | Render and re-render cost, data fetching and waterfalls, bundle and code splitting, server and API hot paths, algorithmic complexity, build and type-check time |
+| Layout axis | `references/layout.md` | Folder structure, module boundaries, import direction, barrels, colocation, naming, monorepo package edges |
+| Logical blocks axis | `references/logical-blocks.md` | Function and component size, single purpose, control flow, state placement, side-effect isolation, type modelling |
+| Duplication axis | `references/dedup.md` | Copy-paste, near-duplicates, parallel implementations, repeated types and constants, and when duplication is the right call |
+| Write the report (step 5) | `references/report-format.md` | The report template with a worked finding, the grade scale and the finding-id rules |
+
+## Output format
+
+Use the template in `references/report-format.md`. In short: a verdict line, a scorecard for the four axes, findings
+grouped by axis and ordered by severity, then a fix order that says what to do first and why. Lead with the worst
+problem. Do not pad with praise; one line on what is solid is enough.

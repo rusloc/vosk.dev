@@ -1,13 +1,15 @@
 ---
 name: ai-chat-in-reports
-description: 2026-11-05 assessment of the owner's "AI chat in the two demo reports" idea + DuckDB-WASM brief; plan in .log/report, ten owner decisions pending
+description: report AI chat: assessed 2026-11-05, decided as ADR-0005 and live since 11-06; what was rejected and why
 type: project
 ---
 
-The owner's AI-chat-in-reports idea was assessed on 2026-11-05 (report: `.log/report/2026-11-05-ai-chat-in-reports-plan.md`). Nothing is built. Recommendation: Mirelo first, closed tools over the engine run in the browser, one streaming Node relay, Claude Haiku 5.5 primary / OVH gpt-oss-20b fallback, Power BI side = publish-to-web iframe + the site's own panel over the same `mirelo_demo` data. Rejected from the brief: Parquet in `public/`, DuckDB-WASM, text-to-SQL in the MVP, any Fabric capacity.
+Assessed 2026-11-05 (`.log/report/2026-11-05-ai-chat-in-reports-plan.md`); decided as ADR-0005 and live since 11-06:
+closed tools over the report engine, run **server-side** in `/api/chat/<report>` (CLAUDE.md Stack, 11-06 addition).
+Old "nothing built, ten decisions pending" text: `archive/2026-12.md` (dreamer, 12-06).
 
-**Why:** the owner deferred the P&L chat on 2026-10-28 (PNL side) and revived the idea 11-05 with a brief that contradicts the 11-02 data rule; Copilot/Q&A/data agents are not reachable for anonymous visitors without F2 (≈ $321/mo West Europe) *and* signed-in licensed viewers.
+**Still holds:** rejected from the owner's brief: Parquet in `public/` for chat data, DuckDB-WASM, text-to-SQL, any
+Fabric capacity. Copilot / Q&A / data agents cannot serve anonymous visitors without F2 capacity *and* signed-in
+licensed viewers.
 
-**How to apply:** if the owner comes back with decisions 1–10 (report, pattern, model, the `ai` SDK dependency, Power BI option F, caps, logging, copy, PNL pack re-issue with `lib/chat/`, ADR-0005), build in the phase order of §6. Do not re-open DuckDB-WASM unless the owner overrides the data rule explicitly. The P&L's generic chat loop (`runner.ts`, `limits.ts`, 46 tests) exists upstream in rusloc/pnl `js-report/lib/chat/` and should be vendored, not rewritten.
-
-**Expires:** 2027-01-05 (re-confirm whether the decisions were taken).
+**How to apply:** do not re-open DuckDB-WASM or text-to-SQL unless the owner overrides the data rule explicitly.

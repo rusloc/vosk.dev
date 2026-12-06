@@ -6,6 +6,24 @@ The core insight: **change is inevitable; you can either pay for it later (in pa
 
 ---
 
+## Table of contents
+
+1. [The flexibility hierarchy](#the-flexibility-hierarchy)
+2. [JSON / unstructured data essentials](#json--unstructured-data-essentials)
+3. [Pattern 1: The "metadata JSONB" column on every entity](#pattern-1-the-metadata-jsonb-column-on-every-entity)
+4. [Pattern 2: Documented JSONB shape (`config`, `settings`, `attributes`)](#pattern-2-documented-jsonb-shape-config-settings-attributes)
+5. [Pattern 3: Per-tenant custom fields](#pattern-3-per-tenant-custom-fields)
+6. [Pattern 4: Polymorphism (one entity attaches to many parent types)](#pattern-4-polymorphism-one-entity-attaches-to-many-parent-types)
+7. [Pattern 5: Soft enums (CHECK constraints over enum types)](#pattern-5-soft-enums-check-constraints-over-enum-types)
+8. [Pattern 6: Lookup tables for growing sets](#pattern-6-lookup-tables-for-growing-sets)
+9. [Pattern 7: Schema versioning for evolving JSONB shapes](#pattern-7-schema-versioning-for-evolving-jsonb-shapes)
+10. [Pattern 8: Append-only event tables for evolving state](#pattern-8-append-only-event-tables-for-evolving-state)
+11. [Pattern 9: Late-binding foreign keys](#pattern-9-late-binding-foreign-keys)
+12. [Pattern 10: Schema branching for risky evolution](#pattern-10-schema-branching-for-risky-evolution)
+13. [Decision: should this attribute be a column, JSONB key, or side table?](#decision-should-this-attribute-be-a-column-jsonb-key-or-side-table)
+
+---
+
 ## The flexibility hierarchy
 
 When you face the question "where does this attribute go?", walk down this list. Stop at the first match.
@@ -20,6 +38,23 @@ When you face the question "where does this attribute go?", walk down this list.
 8. **Dynamic key-value pairs that need referential integrity per pair** → EAV (last resort)
 
 If you find yourself on #6, #7, or #8, slow down. Each of those has serious tradeoffs covered below.
+
+---
+
+## JSON / unstructured data essentials
+
+- **Always JSONB, never JSON.** JSON is text; JSONB is parsed, indexable, and queryable. There is no good reason for new columns to be JSON.
+- **Document the JSONB schema** as a CHECK constraint or trigger. JSONB without a documented shape becomes a swamp:
+  ```sql
+  ALTER TABLE users ADD CONSTRAINT users_metadata_shape
+    CHECK (jsonb_typeof(metadata) = 'object');
+  ```
+  For stricter validation, use a trigger that calls a JSON Schema validator (e.g., the `pg_jsonschema` extension on Supabase).
+- **Index JSONB by query pattern, not by column.**
+  - Containment queries (`metadata @> '{"plan": "pro"}'`) → GIN index on the column with `jsonb_ops` or `jsonb_path_ops`
+  - Single-key extraction queries (`metadata->>'plan' = 'pro'`) → expression index on `(metadata->>'plan')`
+  - Don't blindly GIN-index every JSONB column — they can be large and slow to write
+- **Move fields out of JSONB** as soon as they become hot-queried. Add a typed column, backfill from JSONB, drop from JSONB, add the index. JSONB is the _staging area_ for not-yet-stable attributes.
 
 ---
 

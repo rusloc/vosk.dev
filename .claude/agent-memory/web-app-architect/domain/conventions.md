@@ -13,5 +13,5 @@ Inductive class: observed ≥2 times in this repo. Two-hit promotion bar; recenc
 **Tags:** route-handler, rate-limit, cdn-cache, anonymous, supabase-reader
 **Confidence:** medium
 **Last-verified:** 2026-11-05
-**Related:** —
+**Related:** DEC-001
 **Status:** active

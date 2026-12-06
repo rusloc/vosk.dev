@@ -1,5 +1,17 @@
 # Security Architecture Reference
 
+## Contents
+
+- Authentication Patterns (OAuth 2.0 + PKCE, MFA, session management)
+- Authorization Models (RBAC, ABAC, RLS)
+- Input Validation
+- Rate Limiting (tiered strategy, implementation)
+- Content Security Policy (CSP)
+- CORS Configuration
+- API Key Management (for External APIs)
+- Audit Logging
+- Dependency & Supply Chain Security
+
 Detailed security patterns for web applications. The engine/core must enforce all security — wrappers (web, mobile) are untrusted clients.
 
 ---

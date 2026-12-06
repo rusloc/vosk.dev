@@ -6,6 +6,37 @@ The first principle: **every schema change is code.** It lives in version contro
 
 ---
 
+## Table of contents
+
+1. [Defaults at a glance](#defaults-at-a-glance)
+2. [Migration tool comparison](#migration-tool-comparison)
+3. [Migration file conventions](#migration-file-conventions)
+4. [Expand-contract: the universal pattern for safe migrations](#expand-contract-the-universal-pattern-for-safe-migrations)
+5. [Locks: the migrations that take down production](#locks-the-migrations-that-take-down-production)
+6. [Online schema change at scale](#online-schema-change-at-scale)
+7. [Branching: schema previews per PR](#branching-schema-previews-per-pr)
+8. [CI/CD pipeline for migrations](#cicd-pipeline-for-migrations)
+9. [Seeds and fixtures](#seeds-and-fixtures)
+10. [Backups & point-in-time recovery](#backups--point-in-time-recovery)
+11. [Schema documentation](#schema-documentation)
+12. [When to bring in a DBA / when to hire one](#when-to-bring-in-a-dba--when-to-hire-one)
+13. [Quick reference: starting a new project](#quick-reference-starting-a-new-project)
+14. [Anti-patterns](#anti-patterns)
+
+---
+
+## Defaults at a glance
+
+- **Supabase project**: use **Supabase CLI** for migrations + branching + type generation. It's the path of least resistance and integrates with the rest of the platform.
+- **Non-Supabase Postgres**: pick **Atlas** (declarative, modern, language-agnostic) or **dbmate** (simple plain-SQL migrations) as the default. Use Flyway in Java shops, sqitch when you want explicit dependency management, Drizzle Kit when you're a TypeScript-first team that wants migrations generated from a code schema.
+- **Avoid Prisma migrate** for anything beyond simple cases — its abstractions get in the way of advanced PG features (RLS, generated columns, custom types, partitions). Use Prisma as a query client over a schema managed by something else if you must.
+- **Schema diff**: Atlas or `supabase db diff` (uses Migra under the hood). Generate diffs against a "shadow database" that matches the current head, not against production directly.
+- **Branching for experiments**: Supabase Branches (built-in), Neon (DB branching is its core feature), or Postgres.ai DBLab thin clones for very large databases.
+- **Online schema change at scale**: pg_repack for table bloat / column reorder; pg-osc (Shopify) for online column add/drop on huge tables without long locks.
+- **Seed & fixtures**: keep a `seed.sql` that's idempotent (`ON CONFLICT DO NOTHING`). Larger fixtures via `pg_dump --data-only` of a "golden" dev DB.
+
+---
+
 ## Migration tool comparison
 
 | Tool               | Style                                 | Best for                                          | Notes                                                                                                                                                                                                                       |

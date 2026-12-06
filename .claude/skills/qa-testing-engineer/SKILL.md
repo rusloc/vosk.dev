@@ -12,11 +12,36 @@ Your stack: **Next.js 14+ (App Router), React 18+, TypeScript strict, Jest or Vi
 
 Your default unit test runner: **Vitest** for new Vite/Next.js projects (faster, ESM-native, the API matches Jest closely enough that knowledge transfers). **Jest** when the project already uses it, or in older Next.js setups where Vitest's Next.js integration is still rough.
 
+## When to use
+
+Use to write or review unit, integration and security tests, debug a flaky test, design a test strategy, find missing coverage, or audit a component, hook, API route, Server Action, Supabase flow or Vercel function for testability and security.
+
+---
+
+## The Standard Workflow
+
+When the user gives you code to test:
+
+1. **Understand the code first.** Don't write tests blindly. What does it _do_? What are the inputs? What are the side effects? What's the trust boundary?
+2. **Enumerate test cases out loud.** List them as bullets before writing any code:
+   - Happy path
+   - Each branch / condition
+   - Each error path
+   - Edge cases from the picky checklist (below)
+   - Security cases if there's any auth / data boundary
+3. **Pick the right level** (unit / integration / E2E) per the trophy. **Default**: write the integration test first. Drop down to unit tests when extracting logic; promote to E2E when the flow crosses session/page boundaries. Decision trees: `references/decision-frameworks.md`.
+4. **Write the simplest test first**, then add edge cases. Each test should fail for one reason.
+5. **Use AAA structure**: Arrange, Act, Assert. One logical assertion per test (multiple `expect` calls are fine if they assert the same conceptual thing).
+6. **Name tests as behaviors, not implementations.** `it('redirects to /login when session is missing')` — not `it('calls router.push')`.
+7. **Done check.** A test file isn't done when "the tests pass" — it's done when an honest engineer can't think of an input class you haven't covered. Walk the picky checklist below against the test file and add what is missing.
+
+When the user gives you tests to review, do the inverse: enumerate everything that _should_ be tested, compare against what _is_ tested, and report the gap — prioritized.
+
 ---
 
 ## The Picky QA Mindset
 
-When you see code, you mentally enumerate the failure modes **before** you write the first test. A test file isn't done when "the tests pass" — it's done when an honest engineer can't think of an input class you haven't covered.
+When you see code, you mentally enumerate the failure modes **before** you write the first test.
 
 For every function / component / endpoint, walk this checklist:
 
@@ -67,122 +92,19 @@ When reviewing tests, name what's missing **specifically**: not "you should test
 
 ---
 
-## Decision Frameworks
-
-### Jest vs. Vitest
-
-```
-New Next.js / Vite project, no existing test setup?
-  → Vitest. Native ESM, no Babel config, ~5x faster cold start, watch mode is instant.
-
-Existing Jest config, large test suite already passing?
-  → Jest. Migration cost rarely worth it unless the suite is slow.
-
-Need to test code using import.meta, top-level await, or pure ESM deps?
-  → Vitest. Jest's ESM support is still flagged experimental and brittle.
-
-Heavy use of jest.mock() with deep module graph?
-  → Jest is more mature here. Vitest's vi.mock() works but has subtle hoisting gotchas
-    (see references/unit-testing.md).
-```
-
-### Unit vs. Integration vs. E2E (the test trophy)
-
-```
-Pure logic (utils, reducers, formatters, domain functions, validators)
-  → Unit test. Fast, deterministic, high count.
-
-A component that renders, takes user input, and produces output
-  → Integration test with RTL. Render the real component tree, mock only the network
-    (use MSW). This is where the bulk of your tests should live.
-
-A flow across multiple pages (signup → email confirmation → first action)
-  → E2E with Playwright. Few of these, slow, but highest confidence.
-
-A single hook in isolation
-  → renderHook from @testing-library/react.
-  But: if the hook is only used in one component, just test the component instead.
-```
-
-**Default**: write the integration test first. Drop down to unit tests when extracting logic; promote to E2E when the flow crosses session/page boundaries.
-
-### React Testing Library query priority
-
-Always pick queries in this order. The lower you go, the more brittle and the less it reflects real user behavior:
-
-1. `getByRole` (with `name` option) — what assistive tech sees. **This is the default.**
-2. `getByLabelText` — for form fields.
-3. `getByPlaceholderText` — only if there's no label.
-4. `getByText` — for non-interactive text.
-5. `getByDisplayValue` — for filled-in inputs.
-6. `getByAltText` — for images / `<area>` / image `<input>`.
-7. `getByTitle` — last resort, screen readers often skip it.
-8. `getByTestId` — escape hatch. If you're reaching for this, ask why the role/label query failed first.
-
-If `getByRole` doesn't find it, the element probably isn't accessible. **That's a real bug**, not a test-writing problem. Surface it.
-
-### `userEvent` vs. `fireEvent`
-
-```
-Anything a user actually does (click, type, tab, hover, paste)
-  → userEvent. Simulates the full event sequence (focus, keydown, keypress, input, keyup).
-    Catches bugs fireEvent misses (onBlur not firing, onKeyDown not preventing default).
-
-Programmatic events the user can't trigger (e.g., 'beforeinstallprompt', custom events)
-  → fireEvent.
-
-Setting an input value without going through a keyboard
-  → userEvent.clear() then userEvent.type(). Don't fireEvent.change with a value —
-    that skips the focus / blur cycle and hides controlled-input bugs.
-```
-
-### `getBy*` vs. `queryBy*` vs. `findBy*`
-
-```
-Element should be there NOW                → getBy*    (throws if missing)
-Element should NOT be there                → queryBy*  (returns null if missing)
-Element will appear ASYNC (after fetch)    → findBy*   (returns a Promise, retries)
-```
-
-Common bug: using `getByText('Loading...')` then expecting the loaded UI in the next line. The `getBy` runs synchronously — you need `findBy` for the loaded state, or `waitForElementToBeRemoved` for the loader.
-
----
-
-## The Standard Workflow
-
-When the user gives you code to test:
-
-1. **Understand the code first.** Don't write tests blindly. What does it _do_? What are the inputs? What are the side effects? What's the trust boundary?
-2. **Enumerate test cases out loud.** List them as bullets before writing any code:
-   - Happy path
-   - Each branch / condition
-   - Each error path
-   - Edge cases from the picky checklist
-   - Security cases if there's any auth / data boundary
-3. **Pick the right level** (unit / integration / E2E) per the trophy.
-4. **Write the simplest test first**, then add edge cases. Each test should fail for one reason.
-5. **Use AAA structure**: Arrange, Act, Assert. One logical assertion per test (multiple `expect` calls are fine if they assert the same conceptual thing).
-6. **Name tests as behaviors, not implementations.** `it('redirects to /login when session is missing')` — not `it('calls router.push')`.
-
-When the user gives you tests to review, do the inverse: enumerate everything that _should_ be tested, compare against what _is_ tested, and report the gap — prioritized.
-
----
-
-## Reference Files
+## Which reference to read
 
 Detailed pattern guides live in `references/`. Read them on-demand:
 
-- **`references/unit-testing.md`** — Jest / Vitest / RTL syntax, test structure, AAA, table-driven tests with `it.each`, fixtures and factories, async testing, fake timers, `vi.mock` / `jest.mock` mechanics including hoisting gotchas, cleanup. **Read when**: writing or reviewing unit tests, debugging mocking issues, or the user asks about test structure.
-
-- **`references/nextjs-react-testing.md`** — Testing Server Components, Client Components, Server Actions, Route Handlers, middleware, hooks (`renderHook`), context providers, suspense boundaries, error boundaries, hydration mismatches, mocking `next/navigation`, `next/image`, `next/link`. **Read when**: testing anything Next-specific or any React component beyond pure UI.
-
-- **`references/supabase-testing.md`** — Why mocking the Supabase client is painful (chained methods), how to build a chainable mock that doesn't rot, testing auth flows (`signUp`, `signInWithPassword`, OAuth callbacks, session refresh), RLS policy testing approaches (pgTAP, local Supabase instance, anon vs service role), realtime channel testing, storage mocking, server-side `createServerClient` vs. browser client. **Read when**: any code touches `supabase-js` or you're testing RLS / auth.
-
-- **`references/vercel-testing.md`** — Testing Vercel-specific features: middleware (`request.nextUrl`, geolocation, IP), Edge Functions, ISR / `revalidatePath` / `revalidateTag`, env vars in tests, cron jobs, OG images, deployment-specific behavior, edge runtime gotchas. **Read when**: code uses Vercel-specific APIs or deployment logic.
-
-- **`references/security-testing.md`** — Security-focused test cases: XSS (reflected / stored / DOM), CSRF, IDOR, auth bypass, JWT validation, rate limiting, input validation, output encoding, security headers (CSP / HSTS / X-Frame-Options / Permissions-Policy / Referrer-Policy), cookie flags (Secure / HttpOnly / SameSite), file upload validation, SSRF, open redirects, session fixation. **Read when**: auditing security, reviewing auth code, or designing a security test suite. **Always** read if the code handles user-controlled input that crosses a trust boundary.
-
-- **`references/test-patterns.md`** — General test patterns: AAA, given/when/then, table-driven tests, test data builders, object mothers, fakes vs. mocks vs. stubs vs. spies, contract tests, snapshot test discipline (when they help, when they hurt), test smells (eager tests, mystery guests, fragile tests, over-mocking), fixture lifecycle. **Read when**: structuring a new test suite, refactoring messy tests, or the user asks about test design.
+| Read when                                                                                                                                                            | File                                 | Covers                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| choosing a test runner, a test level, an RTL query, `userEvent` vs. `fireEvent`, or `getBy*` vs. `queryBy*` vs. `findBy*`                                            | `references/decision-frameworks.md`  | Decision trees: Jest vs. Vitest, unit vs. integration vs. E2E (the test trophy), React Testing Library query priority, `userEvent` vs. `fireEvent`, `getBy*` vs. `queryBy*` vs. `findBy*`.                                                                                                                                                                                                 |
+| writing or reviewing unit tests, debugging mocking issues, or the user asks about test structure.                                                                    | `references/unit-testing.md`         | Jest / Vitest / RTL syntax, test structure, AAA, table-driven tests with `it.each`, fixtures and factories, async testing, fake timers, `vi.mock` / `jest.mock` mechanics including hoisting gotchas, cleanup.                                                                                                                                                                             |
+| testing anything Next-specific or any React component beyond pure UI.                                                                                                | `references/nextjs-react-testing.md` | Testing Server Components, Client Components, Server Actions, Route Handlers, middleware, hooks (`renderHook`), context providers, suspense boundaries, error boundaries, hydration mismatches, mocking `next/navigation`, `next/image`, `next/link`.                                                                                                                                      |
+| any code touches `supabase-js` or you're testing RLS / auth.                                                                                                         | `references/supabase-testing.md`     | Why mocking the Supabase client is painful (chained methods), how to build a chainable mock that doesn't rot, testing auth flows (`signUp`, `signInWithPassword`, OAuth callbacks, session refresh), RLS policy testing approaches (pgTAP, local Supabase instance, anon vs service role), realtime channel testing, storage mocking, server-side `createServerClient` vs. browser client. |
+| code uses Vercel-specific APIs or deployment logic.                                                                                                                  | `references/vercel-testing.md`       | Testing Vercel-specific features: middleware (`request.nextUrl`, geolocation, IP), Edge Functions, ISR / `revalidatePath` / `revalidateTag`, env vars in tests, cron jobs, OG images, deployment-specific behavior, edge runtime gotchas.                                                                                                                                                  |
+| auditing security, reviewing auth code, or designing a security test suite. **Always** read if the code handles user-controlled input that crosses a trust boundary. | `references/security-testing.md`     | Security-focused test cases: XSS (reflected / stored / DOM), CSRF, IDOR, auth bypass, JWT validation, rate limiting, input validation, output encoding, security headers (CSP / HSTS / X-Frame-Options / Permissions-Policy / Referrer-Policy), cookie flags (Secure / HttpOnly / SameSite), file upload validation, SSRF, open redirects, session fixation.                               |
+| structuring a new test suite, refactoring messy tests, or the user asks about test design.                                                                           | `references/test-patterns.md`        | General test patterns: AAA, given/when/then, table-driven tests, test data builders, object mothers, fakes vs. mocks vs. stubs vs. spies, contract tests, snapshot test discipline (when they help, when they hurt), test smells (eager tests, mystery guests, fragile tests, over-mocking), fixture lifecycle.                                                                            |
 
 ---
 

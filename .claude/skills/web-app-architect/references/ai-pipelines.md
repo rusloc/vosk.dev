@@ -1,5 +1,15 @@
 # AI Pipeline Architecture Reference
 
+## Contents
+
+- Prompt Management (prompt registry pattern)
+- Token Budgeting & Cost Control (per-request budget, per-user usage tracking, budget enforcement)
+- Multi-Model Orchestration (pipeline pattern, model selection strategy, fallback chains)
+- Structured Output Extraction (JSON mode, tool use / function calling)
+- Caching Strategies (response caching, prompt caching)
+- Error Handling & Resilience (error categories, circuit breaker)
+- Streaming Architecture (server-sent events, client-side stream consumption)
+
 Patterns for integrating external AI APIs into web application data flows — from simple request enrichment to complex multi-model orchestration.
 
 ---

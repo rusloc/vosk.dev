@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""optima.py - memory and Optima stores for any agent on any project. Standard library only.
+"""optima.py - memory and Optima stores for any agent. Standard library only.
 
 Stores (plain Markdown):
   memory.md  project facts and work done        <root>/memory.md
-  optima.md  field knowledge: gotcha, oops, aha  $OPTIMA_FILE or <root>/optima.md
-Root: --root, else $OPTIMA_DIR, else ./.optima
+  optima.md  field knowledge: gotcha, oops, aha  $OPTIMA_SHARED (or $OPTIMA_FILE, $AID_OPTIMA) or <root>/optima.md
+Root: --root, else $OPTIMA_DIR, else $AID_DIR, else ./.aid when it already exists, else ./.optima
 
 Commands:
   start                      create missing stores, then print memory and the active Optima digest
@@ -16,6 +16,9 @@ Commands:
   log    TEXT                append a dated line to the memory work log
   check                      validate both stores
   paths                      print resolved paths
+  export [--since D] [--status S] [--area A] [--kind K]
+                             print matching entries as JSON (for dreamer and other tools)
+  promote ID --to TARGET     mark an entry as folded into a skill file; it leaves the active digest
 """
 import argparse
 import datetime
@@ -26,20 +29,32 @@ import shutil
 import sys
 
 KINDS = ("gotcha", "oops", "aha")
-AREAS = ("arch", "code", "data", "sql", "api", "ai", "config", "runtime", "deps", "test",
-         "perf", "security", "ui", "delivery", "ops", "tooling", "docs")
-STATUSES = ("suspected", "confirmed", "retired")
+AREAS = ("sources", "prep-model", "prep-sql", "config", "runtime", "sdk", "eval", "query",
+         "perf", "security", "delivery", "alm", "ops", "tooling",
+         # domain areas, one per work scope
+         "web", "db", "de", "dwh", "pbi", "fabric", "foundry", "automation", "qa", "arch",
+         "sdd", "memory", "skills",
+         # general areas, any stack
+         "code", "data", "sql", "api", "ai", "deps", "test", "ui", "docs")
+STATUSES = ("suspected", "confirmed", "retired", "promoted")
+INACTIVE = ("retired", "promoted")
 LIMITS = {"title": 90, "finding": 280, "do": 200, "evidence": 200}
-MEMORY_SECTIONS = ("## Project", "## Components", "## Data and integrations", "## Benchmarks",
-                   "## Decisions", "## Open items", "## Work log")
+# only the sections every memory template shares; a project may name the middle ones its own way
+MEMORY_SECTIONS = ("## Project", "## Decisions", "## Open items", "## Work log")
 HEAD = re.compile(r"^### (O-\d{4}) \| (\w+) \| ([\w-]+) \| (.+)$")
 SECRET = re.compile(r"(?i)(password|pwd|secret|api[_-]?key|token)\s*[=:]\s*\S+|eyJ[A-Za-z0-9_-]{20,}")
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / "assets"
 
 
 def paths(root=None):
-    root = pathlib.Path(root or os.environ.get("OPTIMA_DIR") or ".optima")
-    optima = pathlib.Path(os.environ["OPTIMA_FILE"]) if os.environ.get("OPTIMA_FILE") else root / "optima.md"
+    env = os.environ
+    root = root or env.get("OPTIMA_DIR") or env.get("AID_DIR")
+    if not root:
+        # an existing .aid store keeps working; new stores get the neutral name
+        root = ".aid" if pathlib.Path(".aid").is_dir() and not pathlib.Path(".optima").is_dir() else ".optima"
+    root = pathlib.Path(root)
+    shared = env.get("OPTIMA_SHARED") or env.get("OPTIMA_FILE") or env.get("AID_OPTIMA")
+    optima = pathlib.Path(shared) if shared else root / "optima.md"
     return root, root / "memory.md", optima
 
 
@@ -96,10 +111,11 @@ def load(optima):
 
 def render(e):
     out = [f"### {e['id']} | {e['kind']} | {e['area']} | {e['title']}"]
-    for key in ("finding", "do", "evidence", "retired"):
+    for key in ("finding", "do", "evidence", "retired", "promoted"):
         if e["fields"].get(key):
             out.append(f"- {key}: {e['fields'][key]}")
-    out.append("- meta: " + "; ".join(f"{k}={e['meta'][k]}" for k in ("status", "seen", "first", "last", "scope")))
+    keys = [k for k in ("status", "seen", "first", "last", "scope", "agent") if k in e["meta"]]
+    out.append("- meta: " + "; ".join(f"{k}={e['meta'][k]}" for k in keys))
     return "\n".join(out)
 
 
@@ -137,7 +153,7 @@ def cmd_start(args):
     print(f"===== MEMORY ({memory}) =====")
     print(memory.read_text(encoding="utf-8").rstrip())
     _, entries = load(optima)
-    active = [e for e in entries if e["meta"].get("status") != "retired"]
+    active = [e for e in entries if e["meta"].get("status") not in INACTIVE]
     print(f"\n===== OPTIMA ({optima}): {len(active)} active entries =====")
     for e in active:
         print(digest(e))
@@ -155,7 +171,7 @@ def cmd_add(args):
     day = today(args)
     if not args.new:
         for e in entries:
-            if e["area"] == args.area and e["meta"].get("status") != "retired" and similar(e["title"], args.title) >= 0.5:
+            if e["area"] == args.area and e["meta"].get("status") not in INACTIVE and similar(e["title"], args.title) >= 0.5:
                 print(f"not added: similar to {e['id']}: {e['title']}")
                 print(f"  same finding  -> optima.py confirm {e['id']} --evidence \"...\"")
                 print("  different one -> repeat the add command with --new")
@@ -166,6 +182,11 @@ def cmd_add(args):
         "fields": {"finding": args.finding, "do": args.do, "evidence": args.evidence or ""},
         "meta": {"status": args.status, "seen": "1", "first": day, "last": day, "scope": args.scope},
     }
+    agent = args.agent or os.environ.get("OPTIMA_AGENT")
+    if agent:
+        if not re.fullmatch(r"[\w-]{1,40}", agent):
+            fail("agent must be a short name: letters, digits, - and _")
+        entry["meta"]["agent"] = agent
     entries.append(entry)
     save(optima, pre, entries)
     print(f"added {entry['id']}: {entry['title']}")
@@ -207,7 +228,7 @@ def cmd_find(args):
     terms = [t.lower() for t in args.terms]
     hits = []
     for e in entries:
-        if not args.all and e["meta"].get("status") == "retired":
+        if not args.all and e["meta"].get("status") in INACTIVE:
             continue
         if args.area and e["area"] != args.area:
             continue
@@ -277,14 +298,49 @@ def cmd_check(args):
     sys.exit(1 if problems else 0)
 
 
+def cmd_export(args):
+    import json
+    _, _, optima = paths(args.root)
+    if not optima.exists():
+        print("[]")
+        return
+    _, entries = load(optima)
+    out = []
+    for e in entries:
+        m = e["meta"]
+        if args.status and m.get("status") != args.status:
+            continue
+        if args.area and e["area"] != args.area:
+            continue
+        if args.kind and e["kind"] != args.kind:
+            continue
+        if args.since and m.get("last", "") < args.since:
+            continue
+        out.append({"id": e["id"], "kind": e["kind"], "area": e["area"], "title": e["title"], **e["fields"], **m})
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+
+
+def cmd_promote(args):
+    guard(evidence=args.to)
+    _, _, optima = paths(args.root)
+    pre, entries = load(optima)
+    e = find_entry(entries, args.id)
+    if e["meta"].get("status") != "confirmed":
+        fail(f"{e['id']} is {e['meta'].get('status')}; only a confirmed entry can be promoted")
+    e["meta"].update(status="promoted", last=today(args))
+    e["fields"]["promoted"] = args.to
+    save(optima, pre, entries)
+    print(f"promoted {e['id']} -> {args.to}")
+
+
 def cmd_paths(args):
     root, memory, optima = paths(args.root)
     print(f"root:   {root.resolve()}\nmemory: {memory.resolve()}\noptima: {optima.resolve()}")
 
 
 def main():
-    p = argparse.ArgumentParser(prog="optima.py", description="memory and Optima stores for any agent on any project")
-    p.add_argument("--root", help="store folder (default $OPTIMA_DIR or ./.optima)")
+    p = argparse.ArgumentParser(prog="optima.py", description="memory and Optima stores for any agent")
+    p.add_argument("--root", help="store folder (default $OPTIMA_DIR, $AID_DIR, an existing ./.aid, else ./.optima)")
     p.add_argument("--date", help="override today's date (YYYY-MM-DD)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("start").set_defaults(fn=cmd_start)
@@ -295,6 +351,7 @@ def main():
     a.add_argument("--status", default="suspected", choices=("suspected", "confirmed"))
     a.add_argument("--scope", default="general", choices=("general", "project"))
     a.add_argument("--new", action="store_true", help="skip duplicate merging")
+    a.add_argument("--agent", help="name of the agent logging the entry (default $OPTIMA_AGENT)")
     a.set_defaults(fn=cmd_add)
     c = sub.add_parser("confirm"); c.add_argument("id"); c.add_argument("--evidence"); c.set_defaults(fn=cmd_confirm)
     r = sub.add_parser("retire"); r.add_argument("id"); r.add_argument("--why", required=True); r.set_defaults(fn=cmd_retire)
@@ -305,6 +362,11 @@ def main():
     l = sub.add_parser("log"); l.add_argument("text"); l.set_defaults(fn=cmd_log)
     sub.add_parser("check").set_defaults(fn=cmd_check)
     sub.add_parser("paths").set_defaults(fn=cmd_paths)
+    x = sub.add_parser("export")
+    x.add_argument("--since", help="only entries last touched on or after YYYY-MM-DD")
+    x.add_argument("--status", choices=STATUSES); x.add_argument("--area"); x.add_argument("--kind")
+    x.set_defaults(fn=cmd_export)
+    m = sub.add_parser("promote"); m.add_argument("id"); m.add_argument("--to", required=True); m.set_defaults(fn=cmd_promote)
     args = p.parse_args()
     try:
         args.fn(args)

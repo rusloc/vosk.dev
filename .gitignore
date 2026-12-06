@@ -59,3 +59,6 @@ foundry/**/dist/
 # 28 MB that no longer belong in git. public/data/pnl and public/data/nordmark stay tracked: the browser still
 # reads those from the deployment until their reports move to Supabase too.
 data/mirelo/parquet/
+
+# kit backups (local copies taken before a kit update, 12-04)
+.claude/.kit-backup/

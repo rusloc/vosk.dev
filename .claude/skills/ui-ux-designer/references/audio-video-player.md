@@ -1,5 +1,18 @@
 # Audio / Video Player — Sketching Guide
 
+## Contents
+
+- What this block exists to do
+- Primary action
+- Skeleton — video player
+- Skeleton — audio player (full-width / page block)
+- Skeleton — mini / persistent audio bar (e.g., bottom of app)
+- Skeleton — embed placement on a content page
+- Discoverability priorities for players
+- Common player traps
+- What the user often forgets to think about
+- Output checklist
+
 ## What this block exists to do
 
 Play media. The user came to consume content — audio, video, podcast, live stream — and the block exists to let them do that with zero fumbling. Controls must be **instantly recognizable** and the embed surface (the video frame or album art) should be the visual anchor of the block.

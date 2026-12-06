@@ -2,6 +2,19 @@
 
 Reference for interpreting `check_health` and `check_runtime_coverage` results. Read this when the user asks about complexity, hotspots, refactoring priorities, or the health score.
 
+## Contents
+
+- When to consult this file
+- Complexity metrics (per-function)
+- File health scores
+- Risk profiles (project-level histograms)
+- Untested complexity risk (CRAP score)
+- Hotspots (churn × complexity)
+- Refactoring targets (`check_health` with `targets: true`)
+- Project health score (0–100, letter grade)
+- Don't refactor these (skip patterns)
+- Cross-analysis combinations to watch for
+
 ## When to consult this file
 
 - Interpreting any field in a health JSON response: cyclomatic, cognitive, MI, CRAP, fan-in/out, hotspot score, priority score.

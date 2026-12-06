@@ -1,5 +1,20 @@
 # General Test Patterns
 
+## Contents
+
+- AAA: Arrange / Act / Assert
+- Given / When / Then
+- Table-Driven Tests
+- Test Data Builders
+- Object Mother
+- Fakes vs Mocks vs Stubs vs Spies
+- Fixtures
+- Snapshot Testing
+- Contract Tests
+- Test Smells (and what they mean)
+- How many tests is enough?
+- A tester's mantra
+
 Framework-agnostic patterns for organising tests, generating data, choosing test doubles, and avoiding common smells. Use alongside the framework-specific files (`unit-testing.md`, `nextjs-react-testing.md`, etc.).
 
 ---

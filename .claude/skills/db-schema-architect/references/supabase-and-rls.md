@@ -1,6 +1,6 @@
 # Supabase, RLS, and PostgreSQL Security
 
-The full playbook for securing PG/Supabase databases. This skill assumes you've read the security quick-reference in SKILL.md.
+The full playbook for securing PG/Supabase databases. The essentials come first; the sections after them are the detail.
 
 > **Looking for the Supabase MCP?** All MCP tool inventory, workflow patterns, branching, type regen, debugging, and gotchas live in `supabase-mcp.md`. This file covers RLS and security only.
 
@@ -8,15 +8,29 @@ The full playbook for securing PG/Supabase databases. This skill assumes you've 
 
 ## Table of contents
 
-1. [The Supabase role model](#the-supabase-role-model)
-2. [RLS policy patterns](#rls-policy-patterns)
-3. [RLS performance](#rls-performance)
-4. [SECURITY DEFINER functions](#security-definer-functions)
-5. [Storage policies](#storage-policies)
-6. [Vault for secrets](#vault-for-secrets)
-7. [Edge Functions and security](#edge-functions-and-security)
-8. [Native PG security features](#native-pg-security-features)
-9. [Common security anti-patterns](#common-security-anti-patterns)
+1. [Essentials](#essentials)
+2. [The Supabase role model](#the-supabase-role-model)
+3. [RLS policy patterns](#rls-policy-patterns)
+4. [RLS performance](#rls-performance)
+5. [SECURITY DEFINER functions](#security-definer-functions)
+6. [Storage policies](#storage-policies)
+7. [Vault for secrets](#vault-for-secrets)
+8. [Edge Functions and security](#edge-functions-and-security)
+9. [Native PG security features](#native-pg-security-features)
+10. [Common security anti-patterns](#common-security-anti-patterns)
+
+---
+
+## Essentials
+
+- **`anon` vs `authenticated` vs `service_role`** — three default roles in Supabase. `anon` is for unauthenticated public access (very narrow surface). `authenticated` is for any logged-in user (constrained by RLS). `service_role` bypasses RLS and is for server-side use only — never ship the service_role key to clients.
+- **RLS is opt-out, not opt-in.** Enable RLS on every user-data table. A table without policies + RLS enabled denies all access (which is the safe default).
+- **Policies are per-operation** (`SELECT`, `INSERT`, `UPDATE`, `DELETE`). Write policies for each, even if some are "true" (everyone can read public products). Don't rely on `FOR ALL` — it's harder to audit.
+- **`auth.uid()` is your friend** — Supabase exposes the JWT subject via `auth.uid()`. Most policies are some variant of `WHERE user_id = auth.uid()` or `WHERE organization_id IN (SELECT ... FROM memberships WHERE user_id = auth.uid())`.
+- **Storage policies** are RLS too — Supabase Storage uses PG RLS on the `storage.objects` table. Same auth.uid() pattern.
+- **Vault** (`vault.secrets`) for app secrets that need to be queryable from PG (e.g., from edge functions / triggers). Never store secrets in regular columns.
+- **GRANT carefully** — by default `authenticated` should not have direct table grants if RLS is your enforcement layer; the grant lets the role _attempt_ access, RLS decides.
+- **Use SECURITY DEFINER functions** for operations that need to escape RLS (e.g., a function that reads aggregate stats across tenants for an admin dashboard). Set `search_path = ''` to prevent search-path attacks.
 
 ---
 

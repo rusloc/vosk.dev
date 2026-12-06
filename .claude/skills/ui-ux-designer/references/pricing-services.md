@@ -1,5 +1,16 @@
 # Pricing / Services Page — Sketching Guide
 
+## Contents
+
+- What this block exists to do
+- Primary action
+- Skeleton — SaaS-style pricing (3 tiers, most common)
+- Skeleton — services page (agency / consultancy / freelancer)
+- Discoverability priorities for pricing/services
+- Common pricing/services traps
+- What the user often forgets to think about
+- Output checklist
+
 ## What this block exists to do
 
 Help a prospective customer **pick** — a plan, a tier, a service, a package — and click the button that starts the purchase or inquiry. Pricing pages are decision surfaces, not information dumps. Every element either helps the user decide, or it's clutter.

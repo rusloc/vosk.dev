@@ -2,6 +2,17 @@
 
 Reference for interpreting `analyze` and `check_changed` results. Read this when the user asks about unused code, dependencies, circular deps, or boundary violations.
 
+## Contents
+
+- When to consult this file
+- The 16 issue types — at a glance
+- Priority order for fixing (top-down)
+- Per-issue interpretation guide
+- Common false-positive patterns (quick lookup)
+- Reading the summary line
+- Limitations to flag if the user pushes back
+- Quick decision flow when reviewing findings
+
 ## When to consult this file
 
 - Translating an issue type into "is this safe to fix?"

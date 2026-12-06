@@ -1,5 +1,18 @@
 # Vercel Integration Testing
 
+## Contents
+
+- Edge Runtime vs. Node Runtime
+- Testing Middleware Geolocation & IP
+- ISR & On-Demand Revalidation
+- On-Demand Revalidation Webhook
+- Environment Variables in Tests
+- Cron Jobs
+- OG Images (`@vercel/og`)
+- `Cache-Control` Headers
+- Preview Deployment Concerns
+- Common Vercel test smells
+
 Vercel-specific concerns: edge runtime, middleware behaviour, ISR / on-demand revalidation, environment variables, cron jobs, OG images. Most of this overlaps with Next.js testing (see `nextjs-react-testing.md`); this file focuses on the Vercel-specific edges.
 
 ---

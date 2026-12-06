@@ -1,5 +1,16 @@
 # Personal Account / Profile / Settings — Sketching Guide
 
+## Contents
+
+- What this block exists to do
+- Primary action
+- Skeleton — two-column settings hub (most common)
+- Skeleton — profile overview page (for apps where profile is public)
+- Discoverability priorities for account pages
+- Common account-page traps
+- What the user often forgets to think about
+- Output checklist
+
 ## What this block exists to do
 
 Let signed-in users see and manage their stuff: profile, preferences, subscription, notifications, security, data. The overriding goal here is **discoverability of options** — every setting the user might ever want should be findable without trial and error. Frequent actions are one click away; rare actions are organized but not hidden.

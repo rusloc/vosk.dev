@@ -2,6 +2,20 @@
 
 Reference for interpreting `find_dupes` and `trace_clone` results. Read this when the user asks about duplicated code, copy-pasted logic, or whether to extract a shared module.
 
+## Contents
+
+- When to consult this file
+- Clone types Fallow detects
+- Detection modes — what each one normalizes
+- Duplication percentage (project-level)
+- Reading a clone group
+- Clone groups vs clone families — the key concept
+- When duplication is acceptable — don't always extract
+- How to interpret a `--threshold` failure
+- How the detection works (one-line answer for skeptical users)
+- Limitations to flag if the user pushes back
+- Quick decision flow
+
 ## When to consult this file
 
 - Choosing a detection mode (`strict` / `mild` / `weak` / `semantic`).

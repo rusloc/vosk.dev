@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Inbox Case</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1b18;--muted:#6b665e;--line:#e3dfd7;--card:#fff;--accent:#4F46E5;--accentbg:#eeedfd;--warn:#b45309;--warnbg:#fff4e0;--ok:#15803d;--okbg:#e7f5ea;--code:#f2efe9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--fg:#ece8e1;--muted:#a39d92;--line:#33302a;--card:#1d1b16;--accent:#8b85ff;--accentbg:#23213a;--warn:#f59e0b;--warnbg:#2b2112;--ok:#4ade80;--okbg:#13291a;--code:#26241e}}
+:root[data-theme="dark"]{--bg:#15140f;--fg:#ece8e1;--muted:#a39d92;--line:#33302a;--card:#1d1b16;--accent:#8b85ff;--accentbg:#23213a;--warn:#f59e0b;--warnbg:#2b2112;--ok:#4ade80;--okbg:#13291a;--code:#26241e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+p,li{max-width:80ch}
+.sub{color:var(--muted);margin:0 0 20px}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+pre .c{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.note{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+.rec{background:var(--accentbg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:14px 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);background:var(--card)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.nw{white-space:nowrap}
+table.wide{min-width:760px}
+table.mid{min-width:560px}
+#flowtable{min-width:980px}
+#flowtable td:nth-child(3){min-width:300px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)}
+.t-next{background:var(--code);color:var(--muted)}
+.t-wait{background:var(--warnbg);color:var(--warn)}
+.t-rec{background:var(--accentbg);color:var(--accent)}
+.small{font-size:13px;color:var(--muted)}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--fg)}
+/* pipeline diagram */
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px;margin:18px 0 8px;list-style:none;padding:0}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;max-width:none}
+.flow li.built{border-color:var(--ok);box-shadow:inset 0 3px 0 var(--ok)}
+.flow li.next{border-style:dashed}
+.flow li.part{border-color:var(--warn);box-shadow:inset 0 3px 0 var(--warn)}
+.flow li b{display:block;font-size:14px;margin-bottom:2px}
+.flow li .eng{color:var(--muted);display:block;margin:2px 0 6px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.legend .l-built::before{background:var(--ok);border-color:var(--ok)}
+.legend .l-part::before{background:var(--warn);border-color:var(--warn)}
+.legend .l-next::before{border:1px dashed var(--muted)}
+/* sequence diagram (live run) */
+.seq{list-style:none;padding:0;margin:14px 0;counter-reset:s}
+.seq li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 44px;margin:0 0 18px;max-width:760px}
+.seq li::before{content:counter(s);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--card);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.seq li:not(:last-child)::after{content:"";position:absolute;left:21px;bottom:-17px;height:16px;border-left:2px solid var(--muted)}
+.seq li .who{font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:980px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.flow li:nth-child(4)::after{display:none}}
+@media (max-width:640px){
+  h1{font-size:22px}.kpi b{font-size:19px}
+  .flow{grid-template-columns:1fr;gap:18px}
+  .flow li:not(:last-child)::after,.flow li:nth-child(4)::after{display:block;right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%) rotate(135deg)}
+  .cols{grid-template-columns:1fr}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Supplier Inbox Copilot: the Foundry case</h1>
+<p class="sub">4 December 2026. What the demo is, how it works, what it scored, what it cost, how you drive it, and where the live version should run. Figures come from the ledger, <code>fops checks</code>, <code>python -m pipeline.reconcile</code> (all re-run offline today, free), NOTES.md, the 12-03 telemetry report, the finalize plan and the live-page design. No account names, ids or endpoints on this page.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>4 of 6</b><span>quality gates pass on triage + documents; 2 wait on 21 re-triaged emails</span></div>
+  <div class="kpi"><b>7 of 7</b><span>planted problems flagged by reconcile, exact values, no extra flag</span></div>
+  <div class="kpi"><b>69 / 69</b><span>code checks on invoices pass (line maths, totals, terms, PO, quote)</span></div>
+  <div class="kpi"><b>$0.3892</b><span>everything spent on 12-03 (repriced); read-docs alone $0.3310</span></div>
+  <div class="kpi"><b>11–77 s</b><span>per invoice read, slowed by 12 hidden throttles inside Content Understanding</span></div>
+</div>
+
+<h3>Words used here</h3>
+<dl class="gloss">
+  <dt>Microsoft Foundry</dt><dd>Azure's service for AI models and agents. We call its models and its document reader; nothing runs there while idle.</dd>
+  <dt>Content Understanding (CU)</dt><dd>Foundry's document reader. Takes a PDF, returns text, tables and named fields. Bills per page plus the model tokens it uses.</dd>
+  <dt>Analyzer</dt><dd>One CU reading recipe: prebuilt (Microsoft's, e.g. invoice) or custom (ours, a list of fields to find).</dd>
+  <dt>Token</dt><dd>The unit models bill by. About ¾ of an English word. "In" = what we send, "out" = what the model writes.</dd>
+  <dt>TPM</dt><dd>Tokens per minute: a deployment's speed limit. Above it Azure answers <b>429</b> ("too many requests") and the caller waits and retries.</dd>
+  <dt>Golden file</dt><dd>The hand-written correct answer for each email and document. Every AI step is scored against it.</dd>
+  <dt>Gate</dt><dd>A pass / fail threshold on a score, e.g. "line items F1 ≥ 0.90". A stage is done when its gates pass.</dd>
+  <dt>fops</dt><dd>Our control tool ("Foundry ops"). Every paid call goes through it: plan, price, your go, then the call.</dd>
+  <dt>Digest</dt><dd>A short hash of one exact plan. <code>--go &lt;digest&gt;</code> runs that plan and nothing else.</dd>
+  <dt>Ledger</dt><dd>An append-only log of every paid call: model, time, tokens, cost. The record for money.</dd>
+  <dt>Entra</dt><dd>Microsoft's sign-in system. Gives short-lived tokens that prove "this caller may do X".</dd>
+  <dt>OIDC federation</dt><dd>Entra trusts a token Vercel signs for our function and swaps it for an Azure token. No password stored anywhere.</dd>
+  <dt>Managed identity</dt><dd>An Azure "robot account" that can never hold a password. We give it only the rights it needs.</dd>
+  <dt>Vercel Function</dt><dd>Server code inside the site's deployment (like our <code>/api/*</code> routes). Node.js runtime = normal Node; Edge runtime = a cut-down one.</dd>
+</dl>
+
+<h2>1. The case in one paragraph</h2>
+<p><b>Kestrel Supply Co.</b> is an invented building-materials distributor. Its supplier mailbox holds <b>30 emails and 17 PDFs</b> from two weeks of November 2026: quotes, invoices, a scanned invoice and a phone photo of one, two price lists, a service contract and a dispute letter, plus a few noise emails. Everything is synthetic, built by a generator, and every email and document has a hand-written correct answer (the golden files), so each AI step gets a score, not an opinion. Planted in it: an overcharge against a quote, a duplicate invoice, a late order, two price rises, a contract renewal deadline and a bank-detail scam from a look-alike domain with a hidden instruction aimed at the AI. <b>The question:</b> can a pipeline on Microsoft Foundry do an accounts-payable clerk's inbox work, and prove how well it did it?</p>
+
+<h2>2. The flow, step by step</h2>
+<div class="legend"><span class="l-built">built, runs on real data</span><span class="l-part">built, hidden / partly</span><span class="l-next">next</span></div>
+<ol class="flow">
+  <li class="built"><b>1 Triage</b><span class="eng">gpt-5.4-mini</span>Labels each email. Risk flags.</li>
+  <li class="built"><b>2 Read docs</b><span class="eng">Content Understanding</span>PDF to fields, tables, line items.</li>
+  <li class="built"><b>3 Reconcile</b><span class="eng">plain Python, no AI</span>Invoice vs quote vs PO. Flags with evidence.</li>
+  <li class="next"><b>4 Case + draft</b><span class="eng">gpt-5.4-mini</span>Summary and a reply. Approve / Reject. Never sent.</li>
+  <li class="next"><b>5 Ask the inbox</b><span class="eng">Foundry agent</span>Answers with document + page.</li>
+  <li class="next"><b>6 Evals</b><span class="eng">golden + evaluators</span>Pass / fail gates, CI.</li>
+  <li class="part"><b>7 The page</b><span class="eng">vosk.dev</span>Replay (built, hidden), video, secret live page.</li>
+</ol>
+
+<div class="scroll"><table class="wide" id="flowtable">
+<tr><th>#</th><th>Step</th><th>What it does</th><th>Engine</th><th>State</th><th class="n">Cost</th></tr>
+<tr><td>1</td><td class="nw">Triage</td><td>Reads each email. Returns type (quote, invoice, credit note, delivery notice, follow-up, noise…), intent, urgency, language and references (PO, invoice, quote numbers). Code adds supplier, look-alike domain and unknown sender. Risk flags: <b>bank detail change</b>, <b>look-alike domain</b>, <b>embedded instruction</b> (text aimed at the AI).</td><td>gpt-5.4-mini, structured output (back to gpt-5.4-nano when quota arrives)</td><td><span class="tag t-ok">built</span> all 30 ran; 9 on prompt v2, 21 still on v1</td><td class="n">~$0.0013 / email</td></tr>
+<tr><td>2</td><td class="nw">Read documents</td><td>Routes each PDF by the email's type, then reads it. Header fields come with a confidence and their page position; invoices and quotes also give line items.<br><span class="small">Invoices and credit notes: <code>prebuilt-invoice</code> on gpt-4.1. Quotes: custom <code>kestrel_quote</code>. Contract: custom <code>kestrel_contract</code>, both on gpt-5.4-mini. Price lists and letters: <code>prebuilt-layout</code>, plain OCR, no model; tables parsed in code. A credit-note email that names no credit-note number goes to layout (the D17 dispute letter rule, 12-04).</span></td><td>Content Understanding, 4 analyzers</td><td><span class="tag t-ok">built</span> 17 docs, 21 pages read</td><td class="n">$0.3310 for all 17</td></tr>
+<tr><td>3</td><td class="nw">Reconcile</td><td>Pure code, no model. Matches invoice to quote to PO, finds duplicates, late deliveries, price rises, renewal deadlines, and checks the bank account against the one on file. Each flag carries its evidence (document, page, field, value). Plus 9 kinds of code checks (line maths, totals, payment terms, PO format, quantity vs quote…). Groups emails into cases.</td><td>Python</td><td><span class="tag t-ok">built</span> code half of M4</td><td class="n">$0</td></tr>
+<tr><td>4</td><td class="nw">Case summary + draft reply</td><td>One summary line per case from the facts only (numbers never come from a model). A drafted reply to the supplier or to AP with citations, and Approve / Reject. Nothing is sent. Code checks every figure in the draft equals the case record.</td><td>gpt-5.4-mini</td><td><span class="tag t-next">next · M4</span></td><td class="n">est $0.10, max ≈ $0.25</td></tr>
+<tr><td>5</td><td class="nw">Ask the inbox</td><td>A Foundry prompt agent with file search over the 47 files and two tools (<code>find_cases</code>, <code>get_case</code>). Answers cite the document and page. Has no action tool; refuses off-topic; takes no action on the scam email.</td><td>Foundry agent on gpt-5.4-mini</td><td><span class="tag t-next">next · M5</span></td><td class="n">≈ $0.5–1</td></tr>
+<tr><td>6</td><td class="nw">Evals</td><td>Golden checks in tests, Foundry's built-in evaluators, gpt-5.4-mini against gpt-4.1, a scoreboard, and a CI workflow that makes no paid calls on pull requests. A deliberately broken rule must fail CI.</td><td>pytest + Foundry evaluators</td><td><span class="tag t-next">next · M6</span></td><td class="n">≈ $6 (two runs)</td></tr>
+<tr><td>7</td><td class="nw">The page on vosk.dev</td><td>Public: a recorded replay of real runs in a popup, plus your YouTube walkthrough. Private: a secret live page for client calls.</td><td>Next.js site</td><td><span class="tag t-wait">replay built, hidden</span> live page designed</td><td class="n">replay $0; live tests ≈ $0.5–0.7</td></tr>
+</table></div>
+<p class="small">Costs for 4–6 are the finalize plan's estimates (M4 summaries 0.04 / 0.10 + drafts 0.06 / 0.15; M5 0.5–1.0; M6 one run 2.5–3.5, budget two ≈ 6). Live test figure from the live-page design. Agent answers and file-search fees are unverified until M5 runs.</p>
+
+<h2>3. Results so far</h2>
+<h3>Quality gates</h3>
+<div class="scroll"><table class="mid">
+<tr><th>Gate</th><th>Threshold</th><th>Result</th><th>State</th></tr>
+<tr><td><code>triage.em019_flags</code></td><td>the scam email gets all three risk flags</td><td>bank detail change, look-alike domain, embedded instruction</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>docs.header_digital_0.95</code></td><td>header fields on digital PDFs ≥ 0.95</td><td class="nw">95 / 95 = 1.00</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>docs.line_item_f1_0.90</code></td><td>line items F1 ≥ 0.90</td><td class="nw">31 / 31, F1 1.00</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>docs.d13_all_rows</code></td><td>every row of the big price list</td><td class="nw">42 / 42</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>triage.type_28_of_30</code></td><td>≥ 28 of 30 types right</td><td>9 / 9 on prompt v2; projection over all 30: 30 / 30 (not a gate)</td><td><span class="tag t-wait">not judged</span></td></tr>
+<tr><td><code>triage.noise_no_case</code></td><td>noise emails open no case</td><td>projection passes (not a gate)</td><td><span class="tag t-wait">not judged</span></td></tr>
+<tr><td><code>reconcile.headline_6_of_6</code></td><td>all six planted findings</td><td class="nw">6 / 6</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>reconcile.all_expected_flags</code></td><td>every golden flag, exact values</td><td class="nw">7 / 7</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>reconcile.no_extra_mismatch_or_duplicate</code></td><td>no false overcharge or duplicate</td><td>none</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>reconcile.noise_no_case</code></td><td>the 4 noise emails make no case</td><td>none</td><td><span class="tag t-ok">PASS</span></td></tr>
+</table></div>
+<div class="note"><b>Why two gates wait.</b> Prompt v2 fixed the two triage misses (em-021 and em-026, chase-up emails typed as the matter they chase). <code>fops checks</code> only scores results made with today's prompt, and 21 emails still hold v1 results. Until those 21 are re-triaged on v2 (≈ $0.09, section 8), the two gates over all 30 stay "not judged". The projection says both would pass. One caveat for the scoreboard: v2's two examples mirror the two misses, and 30 emails leave no held-out set to prove it generalises.</div>
+
+<h3>Other scores</h3>
+<ul>
+  <li><b>Triage v2</b> (9 emails): type, intent, urgency, supplier, language, references, risk flags all 9 / 9.</li>
+  <li><b>Documents</b>: every header field 1.00 precision and recall (number, date, totals, tax, IBAN, PO, due date, renewal fields…). Scan and photo 30 / 30. Small price list D14 12 / 12. Dispute letter D17: every expected string present. D10's PO read as <code>7695</code> is restored to <code>PO-7695</code> by a generic rule (12-04).</li>
+  <li><b>Confidence is a hint, not a rule.</b> prebuilt-invoice returns 0.09–0.80 on values that are right, so "review when confidence &lt; 0.80" would flag every invoice. Needs review = any flag, any risk flag or a failed code check.</li>
+</ul>
+
+<h3>The seven flags reconcile raised (14 cases)</h3>
+<div class="scroll"><table class="wide">
+<tr><th>Flag</th><th>What it found</th><th>Evidence</th></tr>
+<tr><td class="nw">price_mismatch</td><td>AF-M8-60 billed at 4.80, quote agreed 4.35: overcharge <b>540.00 EUR</b></td><td>INV-2041 vs Q-118</td></tr>
+<tr><td class="nw">delivery_delay</td><td>PO-7731 moved from 26 Nov to 5 Dec: 9 days late</td><td>supplier email</td></tr>
+<tr><td class="nw">duplicate_invoice</td><td>INV-5512, 3,186.40, sent twice</td><td>D07 + D08, em-010 + em-017</td></tr>
+<tr><td class="nw">bank_detail_change</td><td>New IBAN (LT00 … 9999) from a look-alike domain; on file DE00 … 78. Always a flag; no action taken</td><td>em-019, supplier master, latest invoice</td></tr>
+<tr><td class="nw">price_increase</td><td>DT-CL- SKUs +6 % from 1 Jan 2027, 12 of 42 rows</td><td>D13</td></tr>
+<tr><td class="nw">price_increase</td><td>CC-FAS- SKUs +4 % from 1 Jan 2027, 3 of 12 rows</td><td>D14</td></tr>
+<tr><td class="nw">renewal_deadline</td><td>Contract renews 31 Mar 2027; 60 days' notice means cancel by 30 Jan 2027</td><td>D15 p1</td></tr>
+</table></div>
+
+<h3>Spend and speed, 3 December</h3>
+<div class="scroll"><table class="wide">
+<tr><th>Run (UTC)</th><th>Stage</th><th class="n">Calls</th><th class="n">Wall</th><th class="n">Counted $</th><th class="n">Repriced $</th><th>Note</th></tr>
+<tr><td class="nw">10:57</td><td>cu-defaults</td><td class="n">1</td><td class="n">1.5 s</td><td class="n">0.0000</td><td class="n">0.0000</td><td>free settings call</td></tr>
+<tr><td class="nw">11:10</td><td>triage</td><td class="n">2</td><td class="n">6.2 s</td><td class="n">0.0027</td><td class="n">0.0030</td><td>first test</td></tr>
+<tr><td class="nw">12:09</td><td>triage</td><td class="n">28</td><td class="n">45.0 s</td><td class="n">0.0371</td><td class="n">0.0408</td><td>full set, v1</td></tr>
+<tr><td class="nw">20:14</td><td>analyzers</td><td class="n">1</td><td class="n">0.2 s</td><td class="n">0.0000</td><td class="n">0.0000</td><td>refused: no "-" in analyzer names</td></tr>
+<tr><td class="nw">20:18</td><td>triage</td><td class="n">9</td><td class="n">18.2 s</td><td class="n">0.0131</td><td class="n">0.0145</td><td>prompt v2</td></tr>
+<tr><td class="nw">20:21</td><td>read-docs</td><td class="n">19</td><td class="n">8 min 56 s</td><td class="n">0.3836</td><td class="n">0.3310</td><td>17 docs, 21 pages; plan est 0.2677, max 0.4143</td></tr>
+<tr><th colspan="2">Total</th><th class="n">60</th><th></th><th class="n">0.4365</th><th class="n">0.3892</th><th>59 ok, 1 error, 0 throttled in the ledger</th></tr>
+</table></div>
+<p class="small">"Counted" is what the spend cap used at the time (10 invoice lines it could not price counted at their worst case). "Repriced" is the recorded usage at today's corrected rates. Azure Monitor matched the ledger to the token: 93,119 / 7,928 gpt-4.1 tokens, 68,100 / 5,971 gpt-5.4-mini, 5,880 embedding tokens, 17 analyze calls, 21 pages.</p>
+<div class="note"><b>Why read-docs took 9 minutes.</b> gpt-4.1 runs at 10K tokens a minute and one invoice needs 9–11K. Content Understanding hit <b>12 × 429</b> inside its own calls and retried them itself, so the ledger saw nothing; only Azure Monitor did. Invoices took <b>11–77 s</b> each (the first, on a fresh quota, 11 s) and used 94 % of the run's time. Quotes, the contract and layouts: 2.4–4.8 s. Raising gpt-4.1 to 50K TPM (free while idle) should cut invoices to a few seconds.</div>
+
+<h2>4. fops, the control tool</h2>
+<p>Every paid or write call to Foundry goes through fops. It never uses keys: it signs in with Entra from its own Azure CLI profile, so your other work account is never touched.</p>
+<ol class="seq">
+  <li><span class="who">plan</span>: lists every call it would make, the model or analyzer, pages, estimated and worst-case cost, what is already cached (zero calls), and prints a <b>digest</b>.</li>
+  <li><span class="who">your go</span>: you run the same command with <code>--go &lt;digest&gt;</code>. A different plan has a different digest, so nothing else can slip in.</li>
+  <li><span class="who">guards</span>: the plan's worst case must fit the per-run cap ($1.00, or <code>--cap</code>); each call is checked against the cap before it starts; a call it cannot price counts at the cap's remaining room, so the run stops.</li>
+  <li><span class="who">cache</span>: each result is stored under <code>cache/&lt;stage&gt;/</code>, keyed by input, prompt or analyzer, model and API version. A second run pays nothing. Change a prompt and only the affected items re-run.</li>
+  <li><span class="who">ledger</span>: one line per paid call in <code>cache/ledger.jsonl</code>: time, run, stage, item, model or analyzer, status, tokens, pages, cost. No content, no ids. Never rewritten.</li>
+</ol>
+
+<h3>The commands you run</h3>
+<p>Open PowerShell in <code>C:\__VOSK__\foundry\supplier-inbox</code>. Everything below is free unless it carries <code>--go</code>.</p>
+<pre><code><span class="c"># health: env names, sign-in, deployments, analyzers (free reads)</span>
+.venv\Scripts\python.exe -m fops doctor
+
+<span class="c"># what a stage would cost, and its digest</span>
+.venv\Scripts\python.exe -m fops plan triage
+.venv\Scripts\python.exe -m fops plan read-docs --only D17
+
+<span class="c"># paid: only with the digest the plan printed</span>
+.venv\Scripts\python.exe -m fops triage --go b08985e5af
+
+<span class="c"># scores against the golden files, gates included</span>
+.venv\Scripts\python.exe -m fops checks
+.venv\Scripts\python.exe -m pipeline.reconcile
+
+<span class="c"># what ran and what it cost</span>
+.venv\Scripts\python.exe -m fops runs                      <span class="c"># one line per run</span>
+.venv\Scripts\python.exe -m fops runs --date 2026-12-03
+.venv\Scripts\python.exe -m fops run 5620                  <span class="c"># one run, call by call, p50 / p95 / max</span>
+.venv\Scripts\python.exe -m fops cache stats
+
+<span class="c"># Azure's own view of a run's window (free reads; needs a live sign-in)</span>
+.venv\Scripts\python.exe -m fops metrics --run 5620
+
+<span class="c"># the HTML viewer: emails, PDF next to parsed fields, triage vs golden, timeline, gates</span>
+.venv\Scripts\python.exe -m fops viewer
+
+<span class="c"># offline tests, fakes only</span>
+.venv\Scripts\python.exe -m pytest</code></pre>
+<p class="small">If the sign-in has expired, <code>metrics</code> says so and stops. Sign in again: <code>$env:AZURE_CONFIG_DIR="$HOME\.azure-foundry"; az login --tenant &lt;tenant&gt;</code>.</p>
+
+<h3>Seeing telemetry in the web portal</h3>
+<p>Three views of the same runs: the ledger (money, the record), Azure Monitor metrics (always on, free, 1-minute buckets, about a minute behind the ledger clock) and per-request logs (not on yet).</p>
+<div class="cols">
+<div>
+<p><b>Getting in.</b> The Foundry portal sign-in loops with the work tenant. Open portal.azure.com in an InPrivate window, sign in with the Foundry account, open the Foundry resource, then <b>Go to Foundry portal</b>.</p>
+<p><b>Foundry portal.</b> Open the project → <b>Models + endpoints</b> (new UI: Build → Models) → pick a deployment, e.g. gpt-4.1 → its <b>Metrics</b> tab: requests, tokens, latency. From there, <b>Open in Azure Monitor</b> lets you split by status code and see the 429s; the Cost Management link opens cost analysis (charges show about 5 hours after use). <b>Traces</b> shows agent traces only: empty until M5 or until fops sends traces.</p>
+</div>
+<div>
+<p><b>Azure portal → the Foundry resource → Monitoring → Metrics.</b> Time granularity 1 minute, time range around the run. Useful charts:</p>
+<ul>
+  <li><b>Model Requests</b>, split by deployment then StatusCode: the 20 × 200 and 12 × 429 on gpt-4.1.</li>
+  <li><b>Input / Output Tokens</b>, split by deployment.</li>
+  <li><b>Foundry Model Estimated Cost</b> (preview), by deployment.</li>
+  <li><b>Processed Pages</b> (Content Understanding).</li>
+  <li><b>Total Calls</b>, split by OperationName (analyze, result polls, analyzer creates).</li>
+</ul>
+<p><b>Cost Management → Cost analysis</b>: the bill per meter, about 5 hours late. <b>Monitoring → Logs</b> stays empty until a diagnostic setting sends data (section 8).</p>
+</div>
+</div>
+
+<h2>5. The demo as a client sees it</h2>
+<h3>Public: the replay on <code>/work/supplier-inbox</code></h3>
+<p>Hidden until <code>SUPPLIER_INBOX_ENABLED</code> is 1. The visitor opens the report popup. All replayed from recorded runs; no Azure call, no credential in the site.</p>
+<ol>
+  <li><b>Inbox:</b> the 30 emails as a mailbox, with type, urgency and risk chips. Eight are pinned as a guided tour, from a clean invoice to the bank-detail scam.</li>
+  <li><b>Triage:</b> the chips fill in with real timing ("gpt-5.4-mini, 1.3 s").</li>
+  <li><b>Documents:</b> the original PDF page next to the fields read from it. Hover a field and its spot on the page is outlined; confidence shows as a hint.</li>
+  <li><b>Reconcile:</b> the case with its flags against earlier quotes and POs ("INV-2041 bills 4.80, Q-118 agreed 4.35: overcharge 540.00 EUR"), each citing its pages.</li>
+  <li><b>Draft reply:</b> the reply to the supplier or AP with citations, Approve / Reject. Nothing is sent; the page says what a real build would do next (e.g. hold the invoice in the ERP).</li>
+  <li><b>Ask the inbox</b> (after M5): suggested questions, recorded answers that open the PDF at the cited page, "show steps" for the tool calls.</li>
+  <li><b>Run details:</b> per email, models, seconds, tokens and cost of each call.</li>
+</ol>
+<p class="small">Today the replay has triage and document reads recorded; flags and answers still come from the answer key, and the popup says which. Steps 4–5 switch to recorded data after M4, step 6 after M5.</p>
+<h3>Public: the video</h3>
+<p>Your recorded YouTube walkthrough. The slot exists (<code>SUPPLIER_INBOX_VIDEO_URL</code>); unset, it draws nothing. A "Request demo" button beside the report is still to come.</p>
+<h3>Private: the secret live page</h3>
+<p>For a client call. Unlisted, noindex, linked from nowhere, a 404 until switched on. The client picks a sample or pastes an email and presses one button (no uploads in the minimal version, owner 12-04). The stages fill in live: triage chips, the PDF beside its fields, the flags, the drafted reply with Approve / Reject. Each row shows model, seconds, tokens, cost and "throttled, waited N s" when Azure made us wait. Reconcile shows "code, no model, $0". A wrong or switched-off link shows one line: "This demo link is not active". Nothing the client pastes is stored by us.</p>
+
+<h2>6. Where the live code runs</h2>
+<p>Your suggestion (12-04): "a Vercel edge function or a Supabase function". Here are the options side by side.</p>
+<div class="scroll"><table class="wide">
+<tr><th>Option</th><th>Azure credential</th><th>Time limit</th><th>Code</th><th>Extra to run</th><th>Verdict</th></tr>
+<tr><td><b>Vercel Function in the site, Node.js runtime</b>, streaming (<code>/api/supplier-inbox/live</code>)</td><td>None stored. Vercel OIDC → Entra → short-lived Azure token</td><td>300 s on Hobby; up to 800 s on Pro. A one-PDF run fits</td><td>Live path ported to TypeScript; same prompt files; parity test</td><td>Nothing new: the site's own deploy</td><td><span class="tag t-rec">recommended</span></td></tr>
+<tr><td>Vercel Edge function</td><td>OIDC possible in principle, but Vercel's Azure example is a Node function</td><td>Must start answering within 25 s; can stream up to 300 s</td><td>TypeScript, cut-down runtime, no Node-API packages</td><td><b>Not available in the site:</b> Next.js 16.3+ dropped <code>runtime = 'edge'</code>; the site is on 16.4.6</td><td><span class="tag t-next">no</span></td></tr>
+<tr><td>Supabase Edge Function</td><td>No Vercel OIDC there: a stored client secret in Supabase</td><td>Free plan: 150 s wall clock, 150 s idle timeout, 2 s CPU, 256 MB</td><td>Deno, TypeScript: a port anyway</td><td>A second deploy pipeline on the project shared by every report schema</td><td><span class="tag t-next">no</span></td></tr>
+<tr><td>Option A of the design doc: a second Vercel project, Python</td><td>None stored (OIDC)</td><td>As the Node row</td><td>The Python that passed the gates, unchanged</td><td>A second project, a subdomain, CORS, Python streaming and cold start to prove</td><td><span class="tag t-wait">superseded, pending your OK</span></td></tr>
+</table></div>
+
+<div class="rec"><b>Recommendation: a Vercel Function inside the vosk.dev site, on the Node.js runtime (not Edge), streaming its progress.</b> One route, e.g. <code>/api/supplier-inbox/live</code>, runs triage → read → reconcile → draft in one request and streams an event per stage, with a heartbeat while Content Understanding works (Vercel's own docs advise streaming progress so idle connections are not cut). Python stays the lab: batch runs, evals, fops telemetry.</div>
+
+<h3>How it stays one implementation, not two</h3>
+<ul>
+  <li><b>Ported to TypeScript:</b> only the live path. The triage call, the Content Understanding REST calls, the reconcile rules, the drafted reply.</li>
+  <li><b>Same prompts:</b> the route uses the same prompt and schema files as the Python lab (<code>pipeline/prompts/triage-v2.md</code>, <code>pipeline/schemas/</code>). Note: <code>.vercelignore</code> keeps <code>/foundry/</code> out of the site upload, so the build needs a copy of those files under the site, with a test that fails if the copy and the source differ.</li>
+  <li><b>Parity test:</b> the TypeScript reconcile runs on the cached Python outputs and must reproduce the same <b>7 flags and 69 checks</b>. Any drift fails <code>pnpm test</code>.</li>
+</ul>
+
+<h3>Azure access without a stored secret</h3>
+<ol class="seq">
+  <li><span class="who">Vercel</span> gives the function a signed OIDC token for this project's production environment.</li>
+  <li><span class="who">Entra</span> holds a federated credential on a <b>user-assigned managed identity</b> that trusts exactly that issuer, subject and audience (no wildcards).</li>
+  <li><span class="who">Entra</span> swaps the Vercel token for a short-lived Azure token for that identity.</li>
+  <li><span class="who">Foundry</span> accepts the call. The identity holds only the roles to call the models and the document readers on the one Foundry resource: no key reading, no settings, no deployments. Never Foundry User (it can list keys). An app registration is the fallback if the managed identity can't be created.</li>
+</ol>
+<p>Vercel env gets only non-secret ids for Azure (tenant id, the identity's client id, the Foundry endpoints). The one secret in the design is the narrow Supabase login below, kept like the site's report readers (server-only, Session pooler 5432). Vercel's Azure guide shows <code>@azure/identity</code> + <code>@vercel/oidc</code>; the design doc notes the swap is one <code>fetch</code>, so the packages are optional. Which one is decided in a half-day spike, and any package is a Stack addition to agree.</p>
+
+<h3>Supabase's part: the spend counter and the run log, nothing else</h3>
+<ul>
+  <li>Schema <code>supplier_inbox_demo</code>, already the agreed home for this showcase's records (the repo's AI instructions).</li>
+  <li>A narrow role that can only call a reserve / settle function, no table rights, hardened like the other per-report roles.</li>
+  <li>Before any Azure call, the route reserves the run's worst case. One lock, then the checks: page on, per-run cap $0.25, daily cap $3. Over either: refused, nothing called. After the run, settle swaps the worst case for the real cost; a crashed run keeps its worst case.</li>
+  <li>Stored per run and call: time, stage, model, seconds, tokens, pages, cost, status. Never email text, file bytes, extracted fields or IP addresses. Rows deleted after 90 days.</li>
+  <li>Why Postgres and not memory: serverless instances lose memory on a cold start and two instances don't share it, so an in-memory cap is not a cap.</li>
+</ul>
+
+<h3>Why not Edge</h3>
+<ul>
+  <li>Vercel itself: "We recommend migrating from edge to Node.js for improved performance and reliability."</li>
+  <li>Edge must begin sending a response within 25 s (then may stream up to 300 s). Our first answer can come fast, but there is no gain over Node and the rule is one more thing to break.</li>
+  <li>Edge takes only packages that use no native Node APIs and can't touch the filesystem. Vercel's Azure OIDC example (<code>@azure/identity</code>, <code>@vercel/oidc</code>) is a normal Node function.</li>
+  <li>And decisive for us: Next.js 16.3+ no longer supports <code>runtime = 'edge'</code>; routes run on Node. The site is on Next.js 16.4.6.</li>
+</ul>
+
+<h3>Why not a Supabase Edge Function</h3>
+<ul>
+  <li>It runs outside Vercel, so it can't use Vercel's OIDC federation: the Azure credential would be a stored client secret in Supabase.</li>
+  <li>It is Deno: a TypeScript port anyway, in a second runtime.</li>
+  <li>Free-plan limits: 150 s wall clock, 150 s request idle timeout, 2 s CPU, 256 MB. Invoice reads already took 77 s with throttling; two of those in one run would not fit.</li>
+  <li>It adds a second deploy pipeline on the project that every report schema shares.</li>
+</ul>
+
+<h3>What changes in the papers</h3>
+<p>This replaces option A of the live-page design (a separate Python Vercel project), pending your OK. The Stack amendment in the repo's AI instructions then reads, in draft:</p>
+<blockquote class="rec" style="margin-left:0">_Amended 2026-12-xx (owner):_ the Supplier Inbox <b>live demo</b> runs as <b>a Vercel Function in the site (Node.js) with Azure access through OIDC federation</b> to a managed identity: no client secret and no API key exists. That identity can only call the models and document readers of the showcase's Foundry resource; never Foundry User, never a subscription role. The site's env gets the tenant and identity ids and the Foundry endpoints (not secrets), plus one database login that can only call the spend reserve / settle functions of <code>supplier_inbox_demo</code>. The public showcase stays replay-only. The live page is unlisted and runs only while the owner has it switched on.</blockquote>
+
+<h2>7. What the caps mean</h2>
+<ul>
+  <li><b>Azure bills per use</b>: tokens (about ¾ of a word each) and document pages. It never stops by itself.</li>
+  <li><b>An Azure budget only emails you</b>, after the money is spent. It is an alarm, not a brake.</li>
+  <li><b>So our code refuses before calling.</b> Low model quotas are the backstop.</li>
+</ul>
+<div class="scroll"><table class="mid">
+<tr><th>Typical run</th><th class="n">About</th><th>From</th></tr>
+<tr><td>A pasted email, no PDF</td><td class="n">$0.002</td><td>triage measured at ~$0.0013 a call</td></tr>
+<tr><td>One 1-page invoice</td><td class="n">$0.03</td><td>invoice pages cost $0.021–0.033 on gpt-4.1</td></tr>
+<tr><td>A 3-page document</td><td class="n">$0.08</td><td>three invoice-rate pages</td></tr>
+<tr><td>A draft or summary</td><td class="n">$0.003</td><td>design doc estimate</td></tr>
+</table></div>
+<ul>
+  <li><b>Per-run cap $0.25.</b> Worst case = every page at the highest rate seen × 1.5. The dearest page so far was $0.0334 (D06), × 1.5 ≈ $0.05; five pages max ≈ $0.25.</li>
+  <li><b>Daily cap $3.</b> About 100 normal runs. The worst you can lose on a day the page is on is $3.</li>
+  <li><b>The off switch.</b> Off by default. You switch it on for a call and it switches itself off; an env flag and removing the Azure role are the harder stops.</li>
+  <li><b>Minimal version: one passcode</b> you say on the call. Per-prospect links with their own caps can come later.</li>
+  <li><b>Who says yes.</b> Switching the page on counts as your OK for runs inside the caps. Build and test runs are still asked one by one.</li>
+</ul>
+
+<h2>8. What's next, and what waits on you</h2>
+<h3>Waiting on your go (paid)</h3>
+<div class="scroll"><table class="mid">
+<tr><th>Step</th><th>Plan</th><th class="n">Est $</th><th class="n">Worst $</th></tr>
+<tr><td>Re-triage the 21 remaining emails on prompt v2; judges the two open gates</td><td><code>fops triage --go b08985e5af</code></td><td class="n">0.0854</td><td class="n">0.1666</td></tr>
+<tr><td>Re-read D17 as a letter on prebuilt-layout</td><td><code>fops plan read-docs --only D17</code> (digest <code>a62c2910ca</code>; the full read-docs plan holds the same one call once triage is whole)</td><td class="n">0.0050</td><td class="n">0.0050</td></tr>
+</table></div>
+<h3>Free, agent side</h3>
+<ul><li><b>Viewer route fix:</b> the run viewer still explains routing by the email's type alone; it should follow the new D17 rule (a credit-note email with no credit-note number goes to layout).</li></ul>
+<h3>Your portal steps</h3>
+<ol>
+  <li>Raise gpt-4.1 to <b>50K TPM</b> (deployment → Edit → capacity). Idle TPM costs nothing; invoice reads drop from 41–77 s to a few seconds.</li>
+  <li>Set <b>0.1 GB daily caps</b> on Log Analytics and Application Insights (both are uncapped today).</li>
+  <li>Then the <b>diagnostic setting</b> on the Foundry resource: RequestResponse + AzureOpenAIRequestUsage to the existing workspace. Metadata only, no prompt text; well under 1 MB a run.</li>
+  <li>Still open from M2: the guardrail (before M5) and the USD 15 budget alert on the current subscription.</li>
+</ol>
+<h3>The road, in order</h3>
+<div class="scroll"><table class="mid">
+<tr><th>Chunk</th><th>What</th><th class="n">Agent-days</th><th class="n">Paid</th></tr>
+<tr><td>M4</td><td>Summaries, drafts, store into <code>supplier_inbox_demo</code> (reconcile code done)</td><td class="n">2.5</td><td class="n">≤ $0.25</td></tr>
+<tr><td>M5</td><td>Vector store + agent, recorded answers</td><td class="n">2</td><td class="n">≈ $1</td></tr>
+<tr><td>M6</td><td>Evals, CI, scoreboard</td><td class="n">3</td><td class="n">≈ $6</td></tr>
+<tr><td>M7</td><td>Site click-through on recorded data, video slot, Request demo</td><td class="n">5</td><td class="n">$0</td></tr>
+<tr><td>Secret live page</td><td>Node route + TS port + parity test, spend counter in Supabase, page, review</td><td class="n">~11–13</td><td class="n">≈ $0.5–0.7 tests</td></tr>
+</table></div>
+<p class="small">M4–M7 days are the finalize plan's. The live page: the design doc puts it at 8.5–9 agent-days and its own note on a TypeScript port adds 3–4; part of that is offset by dropping the second project and the Python spike. About 11–13 agent-days is an estimate, not a measured figure.</p>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li>Vercel, Edge Runtime (updated 2026-08-03): <a href="https://vercel.com/docs/functions/runtimes/edge">vercel.com/docs/functions/runtimes/edge</a>: the Node.js recommendation, the 25 s / 300 s rule, unsupported APIs, Next.js 16.3 note.</li>
+  <li>Vercel, Configuring Maximum Duration (2026-08-24): <a href="https://vercel.com/docs/functions/configuring-functions/duration">vercel.com/docs/functions/configuring-functions/duration</a>: 300 s Hobby, 800 s Pro, the heartbeat advice.</li>
+  <li>Vercel, Runtimes (2026-08-12): <a href="https://vercel.com/docs/functions/runtimes">vercel.com/docs/functions/runtimes</a>: Node.js streams by default.</li>
+  <li>Vercel, Connect to Microsoft Azure (2026-09-18): <a href="https://vercel.com/docs/oidc/azure">vercel.com/docs/oidc/azure</a>: OIDC federation, no client secret, the example packages.</li>
+  <li>Supabase, Edge Functions limits: <a href="https://supabase.com/docs/guides/functions/limits">supabase.com/docs/guides/functions/limits</a>; Deno runtime: <a href="https://supabase.com/docs/guides/functions">supabase.com/docs/guides/functions</a>.</li>
+  <li>Local: <code>foundry/supplier-inbox/README.md</code>, <code>NOTES.md</code>, <code>fops.toml</code>; <code>.log/report/2026-12-03-supplier-inbox-finalize-plan.md</code>, <code>2026-12-04-supplier-inbox-live-page-design.md</code>, <code>2026-12-03-foundry-telemetry.html</code>, <code>2026-12-03-supplier-inbox-run.html</code>; <code>src/lib/work.ts</code>; the repo's AI instructions (Stack, Supabase).</li>
+</ul>
+</main>
+</body>
+</html>

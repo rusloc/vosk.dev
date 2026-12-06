@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundry run telemetry</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1b18;--muted:#6b665e;--line:#e3dfd7;--card:#fff;--accent:#4F46E5;--warn:#b45309;--warnbg:#fff4e0;--ok:#15803d;--bar:#4F46E5;--slow:#fff1e6;--code:#f2efe9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--fg:#ece8e1;--muted:#a39d92;--line:#33302a;--card:#1d1b16;--accent:#8b85ff;--warn:#f59e0b;--warnbg:#2b2112;--ok:#4ade80;--bar:#8b85ff;--slow:#2a1f14;--code:#26241e}}
+:root[data-theme="dark"]{--bg:#15140f;--fg:#ece8e1;--muted:#a39d92;--line:#33302a;--card:#1d1b16;--accent:#8b85ff;--warn:#f59e0b;--warnbg:#2b2112;--ok:#4ade80;--bar:#8b85ff;--slow:#2a1f14;--code:#26241e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+p,li{max-width:80ch}
+.sub{color:var(--muted);margin:0 0 20px}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,Consolas,monospace}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.note{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+.okline{color:var(--ok);font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+th{font-weight:600;color:var(--muted);background:var(--card);position:sticky;top:0}
+td.n,th.n{text-align:right}
+td.wrap,th.wrap{white-space:normal;min-width:220px}
+tr.slow td{background:var(--slow)}
+td.bar{min-width:140px;width:18%}
+td.bar span{display:block;height:10px;background:var(--bar);border-radius:3px;opacity:.85}
+.blank{color:var(--warn);font-weight:600}
+ol.steps li{margin:4px 0}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:600px){h1{font-size:22px}.kpi b{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Foundry run telemetry, 3 December 2026</h1>
+<p class="sub">Supplier Inbox showcase: what ran on Microsoft Foundry today, which models and analyzers, how long and what it cost. Sources: the local ledger (<code>foundry/supplier-inbox/cache/ledger.jsonl</code>), Azure Monitor platform metrics and the Activity log of the Foundry resource (read-only, no writes), and Microsoft Learn. Times are UTC; the owner's clock is UTC+3 (20:21 UTC = 23:21 local). No account ids, names or endpoints on this page.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>6</b><span>fops runs today (60 ledger lines)</span></div>
+  <div class="kpi"><b>8 min 56 s</b><span>read-docs wall time, 17 documents, 21 pages</span></div>
+  <div class="kpi"><b>$0.331</b><span>read-docs actual at Azure's own rates (plan est $0.268, max $0.414)</span></div>
+  <div class="kpi"><b>$0.384</b><span>read-docs as the ledger counted it (10 lines at worst case)</span></div>
+  <div class="kpi"><b>94 %</b><span>of read-docs time spent in the 10 prebuilt-invoice calls</span></div>
+  <div class="kpi"><b>12 × 429</b><span>gpt-4.1 throttles inside Content Understanding (10K TPM)</span></div>
+</div>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>What ran:</b> CU defaults set (10:58), a 2-email triage test (11:10), full triage of 28 emails (12:09), a read-docs attempt refused on an analyzer id (20:14), triage-v2 on 9 emails (20:18), and the full read-docs run (20:21-20:30): 2 custom analyzers created, 17 documents read.</li>
+  <li><b>Models:</b> triage on <code>gpt-5.4-mini</code> (Data Zone Standard). In read-docs, <code>prebuilt-invoice</code> used <code>gpt-4.1</code> (Standard, 10K TPM) plus <code>text-embedding-3-large</code>; <code>kestrel_quote</code> / <code>kestrel_contract</code> used <code>gpt-5.4-mini</code>; <code>prebuilt-layout</code> used no model.</li>
+  <li><b>Why read-docs took 9 minutes:</b> each invoice needs about 9-11K gpt-4.1 prompt tokens in two calls, and the deployment allows 10K tokens a minute. Content Understanding hit HTTP 429 twelve times and retried internally, so invoices took 41-77 s each (the first, on a fresh quota, took 11 s). The ledger shows no throttled lines because CU absorbed the retries; fops' own retry never fired. Quotes, the contract and layouts took 2.4-4.8 s.</li>
+  <li><b>Azure agrees with the ledger to the token:</b> 93,119 / 7,928 gpt-4.1 tokens, 68,100 / 5,971 gpt-5.4-mini, 5,880 embedding tokens, 17 analyze calls, 21 pages: every figure matches exactly.</li>
+  <li><b>Two pricing gaps in fops</b>, both explained below: the 10 blank <code>cost_usd</code> values (an embedding key fops couldn't price, being fixed in <code>prices.py</code> as of tonight), and cached tokens counted twice for CU usage.</li>
+  <li><b>Logs and tracing:</b> no diagnostic settings on the Foundry resource, so no per-request logs were kept. Application Insights is connected to the project and the resource, but fops sends it no traces, so it holds nothing for these runs. Platform metrics (1-minute) are always on, which is what this page used.</li>
+</ul>
+
+<h2>1. Every run today (from the ledger)</h2>
+<div class="scroll"><table>
+<tr><th>Run (UTC start)</th><th>Stage</th><th>Start - end UTC</th><th class="n">Wall</th><th class="n">Calls</th><th class="n">ok / err</th><th class="n">Tokens in (cached)</th><th class="n">Tokens out</th><th class="n">cost_usd</th><th class="n">counted</th><th>Models / analyzers</th></tr>
+<tr><td><code>…105759Z-c91d</code></td><td>cu-defaults</td><td>10:57:58 - 10:58:00</td><td class="n">2 s</td><td class="n">1</td><td class="n">1 / 0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>CU defaults PATCH (free)</td></tr>
+<tr><td><code>…111049Z-653e</code></td><td>triage test</td><td>11:10:48 - 11:10:55</td><td class="n">6 s</td><td class="n">2</td><td class="n">2 / 0</td><td class="n">2,363</td><td class="n">213</td><td class="n">0.0027</td><td class="n">0.0027</td><td>gpt-5.4-mini</td></tr>
+<tr><td><code>…120905Z-c98d</code></td><td>triage (full)</td><td>12:09:05 - 12:09:50</td><td class="n">45 s</td><td class="n">28</td><td class="n">28 / 0</td><td class="n">32,331</td><td class="n">2,846</td><td class="n">0.0371</td><td class="n">0.0371</td><td>gpt-5.4-mini</td></tr>
+<tr><td><code>…201437Z-d7bd</code></td><td>read-docs (refused)</td><td>20:14:38</td><td class="n">0.2 s</td><td class="n">1</td><td class="n">0 / 1</td><td class="n">0</td><td class="n">0</td><td class="n">-</td><td class="n">0</td><td>create <code>kestrel-contract</code>: 400 InvalidRequest (hyphen in id)</td></tr>
+<tr><td><code>…201819Z-7cd1</code></td><td>triage-v2 (9 emails)</td><td>20:18:18 - 20:18:37</td><td class="n">18 s</td><td class="n">9</td><td class="n">9 / 0</td><td class="n">11,202</td><td class="n">1,054</td><td class="n">0.0131</td><td class="n">0.0131</td><td>gpt-5.4-mini</td></tr>
+<tr class="slow"><td><code>…202138Z-5620</code></td><td>read-docs</td><td>20:21:40 - 20:30:36</td><td class="n">536 s</td><td class="n">19</td><td class="n">19 / 0</td><td class="n">115,323 (72,320)</td><td class="n">9,786 + 5,880 emb.</td><td class="n">0.0868*</td><td class="n">0.3836</td><td>prebuilt-invoice, kestrel_quote, kestrel_contract, prebuilt-layout</td></tr>
+<tr><th colspan="4">Day total</th><th class="n">60</th><th class="n">59 / 1</th><th class="n">161,219</th><th class="n">13,899</th><th class="n"></th><th class="n">0.4365</th><th>Azure-rate actual ≈ $0.389</th></tr>
+</table></div>
+<p class="small">* 10 of the 17 analyze lines have a blank <code>cost_usd</code>; the 0.0868 covers the other 7. "counted" is what the spend cap used: the real cost where known, else the call's worst-case estimate. "Wall" is from the first call's start (ts minus its ms) to the last line. Triage runs: 1.0-4.5 s per call, no throttling.</p>
+
+<h2>2. read-docs, call by call</h2>
+<p>Run <code>20261203T202138Z-5620</code>, started by <code>fops read-docs --go 509c888d69</code> at 20:21:38 UTC. fops runs calls one after another: the gap between one call's end and the next start was always under 1 s, so the wall time (536 s) is almost exactly the sum of call times (535.8 s). Nothing waited in fops; all the time was inside Content Understanding operations (submit, then a poll every 2 s until done). Rows over 30 s are shaded.</p>
+<div class="scroll"><table>
+<tr><th>Start</th><th>Op</th><th>Target</th><th>Model(s) inside</th><th>Item</th><th class="n">Pages</th><th class="n">s</th><th>Duration</th><th class="n">In</th><th class="n">Cached</th><th class="n">Out</th><th class="n">Emb.</th><th class="n">cost_usd</th><th class="n">counted</th><th class="n">Azure-rate $</th></tr>
+<tr><td>20:21:40</td><td>create analyzer</td><td><code>kestrel_contract</code></td><td>-</td><td>kestrel_contract</td><td class="n"></td><td class="n">2.9</td><td class="bar"><span style="width:3.8%"></span></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n"></td><td class="n">0.0000</td><td class="n"></td></tr>
+<tr><td>20:21:42</td><td>create analyzer</td><td><code>kestrel_quote</code></td><td>-</td><td>kestrel_quote</td><td class="n"></td><td class="n">2.7</td><td class="bar"><span style="width:3.5%"></span></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n"></td><td class="n">0.0000</td><td class="n"></td></tr>
+<tr><td>20:21:45</td><td>analyze</td><td><code>kestrel_quote</code></td><td>gpt-5.4-mini</td><td>D01</td><td class="n">1</td><td class="n">4.8</td><td class="bar"><span style="width:6.2%"></span></td><td class="n">4,410</td><td class="n">0</td><td class="n">393</td><td class="n">0</td><td class="n">0.0111</td><td class="n">0.0111</td><td class="n">0.0116</td></tr>
+<tr><td>20:21:50</td><td>analyze</td><td><code>kestrel_quote</code></td><td>gpt-5.4-mini</td><td>D02</td><td class="n">1</td><td class="n">4.6</td><td class="bar"><span style="width:6.1%"></span></td><td class="n">4,401</td><td class="n">3,328</td><td class="n">371</td><td class="n">0</td><td class="n">0.0112</td><td class="n">0.0112</td><td class="n">0.0090</td></tr>
+<tr><td>20:21:54</td><td>analyze</td><td><code>kestrel_quote</code></td><td>gpt-5.4-mini</td><td>D03</td><td class="n">1</td><td class="n">4.6</td><td class="bar"><span style="width:6.0%"></span></td><td class="n">4,503</td><td class="n">3,328</td><td class="n">384</td><td class="n">0</td><td class="n">0.0114</td><td class="n">0.0114</td><td class="n">0.0091</td></tr>
+<tr><td>20:21:59</td><td>analyze</td><td><code>kestrel_quote</code></td><td>gpt-5.4-mini</td><td>D04</td><td class="n">1</td><td class="n">4.6</td><td class="bar"><span style="width:6.0%"></span></td><td class="n">4,471</td><td class="n">3,328</td><td class="n">465</td><td class="n">0</td><td class="n">0.0117</td><td class="n">0.0117</td><td class="n">0.0095</td></tr>
+<tr><td>20:22:04</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D06</td><td class="n">1</td><td class="n">11.0</td><td class="bar"><span style="width:14.3%"></span></td><td class="n">8,815</td><td class="n">0</td><td class="n">618</td><td class="n">584</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0334</td></tr>
+<tr class="slow"><td>20:22:15</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D07</td><td class="n">1</td><td class="n">44.9</td><td class="bar"><span style="width:58.5%"></span></td><td class="n">9,701</td><td class="n">6,912</td><td class="n">1,129</td><td class="n">680</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0280</td></tr>
+<tr class="slow"><td>20:23:00</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D10</td><td class="n">1</td><td class="n">76.7</td><td class="bar"><span style="width:100.0%"></span></td><td class="n">10,894</td><td class="n">6,912</td><td class="n">736</td><td class="n">721</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0271</td></tr>
+<tr><td>20:24:16</td><td>analyze</td><td><code>prebuilt-layout</code></td><td>none</td><td>D13</td><td class="n">4</td><td class="n">2.6</td><td class="bar"><span style="width:3.4%"></span></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0.0200</td><td class="n">0.0200</td><td class="n">0.0200</td></tr>
+<tr class="slow"><td>20:24:19</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D05</td><td class="n">1</td><td class="n">44.8</td><td class="bar"><span style="width:58.4%"></span></td><td class="n">8,843</td><td class="n">7,040</td><td class="n">634</td><td class="n">608</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0209</td></tr>
+<tr><td>20:25:04</td><td>analyze</td><td><code>kestrel_contract</code></td><td>gpt-5.4-mini</td><td>D15</td><td class="n">2</td><td class="n">4.7</td><td class="bar"><span style="width:6.1%"></span></td><td class="n">4,419</td><td class="n">0</td><td class="n">245</td><td class="n">0</td><td class="n">0.0164</td><td class="n">0.0164</td><td class="n">0.0169</td></tr>
+<tr class="slow"><td>20:25:09</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D08</td><td class="n">1</td><td class="n">44.9</td><td class="bar"><span style="width:58.5%"></span></td><td class="n">9,701</td><td class="n">6,912</td><td class="n">1,129</td><td class="n">680</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0280</td></tr>
+<tr class="slow"><td>20:25:53</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D11</td><td class="n">1</td><td class="n">76.5</td><td class="bar"><span style="width:99.7%"></span></td><td class="n">9,565</td><td class="n">6,912</td><td class="n">963</td><td class="n">660</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0260</td></tr>
+<tr class="slow"><td>20:27:09</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D09</td><td class="n">1</td><td class="n">43.3</td><td class="bar"><span style="width:56.4%"></span></td><td class="n">8,893</td><td class="n">6,912</td><td class="n">645</td><td class="n">579</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0213</td></tr>
+<tr><td>20:27:53</td><td>analyze</td><td><code>prebuilt-layout</code></td><td>none</td><td>D14</td><td class="n">1</td><td class="n">2.4</td><td class="bar"><span style="width:3.1%"></span></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0.0050</td><td class="n">0.0050</td><td class="n">0.0050</td></tr>
+<tr class="slow"><td>20:27:55</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D16</td><td class="n">1</td><td class="n">40.5</td><td class="bar"><span style="width:52.9%"></span></td><td class="n">8,825</td><td class="n">6,912</td><td class="n">609</td><td class="n">381</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0208</td></tr>
+<tr class="slow"><td>20:28:36</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D12</td><td class="n">1</td><td class="n">74.5</td><td class="bar"><span style="width:97.2%"></span></td><td class="n">8,944</td><td class="n">6,912</td><td class="n">649</td><td class="n">605</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0215</td></tr>
+<tr class="slow"><td>20:29:51</td><td>analyze</td><td><code>prebuilt-invoice</code></td><td>gpt-4.1 + embedding</td><td>D17</td><td class="n">1</td><td class="n">44.9</td><td class="bar"><span style="width:58.5%"></span></td><td class="n">8,938</td><td class="n">6,912</td><td class="n">816</td><td class="n">382</td><td class="n"><span class="blank">blank</span></td><td class="n">0.0297</td><td class="n">0.0230</td></tr>
+<tr><th colspan="5">Total</th><th class="n">21</th><th class="n">535.8</th><th></th><th class="n">115,323</th><th class="n">72,320</th><th class="n">9,786</th><th class="n">5,880</th><th class="n">0.0868</th><th class="n">0.3836</th><th class="n">0.3310</th></tr>
+</table></div>
+<p class="small">"In" is the CU usage key <code>&lt;model&gt;-input</code>, which already includes the "Cached" tokens (see 2.3). "Azure-rate $" = pages × $5/1,000 + contextualization tokens × $1/1M (prices.toml, unverified) + model tokens at the per-token rates that reproduce Azure's own cost metric exactly (2.4).</p>
+
+<h3>2.1 Where the time went: throttling inside Content Understanding</h3>
+<p>fops' retry logic (<code>fops/foundry.py</code>): 2 SDK retries that honour Retry-After, then up to 4 more attempts after 20 / 40 / 60 / 60 s (or the service's Retry-After) when a call fails with HTTP 429 or a CU operation fails on its model's rate limit. Each throttled attempt writes a <code>status: "throttled"</code> line. <b>The ledger has none today</b>, so no fops-level retry or wait happened. The gaps are inside CU instead. Azure Monitor shows the cause:</p>
+<ul>
+  <li><b>gpt-4.1 requests from CU: 20 with HTTP 200, 12 with HTTP 429</b> (ModelRequests, split by status code), spread over 20:23-20:30. Two successful completions per invoice, and the 429s were retried by CU itself.</li>
+  <li>The deployment is Standard with capacity 10 (10K tokens a minute). One invoice uses 8.8-10.9K prompt tokens plus about 1K output, so only one invoice fits in a minute's quota. Invoices took about 45 s (one throttle wait) or 75 s (two). D06, the first invoice on an unused quota, took 11 s.</li>
+  <li>The gpt-4.1 completions themselves were fast: CU's chat-completion calls averaged 0.8-1.8 s per minute bucket (legacy Latency metric, a rough guide only).</li>
+  <li>Without throttling, the 10 invoices would take about 2 minutes instead of 8.4. More gpt-4.1 TPM (if the quota allows; idle TPM costs nothing) or the planned move to gpt-5.4 would remove the wait.</li>
+</ul>
+
+<h3>2.2 Plan against actual</h3>
+<div class="scroll"><table>
+<tr><th>Figure</th><th class="n">USD</th><th class="wrap">What it is</th></tr>
+<tr><td>Plan estimate</td><td class="n">0.2677</td><td class="wrap">17 documents, 21 pages, Learn's per-page token figures (5,200 in / 180 out per page)</td></tr>
+<tr><td>Plan worst case</td><td class="n">0.4143</td><td class="wrap">same with tokens doubled</td></tr>
+<tr><td>Ledger <code>cost_usd</code></td><td class="n">0.0868</td><td class="wrap">7 documents only (4 quotes, the contract, 2 layouts); 10 invoices blank</td></tr>
+<tr><td>Ledger counted</td><td class="n">0.3836</td><td class="wrap">the 7 priced + 10 invoices at their worst case ($0.02968 each)</td></tr>
+<tr><td>Actual at list (Global) rates</td><td class="n">0.2962</td><td class="wrap">usage re-priced with cached tokens as a part of input, prices.toml rates</td></tr>
+<tr><td><b>Actual at Azure's rates</b></td><td class="n"><b>0.3310</b></td><td class="wrap">model tokens at the rates Azure's own estimate implies (gpt-4.1 Standard 1.21 × list, gpt-5.4-mini Data Zone 1.1 × list) + pages + contextualization. Within the plan's range: 24 % over the estimate, 20 % under the worst case.</td></tr>
+</table></div>
+<p><b>Costliest documents</b> (Azure rates): D06 $0.0334 (first invoice, no prompt cache, 8,815 fresh gpt-4.1 tokens), D07 and D08 $0.0280 each (the most output, 1,129 tokens; their usage is identical token for token), D10 $0.0271, D11 $0.0260. All 10 invoices: $0.250 of the $0.331 (75 %). Layouts: D13 $0.020 (4 pages), D14 $0.005. Quotes $0.009-0.012, the contract $0.017.</p>
+
+<h3>2.3 Why 10 <code>cost_usd</code> values are blank, and a second pricing gap</h3>
+<ol>
+  <li><b>Blank cost on every prebuilt-invoice line.</b> CU reported the embedding usage under the bare key <code>text-embedding-3-large</code> (no <code>-input</code> suffix). <code>prices.split_token_key</code> raised <code>UnknownPrice</code>, <code>Foundry._guarded</code> caught it and wrote <code>cost_usd: null</code>, and the ledger counted the call at its worst case. Nothing is priced per page later; the cost is simply unknown on those lines. <code>fops/prices.py</code> was changed on disk tonight to read a bare <code>text-embedding-*</code> key as input tokens, which closes this gap for future runs (the ledger itself is never rewritten).</li>
+  <li><b>Cached tokens counted twice.</b> <code>prices.cu_usd</code> charges <code>&lt;model&gt;-input</code> at the full input rate and <code>&lt;model&gt;-cached-input</code> at the cached rate, as if they were separate. They aren't: Azure's InputTokens metric for gpt-4.1 is 93,119, the sum of the <code>-input</code> values alone, and Azure's cost estimate only reproduces when the cached tokens are treated as part of that input. Effect: quotes D02-D04 are over-priced by $0.0025 each in the ledger (0.0112 against 0.0087 at list), and with the embedding fix in place each invoice would be over-priced by about $0.003-0.004 too. Fix: price <code>input - cached</code> at the input rate.</li>
+  <li><b>Rates.</b> prices.toml holds Global list rates. Azure's estimate implies <b>gpt-4.1 Standard (regional) = $2.42 / $0.605 / $9.68</b> per 1M (in / cached / out, 1.21 × list) and <b>gpt-5.4-mini Data Zone = $0.825 / $0.0825 / $4.95</b> (1.1 × list); text-embedding-3-large about $0.157. At those rates D06 ($0.0334) went over the plan's per-invoice worst case ($0.0297), so the plan's worst case for invoices is not a safe upper bound yet. These are inferred from the metric, not read off a price page.</li>
+</ol>
+
+<h3>2.4 Per target, all of today</h3>
+<div class="scroll"><table>
+<tr><th>Op</th><th>Target</th><th class="n">Calls</th><th class="n">Total s</th><th class="n">Median s</th><th class="n">p95 s</th><th class="n">Max s</th><th class="n">In (cached)</th><th class="n">Out</th><th class="n">Ledger $</th><th class="n">Azure-rate $</th></tr>
+<tr><td>responses.create</td><td><code>gpt-5.4-mini</code></td><td class="n">39</td><td class="n">68.2</td><td class="n">1.28</td><td class="n">4.17</td><td class="n">4.53</td><td class="n">45,896 (0)</td><td class="n">4,113</td><td class="n">0.0529</td><td class="n">0.0582</td></tr>
+<tr class="slow"><td>cu.analyze</td><td><code>prebuilt-invoice</code></td><td class="n">10</td><td class="n">501.9</td><td class="n">44.88</td><td class="n">76.69</td><td class="n">76.69</td><td class="n">93,119 (62,336) + 5,880 emb.</td><td class="n">7,928</td><td class="n">blank (0.2968 counted)</td><td class="n">0.2499</td></tr>
+<tr><td>cu.analyze</td><td><code>kestrel_quote</code></td><td class="n">4</td><td class="n">18.6</td><td class="n">4.62</td><td class="n">4.78</td><td class="n">4.78</td><td class="n">17,785 (9,984)</td><td class="n">1,613</td><td class="n">0.0453</td><td class="n">0.0392</td></tr>
+<tr><td>cu.analyze</td><td><code>kestrel_contract</code></td><td class="n">1</td><td class="n">4.7</td><td class="n">4.66</td><td class="n">4.66</td><td class="n">4.66</td><td class="n">4,419 (0)</td><td class="n">245</td><td class="n">0.0164</td><td class="n">0.0169</td></tr>
+<tr><td>cu.analyze</td><td><code>prebuilt-layout</code></td><td class="n">2</td><td class="n">5.0</td><td class="n">2.50</td><td class="n">2.59</td><td class="n">2.59</td><td class="n">5 pages</td><td class="n">-</td><td class="n">0.0250</td><td class="n">0.0250</td></tr>
+<tr><td>cu.create_analyzer</td><td><code>kestrel_quote</code>, <code>kestrel_contract</code></td><td class="n">2 + 1 err</td><td class="n">5.8</td><td class="n">2.69</td><td class="n">2.94</td><td class="n">2.94</td><td class="n">-</td><td class="n">-</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>cu.update_defaults</td><td>defaults</td><td class="n">1</td><td class="n">1.5</td><td class="n">1.53</td><td class="n">1.53</td><td class="n">1.53</td><td class="n">-</td><td class="n">-</td><td class="n">0</td><td class="n">0</td></tr>
+</table></div>
+
+<h2>3. The Azure side (read-only)</h2>
+<h3>3.1 What exists</h3>
+<ul>
+  <li><b>The Foundry resource</b> (AI Services, Sweden Central, S0) with one project. Deployments: <code>gpt-5.4-mini</code> (2026-03-17, Data Zone Standard, capacity 25), <code>text-embedding-3-large</code> (Standard, 25), <code>gpt-4.1</code> (2025-04-14, Standard, 10). The subscription has a second AI Services account with no deployments; nothing ran on it.</li>
+  <li><b>Diagnostic settings: none.</b> The resource offers log categories Audit, RequestResponse, AzureOpenAIRequestUsage, Trace and ManagedNetworkEvent, plus AllMetrics, but none is routed anywhere, so there are no per-request logs for today.</li>
+  <li><b>Application Insights is connected</b> to both the project and the resource. It's workspace-based, linked to a Log Analytics workspace with 30-day retention. fops doesn't send traces, and Foundry's automatic server-side tracing covers agents only, so it holds nothing about these runs.</li>
+  <li><b>No daily cap on the Log Analytics workspace</b> (quota -1, unlimited), and the classic cap on Application Insights reads 100 GB. docs/m2-setup.md planned 0.1 GB caps on both. Harmless while nothing is ingested; set the cap before you turn on logs or tracing.</li>
+</ul>
+
+<h3>3.2 Metrics against the ledger</h3>
+<p>Platform metrics, 1-minute grain, 10:50-20:40 UTC. Azure's minute buckets run about a minute behind the ledger clock (the 12:09 triage shows up at 12:10).</p>
+<div class="scroll"><table>
+<tr><th>Figure</th><th class="n">Ledger</th><th class="n">Azure Monitor</th><th>Result</th></tr>
+<tr><td>gpt-5.4-mini input tokens (triage 45,896 + CU 22,204)</td><td class="n">68,100</td><td class="n">68,100 (InputTokens)</td><td class="okline">exact</td></tr>
+<tr><td>gpt-5.4-mini output tokens</td><td class="n">5,971</td><td class="n">5,971</td><td class="okline">exact</td></tr>
+<tr><td>gpt-4.1 input / output tokens</td><td class="n">93,119 / 7,928</td><td class="n">93,119 / 7,928</td><td class="okline">exact</td></tr>
+<tr><td>text-embedding-3-large tokens</td><td class="n">5,880</td><td class="n">5,880</td><td class="okline">exact</td></tr>
+<tr><td>Responses API calls (triage)</td><td class="n">39</td><td class="n">39 project POSTs; 38 in ModelRequests</td><td>match (one request missing from the model metric; its tokens are counted)</td></tr>
+<tr><td>CU analyze calls</td><td class="n">17</td><td class="n">17 (ContentAnalyzers_AnalyzeBinary)</td><td class="okline">exact</td></tr>
+<tr><td>Pages</td><td class="n">21</td><td class="n">21 (ProcessedDocumentPages)</td><td class="okline">exact</td></tr>
+<tr><td>Analyzer create</td><td class="n">2 ok + 1 error</td><td class="n">CreateOrReplace at 20:15 and 20:22</td><td>match</td></tr>
+<tr><td>gpt-4.1 calls made by CU</td><td class="n">not visible</td><td class="n">20 × 200, 12 × 429</td><td>Azure only: the throttling</td></tr>
+<tr><td>gpt-5.4-mini calls made by CU</td><td class="n">not visible</td><td class="n">5 × 200 (one per quote / contract)</td><td>Azure only</td></tr>
+<tr><td>Embedding calls made by CU</td><td class="n">not visible</td><td class="n">10 × 200 (one per invoice)</td><td>Azure only</td></tr>
+<tr><td>CU result polls</td><td class="n">not logged</td><td class="n">264 (GetResult, every 2 s)</td><td>Azure only</td></tr>
+<tr><td>Client errors today</td><td class="n">1</td><td class="n">30</td><td>12 are the 429s above; the rest are likely 4xx on doctor's free lookups (CU defaults not set before 10:58, analyzer GETs before creation) and the 20:14 refusal (inferred, not split per operation)</td></tr>
+<tr><td>Estimated model cost (FoundryModelEstimatedCost, preview)</td><td class="n">-</td><td class="n">gpt-4.1 $0.1891, gpt-5.4-mini $0.0783, embedding $0.0009</td><td>models only; CU pages and contextualization are not in this metric</td></tr>
+</table></div>
+
+<h3>3.3 Activity log (management plane, today)</h3>
+<ul>
+  <li>9 deployment writes, 10:06-10:53 (the three deployments, incl. <code>gpt-4.1</code>).</li>
+  <li>1 quota request, 10:31 (Accepted).</li>
+  <li>139 <code>listKeys</code> actions, almost all 10:04-10:59, plus one around 12:00 and one at 19:27: the portal reading keys while pages open. fops never uses keys (Entra tokens only).</li>
+  <li>Analyzer creation, the CU defaults PATCH and all model calls are data-plane calls, so they never appear in the Activity log. Only metrics, diagnostic logs or traces show them.</li>
+</ul>
+
+<h2>4. Seeing this in the browser</h2>
+<div class="note">Your Foundry portal sign-in loops with the work tenant. Open <b>portal.azure.com</b> in an InPrivate window, sign in with the Foundry account, open the Foundry resource and use <b>Go to Foundry portal</b>.</div>
+
+<h3>4a. Foundry portal (ai.azure.com)</h3>
+<ol class="steps">
+  <li>Open the project. Go to <b>Models + endpoints</b> (classic UI: <i>My assets → Models + endpoints</i>; new UI: under <i>Build → Models</i>), select a deployment such as <code>gpt-4.1</code>, then open its <b>Metrics</b> / monitoring tab. You get requests, tokens and latency for that deployment.</li>
+  <li>The <b>Azure Cost Management</b> link on that tab opens Cost analysis for the resource. Real charges appear about 5 hours after use.</li>
+  <li><b>Open in Azure Monitor</b> on the same tab jumps to Metrics explorer, where you can split by status code and see the 429s.</li>
+  <li><b>Traces</b> (<i>Build → Agents → Traces</i>) shows agent and workflow traces only. It stays empty for fops until fops sends traces (section 5).</li>
+</ol>
+<p class="small">The new-UI menu labels move often. The classic path and the Metrics tab are from Learn's "Monitor model deployments" (updated 2026-10-19).</p>
+
+<h3>4b. portal.azure.com → the Foundry resource</h3>
+<ol class="steps">
+  <li><b>Monitoring → Metrics.</b> Scope is already the resource. Useful charts:
+    <ul>
+      <li><i>Model Requests</i>, Sum, <b>Apply splitting</b> by <code>ModelDeploymentName</code> and then <code>StatusCode</code>: today's gpt-4.1 shows 20 × 200 and 12 × 429.</li>
+      <li><i>Input Tokens</i> and <i>Output Tokens</i>, split by <code>ModelDeploymentName</code>.</li>
+      <li><i>Foundry Model Estimated Cost (preview)</i>, split by deployment.</li>
+      <li><i>Processed Pages</i> (Content Understanding).</li>
+      <li><i>Total Calls</i>, split by <code>OperationName</code>: AnalyzeBinary, GetResult, CreateOrReplace.</li>
+    </ul>
+    Set the time range at the top right (e.g. 23:15-23:35 local) and the time granularity to 1 minute. Pin the chart to a dashboard to keep it.</li>
+  <li><b>Monitoring → Diagnostic settings:</b> empty today (see section 5).</li>
+  <li><b>Activity log</b> (left menu): the deployment writes, quota request and listKeys above. Filter by timespan and operation.</li>
+  <li><b>Monitoring → Logs:</b> empty until a diagnostic setting sends data to the workspace.</li>
+  <li><b>Cost Management → Cost analysis</b> (subscription or resource): billed amounts per meter (tokens per deployment, CU pages), with the ~5 h delay.</li>
+</ol>
+
+<h2>5. Per-request logs and traces from now on (recommendation only, nothing changed)</h2>
+<ol>
+  <li><b>First, set a daily cap:</b> Log Analytics workspace → <i>Usage and estimated costs → Daily cap</i> → 0.1 GB, as m2-setup planned.</li>
+  <li><b>Diagnostic setting on the Foundry resource</b> (Monitoring → Diagnostic settings → Add): categories <b>RequestResponse</b> and <b>AzureOpenAIRequestUsage</b> (add Audit if you want it), destination the Log Analytics workspace that Application Insights already uses. Each request becomes a row in <code>AzureDiagnostics</code>: operation, deployment, status, duration, plus token usage for the usage category. CU's internal model calls likely appear too, since they show in the metrics. Per Learn, these logs hold metadata, not prompt text. Data arrives about 15 minutes after you turn it on. Skip AllMetrics: platform metrics are already free in Metrics explorer.</li>
+  <li><b>OpenTelemetry in fops</b>, an opt-in <code>--trace</code> flag: set <code>AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING=true</code>, call <code>AIProjectInstrumentor().instrument()</code> (auto-instruments Responses calls), and <code>configure_azure_monitor(connection_string=project.telemetry.get_application_insights_connection_string())</code> (Entra auth, no key in env). Add <code>azure-core-tracing-opentelemetry</code> so the CU client's HTTP calls become spans, and wrap each run / stage / item in a span with <code>run_id</code>, item, analyzer and cost as attributes. Keep <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT</code> off (the default) so no email or document text leaves the machine. Spans would then show in Application Insights (Transaction search / end-to-end view) a few minutes after a run; the Foundry Traces tab is aimed at agents and may not list them. Packages: <code>azure-monitor-opentelemetry</code>, <code>opentelemetry-sdk</code>, <code>azure-core-tracing-opentelemetry</code>; azure-ai-projects 2.0+.</li>
+  <li><b>Cost:</b> Log Analytics charges per GB ingested (pay-as-you-go Analytics logs, roughly $2-3/GB depending on region, with the first 5 GB a month free per billing account; check the Azure Monitor pricing page). A run like tonight's makes a few hundred log rows and spans, well under 1 MB, so in practice $0. The 0.1 GB cap keeps a mistake under about $0.30 a day.</li>
+  <li><b>Suggested order:</b> cap, then the diagnostic setting (two minutes in the portal, no code), then the fops <code>--trace</code> flag at the next fops change. The ledger stays the source of truth for cost and the spend cap; Azure gives the view from the service side, including throttles the ledger can't see.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models">Monitor model deployments in Microsoft Foundry Models</a> (updated 2026-10-19): portal metrics, Metrics explorer, diagnostic settings, log categories</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference">Monitoring data reference for Azure OpenAI</a> (2026-05-19): metric names incl. FoundryModelEstimatedCost and Content Understanding usage, resource log categories (AzureDiagnostics)</li>
+  <li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-setup">Set up tracing in Microsoft Foundry</a> (2026-11-30): connecting App Insights, the Traces view, server-side tracing for agents</li>
+  <li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-client-side">Client-side tracing with the Foundry SDK</a> (2026-11-30): packages, env vars, content recording, Responses auto-instrumentation</li>
+  <li>Local: <code>fops/foundry.py</code> (retries, ledger lines), <code>fops/prices.py</code> (cost arithmetic), <code>pipeline/read_documents.py</code>, <code>fops.toml</code>, NOTES.md (plan est 0.2677 / max 0.4143)</li>
+</ul>
+</main>
+</body>
+</html>

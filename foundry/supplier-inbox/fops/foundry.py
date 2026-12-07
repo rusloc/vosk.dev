@@ -11,7 +11,8 @@
   call, 5 min per analyze operation. On top, a throttled call (HTTP 429 left after the SDK's retries, or a CU operation
   that failed on its model deployment's rate limit, e.g. gpt-4.1 at 10K TPM) is retried up to 4 more times, waiting the
   service's Retry-After or 20 / 40 / 60 / 60 s. Each throttled attempt is a ledger line: an HTTP 429 counts 0 (refused
-  before any work), a failed operation counts at its worst case.
+  before any work), a failed operation counts at its worst case. A call that finished but can't be priced counts at
+  the cap's remaining room.
 """
 
 from __future__ import annotations
@@ -299,5 +300,8 @@ class Foundry:
             usd: float | None = cost(usage)
         except (UnknownPrice, KeyError):
             usd = None
-        self.ledger.record(cost_usd=usd, worst_usd=max_usd, **entry, status="ok", usage=usage, ms=ms)
+        # A finished call fops can't price may have cost more than its estimate (12-03: ten invoices over it), so it
+        # counts at the cap's remaining room, and the run stops before the next paid call.
+        counted_if_unknown = max(max_usd, self.ledger.cap_usd - self.ledger.spent_usd)
+        self.ledger.record(cost_usd=usd, worst_usd=counted_if_unknown, **entry, status="ok", usage=usage, ms=ms)
         return out

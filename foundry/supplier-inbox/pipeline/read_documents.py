@@ -1,7 +1,7 @@
 """Stage 2, document reading (SPEC 'Pipeline components' 2).
 
 Each attachment goes to an analyzer by its email's triage type (fops.toml [stages.read-docs.routes]):
-prebuilt-invoice for invoices and credit notes, the custom kestrel-quote / kestrel-contract analyzers (created from
+prebuilt-invoice for invoices and credit notes, the custom kestrel_quote / kestrel_contract analyzers (created from
 pipeline/analyzers/*.json when missing or changed), prebuilt-layout (markdown only) for everything else. Confidence and
 source grounding are on for the field analyzers only. Per document the cache keeps the markdown, the normalised fields
 and the analyzer's usage object, keyed by PDF bytes + analyzer + definition + API version + the completion deployment
@@ -19,13 +19,26 @@ from fops.cache import make_key, sha256_bytes
 from fops.context import Context
 from fops.plan import PlannedCall, StagePlan
 from pipeline import adapter, contracts, data, triage
+from pipeline.tables import parse_price_rows
 
 STAGE = "read-docs"
 NO_MODEL = {"prebuilt-layout", "prebuilt-read"}  # content extraction only: no completion model, no contextualization
 
 
-def route(triage_type: str, routes: dict[str, str]) -> str:
+def route(triage_type: str, routes: dict[str, str], references: dict[str, str] | None = None,
+          requires: dict[str, str] | None = None) -> str:
+    """The analyzer for an attachment. A type listed in `requires` ([stages.read-docs.route_requires]) takes its route
+    only when triage found that reference in the email; otherwise the attachment goes to the "*" route. A credit-note
+    email that names no credit-note number carries a letter about a credit (em-028 / D17), not the credit note."""
+    need = (requires or {}).get(triage_type)
+    if need and not (references or {}).get(need):
+        return routes["*"]
     return routes.get(triage_type, routes["*"])
+
+
+def route_for(ctx: Context, triage_result: dict[str, Any]) -> str:
+    cfg = ctx.stage_config(STAGE)
+    return route(triage_result["type"], cfg["routes"], triage_result.get("references"), cfg.get("route_requires"))
 
 
 def completion_model(ctx: Context, analyzer_id: str) -> str | None:
@@ -51,7 +64,6 @@ def _folder(ctx: Context) -> str:
 
 
 def plan(ctx: Context) -> StagePlan:
-    routes = ctx.stage_config(STAGE)["routes"]
     prompt = triage.load_prompt(ctx)
     sp = StagePlan(STAGE)
     golden = None
@@ -63,15 +75,14 @@ def plan(ctx: Context) -> StagePlan:
         if not attachments:
             continue
         result = triage.cached(ctx, email, prompt)
-        if result:
-            kind = result["type"]
-        else:  # estimate only: the golden type stands in until triage is cached; --go is refused meanwhile
+        if not result:  # estimate only: the golden triage stands in until triage is cached; --go is refused meanwhile
             golden = golden or data.golden(ctx.project.data_dir)
-            kind = golden[email["id"]]["triage"]["type"]
             estimated.append(email["id"])
+        tri = result or golden[email["id"]]["triage"]
+        kind = tri["type"]
         for att in attachments:
             pdf = data.attachment_bytes(ctx.project.data_dir, att)
-            analyzer_id = route(kind, routes)
+            analyzer_id = route_for(ctx, tri)
             if analyzers.is_custom(ctx.project, analyzer_id):
                 used_custom.add(analyzer_id)
             pages = data.page_count(pdf)
@@ -94,7 +105,7 @@ def plan(ctx: Context) -> StagePlan:
     used = sorted({c.target for c in docs if completion_model(ctx, c.target)})
     sp.notes.append(
         f"CU API {ctx.project.cu.get('api_version')}; completion deployment per analyzer (CU defaults in fops.toml): "
-        + ", ".join(f"{a} -> {completion_model(ctx, a)}" for a in used)
+        + (", ".join(f"{a} -> {completion_model(ctx, a)}" for a in used) or "none in this plan")
         + "; prebuilt-layout has no model. Cost = pages (standard meter) + contextualization + completion tokens per "
         "Learn's invoice example; max column doubles the tokens."
     )
@@ -116,6 +127,39 @@ def _ensure_analyzer(ctx: Context, call: PlannedCall) -> str:
         "definitionSha": sha, "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "outcome": outcome,
     })
     return f"  analyzer {call.target}: {outcome}"
+
+
+def doc_kind(analyzer_id: str, triage_type: str | None, rows: list[dict[str, Any]]) -> str:
+    """What reconcile treats a document as, from the analyzer it is routed to (never from what that analyzer guessed)."""
+    if analyzer_id == "prebuilt-invoice":
+        return "credit_note" if triage_type == "credit_note" else "invoice"
+    if analyzer_id in NO_MODEL:
+        return "price_list" if rows else "letter"
+    return {"kestrel_quote": "quote", "kestrel_contract": "contract"}.get(analyzer_id, "other")
+
+
+def documents(ctx: Context, triage_by_email: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Every cached document, re-adapted from its cached raw result with today's adapter (free, the cache is not
+    written), plus `route` (today's analyzer for it, from `triage_by_email`), `kind` (from that route) and `stale`
+    (read by another analyzer than today's route, e.g. D17 read by prebuilt-invoice before the route fix: a re-read is
+    pending). Fields stay as read, for scoring; reconcile drops a stale document's fields (reconcile.usable)."""
+    folder = _folder(ctx)
+    emails = {e["id"]: e for e in data.emails(ctx.project.data_dir)}
+    out: dict[str, dict[str, Any]] = {}
+    for item in ctx.store.items(folder):
+        rec = ctx.store.read(folder, item)
+        if not rec:
+            continue
+        email_id = rec["email_id"]
+        contents = ((rec.get("result") or {}).get("contents") or [None])[0]
+        doc = adapter.normalize(item, email_id, rec["analyzer"], contents) if contents else rec["document"]
+        tri = triage_by_email.get(email_id)
+        today = route_for(ctx, tri) if tri else rec["analyzer"]
+        rows = doc["rows"] or (parse_price_rows(doc["markdown"]) if today in NO_MODEL else [])
+        out[item] = {**doc, "rows": rows, "route": today, "stale": today != rec["analyzer"],
+                     "kind": doc_kind(today, tri["type"] if tri else None, rows),
+                     "received": emails[email_id]["date"][:10] if email_id in emails else None}
+    return out
 
 
 def run(ctx: Context, sp: StagePlan) -> list[str]:

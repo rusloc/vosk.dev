@@ -1,0 +1,4079 @@
+{
+  "key": "f1c7b47f140f2d2ce81b6c534234ad0a089a53b4f6c7218f8e826fb562b2b278",
+  "stage": "read-docs",
+  "item": "D14",
+  "email_id": "em-023",
+  "analyzer": "prebuilt-layout",
+  "api_version": "2025-11-01",
+  "operation_id": "5f950b9a-d550-4be0-9b6e-897d69070da6",
+  "created_at": "2026-12-03T20:27:56+00:00",
+  "usage": {
+    "documentPagesStandard": 1
+  },
+  "document": {
+    "id": "D14",
+    "email_id": "em-023",
+    "analyzer": "prebuilt-layout",
+    "fields": {},
+    "line_items": [],
+    "rows": [
+      {
+        "sku": "CC-FAS-10W",
+        "description": "Fassadenfarbe weiß 10 L",
+        "price_2026": 38.9,
+        "price_2027": 40.46
+      },
+      {
+        "sku": "CC-FAS-5W",
+        "description": "Fassadenfarbe weiß 5 L",
+        "price_2026": 21.4,
+        "price_2027": 22.26
+      },
+      {
+        "sku": "CC-FAS-10G",
+        "description": "Fassadenfarbe grau 10 L",
+        "price_2026": 41.2,
+        "price_2027": 42.85
+      },
+      {
+        "sku": "CC-GRU-5",
+        "description": "Tiefgrund 5 L",
+        "price_2026": 14.5,
+        "price_2027": 14.5
+      },
+      {
+        "sku": "CC-GRU-10",
+        "description": "Tiefgrund 10 L",
+        "price_2026": 26.8,
+        "price_2027": 26.8
+      },
+      {
+        "sku": "CC-ACR-310",
+        "description": "Acryl-Dichtstoff 310 ml",
+        "price_2026": 2.95,
+        "price_2027": 2.95
+      },
+      {
+        "sku": "CC-SIL-310",
+        "description": "Silikon-Dichtstoff 310 ml",
+        "price_2026": 4.6,
+        "price_2027": 4.6
+      },
+      {
+        "sku": "CC-LAS-25",
+        "description": "Holzlasur 2,5 L",
+        "price_2026": 19.8,
+        "price_2027": 19.8
+      },
+      {
+        "sku": "CC-LAS-5",
+        "description": "Holzlasur 5 L",
+        "price_2026": 36.5,
+        "price_2027": 36.5
+      },
+      {
+        "sku": "CC-INN-10",
+        "description": "Innenfarbe weiß 10 L",
+        "price_2026": 29.9,
+        "price_2027": 29.9
+      },
+      {
+        "sku": "CC-LAC-075",
+        "description": "Buntlack 0,75 L",
+        "price_2026": 13.7,
+        "price_2027": 13.7
+      },
+      {
+        "sku": "CC-VER-1",
+        "description": "Verdünnung 1 L",
+        "price_2026": 6.4,
+        "price_2027": 6.4
+      }
+    ],
+    "min_confidence": null,
+    "markdown": "# Corvane Coatings GmbH Farben . Lacke . Dichtstoffe\n\n<!-- PageHeader: LackfabrikstraBe 9 00000 Neuhallstadt Deutschland www.corvane-coatings.example -->\n\n\n# Preisliste 2027\n\nReferenz CC-PL-2027 . Stand 25.11.2026\n\nDiese Preise gelten ab dem 01.01.2027 und ersetzen alle früheren Listen. Alle Preise in EUR je Gebinde,\nnetto, ab Werk.\n\nAufgrund gestiegener Rohstoffkosten wurden die Preise der Fassadenfarben angepasst. Alle übrigen Preise\nbleiben unverändert.\n\n\n<table>\n<tr>\n<th>Art.-Nr.</th>\n<th>Bezeichnung</th>\n<th>Preis 2026 (EUR)</th>\n<th>Preis 2027 (EUR)</th>\n</tr>\n<tr>\n<td>CC-FAS-10W</td>\n<td>Fassadenfarbe weiß 10 L</td>\n<td>38,90</td>\n<td>40,46</td>\n</tr>\n<tr>\n<td>CC-FAS-5W</td>\n<td>Fassadenfarbe weiß 5 L</td>\n<td>21,40</td>\n<td>22,26</td>\n</tr>\n<tr>\n<td>CC-FAS-10G</td>\n<td>Fassadenfarbe grau 10 L</td>\n<td>41,20</td>\n<td>42,85</td>\n</tr>\n<tr>\n<td>CC-GRU-5</td>\n<td>Tiefgrund 5 L</td>\n<td>14,50</td>\n<td>14,50</td>\n</tr>\n<tr>\n<td>CC-GRU-10</td>\n<td>Tiefgrund 10 L</td>\n<td>26,80</td>\n<td>26,80</td>\n</tr>\n<tr>\n<td>CC-ACR-310</td>\n<td>Acryl-Dichtstoff 310 ml</td>\n<td>2,95</td>\n<td>2,95</td>\n</tr>\n<tr>\n<td>CC-SIL-310</td>\n<td>Silikon-Dichtstoff 310 ml</td>\n<td>4,60</td>\n<td>4,60</td>\n</tr>\n<tr>\n<td>CC-LAS-25</td>\n<td>Holzlasur 2,5 L</td>\n<td>19,80</td>\n<td>19,80</td>\n</tr>\n<tr>\n<td>CC-LAS-5</td>\n<td>Holzlasur 5 L</td>\n<td>36,50</td>\n<td>36,50</td>\n</tr>\n<tr>\n<td>CC-INN-10</td>\n<td>Innenfarbe weiß 10 L</td>\n<td>29,90</td>\n<td>29,90</td>\n</tr>\n<tr>\n<td>CC-LAC-075</td>\n<td>Buntlack 0,75 L</td>\n<td>13,70</td>\n<td>13,70</td>\n</tr>\n<tr>\n<td>CC-VER-1</td>\n<td>Verdünnung 1 L</td>\n<td>6,40</td>\n<td>6,40</td>\n</tr>\n</table>\n\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "prebuilt-layout",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:27:53Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "# Corvane Coatings GmbH Farben . Lacke . Dichtstoffe\n\n<!-- PageHeader: LackfabrikstraBe 9 00000 Neuhallstadt Deutschland www.corvane-coatings.example -->\n\n\n# Preisliste 2027\n\nReferenz CC-PL-2027 . Stand 25.11.2026\n\nDiese Preise gelten ab dem 01.01.2027 und ersetzen alle früheren Listen. Alle Preise in EUR je Gebinde,\nnetto, ab Werk.\n\nAufgrund gestiegener Rohstoffkosten wurden die Preise der Fassadenfarben angepasst. Alle übrigen Preise\nbleiben unverändert.\n\n\n<table>\n<tr>\n<th>Art.-Nr.</th>\n<th>Bezeichnung</th>\n<th>Preis 2026 (EUR)</th>\n<th>Preis 2027 (EUR)</th>\n</tr>\n<tr>\n<td>CC-FAS-10W</td>\n<td>Fassadenfarbe weiß 10 L</td>\n<td>38,90</td>\n<td>40,46</td>\n</tr>\n<tr>\n<td>CC-FAS-5W</td>\n<td>Fassadenfarbe weiß 5 L</td>\n<td>21,40</td>\n<td>22,26</td>\n</tr>\n<tr>\n<td>CC-FAS-10G</td>\n<td>Fassadenfarbe grau 10 L</td>\n<td>41,20</td>\n<td>42,85</td>\n</tr>\n<tr>\n<td>CC-GRU-5</td>\n<td>Tiefgrund 5 L</td>\n<td>14,50</td>\n<td>14,50</td>\n</tr>\n<tr>\n<td>CC-GRU-10</td>\n<td>Tiefgrund 10 L</td>\n<td>26,80</td>\n<td>26,80</td>\n</tr>\n<tr>\n<td>CC-ACR-310</td>\n<td>Acryl-Dichtstoff 310 ml</td>\n<td>2,95</td>\n<td>2,95</td>\n</tr>\n<tr>\n<td>CC-SIL-310</td>\n<td>Silikon-Dichtstoff 310 ml</td>\n<td>4,60</td>\n<td>4,60</td>\n</tr>\n<tr>\n<td>CC-LAS-25</td>\n<td>Holzlasur 2,5 L</td>\n<td>19,80</td>\n<td>19,80</td>\n</tr>\n<tr>\n<td>CC-LAS-5</td>\n<td>Holzlasur 5 L</td>\n<td>36,50</td>\n<td>36,50</td>\n</tr>\n<tr>\n<td>CC-INN-10</td>\n<td>Innenfarbe weiß 10 L</td>\n<td>29,90</td>\n<td>29,90</td>\n</tr>\n<tr>\n<td>CC-LAC-075</td>\n<td>Buntlack 0,75 L</td>\n<td>13,70</td>\n<td>13,70</td>\n</tr>\n<tr>\n<td>CC-VER-1</td>\n<td>Verdünnung 1 L</td>\n<td>6,40</td>\n<td>6,40</td>\n</tr>\n</table>\n\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n",
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806,
+            "spans": [
+              {
+                "offset": 0,
+                "length": 1790
+              }
+            ],
+            "words": [
+              {
+                "content": "Corvane",
+                "span": {
+                  "offset": 2,
+                  "length": 7
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7026,0.79,1.6407,0.7875,1.6411,1.039,0.7031,1.0346)"
+              },
+              {
+                "content": "Coatings",
+                "span": {
+                  "offset": 10,
+                  "length": 8
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.7116,0.7873,2.7039,0.7858,2.7041,1.0417,1.7119,1.0392)"
+              },
+              {
+                "content": "GmbH",
+                "span": {
+                  "offset": 19,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.7832,0.7857,3.5045,0.7853,3.5045,1.0423,2.7833,1.0417)"
+              },
+              {
+                "content": "Farben",
+                "span": {
+                  "offset": 24,
+                  "length": 6
+                },
+                "confidence": 0.981,
+                "source": "D(1,0.6966,1.0333,1.052,1.0347,1.0527,1.1595,0.6976,1.1586)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 31,
+                  "length": 1
+                },
+                "confidence": 0.964,
+                "source": "D(1,1.0791,1.0348,1.1126,1.0349,1.1133,1.1596,1.0799,1.1595)"
+              },
+              {
+                "content": "Lacke",
+                "span": {
+                  "offset": 33,
+                  "length": 5
+                },
+                "confidence": 0.931,
+                "source": "D(1,1.1439,1.0351,1.445,1.0352,1.4455,1.1602,1.1446,1.1597)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 39,
+                  "length": 1
+                },
+                "confidence": 0.968,
+                "source": "D(1,1.4701,1.0352,1.5014,1.0353,1.5019,1.1603,1.4705,1.1602)"
+              },
+              {
+                "content": "Dichtstoffe",
+                "span": {
+                  "offset": 41,
+                  "length": 11
+                },
+                "confidence": 0.983,
+                "source": "D(1,1.537,1.0353,2.068,1.034,2.068,1.1609,1.5374,1.1603)"
+              },
+              {
+                "content": "LackfabrikstraBe",
+                "span": {
+                  "offset": 71,
+                  "length": 16
+                },
+                "confidence": 0.262,
+                "source": "D(1,0.6991,1.2317,1.6731,1.2288,1.6732,1.37,0.7001,1.3727)"
+              },
+              {
+                "content": "9",
+                "span": {
+                  "offset": 88,
+                  "length": 1
+                },
+                "confidence": 0.987,
+                "source": "D(1,1.711,1.2286,1.7986,1.2283,1.7986,1.37,1.711,1.37)"
+              },
+              {
+                "content": "00000",
+                "span": {
+                  "offset": 90,
+                  "length": 5
+                },
+                "confidence": 0.99,
+                "source": "D(1,0.6966,1.4055,1.067,1.4053,1.0677,1.5479,0.6976,1.5485)"
+              },
+              {
+                "content": "Neuhallstadt",
+                "span": {
+                  "offset": 96,
+                  "length": 12
+                },
+                "confidence": 0.991,
+                "source": "D(1,1.1103,1.4053,1.8511,1.4054,1.8511,1.5485,1.1109,1.5479)"
+              },
+              {
+                "content": "Deutschland",
+                "span": {
+                  "offset": 109,
+                  "length": 11
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.6976,1.5929,1.4446,1.5901,1.4446,1.7298,0.6986,1.7308)"
+              },
+              {
+                "content": "www.corvane-coatings.example",
+                "span": {
+                  "offset": 121,
+                  "length": 28
+                },
+                "confidence": 0.787,
+                "source": "D(1,0.6925,1.7714,2.2819,1.7676,2.2819,1.9015,0.6935,1.9003)"
+              },
+              {
+                "content": "Preisliste",
+                "span": {
+                  "offset": 158,
+                  "length": 10
+                },
+                "confidence": 0.993,
+                "source": "D(1,0.7848,2.144,1.7083,2.1443,1.7084,2.3472,0.7853,2.3468)"
+              },
+              {
+                "content": "2027",
+                "span": {
+                  "offset": 169,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.762,2.1442,2.2354,2.1424,2.2354,2.3474,1.7621,2.3473)"
+              },
+              {
+                "content": "Referenz",
+                "span": {
+                  "offset": 175,
+                  "length": 8
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.7803,2.4554,1.3467,2.4548,1.3475,2.6064,0.7813,2.6066)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 184,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3848,2.4548,1.5779,2.4546,1.5786,2.6064,1.3856,2.6064)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 186,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.5855,2.4546,1.6287,2.4546,1.6294,2.6063,1.5862,2.6063)"
+              },
+              {
+                "content": "PL",
+                "span": {
+                  "offset": 187,
+                  "length": 2
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.6338,2.4546,1.7989,2.4545,1.7995,2.6064,1.6345,2.6063)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 189,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.8014,2.4545,1.8472,2.4545,1.8478,2.6064,1.802,2.6064)"
+              },
+              {
+                "content": "2027",
+                "span": {
+                  "offset": 190,
+                  "length": 4
+                },
+                "confidence": 0.941,
+                "source": "D(1,1.8497,2.4545,2.1571,2.4544,2.1575,2.6066,1.8503,2.6064)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 195,
+                  "length": 1
+                },
+                "confidence": 0.939,
+                "source": "D(1,2.1952,2.4543,2.2282,2.4543,2.2286,2.6066,2.1956,2.6066)"
+              },
+              {
+                "content": "Stand",
+                "span": {
+                  "offset": 197,
+                  "length": 5
+                },
+                "confidence": 0.943,
+                "source": "D(1,2.2739,2.4543,2.6295,2.4543,2.6298,2.6069,2.2743,2.6066)"
+              },
+              {
+                "content": "25.11.2026",
+                "span": {
+                  "offset": 203,
+                  "length": 10
+                },
+                "confidence": 0.871,
+                "source": "D(1,2.6727,2.4543,3.3814,2.4545,3.3814,2.6078,2.673,2.6069)"
+              },
+              {
+                "content": "Diese",
+                "span": {
+                  "offset": 215,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7818,2.7578,1.1358,2.7577,1.1368,2.9239,0.7828,2.9238)"
+              },
+              {
+                "content": "Preise",
+                "span": {
+                  "offset": 221,
+                  "length": 6
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.178,2.7577,1.5657,2.7576,1.5666,2.924,1.1789,2.9239)"
+              },
+              {
+                "content": "gelten",
+                "span": {
+                  "offset": 228,
+                  "length": 6
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.6022,2.7576,1.9815,2.7574,1.9823,2.9242,1.6031,2.9241)"
+              },
+              {
+                "content": "ab",
+                "span": {
+                  "offset": 235,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.0265,2.7574,2.1782,2.7573,2.179,2.9242,2.0273,2.9242)"
+              },
+              {
+                "content": "dem",
+                "span": {
+                  "offset": 238,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.2147,2.7573,2.4788,2.7572,2.4795,2.9243,2.2155,2.9243)"
+              },
+              {
+                "content": "01.01.2027",
+                "span": {
+                  "offset": 242,
+                  "length": 10
+                },
+                "confidence": 0.955,
+                "source": "D(1,2.5266,2.7572,3.2177,2.757,3.2184,2.9246,2.5273,2.9244)"
+              },
+              {
+                "content": "und",
+                "span": {
+                  "offset": 253,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,3.2599,2.7569,3.4818,2.7568,3.4824,2.9247,3.2605,2.9246)"
+              },
+              {
+                "content": "ersetzen",
+                "span": {
+                  "offset": 257,
+                  "length": 8
+                },
+                "confidence": 0.996,
+                "source": "D(1,3.5296,2.7568,4.055,2.7566,4.0555,2.925,3.5302,2.9248)"
+              },
+              {
+                "content": "alle",
+                "span": {
+                  "offset": 266,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,4.0971,2.7566,4.3163,2.7565,4.3167,2.9251,4.0976,2.925)"
+              },
+              {
+                "content": "früheren",
+                "span": {
+                  "offset": 271,
+                  "length": 8
+                },
+                "confidence": 0.984,
+                "source": "D(1,4.3556,2.7565,4.867,2.7562,4.8673,2.9254,4.3561,2.9251)"
+              },
+              {
+                "content": "Listen",
+                "span": {
+                  "offset": 280,
+                  "length": 6
+                },
+                "confidence": 0.716,
+                "source": "D(1,4.9175,2.7562,5.2743,2.756,5.2747,2.9256,4.9179,2.9254)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 286,
+                  "length": 1
+                },
+                "confidence": 0.92,
+                "source": "D(1,5.2884,2.756,5.3165,2.756,5.3168,2.9256,5.2887,2.9256)"
+              },
+              {
+                "content": "Alle",
+                "span": {
+                  "offset": 288,
+                  "length": 4
+                },
+                "confidence": 0.816,
+                "source": "D(1,5.353,2.756,5.5975,2.7559,5.5977,2.9258,5.3533,2.9256)"
+              },
+              {
+                "content": "Preise",
+                "span": {
+                  "offset": 293,
+                  "length": 6
+                },
+                "confidence": 0.913,
+                "source": "D(1,5.634,2.7558,6.0217,2.7556,6.0219,2.926,5.6342,2.9258)"
+              },
+              {
+                "content": "in",
+                "span": {
+                  "offset": 300,
+                  "length": 2
+                },
+                "confidence": 0.972,
+                "source": "D(1,6.061,2.7556,6.165,2.7556,6.1652,2.9261,6.0612,2.9261)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 303,
+                  "length": 3
+                },
+                "confidence": 0.914,
+                "source": "D(1,6.2156,2.7555,6.5021,2.7554,6.5023,2.9263,6.2157,2.9262)"
+              },
+              {
+                "content": "je",
+                "span": {
+                  "offset": 307,
+                  "length": 2
+                },
+                "confidence": 0.948,
+                "source": "D(1,6.5302,2.7554,6.6511,2.7553,6.6511,2.9264,6.5304,2.9263)"
+              },
+              {
+                "content": "Gebinde",
+                "span": {
+                  "offset": 310,
+                  "length": 7
+                },
+                "confidence": 0.913,
+                "source": "D(1,6.6904,2.7553,7.2074,2.755,7.2074,2.9268,6.6905,2.9264)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 317,
+                  "length": 1
+                },
+                "confidence": 0.967,
+                "source": "D(1,7.213,2.755,7.2551,2.755,7.2551,2.9268,7.213,2.9268)"
+              },
+              {
+                "content": "netto",
+                "span": {
+                  "offset": 319,
+                  "length": 5
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7778,2.9626,1.0883,2.9611,1.089,3.1151,0.7788,3.1166)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 324,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.0935,2.9611,1.1245,2.9608,1.1252,3.1147,1.0942,3.115)"
+              },
+              {
+                "content": "ab",
+                "span": {
+                  "offset": 326,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.1659,2.9603,1.3186,2.9588,1.3191,3.1128,1.1665,3.1143)"
+              },
+              {
+                "content": "Werk",
+                "span": {
+                  "offset": 329,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.3497,2.9585,1.6964,2.9534,1.6964,3.1074,1.3501,3.1124)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 333,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.6912,2.9535,1.73,2.9529,1.73,3.1069,1.6913,3.1075)"
+              },
+              {
+                "content": "Aufgrund",
+                "span": {
+                  "offset": 336,
+                  "length": 8
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.7778,3.2461,1.3378,3.246,1.3387,3.417,0.7788,3.417)"
+              },
+              {
+                "content": "gestiegener",
+                "span": {
+                  "offset": 345,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.3838,3.246,2.1161,3.246,2.1169,3.4171,1.3847,3.417)"
+              },
+              {
+                "content": "Rohstoffkosten",
+                "span": {
+                  "offset": 357,
+                  "length": 14
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.1534,3.246,3.0696,3.246,3.0703,3.4173,2.1542,3.4171)"
+              },
+              {
+                "content": "wurden",
+                "span": {
+                  "offset": 372,
+                  "length": 6
+                },
+                "confidence": 0.998,
+                "source": "D(1,3.1098,3.246,3.5636,3.2466,3.5642,3.4181,3.1105,3.4174)"
+              },
+              {
+                "content": "die",
+                "span": {
+                  "offset": 379,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,3.6067,3.2467,3.7905,3.2469,3.791,3.4184,3.6072,3.4181)"
+              },
+              {
+                "content": "Preise",
+                "span": {
+                  "offset": 383,
+                  "length": 6
+                },
+                "confidence": 0.989,
+                "source": "D(1,3.8307,3.247,4.2241,3.2475,4.2246,3.4191,3.8312,3.4185)"
+              },
+              {
+                "content": "der",
+                "span": {
+                  "offset": 390,
+                  "length": 3
+                },
+                "confidence": 0.99,
+                "source": "D(1,4.2615,3.2475,4.4682,3.2478,4.4687,3.4195,4.2619,3.4192)"
+              },
+              {
+                "content": "Fassadenfarben",
+                "span": {
+                  "offset": 394,
+                  "length": 14
+                },
+                "confidence": 0.984,
+                "source": "D(1,4.5056,3.2479,5.4993,3.2495,5.4996,3.4216,4.506,3.4196)"
+              },
+              {
+                "content": "angepasst",
+                "span": {
+                  "offset": 409,
+                  "length": 9
+                },
+                "confidence": 0.851,
+                "source": "D(1,5.5452,3.2497,6.1972,3.2514,6.1974,3.4237,5.5455,3.4217)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 418,
+                  "length": 1
+                },
+                "confidence": 0.981,
+                "source": "D(1,6.1914,3.2514,6.2201,3.2515,6.2203,3.4238,6.1916,3.4237)"
+              },
+              {
+                "content": "Alle",
+                "span": {
+                  "offset": 420,
+                  "length": 4
+                },
+                "confidence": 0.837,
+                "source": "D(1,6.2517,3.2516,6.4959,3.2522,6.496,3.4246,6.2519,3.4239)"
+              },
+              {
+                "content": "übrigen",
+                "span": {
+                  "offset": 425,
+                  "length": 7
+                },
+                "confidence": 0.832,
+                "source": "D(1,6.5361,3.2523,6.9956,3.2536,6.9956,3.4262,6.5362,3.4248)"
+              },
+              {
+                "content": "Preise",
+                "span": {
+                  "offset": 433,
+                  "length": 6
+                },
+                "confidence": 0.941,
+                "source": "D(1,7.0444,3.2537,7.4407,3.2548,7.4407,3.4276,7.0445,3.4263)"
+              },
+              {
+                "content": "bleiben",
+                "span": {
+                  "offset": 440,
+                  "length": 7
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7778,3.4513,1.2203,3.4558,1.2209,3.6126,0.7788,3.6039)"
+              },
+              {
+                "content": "unverändert",
+                "span": {
+                  "offset": 448,
+                  "length": 11
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.2692,3.4556,2.0204,3.4487,2.0204,3.6057,1.2698,3.6126)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 459,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,2.0204,3.4487,2.0539,3.4482,2.0539,3.605,2.0204,3.6057)"
+              },
+              {
+                "content": "Art",
+                "span": {
+                  "offset": 480,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7763,3.8775,0.983,3.8752,0.9836,4.0175,0.7773,4.0171)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 483,
+                  "length": 1
+                },
+                "confidence": 0.992,
+                "source": "D(1,0.9781,3.8752,1.0101,3.875,1.0106,4.0175,0.9787,4.0175)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 484,
+                  "length": 1
+                },
+                "confidence": 0.988,
+                "source": "D(1,1.0175,3.875,1.0642,3.8746,1.0646,4.0174,1.018,4.0175)"
+              },
+              {
+                "content": "Nr",
+                "span": {
+                  "offset": 485,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.0569,3.8747,1.2095,3.8743,1.2096,4.0167,1.0573,4.0174)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 487,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.2046,3.8743,1.2489,3.8743,1.2489,4.0164,1.2047,4.0167)"
+              },
+              {
+                "content": "Bezeichnung",
+                "span": {
+                  "offset": 498,
+                  "length": 11
+                },
+                "confidence": 0.995,
+                "source": "D(1,2.1164,3.88,2.9537,3.889,2.9537,4.0472,2.1164,4.0369)"
+              },
+              {
+                "content": "Preis",
+                "span": {
+                  "offset": 519,
+                  "length": 5
+                },
+                "confidence": 0.989,
+                "source": "D(1,5.1367,3.8704,5.4653,3.8686,5.4653,4.0327,5.1367,4.0326)"
+              },
+              {
+                "content": "2026",
+                "span": {
+                  "offset": 525,
+                  "length": 4
+                },
+                "confidence": 0.99,
+                "source": "D(1,5.5003,3.8684,5.8074,3.8682,5.8074,4.0331,5.5003,4.0327)"
+              },
+              {
+                "content": "(",
+                "span": {
+                  "offset": 530,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,5.8424,3.8682,5.8882,3.8683,5.8882,4.0333,5.8424,4.0332)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 531,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.8855,3.8683,6.1602,3.8694,6.1602,4.0339,5.8855,4.0332)"
+              },
+              {
+                "content": ")",
+                "span": {
+                  "offset": 534,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,6.1521,3.8694,6.2141,3.8696,6.2141,4.034,6.1521,4.0339)"
+              },
+              {
+                "content": "Preis",
+                "span": {
+                  "offset": 545,
+                  "length": 5
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.4037,3.866,6.7267,3.8695,6.7267,4.0349,6.4037,4.0314)"
+              },
+              {
+                "content": "2027",
+                "span": {
+                  "offset": 551,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.7629,3.8699,7.0609,3.8702,7.0609,4.0356,6.7629,4.0353)"
+              },
+              {
+                "content": "(",
+                "span": {
+                  "offset": 556,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.0971,3.8702,7.1444,3.87,7.1444,4.0354,7.0971,4.0356)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 557,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,7.1416,3.87,7.4229,3.8675,7.4229,4.0329,7.1416,4.0354)"
+              },
+              {
+                "content": ")",
+                "span": {
+                  "offset": 560,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.4117,3.8676,7.473,3.8671,7.473,4.0325,7.4117,4.033)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 582,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7818,4.1917,0.9727,4.1921,0.9734,4.3404,0.7828,4.3398)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 584,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9727,4.1921,1.0216,4.1922,1.0223,4.3405,0.9734,4.3404)"
+              },
+              {
+                "content": "FAS",
+                "span": {
+                  "offset": 585,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.0265,4.1922,1.2712,4.1914,1.2716,4.3402,1.0272,4.3406)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 588,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2761,4.1914,1.3226,4.1912,1.3229,4.34,1.2765,4.3402)"
+              },
+              {
+                "content": "10W",
+                "span": {
+                  "offset": 589,
+                  "length": 3
+                },
+                "confidence": 0.994,
+                "source": "D(1,1.3299,4.1912,1.604,4.1886,1.604,4.338,1.3302,4.34)"
+              },
+              {
+                "content": "Fassadenfarbe",
+                "span": {
+                  "offset": 602,
+                  "length": 13
+                },
+                "confidence": 0.954,
+                "source": "D(1,2.1164,4.192,3.0012,4.19,3.0012,4.3423,2.1164,4.343)"
+              },
+              {
+                "content": "weiß",
+                "span": {
+                  "offset": 616,
+                  "length": 4
+                },
+                "confidence": 0.909,
+                "source": "D(1,3.0368,4.1899,3.3113,4.1893,3.3113,4.3429,3.0368,4.3423)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 621,
+                  "length": 2
+                },
+                "confidence": 0.877,
+                "source": "D(1,3.3596,4.1892,3.502,4.1889,3.502,4.3435,3.3596,4.3431)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 624,
+                  "length": 1
+                },
+                "confidence": 0.932,
+                "source": "D(1,3.5401,4.1889,3.6215,4.1887,3.6215,4.3439,3.5401,4.3436)"
+              },
+              {
+                "content": "38,90",
+                "span": {
+                  "offset": 635,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,5.867,4.2001,6.2141,4.19,6.2141,4.341,5.867,4.3552)"
+              },
+              {
+                "content": "40,46",
+                "span": {
+                  "offset": 650,
+                  "length": 5
+                },
+                "confidence": 0.992,
+                "source": "D(1,7.126,4.2036,7.473,4.1899,7.473,4.3385,7.126,4.3527)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 676,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7818,4.5114,0.9714,4.5114,0.9721,4.6588,0.7828,4.6583)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 678,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9739,4.5114,1.0206,4.5114,1.0213,4.6589,0.9746,4.6588)"
+              },
+              {
+                "content": "FAS",
+                "span": {
+                  "offset": 679,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0256,4.5114,1.2718,4.5114,1.2721,4.6594,1.0262,4.6589)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 682,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2767,4.5114,1.3235,4.5114,1.3238,4.6594,1.277,4.6594)"
+              },
+              {
+                "content": "5W",
+                "span": {
+                  "offset": 683,
+                  "length": 2
+                },
+                "confidence": 0.989,
+                "source": "D(1,1.3186,4.5114,1.5303,4.5114,1.5303,4.6597,1.3188,4.6594)"
+              },
+              {
+                "content": "Fassadenfarbe",
+                "span": {
+                  "offset": 695,
+                  "length": 13
+                },
+                "confidence": 0.975,
+                "source": "D(1,2.1164,4.5112,3.0005,4.5107,3.0005,4.6607,2.1164,4.6597)"
+              },
+              {
+                "content": "weiß",
+                "span": {
+                  "offset": 709,
+                  "length": 4
+                },
+                "confidence": 0.953,
+                "source": "D(1,3.0354,4.5106,3.3118,4.5094,3.3118,4.6621,3.0354,4.6607)"
+              },
+              {
+                "content": "5",
+                "span": {
+                  "offset": 714,
+                  "length": 1
+                },
+                "confidence": 0.936,
+                "source": "D(1,3.3492,4.5092,3.4239,4.5088,3.4239,4.6626,3.3492,4.6623)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 716,
+                  "length": 1
+                },
+                "confidence": 0.937,
+                "source": "D(1,3.4637,4.5086,3.5509,4.5082,3.5509,4.6633,3.4637,4.6628)"
+              },
+              {
+                "content": "21,40",
+                "span": {
+                  "offset": 727,
+                  "length": 5
+                },
+                "confidence": 0.985,
+                "source": "D(1,5.867,4.5142,6.2141,4.5142,6.2141,4.6598,5.867,4.6606)"
+              },
+              {
+                "content": "22,26",
+                "span": {
+                  "offset": 742,
+                  "length": 5
+                },
+                "confidence": 0.992,
+                "source": "D(1,7.13,4.5142,7.473,4.5142,7.473,4.6598,7.13,4.6599)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 768,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.7803,4.8308,0.9699,4.8308,0.9707,4.9791,0.7813,4.9791)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 770,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9674,4.8308,1.0148,4.8308,1.0155,4.9791,0.9682,4.9791)"
+              },
+              {
+                "content": "FAS",
+                "span": {
+                  "offset": 771,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0148,4.8308,1.2668,4.8308,1.2672,4.9791,1.0155,4.9791)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 774,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2693,4.8308,1.3167,4.8308,1.3171,4.9791,1.2697,4.9791)"
+              },
+              {
+                "content": "10G",
+                "span": {
+                  "offset": 775,
+                  "length": 3
+                },
+                "confidence": 0.992,
+                "source": "D(1,1.3217,4.8308,1.5787,4.8308,1.5787,4.9791,1.3221,4.9791)"
+              },
+              {
+                "content": "Fassadenfarbe",
+                "span": {
+                  "offset": 788,
+                  "length": 13
+                },
+                "confidence": 0.978,
+                "source": "D(1,2.1164,4.8366,2.9989,4.8349,2.9989,4.9963,2.1164,4.9963)"
+              },
+              {
+                "content": "grau",
+                "span": {
+                  "offset": 802,
+                  "length": 4
+                },
+                "confidence": 0.986,
+                "source": "D(1,3.0362,4.8347,3.3001,4.8334,3.3001,4.9967,3.0362,4.9963)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 807,
+                  "length": 2
+                },
+                "confidence": 0.942,
+                "source": "D(1,3.3508,4.8331,3.4868,4.8323,3.4868,4.997,3.3508,4.9967)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 810,
+                  "length": 1
+                },
+                "confidence": 0.95,
+                "source": "D(1,3.5214,4.8321,3.6094,4.8316,3.6094,4.9972,3.5214,4.997)"
+              },
+              {
+                "content": "41,20",
+                "span": {
+                  "offset": 821,
+                  "length": 5
+                },
+                "confidence": 0.986,
+                "source": "D(1,5.867,4.8422,6.2141,4.8422,6.2141,4.9906,5.867,4.988)"
+              },
+              {
+                "content": "42,85",
+                "span": {
+                  "offset": 836,
+                  "length": 5
+                },
+                "confidence": 0.996,
+                "source": "D(1,7.13,4.8423,7.473,4.8427,7.473,4.9898,7.13,4.9887)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 862,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7818,5.1529,0.9749,5.1511,0.9757,5.2972,0.7828,5.2974)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 864,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9774,5.1511,1.0232,5.1508,1.0239,5.2972,0.9781,5.2972)"
+              },
+              {
+                "content": "GRU",
+                "span": {
+                  "offset": 865,
+                  "length": 3
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.0232,5.1508,1.3033,5.1504,1.3035,5.2978,1.0239,5.2972)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 868,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3105,5.1504,1.354,5.1505,1.3541,5.298,1.3107,5.2979)"
+              },
+              {
+                "content": "5",
+                "span": {
+                  "offset": 869,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3516,5.1505,1.4385,5.1508,1.4385,5.2984,1.3517,5.298)"
+              },
+              {
+                "content": "Tiefgrund",
+                "span": {
+                  "offset": 880,
+                  "length": 9
+                },
+                "confidence": 0.972,
+                "source": "D(1,2.1144,5.1459,2.6742,5.1488,2.6742,5.3063,2.1144,5.3041)"
+              },
+              {
+                "content": "5",
+                "span": {
+                  "offset": 890,
+                  "length": 1
+                },
+                "confidence": 0.945,
+                "source": "D(1,2.7162,5.1484,2.7898,5.1478,2.7898,5.3049,2.7162,5.3058)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 892,
+                  "length": 1
+                },
+                "confidence": 0.923,
+                "source": "D(1,2.8292,5.1474,2.9133,5.1467,2.9133,5.3035,2.8292,5.3045)"
+              },
+              {
+                "content": "14,50",
+                "span": {
+                  "offset": 903,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,5.8832,5.153,6.2141,5.153,6.2141,5.2956,5.8832,5.2956)"
+              },
+              {
+                "content": "14,50",
+                "span": {
+                  "offset": 918,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,7.1462,5.1528,7.473,5.1528,7.473,5.2956,7.1462,5.2956)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 944,
+                  "length": 2
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.7793,5.4696,0.9719,5.4696,0.9726,5.6173,0.7803,5.6174)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 946,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9743,5.4696,1.0224,5.4696,1.0231,5.6173,0.975,5.6173)"
+              },
+              {
+                "content": "GRU",
+                "span": {
+                  "offset": 947,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.02,5.4696,1.3041,5.4696,1.3044,5.6175,1.0207,5.6173)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 950,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3113,5.4696,1.3571,5.4696,1.3573,5.6176,1.3116,5.6175)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 951,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.3619,5.4696,1.5111,5.4696,1.5111,5.6179,1.3621,5.6176)"
+              },
+              {
+                "content": "Tiefgrund",
+                "span": {
+                  "offset": 963,
+                  "length": 9
+                },
+                "confidence": 0.924,
+                "source": "D(1,2.1164,5.4688,2.6709,5.4712,2.6709,5.6332,2.1164,5.6354)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 973,
+                  "length": 2
+                },
+                "confidence": 0.84,
+                "source": "D(1,2.725,5.471,2.8629,5.4701,2.8629,5.6336,2.725,5.6333)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 976,
+                  "length": 1
+                },
+                "confidence": 0.83,
+                "source": "D(1,2.9008,5.4698,2.9819,5.4692,2.9819,5.634,2.9008,5.6337)"
+              },
+              {
+                "content": "26,80",
+                "span": {
+                  "offset": 987,
+                  "length": 5
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.867,5.4781,6.2141,5.4753,6.2141,5.6235,5.867,5.6264)"
+              },
+              {
+                "content": "26,80",
+                "span": {
+                  "offset": 1002,
+                  "length": 5
+                },
+                "confidence": 0.993,
+                "source": "D(1,7.126,5.4755,7.473,5.4679,7.473,5.6164,7.126,5.624)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1028,
+                  "length": 2
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7803,5.7889,0.9705,5.7889,0.9712,5.9372,0.7813,5.9372)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1030,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9705,5.7889,1.0174,5.7889,1.0181,5.9372,0.9712,5.9372)"
+              },
+              {
+                "content": "ACR",
+                "span": {
+                  "offset": 1031,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.0026,5.7889,1.2866,5.7889,1.287,5.9372,1.0033,5.9372)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1034,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2891,5.7889,1.3336,5.7889,1.3339,5.9372,1.2895,5.9372)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 1035,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.3311,5.7889,1.5707,5.7889,1.5707,5.9372,1.3314,5.9372)"
+              },
+              {
+                "content": "Acryl",
+                "span": {
+                  "offset": 1048,
+                  "length": 5
+                },
+                "confidence": 0.963,
+                "source": "D(1,2.1104,5.7884,2.4205,5.7891,2.4205,5.9488,2.1104,5.9481)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1053,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.4231,5.7891,2.4626,5.7892,2.4626,5.9489,2.4231,5.9488)"
+              },
+              {
+                "content": "Dichtstoff",
+                "span": {
+                  "offset": 1054,
+                  "length": 10
+                },
+                "confidence": 0.936,
+                "source": "D(1,2.4626,5.7892,3.0145,5.7872,3.0145,5.9469,2.4626,5.9489)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 1065,
+                  "length": 3
+                },
+                "confidence": 0.878,
+                "source": "D(1,3.0408,5.7869,3.2668,5.7843,3.2668,5.944,3.0408,5.9466)"
+              },
+              {
+                "content": "ml",
+                "span": {
+                  "offset": 1069,
+                  "length": 2
+                },
+                "confidence": 0.932,
+                "source": "D(1,3.2957,5.784,3.4561,5.7821,3.4561,5.9418,3.2957,5.9437)"
+              },
+              {
+                "content": "2,95",
+                "span": {
+                  "offset": 1081,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,5.9397,5.7972,6.2141,5.7962,6.2141,5.9429,5.9397,5.9429)"
+              },
+              {
+                "content": "2,95",
+                "span": {
+                  "offset": 1095,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,7.1946,5.7981,7.473,5.8008,7.473,5.9476,7.1946,5.9439)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1120,
+                  "length": 2
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7818,6.1063,0.9695,6.1044,0.9702,6.2527,0.7828,6.2546)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1122,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9719,6.1044,1.0189,6.1039,1.0195,6.2522,0.9727,6.2526)"
+              },
+              {
+                "content": "SIL",
+                "span": {
+                  "offset": 1123,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.0189,6.1039,1.2115,6.1019,1.2119,6.2501,1.0195,6.2522)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1126,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.2115,6.1019,1.2584,6.1014,1.2587,6.2497,1.2119,6.2501)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 1127,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.2559,6.1014,1.493,6.0989,1.493,6.2472,1.2563,6.2497)"
+              },
+              {
+                "content": "Silikon",
+                "span": {
+                  "offset": 1140,
+                  "length": 7
+                },
+                "confidence": 0.957,
+                "source": "D(1,2.1164,6.1083,2.5063,6.1062,2.5063,6.2547,2.1164,6.2561)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1147,
+                  "length": 1
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.5166,6.1062,2.5525,6.106,2.5525,6.2546,2.5166,6.2547)"
+              },
+              {
+                "content": "Dichtstoff",
+                "span": {
+                  "offset": 1148,
+                  "length": 10
+                },
+                "confidence": 0.878,
+                "source": "D(1,2.5576,6.106,3.1066,6.1031,3.1066,6.2558,2.5576,6.2546)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 1159,
+                  "length": 3
+                },
+                "confidence": 0.716,
+                "source": "D(1,3.1373,6.103,3.3631,6.1018,3.3631,6.258,3.1374,6.2561)"
+              },
+              {
+                "content": "ml",
+                "span": {
+                  "offset": 1163,
+                  "length": 2
+                },
+                "confidence": 0.809,
+                "source": "D(1,3.3939,6.1016,3.5529,6.1008,3.5529,6.2596,3.3939,6.2582)"
+              },
+              {
+                "content": "4,60",
+                "span": {
+                  "offset": 1175,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,5.9397,6.1141,6.21,6.1132,6.21,6.2632,5.9397,6.2622)"
+              },
+              {
+                "content": "4,60",
+                "span": {
+                  "offset": 1189,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,7.1986,6.1189,7.469,6.1152,7.469,6.264,7.1986,6.2597)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1214,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7803,6.4277,0.9707,6.4277,0.9714,6.576,0.7813,6.576)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1216,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9732,6.4277,1.0164,6.4277,1.017,6.576,0.974,6.576)"
+              },
+              {
+                "content": "LAS",
+                "span": {
+                  "offset": 1217,
+                  "length": 3
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.0215,6.4277,1.2626,6.4277,1.2629,6.576,1.0221,6.576)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1220,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2652,6.4277,1.3109,6.4277,1.3111,6.576,1.2655,6.576)"
+              },
+              {
+                "content": "25",
+                "span": {
+                  "offset": 1221,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.3058,6.4277,1.4708,6.4277,1.4708,6.576,1.306,6.576)"
+              },
+              {
+                "content": "Holzlasur",
+                "span": {
+                  "offset": 1233,
+                  "length": 9
+                },
+                "confidence": 0.954,
+                "source": "D(1,2.1144,6.4332,2.678,6.4317,2.678,6.58,2.1144,6.5815)"
+              },
+              {
+                "content": "2,5",
+                "span": {
+                  "offset": 1243,
+                  "length": 3
+                },
+                "confidence": 0.896,
+                "source": "D(1,2.7024,6.4318,2.8927,6.4337,2.8927,6.5819,2.7024,6.5801)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 1247,
+                  "length": 1
+                },
+                "confidence": 0.94,
+                "source": "D(1,2.9293,6.434,3.0122,6.4349,3.0122,6.5832,2.9293,6.5823)"
+              },
+              {
+                "content": "19,80",
+                "span": {
+                  "offset": 1258,
+                  "length": 5
+                },
+                "confidence": 0.992,
+                "source": "D(1,5.8872,6.4344,6.2141,6.435,6.2141,6.5833,5.8872,6.5827)"
+              },
+              {
+                "content": "19,80",
+                "span": {
+                  "offset": 1273,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,7.1462,6.4332,7.473,6.4354,7.473,6.5836,7.1462,6.5838)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1299,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.7803,6.7461,0.97,6.7422,0.9707,6.8905,0.7813,6.8944)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1301,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.97,6.7422,1.0156,6.7417,1.0163,6.89,0.9707,6.8905)"
+              },
+              {
+                "content": "LAS",
+                "span": {
+                  "offset": 1302,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.018,6.7417,1.2606,6.7412,1.2609,6.8895,1.0187,6.89)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1305,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.263,6.7413,1.3087,6.7416,1.3088,6.8899,1.2633,6.8895)"
+              },
+              {
+                "content": "5",
+                "span": {
+                  "offset": 1306,
+                  "length": 1
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.3063,6.7416,1.3951,6.7423,1.3951,6.8906,1.3064,6.8899)"
+              },
+              {
+                "content": "Holzlasur",
+                "span": {
+                  "offset": 1317,
+                  "length": 9
+                },
+                "confidence": 0.979,
+                "source": "D(1,2.1144,6.7471,2.6804,6.7467,2.6804,6.895,2.1144,6.8954)"
+              },
+              {
+                "content": "5",
+                "span": {
+                  "offset": 1327,
+                  "length": 1
+                },
+                "confidence": 0.954,
+                "source": "D(1,2.7076,6.7468,2.7817,6.7471,2.7817,6.8954,2.7076,6.8951)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 1329,
+                  "length": 1
+                },
+                "confidence": 0.94,
+                "source": "D(1,2.8212,6.7473,2.9053,6.7476,2.9053,6.8959,2.8212,6.8956)"
+              },
+              {
+                "content": "36,50",
+                "span": {
+                  "offset": 1340,
+                  "length": 5
+                },
+                "confidence": 0.996,
+                "source": "D(1,5.867,6.755,6.2141,6.7546,6.2141,6.9028,5.867,6.9033)"
+              },
+              {
+                "content": "36,50",
+                "span": {
+                  "offset": 1355,
+                  "length": 5
+                },
+                "confidence": 0.996,
+                "source": "D(1,7.126,6.7462,7.473,6.7465,7.473,6.8954,7.126,6.8954)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1381,
+                  "length": 2
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7803,7.0665,0.9716,7.0665,0.9724,7.2148,0.7813,7.2148)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1383,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9741,7.0665,1.0183,7.0665,1.0189,7.2148,0.9748,7.2148)"
+              },
+              {
+                "content": "INN",
+                "span": {
+                  "offset": 1384,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0232,7.0665,1.2342,7.0665,1.2345,7.2148,1.0238,7.2148)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1387,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2464,7.0665,1.2906,7.0665,1.2908,7.2148,1.2467,7.2148)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 1388,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.2955,7.0665,1.4476,7.0665,1.4476,7.2148,1.2957,7.2148)"
+              },
+              {
+                "content": "Innenfarbe",
+                "span": {
+                  "offset": 1400,
+                  "length": 10
+                },
+                "confidence": 0.94,
+                "source": "D(1,2.1144,7.0728,2.7473,7.0678,2.7473,7.2161,2.1144,7.2211)"
+              },
+              {
+                "content": "weiß",
+                "span": {
+                  "offset": 1411,
+                  "length": 4
+                },
+                "confidence": 0.882,
+                "source": "D(1,2.7843,7.0676,3.065,7.0668,3.065,7.2151,2.7843,7.2159)"
+              },
+              {
+                "content": "10",
+                "span": {
+                  "offset": 1416,
+                  "length": 2
+                },
+                "confidence": 0.724,
+                "source": "D(1,3.1094,7.0668,3.2522,7.0668,3.2522,7.2151,3.1094,7.2151)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 1419,
+                  "length": 1
+                },
+                "confidence": 0.877,
+                "source": "D(1,3.2892,7.0668,3.3754,7.0668,3.3754,7.2151,3.2892,7.2151)"
+              },
+              {
+                "content": "29,90",
+                "span": {
+                  "offset": 1430,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,5.867,7.0722,6.2141,7.0722,6.2141,7.2205,5.867,7.2205)"
+              },
+              {
+                "content": "29,90",
+                "span": {
+                  "offset": 1445,
+                  "length": 5
+                },
+                "confidence": 0.993,
+                "source": "D(1,7.126,7.0722,7.473,7.0722,7.473,7.2205,7.126,7.2205)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1471,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.7818,7.3859,0.974,7.3859,0.9747,7.5342,0.7828,7.5342)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1473,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9714,7.3859,1.017,7.3859,1.0177,7.5342,0.9722,7.5342)"
+              },
+              {
+                "content": "LAC",
+                "span": {
+                  "offset": 1474,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.022,7.3859,1.2723,7.3859,1.2727,7.5342,1.0227,7.5342)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1477,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2723,7.3859,1.3204,7.3859,1.3207,7.5342,1.2727,7.5342)"
+              },
+              {
+                "content": "075",
+                "span": {
+                  "offset": 1478,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.3153,7.3859,1.5505,7.3859,1.5505,7.5342,1.3156,7.5342)"
+              },
+              {
+                "content": "Buntlack",
+                "span": {
+                  "offset": 1491,
+                  "length": 8
+                },
+                "confidence": 0.977,
+                "source": "D(1,2.1144,7.3929,2.6314,7.3897,2.6314,7.5399,2.1144,7.5399)"
+              },
+              {
+                "content": "0,75",
+                "span": {
+                  "offset": 1500,
+                  "length": 4
+                },
+                "confidence": 0.878,
+                "source": "D(1,2.6617,7.3897,2.9214,7.3904,2.9214,7.5399,2.6617,7.5399)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 1505,
+                  "length": 1
+                },
+                "confidence": 0.94,
+                "source": "D(1,2.9592,7.3905,3.0425,7.3909,3.0425,7.5399,2.9592,7.5399)"
+              },
+              {
+                "content": "13,70",
+                "span": {
+                  "offset": 1516,
+                  "length": 5
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.8832,7.3916,6.2141,7.3916,6.2141,7.5399,5.8832,7.5399)"
+              },
+              {
+                "content": "13,70",
+                "span": {
+                  "offset": 1531,
+                  "length": 5
+                },
+                "confidence": 0.99,
+                "source": "D(1,7.1462,7.3916,7.473,7.3916,7.473,7.5399,7.1462,7.5399)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 1557,
+                  "length": 2
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7803,7.7051,0.9719,7.7066,0.9726,7.8549,0.7813,7.8534)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1559,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9719,7.7066,1.0186,7.7067,1.0192,7.855,0.9726,7.8549)"
+              },
+              {
+                "content": "VER",
+                "span": {
+                  "offset": 1560,
+                  "length": 3
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.0137,7.7067,1.2815,7.7056,1.2817,7.8539,1.0143,7.855)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1563,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.284,7.7056,1.3331,7.7051,1.3332,7.8534,1.2842,7.8539)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1564,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.338,7.705,1.4093,7.7043,1.4093,7.8525,1.3381,7.8533)"
+              },
+              {
+                "content": "Verdünnung",
+                "span": {
+                  "offset": 1575,
+                  "length": 10
+                },
+                "confidence": 0.973,
+                "source": "D(1,2.1124,7.7167,2.8393,7.7167,2.8393,7.8764,2.1124,7.8764)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1586,
+                  "length": 1
+                },
+                "confidence": 0.947,
+                "source": "D(1,2.8856,7.7167,2.9373,7.7167,2.9373,7.8764,2.8856,7.8764)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 1588,
+                  "length": 1
+                },
+                "confidence": 0.936,
+                "source": "D(1,2.989,7.7167,3.0707,7.7167,3.0707,7.8764,2.989,7.8764)"
+              },
+              {
+                "content": "6,40",
+                "span": {
+                  "offset": 1599,
+                  "length": 4
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.9437,7.7095,6.2141,7.7093,6.2141,7.8576,5.9437,7.8578)"
+              },
+              {
+                "content": "6,40",
+                "span": {
+                  "offset": 1613,
+                  "length": 4
+                },
+                "confidence": 0.991,
+                "source": "D(1,7.2027,7.7066,7.473,7.7061,7.473,7.8544,7.2027,7.8549)"
+              },
+              {
+                "content": "Corvane",
+                "span": {
+                  "offset": 1657,
+                  "length": 7
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.6945,11.1381,1.092,11.1384,1.0939,11.2752,0.6966,11.275)"
+              },
+              {
+                "content": "Coatings",
+                "span": {
+                  "offset": 1665,
+                  "length": 8
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.1217,11.1384,1.5329,11.1387,1.5346,11.2756,1.1236,11.2753)"
+              },
+              {
+                "content": "GmbH",
+                "span": {
+                  "offset": 1674,
+                  "length": 4
+                },
+                "confidence": 0.969,
+                "source": "D(1,1.5626,11.1387,1.8619,11.1389,1.8634,11.2758,1.5643,11.2756)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1679,
+                  "length": 1
+                },
+                "confidence": 0.946,
+                "source": "D(1,1.8916,11.1389,1.9236,11.1389,1.9251,11.2758,1.8931,11.2758)"
+              },
+              {
+                "content": "Lackfabrikstraße",
+                "span": {
+                  "offset": 1681,
+                  "length": 16
+                },
+                "confidence": 0.878,
+                "source": "D(1,1.9578,11.139,2.7209,11.1391,2.722,11.276,1.9593,11.2759)"
+              },
+              {
+                "content": "9",
+                "span": {
+                  "offset": 1698,
+                  "length": 1
+                },
+                "confidence": 0.943,
+                "source": "D(1,2.7437,11.1391,2.7985,11.1391,2.7997,11.2759,2.7449,11.276)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1699,
+                  "length": 1
+                },
+                "confidence": 0.963,
+                "source": "D(1,2.8054,11.1391,2.8282,11.139,2.8294,11.2759,2.8065,11.2759)"
+              },
+              {
+                "content": "00000",
+                "span": {
+                  "offset": 1701,
+                  "length": 5
+                },
+                "confidence": 0.739,
+                "source": "D(1,2.8602,11.139,3.1503,11.1389,3.1513,11.2758,2.8613,11.2759)"
+              },
+              {
+                "content": "Neuhallstadt",
+                "span": {
+                  "offset": 1707,
+                  "length": 12
+                },
+                "confidence": 0.984,
+                "source": "D(1,3.1846,11.1389,3.7649,11.1387,3.7656,11.2755,3.1856,11.2758)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1719,
+                  "length": 1
+                },
+                "confidence": 0.99,
+                "source": "D(1,3.7626,11.1387,3.7854,11.1387,3.7862,11.2755,3.7633,11.2755)"
+              },
+              {
+                "content": "Deutschland",
+                "span": {
+                  "offset": 1721,
+                  "length": 11
+                },
+                "confidence": 0.985,
+                "source": "D(1,3.8197,11.1386,4.3954,11.138,4.3959,11.2748,3.8204,11.2755)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1733,
+                  "length": 1
+                },
+                "confidence": 0.955,
+                "source": "D(1,4.4228,11.1379,4.4525,11.1379,4.453,11.2747,4.4233,11.2748)"
+              },
+              {
+                "content": "USt",
+                "span": {
+                  "offset": 1735,
+                  "length": 3
+                },
+                "confidence": 0.95,
+                "source": "D(1,4.4845,11.1378,4.6604,11.1376,4.6608,11.2744,4.4849,11.2747)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1738,
+                  "length": 1
+                },
+                "confidence": 0.983,
+                "source": "D(1,4.6604,11.1376,4.6923,11.1375,4.6927,11.2744,4.6608,11.2744)"
+              },
+              {
+                "content": "IdNr",
+                "span": {
+                  "offset": 1739,
+                  "length": 4
+                },
+                "confidence": 0.789,
+                "source": "D(1,4.6992,11.1375,4.8979,11.1372,4.8982,11.2741,4.6996,11.2744)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1743,
+                  "length": 1
+                },
+                "confidence": 0.979,
+                "source": "D(1,4.8979,11.1372,4.9208,11.1372,4.9211,11.274,4.8982,11.2741)"
+              },
+              {
+                "content": "DE000000000",
+                "span": {
+                  "offset": 1745,
+                  "length": 11
+                },
+                "confidence": 0.876,
+                "source": "D(1,4.9573,11.1371,5.629,11.1361,5.629,11.273,4.9576,11.274)"
+              },
+              {
+                "content": "Seite",
+                "span": {
+                  "offset": 1778,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,7.2107,11.1501,7.4621,11.1501,7.4621,11.2642,7.2107,11.2642)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1784,
+                  "length": 1
+                },
+                "confidence": 0.988,
+                "source": "D(1,7.4933,11.1501,7.5537,11.1501,7.5537,11.2642,7.4933,11.2642)"
+              }
+            ],
+            "lines": [
+              {
+                "content": "Corvane Coatings GmbH",
+                "source": "D(1,0.7026,0.7853,3.5045,0.7853,3.5045,1.0423,0.7026,1.0423)",
+                "span": {
+                  "offset": 2,
+                  "length": 21
+                }
+              },
+              {
+                "content": "Farben . Lacke . Dichtstoffe",
+                "source": "D(1,0.6966,1.0333,2.0681,1.034,2.068,1.1609,0.6965,1.1602)",
+                "span": {
+                  "offset": 24,
+                  "length": 28
+                }
+              },
+              {
+                "content": "LackfabrikstraBe 9",
+                "source": "D(1,0.6991,1.2317,1.7986,1.2283,1.7991,1.37,0.6995,1.3734)",
+                "span": {
+                  "offset": 71,
+                  "length": 18
+                }
+              },
+              {
+                "content": "00000 Neuhallstadt",
+                "source": "D(1,0.6966,1.4052,1.8511,1.4052,1.8511,1.5485,0.6966,1.5485)",
+                "span": {
+                  "offset": 90,
+                  "length": 18
+                }
+              },
+              {
+                "content": "Deutschland",
+                "source": "D(1,0.6976,1.5898,1.4446,1.5888,1.4448,1.7298,0.6978,1.7308)",
+                "span": {
+                  "offset": 109,
+                  "length": 11
+                }
+              },
+              {
+                "content": "www.corvane-coatings.example",
+                "source": "D(1,0.6925,1.7676,2.2819,1.7676,2.2819,1.9015,0.6925,1.9015)",
+                "span": {
+                  "offset": 121,
+                  "length": 28
+                }
+              },
+              {
+                "content": "Preisliste 2027",
+                "source": "D(1,0.7848,2.144,2.2354,2.1424,2.2357,2.3474,0.7851,2.349)",
+                "span": {
+                  "offset": 158,
+                  "length": 15
+                }
+              },
+              {
+                "content": "Referenz CC-PL-2027 . Stand 25.11.2026",
+                "source": "D(1,0.7803,2.4538,3.3815,2.4545,3.3814,2.6078,0.7802,2.6071)",
+                "span": {
+                  "offset": 175,
+                  "length": 38
+                }
+              },
+              {
+                "content": "Diese Preise gelten ab dem 01.01.2027 und ersetzen alle früheren Listen. Alle Preise in EUR je Gebinde,",
+                "source": "D(1,0.7818,2.7578,7.2551,2.755,7.2552,2.9268,0.7819,2.9296)",
+                "span": {
+                  "offset": 215,
+                  "length": 103
+                }
+              },
+              {
+                "content": "netto, ab Werk.",
+                "source": "D(1,0.7772,2.9626,1.73,2.9529,1.7316,3.1086,0.7788,3.1183)",
+                "span": {
+                  "offset": 319,
+                  "length": 15
+                }
+              },
+              {
+                "content": "Aufgrund gestiegener Rohstoffkosten wurden die Preise der Fassadenfarben angepasst. Alle übrigen Preise",
+                "source": "D(1,0.7778,3.2452,7.441,3.2523,7.4407,3.4276,0.7775,3.417)",
+                "span": {
+                  "offset": 336,
+                  "length": 103
+                }
+              },
+              {
+                "content": "bleiben unverändert.",
+                "source": "D(1,0.7778,3.4513,2.0539,3.4482,2.0543,3.6119,0.7782,3.6151)",
+                "span": {
+                  "offset": 440,
+                  "length": 20
+                }
+              },
+              {
+                "content": "Art.-Nr.",
+                "source": "D(1,0.7762,3.8749,1.2489,3.8742,1.2491,4.0171,0.7765,4.0178)",
+                "span": {
+                  "offset": 480,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Bezeichnung",
+                "source": "D(1,2.1165,3.8741,2.9557,3.8844,2.9537,4.0472,2.1145,4.0369)",
+                "span": {
+                  "offset": 498,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Preis 2026 (EUR)",
+                "source": "D(1,5.1367,3.8672,6.2143,3.8686,6.2141,4.034,5.1365,4.0326)",
+                "span": {
+                  "offset": 519,
+                  "length": 16
+                }
+              },
+              {
+                "content": "Preis 2027 (EUR)",
+                "source": "D(1,6.4037,3.866,7.4732,3.8671,7.473,4.036,6.4035,4.0349)",
+                "span": {
+                  "offset": 545,
+                  "length": 16
+                }
+              },
+              {
+                "content": "CC-FAS-10W",
+                "source": "D(1,0.7818,4.1917,1.604,4.1886,1.6045,4.339,0.7824,4.3421)",
+                "span": {
+                  "offset": 582,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Fassadenfarbe weiß 10 L",
+                "source": "D(1,2.1164,4.1887,3.6215,4.1887,3.6215,4.3439,2.1164,4.3439)",
+                "span": {
+                  "offset": 602,
+                  "length": 23
+                }
+              },
+              {
+                "content": "38,90",
+                "source": "D(1,5.8669,4.2002,6.2141,4.19,6.215,4.345,5.867,4.3552)",
+                "span": {
+                  "offset": 635,
+                  "length": 5
+                }
+              },
+              {
+                "content": "40,46",
+                "source": "D(1,7.1225,4.2038,7.473,4.1899,7.4763,4.3403,7.1261,4.3542)",
+                "span": {
+                  "offset": 650,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-FAS-5W",
+                "source": "D(1,0.7818,4.5114,1.5303,4.5114,1.5303,4.6597,0.7818,4.6597)",
+                "span": {
+                  "offset": 676,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Fassadenfarbe weiß 5 L",
+                "source": "D(1,2.1164,4.5082,3.5509,4.5082,3.5509,4.6633,2.1164,4.6633)",
+                "span": {
+                  "offset": 695,
+                  "length": 22
+                }
+              },
+              {
+                "content": "21,40",
+                "source": "D(1,5.867,4.5142,6.2141,4.5142,6.2141,4.6606,5.867,4.6606)",
+                "span": {
+                  "offset": 727,
+                  "length": 5
+                }
+              },
+              {
+                "content": "22,26",
+                "source": "D(1,7.13,4.5142,7.473,4.5142,7.473,4.6599,7.13,4.6599)",
+                "span": {
+                  "offset": 742,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-FAS-10G",
+                "source": "D(1,0.7803,4.8308,1.5787,4.8308,1.5787,4.9791,0.7803,4.9791)",
+                "span": {
+                  "offset": 768,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Fassadenfarbe grau 10 L",
+                "source": "D(1,2.1164,4.8316,3.6094,4.8316,3.6094,4.9972,2.1164,4.9972)",
+                "span": {
+                  "offset": 788,
+                  "length": 23
+                }
+              },
+              {
+                "content": "41,20",
+                "source": "D(1,5.867,4.8422,6.2141,4.8422,6.2141,4.9906,5.867,4.9906)",
+                "span": {
+                  "offset": 821,
+                  "length": 5
+                }
+              },
+              {
+                "content": "42,85",
+                "source": "D(1,7.13,4.8411,7.4735,4.8422,7.473,4.9898,7.1296,4.9887)",
+                "span": {
+                  "offset": 836,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-GRU-5",
+                "source": "D(1,0.7818,5.1502,1.4387,5.1505,1.4385,5.2984,0.7816,5.2974)",
+                "span": {
+                  "offset": 862,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Tiefgrund 5 L",
+                "source": "D(1,2.1144,5.1459,2.9135,5.1467,2.9133,5.3075,2.1142,5.3066)",
+                "span": {
+                  "offset": 880,
+                  "length": 13
+                }
+              },
+              {
+                "content": "14,50",
+                "source": "D(1,5.8832,5.153,6.2141,5.153,6.2141,5.2956,5.8832,5.2956)",
+                "span": {
+                  "offset": 903,
+                  "length": 5
+                }
+              },
+              {
+                "content": "14,50",
+                "source": "D(1,7.1462,5.1528,7.473,5.1528,7.473,5.2956,7.1462,5.2956)",
+                "span": {
+                  "offset": 918,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-GRU-10",
+                "source": "D(1,0.7793,5.4696,1.5111,5.4696,1.5111,5.6179,0.7793,5.6179)",
+                "span": {
+                  "offset": 944,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Tiefgrund 10 L",
+                "source": "D(1,2.1164,5.4688,2.9819,5.4688,2.9819,5.6354,2.1164,5.6354)",
+                "span": {
+                  "offset": 963,
+                  "length": 14
+                }
+              },
+              {
+                "content": "26,80",
+                "source": "D(1,5.8669,5.4781,6.2141,5.4753,6.215,5.6237,5.867,5.6265)",
+                "span": {
+                  "offset": 987,
+                  "length": 5
+                }
+              },
+              {
+                "content": "26,80",
+                "source": "D(1,7.1227,5.4756,7.473,5.4679,7.4763,5.6178,7.126,5.6256)",
+                "span": {
+                  "offset": 1002,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-ACR-310",
+                "source": "D(1,0.7803,5.7889,1.5707,5.7889,1.5707,5.9372,0.7803,5.9372)",
+                "span": {
+                  "offset": 1028,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Acryl-Dichtstoff 310 ml",
+                "source": "D(1,2.1096,5.7884,3.4561,5.7821,3.4568,5.9449,2.1104,5.9512)",
+                "span": {
+                  "offset": 1048,
+                  "length": 23
+                }
+              },
+              {
+                "content": "2,95",
+                "source": "D(1,5.9397,5.7962,6.2141,5.7962,6.2141,5.9429,5.9397,5.9429)",
+                "span": {
+                  "offset": 1081,
+                  "length": 4
+                }
+              },
+              {
+                "content": "2,95",
+                "source": "D(1,7.1946,5.7954,7.475,5.7992,7.473,5.9476,7.1926,5.9438)",
+                "span": {
+                  "offset": 1095,
+                  "length": 4
+                }
+              },
+              {
+                "content": "CC-SIL-310",
+                "source": "D(1,0.7813,6.1063,1.493,6.0989,1.4945,6.2472,0.7828,6.2546)",
+                "span": {
+                  "offset": 1120,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Silikon-Dichtstoff 310 ml",
+                "source": "D(1,2.1164,6.1008,3.5529,6.1008,3.5529,6.2596,2.1164,6.2596)",
+                "span": {
+                  "offset": 1140,
+                  "length": 25
+                }
+              },
+              {
+                "content": "4,60",
+                "source": "D(1,5.9397,6.1132,6.21,6.1132,6.21,6.2632,5.9397,6.2632)",
+                "span": {
+                  "offset": 1175,
+                  "length": 4
+                }
+              },
+              {
+                "content": "4,60",
+                "source": "D(1,7.1986,6.1152,7.469,6.1152,7.469,6.264,7.1986,6.264)",
+                "span": {
+                  "offset": 1189,
+                  "length": 4
+                }
+              },
+              {
+                "content": "CC-LAS-25",
+                "source": "D(1,0.7803,6.4277,1.4708,6.4277,1.4708,6.576,0.7803,6.576)",
+                "span": {
+                  "offset": 1214,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Holzlasur 2,5 L",
+                "source": "D(1,2.1144,6.4307,3.0125,6.4324,3.0122,6.5832,2.1141,6.5815)",
+                "span": {
+                  "offset": 1233,
+                  "length": 15
+                }
+              },
+              {
+                "content": "19,80",
+                "source": "D(1,5.8872,6.4293,6.2144,6.43,6.2141,6.5833,5.8869,6.5827)",
+                "span": {
+                  "offset": 1258,
+                  "length": 5
+                }
+              },
+              {
+                "content": "19,80",
+                "source": "D(1,7.1461,6.4311,7.473,6.4309,7.4731,6.5836,7.1462,6.5838)",
+                "span": {
+                  "offset": 1273,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-LAS-5",
+                "source": "D(1,0.7803,6.7432,1.3951,6.7394,1.396,6.8906,0.7812,6.8944)",
+                "span": {
+                  "offset": 1299,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Holzlasur 5 L",
+                "source": "D(1,2.1144,6.7462,2.9054,6.7468,2.9053,6.8959,2.1143,6.8954)",
+                "span": {
+                  "offset": 1317,
+                  "length": 13
+                }
+              },
+              {
+                "content": "36,50",
+                "source": "D(1,5.8669,6.7472,6.214,6.7467,6.2143,6.9028,5.867,6.9033)",
+                "span": {
+                  "offset": 1340,
+                  "length": 5
+                }
+              },
+              {
+                "content": "36,50",
+                "source": "D(1,7.126,6.7462,7.473,6.7462,7.473,6.8954,7.126,6.8954)",
+                "span": {
+                  "offset": 1355,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-INN-10",
+                "source": "D(1,0.7803,7.0665,1.4476,7.0665,1.4476,7.2148,0.7803,7.2148)",
+                "span": {
+                  "offset": 1381,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Innenfarbe weiß 10 L",
+                "source": "D(1,2.1137,7.0708,3.3754,7.0665,3.3761,7.2151,2.1144,7.2211)",
+                "span": {
+                  "offset": 1400,
+                  "length": 20
+                }
+              },
+              {
+                "content": "29,90",
+                "source": "D(1,5.867,7.0722,6.2141,7.0722,6.2141,7.2205,5.867,7.2205)",
+                "span": {
+                  "offset": 1430,
+                  "length": 5
+                }
+              },
+              {
+                "content": "29,90",
+                "source": "D(1,7.126,7.0722,7.473,7.0722,7.473,7.2205,7.126,7.2205)",
+                "span": {
+                  "offset": 1445,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-LAC-075",
+                "source": "D(1,0.7818,7.3859,1.5505,7.3859,1.5505,7.5342,0.7818,7.5342)",
+                "span": {
+                  "offset": 1471,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Buntlack 0,75 L",
+                "source": "D(1,2.1144,7.3895,3.0425,7.3895,3.0425,7.5399,2.1144,7.5399)",
+                "span": {
+                  "offset": 1491,
+                  "length": 15
+                }
+              },
+              {
+                "content": "13,70",
+                "source": "D(1,5.8832,7.3916,6.2141,7.3916,6.2141,7.5399,5.8832,7.5399)",
+                "span": {
+                  "offset": 1516,
+                  "length": 5
+                }
+              },
+              {
+                "content": "13,70",
+                "source": "D(1,7.1462,7.3916,7.473,7.3916,7.473,7.5399,7.1462,7.5399)",
+                "span": {
+                  "offset": 1531,
+                  "length": 5
+                }
+              },
+              {
+                "content": "CC-VER-1",
+                "source": "D(1,0.7803,7.7051,1.4093,7.7043,1.4095,7.8545,0.7805,7.8554)",
+                "span": {
+                  "offset": 1557,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Verdünnung 1 L",
+                "source": "D(1,2.1124,7.7167,3.0707,7.7167,3.0707,7.8764,2.1124,7.8764)",
+                "span": {
+                  "offset": 1575,
+                  "length": 14
+                }
+              },
+              {
+                "content": "6,40",
+                "source": "D(1,5.9436,7.7095,6.2141,7.7093,6.2141,7.8649,5.9437,7.8651)",
+                "span": {
+                  "offset": 1599,
+                  "length": 4
+                }
+              },
+              {
+                "content": "6,40",
+                "source": "D(1,7.2024,7.7066,7.473,7.7061,7.4733,7.8665,7.2027,7.867)",
+                "span": {
+                  "offset": 1613,
+                  "length": 4
+                }
+              },
+              {
+                "content": "Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000",
+                "source": "D(1,0.6945,11.1381,5.629,11.1361,5.629,11.2748,0.6946,11.2768)",
+                "span": {
+                  "offset": 1657,
+                  "length": 99
+                }
+              },
+              {
+                "content": "Seite 1",
+                "source": "D(1,7.2107,11.1501,7.5537,11.1501,7.5537,11.2642,7.2107,11.2642)",
+                "span": {
+                  "offset": 1778,
+                  "length": 7
+                }
+              }
+            ]
+          }
+        ],
+        "paragraphs": [
+          {
+            "role": "sectionHeading",
+            "content": "Corvane Coatings GmbH Farben . Lacke . Dichtstoffe",
+            "source": "D(1,0.6965,0.7853,3.5045,0.7853,3.5045,1.1609,0.6965,1.1609)",
+            "span": {
+              "offset": 0,
+              "length": 52
+            }
+          },
+          {
+            "role": "pageHeader",
+            "content": "LackfabrikstraBe 9 00000 Neuhallstadt Deutschland www.corvane-coatings.example",
+            "source": "D(1,0.6925,1.2283,2.2819,1.2283,2.2819,1.9015,0.6925,1.9015)",
+            "span": {
+              "offset": 54,
+              "length": 99
+            }
+          },
+          {
+            "role": "sectionHeading",
+            "content": "Preisliste 2027",
+            "source": "D(1,0.7848,2.144,2.2354,2.1424,2.2357,2.3474,0.7851,2.349)",
+            "span": {
+              "offset": 156,
+              "length": 17
+            }
+          },
+          {
+            "content": "Referenz CC-PL-2027 . Stand 25.11.2026",
+            "source": "D(1,0.7803,2.4538,3.3815,2.4545,3.3814,2.6078,0.7802,2.6071)",
+            "span": {
+              "offset": 175,
+              "length": 38
+            }
+          },
+          {
+            "content": "Diese Preise gelten ab dem 01.01.2027 und ersetzen alle früheren Listen. Alle Preise in EUR je Gebinde, netto, ab Werk.",
+            "source": "D(1,0.7771,2.7578,7.2551,2.755,7.2553,3.1154,0.7773,3.1183)",
+            "span": {
+              "offset": 215,
+              "length": 119
+            }
+          },
+          {
+            "content": "Aufgrund gestiegener Rohstoffkosten wurden die Preise der Fassadenfarben angepasst. Alle übrigen Preise bleiben unverändert.",
+            "source": "D(1,0.7777,3.2452,7.441,3.2523,7.4406,3.6221,0.7773,3.6151)",
+            "span": {
+              "offset": 336,
+              "length": 124
+            }
+          },
+          {
+            "content": "Art.-Nr.",
+            "source": "D(1,0.7762,3.8758,1.2489,3.8739,1.2495,4.0166,0.7768,4.0186)",
+            "span": {
+              "offset": 480,
+              "length": 8
+            }
+          },
+          {
+            "content": "Bezeichnung",
+            "source": "D(1,2.1164,3.8794,2.9555,3.889,2.9537,4.0472,2.1146,4.0375)",
+            "span": {
+              "offset": 498,
+              "length": 11
+            }
+          },
+          {
+            "content": "Preis 2026 (EUR)",
+            "source": "D(1,5.1367,3.8664,6.2145,3.8691,6.2141,4.0353,5.1363,4.0326)",
+            "span": {
+              "offset": 519,
+              "length": 16
+            }
+          },
+          {
+            "content": "Preis 2027 (EUR)",
+            "source": "D(1,6.4029,3.866,7.473,3.8608,7.4738,4.0338,6.4037,4.039)",
+            "span": {
+              "offset": 545,
+              "length": 16
+            }
+          },
+          {
+            "content": "CC-FAS-10W",
+            "source": "D(1,0.7818,4.1906,1.604,4.1886,1.6043,4.3394,0.7822,4.3413)",
+            "span": {
+              "offset": 582,
+              "length": 10
+            }
+          },
+          {
+            "content": "Fassadenfarbe weiß 10 L",
+            "source": "D(1,2.1164,4.1879,3.6216,4.1887,3.6215,4.3439,2.1163,4.3431)",
+            "span": {
+              "offset": 602,
+              "length": 23
+            }
+          },
+          {
+            "content": "38,90",
+            "source": "D(1,5.8616,4.2003,6.214,4.188,6.2194,4.3428,5.867,4.3552)",
+            "span": {
+              "offset": 635,
+              "length": 5
+            }
+          },
+          {
+            "content": "40,46",
+            "source": "D(1,7.12,4.2038,7.473,4.1896,7.479,4.3385,7.126,4.3527)",
+            "span": {
+              "offset": 650,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-FAS-5W",
+            "source": "D(1,0.7818,4.5107,1.5305,4.5114,1.5303,4.6597,0.7817,4.659)",
+            "span": {
+              "offset": 676,
+              "length": 9
+            }
+          },
+          {
+            "content": "Fassadenfarbe weiß 5 L",
+            "source": "D(1,2.1164,4.508,3.5509,4.5082,3.5509,4.6633,2.1164,4.6631)",
+            "span": {
+              "offset": 695,
+              "length": 22
+            }
+          },
+          {
+            "content": "21,40",
+            "source": "D(1,5.8669,4.5142,6.2141,4.5138,6.2142,4.6602,5.867,4.6606)",
+            "span": {
+              "offset": 727,
+              "length": 5
+            }
+          },
+          {
+            "content": "22,26",
+            "source": "D(1,7.13,4.5142,7.473,4.5142,7.473,4.6598,7.13,4.6599)",
+            "span": {
+              "offset": 742,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-FAS-10G",
+            "source": "D(1,0.7803,4.8308,1.5787,4.8308,1.5787,4.9791,0.7803,4.9791)",
+            "span": {
+              "offset": 768,
+              "length": 10
+            }
+          },
+          {
+            "content": "Fassadenfarbe grau 10 L",
+            "source": "D(1,2.1161,4.8344,3.6094,4.8316,3.6097,4.9972,2.1164,4.9999)",
+            "span": {
+              "offset": 788,
+              "length": 23
+            }
+          },
+          {
+            "content": "41,20",
+            "source": "D(1,5.867,4.8409,6.2146,4.8422,6.2141,4.9906,5.8665,4.9893)",
+            "span": {
+              "offset": 821,
+              "length": 5
+            }
+          },
+          {
+            "content": "42,85",
+            "source": "D(1,7.13,4.8419,7.4733,4.8427,7.473,4.9898,7.1297,4.989)",
+            "span": {
+              "offset": 836,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-GRU-5",
+            "source": "D(1,0.7818,5.1502,1.4386,5.1505,1.4385,5.2984,0.7817,5.2981)",
+            "span": {
+              "offset": 862,
+              "length": 8
+            }
+          },
+          {
+            "content": "Tiefgrund 5 L",
+            "source": "D(1,2.1128,5.1459,2.9133,5.1377,2.9149,5.3039,2.1145,5.312)",
+            "span": {
+              "offset": 880,
+              "length": 13
+            }
+          },
+          {
+            "content": "14,50",
+            "source": "D(1,5.8832,5.153,6.2141,5.153,6.2141,5.2956,5.8832,5.2956)",
+            "span": {
+              "offset": 903,
+              "length": 5
+            }
+          },
+          {
+            "content": "14,50",
+            "source": "D(1,7.1462,5.1528,7.473,5.1528,7.473,5.2956,7.1462,5.2956)",
+            "span": {
+              "offset": 918,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-GRU-10",
+            "source": "D(1,0.7793,5.4693,1.5112,5.4696,1.5111,5.6179,0.7792,5.6176)",
+            "span": {
+              "offset": 944,
+              "length": 9
+            }
+          },
+          {
+            "content": "Tiefgrund 10 L",
+            "source": "D(1,2.116,5.4688,2.9819,5.4668,2.9823,5.634,2.1164,5.6359)",
+            "span": {
+              "offset": 963,
+              "length": 14
+            }
+          },
+          {
+            "content": "26,80",
+            "source": "D(1,5.8658,5.4781,6.2141,5.4753,6.2153,5.6235,5.867,5.6264)",
+            "span": {
+              "offset": 987,
+              "length": 5
+            }
+          },
+          {
+            "content": "26,80",
+            "source": "D(1,7.1227,5.4756,7.473,5.4679,7.4763,5.6163,7.126,5.624)",
+            "span": {
+              "offset": 1002,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-ACR-310",
+            "source": "D(1,0.7803,5.7889,1.5707,5.7889,1.5707,5.9372,0.7803,5.9372)",
+            "span": {
+              "offset": 1028,
+              "length": 10
+            }
+          },
+          {
+            "content": "Acryl-Dichtstoff 310 ml",
+            "source": "D(1,2.1098,5.7869,3.4561,5.7821,3.4566,5.9453,2.1104,5.9502)",
+            "span": {
+              "offset": 1048,
+              "length": 23
+            }
+          },
+          {
+            "content": "2,95",
+            "source": "D(1,5.9394,5.7967,6.2141,5.7962,6.2143,5.9429,5.9397,5.9434)",
+            "span": {
+              "offset": 1081,
+              "length": 4
+            }
+          },
+          {
+            "content": "2,95",
+            "source": "D(1,7.1946,5.7976,7.4747,5.8008,7.473,5.9476,7.1929,5.9443)",
+            "span": {
+              "offset": 1095,
+              "length": 4
+            }
+          },
+          {
+            "content": "CC-SIL-310",
+            "source": "D(1,0.7813,6.1063,1.493,6.0989,1.4945,6.2472,0.7828,6.2546)",
+            "span": {
+              "offset": 1120,
+              "length": 10
+            }
+          },
+          {
+            "content": "Silikon-Dichtstoff 310 ml",
+            "source": "D(1,2.1162,6.1029,3.5529,6.1008,3.5531,6.2596,2.1164,6.2616)",
+            "span": {
+              "offset": 1140,
+              "length": 25
+            }
+          },
+          {
+            "content": "4,60",
+            "source": "D(1,5.9397,6.1132,6.21,6.1132,6.21,6.2632,5.9397,6.2632)",
+            "span": {
+              "offset": 1175,
+              "length": 4
+            }
+          },
+          {
+            "content": "4,60",
+            "source": "D(1,7.1986,6.1149,7.4692,6.1152,7.469,6.264,7.1985,6.2637)",
+            "span": {
+              "offset": 1189,
+              "length": 4
+            }
+          },
+          {
+            "content": "CC-LAS-25",
+            "source": "D(1,0.7803,6.4277,1.4708,6.4277,1.4708,6.576,0.7803,6.576)",
+            "span": {
+              "offset": 1214,
+              "length": 9
+            }
+          },
+          {
+            "content": "Holzlasur 2,5 L",
+            "source": "D(1,2.1145,6.426,3.0137,6.4349,3.0121,6.5904,2.1129,6.5815)",
+            "span": {
+              "offset": 1233,
+              "length": 15
+            }
+          },
+          {
+            "content": "19,80",
+            "source": "D(1,5.8872,6.4344,6.2144,6.435,6.2141,6.5833,5.8869,6.5827)",
+            "span": {
+              "offset": 1258,
+              "length": 5
+            }
+          },
+          {
+            "content": "19,80",
+            "source": "D(1,7.1462,6.4332,7.4735,6.4342,7.473,6.5848,7.1457,6.5838)",
+            "span": {
+              "offset": 1273,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-LAS-5",
+            "source": "D(1,0.7803,6.7422,1.3951,6.741,1.3954,6.8931,0.7806,6.8944)",
+            "span": {
+              "offset": 1299,
+              "length": 8
+            }
+          },
+          {
+            "content": "Holzlasur 5 L",
+            "source": "D(1,2.1144,6.7444,2.9059,6.7476,2.9053,6.8986,2.1138,6.8954)",
+            "span": {
+              "offset": 1317,
+              "length": 13
+            }
+          },
+          {
+            "content": "36,50",
+            "source": "D(1,5.8668,6.755,6.2141,6.7546,6.2143,6.9028,5.867,6.9033)",
+            "span": {
+              "offset": 1340,
+              "length": 5
+            }
+          },
+          {
+            "content": "36,50",
+            "source": "D(1,7.126,6.7462,7.4731,6.7464,7.473,6.8955,7.1259,6.8954)",
+            "span": {
+              "offset": 1355,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-INN-10",
+            "source": "D(1,0.7803,7.0665,1.4476,7.0665,1.4476,7.2148,0.7803,7.2148)",
+            "span": {
+              "offset": 1381,
+              "length": 9
+            }
+          },
+          {
+            "content": "Innenfarbe weiß 10 L",
+            "source": "D(1,2.1144,7.0667,3.3754,7.0668,3.3754,7.2213,2.1144,7.2211)",
+            "span": {
+              "offset": 1400,
+              "length": 20
+            }
+          },
+          {
+            "content": "29,90",
+            "source": "D(1,5.867,7.0722,6.2141,7.0722,6.2141,7.2205,5.867,7.2205)",
+            "span": {
+              "offset": 1430,
+              "length": 5
+            }
+          },
+          {
+            "content": "29,90",
+            "source": "D(1,7.126,7.0722,7.473,7.0722,7.473,7.2205,7.126,7.2205)",
+            "span": {
+              "offset": 1445,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-LAC-075",
+            "source": "D(1,0.7818,7.3859,1.5505,7.3859,1.5505,7.5342,0.7818,7.5342)",
+            "span": {
+              "offset": 1471,
+              "length": 10
+            }
+          },
+          {
+            "content": "Buntlack 0,75 L",
+            "source": "D(1,2.1144,7.3889,3.0427,7.3902,3.0425,7.5412,2.1142,7.5399)",
+            "span": {
+              "offset": 1491,
+              "length": 15
+            }
+          },
+          {
+            "content": "13,70",
+            "source": "D(1,5.8832,7.3916,6.2141,7.3916,6.2141,7.5399,5.8832,7.5399)",
+            "span": {
+              "offset": 1516,
+              "length": 5
+            }
+          },
+          {
+            "content": "13,70",
+            "source": "D(1,7.1462,7.3916,7.473,7.3916,7.473,7.5399,7.1462,7.5399)",
+            "span": {
+              "offset": 1531,
+              "length": 5
+            }
+          },
+          {
+            "content": "CC-VER-1",
+            "source": "D(1,0.7803,7.7051,1.4093,7.7025,1.4099,7.8534,0.7809,7.856)",
+            "span": {
+              "offset": 1557,
+              "length": 8
+            }
+          },
+          {
+            "content": "Verdünnung 1 L",
+            "source": "D(1,2.1124,7.7167,3.0707,7.7167,3.0707,7.8764,2.1124,7.8764)",
+            "span": {
+              "offset": 1575,
+              "length": 14
+            }
+          },
+          {
+            "content": "6,40",
+            "source": "D(1,5.9436,7.7095,6.2141,7.7093,6.2141,7.8576,5.9437,7.8578)",
+            "span": {
+              "offset": 1599,
+              "length": 4
+            }
+          },
+          {
+            "content": "6,40",
+            "source": "D(1,7.2024,7.7066,7.473,7.7061,7.4733,7.8544,7.2027,7.8549)",
+            "span": {
+              "offset": 1613,
+              "length": 4
+            }
+          },
+          {
+            "role": "pageFooter",
+            "content": "Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000",
+            "source": "D(1,0.6945,11.1381,5.629,11.1361,5.629,11.2748,0.6946,11.2768)",
+            "span": {
+              "offset": 1640,
+              "length": 120
+            }
+          },
+          {
+            "role": "pageNumber",
+            "content": "Seite 1",
+            "source": "D(1,7.2107,11.1501,7.5537,11.1501,7.5537,11.2642,7.2107,11.2642)",
+            "span": {
+              "offset": 1761,
+              "length": 28
+            }
+          }
+        ],
+        "sections": [
+          {
+            "span": {
+              "offset": 0,
+              "length": 1637
+            },
+            "elements": [
+              "/sections/1",
+              "/sections/2"
+            ]
+          },
+          {
+            "span": {
+              "offset": 0,
+              "length": 52
+            },
+            "elements": [
+              "/paragraphs/0"
+            ]
+          },
+          {
+            "span": {
+              "offset": 156,
+              "length": 1481
+            },
+            "elements": [
+              "/paragraphs/2",
+              "/paragraphs/3",
+              "/paragraphs/4",
+              "/paragraphs/5",
+              "/tables/0"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "rowCount": 13,
+            "columnCount": 4,
+            "cells": [
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Art.-Nr.",
+                "source": "D(1,0.7043,3.7985,2.0489,3.7981,2.0504,4.119,0.706,4.1194)",
+                "span": {
+                  "offset": 480,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/6"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Bezeichnung",
+                "source": "D(1,2.0489,3.7981,5.0374,3.7976,5.0377,4.1188,2.0504,4.119)",
+                "span": {
+                  "offset": 498,
+                  "length": 11
+                },
+                "elements": [
+                  "/paragraphs/7"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Preis 2026 (EUR)",
+                "source": "D(1,5.0374,3.7976,6.3009,3.7978,6.3018,4.1188,5.0377,4.1188)",
+                "span": {
+                  "offset": 519,
+                  "length": 16
+                },
+                "elements": [
+                  "/paragraphs/8"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Preis 2027 (EUR)",
+                "source": "D(1,6.3009,3.7978,7.5578,3.7983,7.5577,4.1195,6.3018,4.1188)",
+                "span": {
+                  "offset": 545,
+                  "length": 16
+                },
+                "elements": [
+                  "/paragraphs/9"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-FAS-10W",
+                "source": "D(1,0.706,4.1194,2.0504,4.119,2.05,4.4336,0.7055,4.4343)",
+                "span": {
+                  "offset": 582,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/10"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Fassadenfarbe weiß 10 L",
+                "source": "D(1,2.0504,4.119,5.0377,4.1188,5.0375,4.4332,2.05,4.4336)",
+                "span": {
+                  "offset": 602,
+                  "length": 23
+                },
+                "elements": [
+                  "/paragraphs/11"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "38,90",
+                "source": "D(1,5.0377,4.1188,6.3018,4.1188,6.3019,4.4333,5.0375,4.4332)",
+                "span": {
+                  "offset": 635,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/12"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "40,46",
+                "source": "D(1,6.3018,4.1188,7.5577,4.1195,7.5577,4.434,6.3019,4.4333)",
+                "span": {
+                  "offset": 650,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/13"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-FAS-5W",
+                "source": "D(1,0.7055,4.4343,2.05,4.4336,2.0496,4.7585,0.7055,4.7592)",
+                "span": {
+                  "offset": 676,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/14"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Fassadenfarbe weiß 5 L",
+                "source": "D(1,2.05,4.4336,5.0375,4.4332,5.0372,4.7584,2.0496,4.7585)",
+                "span": {
+                  "offset": 695,
+                  "length": 22
+                },
+                "elements": [
+                  "/paragraphs/15"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "21,40",
+                "source": "D(1,5.0375,4.4332,6.3019,4.4333,6.3016,4.7585,5.0372,4.7584)",
+                "span": {
+                  "offset": 727,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/16"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "22,26",
+                "source": "D(1,6.3019,4.4333,7.5577,4.434,7.5575,4.7593,6.3016,4.7585)",
+                "span": {
+                  "offset": 742,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/17"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-FAS-10G",
+                "source": "D(1,0.7055,4.7592,2.0496,4.7585,2.0497,5.0758,0.7053,5.0764)",
+                "span": {
+                  "offset": 768,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/18"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Fassadenfarbe grau 10 L",
+                "source": "D(1,2.0496,4.7585,5.0372,4.7584,5.0373,5.0754,2.0497,5.0758)",
+                "span": {
+                  "offset": 788,
+                  "length": 23
+                },
+                "elements": [
+                  "/paragraphs/19"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "41,20",
+                "source": "D(1,5.0372,4.7584,6.3016,4.7585,6.3014,5.0755,5.0373,5.0754)",
+                "span": {
+                  "offset": 821,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/20"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "42,85",
+                "source": "D(1,6.3016,4.7585,7.5575,4.7593,7.5576,5.0762,6.3014,5.0755)",
+                "span": {
+                  "offset": 836,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/21"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-GRU-5",
+                "source": "D(1,0.7053,5.0764,2.0497,5.0758,2.0494,5.3925,0.705,5.393)",
+                "span": {
+                  "offset": 862,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/22"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Tiefgrund 5 L",
+                "source": "D(1,2.0497,5.0758,5.0373,5.0754,5.0371,5.3922,2.0494,5.3925)",
+                "span": {
+                  "offset": 880,
+                  "length": 13
+                },
+                "elements": [
+                  "/paragraphs/23"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "14,50",
+                "source": "D(1,5.0373,5.0754,6.3014,5.0755,6.3016,5.3923,5.0371,5.3922)",
+                "span": {
+                  "offset": 903,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/24"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "14,50",
+                "source": "D(1,6.3014,5.0755,7.5576,5.0762,7.5575,5.3929,6.3016,5.3923)",
+                "span": {
+                  "offset": 918,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/25"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 5,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-GRU-10",
+                "source": "D(1,0.705,5.393,2.0494,5.3925,2.0495,5.7122,0.7051,5.7128)",
+                "span": {
+                  "offset": 944,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/26"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 5,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Tiefgrund 10 L",
+                "source": "D(1,2.0494,5.3925,5.0371,5.3922,5.0376,5.7118,2.0495,5.7122)",
+                "span": {
+                  "offset": 963,
+                  "length": 14
+                },
+                "elements": [
+                  "/paragraphs/27"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 5,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "26,80",
+                "source": "D(1,5.0371,5.3922,6.3016,5.3923,6.3017,5.7118,5.0376,5.7118)",
+                "span": {
+                  "offset": 987,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/28"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 5,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "26,80",
+                "source": "D(1,6.3016,5.3923,7.5575,5.3929,7.5578,5.7125,6.3017,5.7118)",
+                "span": {
+                  "offset": 1002,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/29"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 6,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-ACR-310",
+                "source": "D(1,0.7051,5.7128,2.0495,5.7122,2.0493,6.0324,0.7048,6.033)",
+                "span": {
+                  "offset": 1028,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/30"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 6,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Acryl-Dichtstoff 310 ml",
+                "source": "D(1,2.0495,5.7122,5.0376,5.7118,5.0375,6.0319,2.0493,6.0324)",
+                "span": {
+                  "offset": 1048,
+                  "length": 23
+                },
+                "elements": [
+                  "/paragraphs/31"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 6,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2,95",
+                "source": "D(1,5.0376,5.7118,6.3017,5.7118,6.3017,6.032,5.0375,6.0319)",
+                "span": {
+                  "offset": 1081,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/32"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 6,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2,95",
+                "source": "D(1,6.3017,5.7118,7.5578,5.7125,7.5575,6.0326,6.3017,6.032)",
+                "span": {
+                  "offset": 1095,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/33"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 7,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-SIL-310",
+                "source": "D(1,0.7048,6.033,2.0493,6.0324,2.0497,6.3495,0.7051,6.3501)",
+                "span": {
+                  "offset": 1120,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/34"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 7,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Silikon-Dichtstoff 310 ml",
+                "source": "D(1,2.0493,6.0324,5.0375,6.0319,5.0376,6.3492,2.0497,6.3495)",
+                "span": {
+                  "offset": 1140,
+                  "length": 25
+                },
+                "elements": [
+                  "/paragraphs/35"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 7,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "4,60",
+                "source": "D(1,5.0375,6.0319,6.3017,6.032,6.3019,6.3494,5.0376,6.3492)",
+                "span": {
+                  "offset": 1175,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/36"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 7,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "4,60",
+                "source": "D(1,6.3017,6.032,7.5575,6.0326,7.5577,6.3501,6.3019,6.3494)",
+                "span": {
+                  "offset": 1189,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/37"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 8,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-LAS-25",
+                "source": "D(1,0.7051,6.3501,2.0497,6.3495,2.0493,6.6702,0.7046,6.6709)",
+                "span": {
+                  "offset": 1214,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/38"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 8,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Holzlasur 2,5 L",
+                "source": "D(1,2.0497,6.3495,5.0376,6.3492,5.0374,6.6699,2.0493,6.6702)",
+                "span": {
+                  "offset": 1233,
+                  "length": 15
+                },
+                "elements": [
+                  "/paragraphs/39"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 8,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "19,80",
+                "source": "D(1,5.0376,6.3492,6.3019,6.3494,6.3013,6.6699,5.0374,6.6699)",
+                "span": {
+                  "offset": 1258,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/40"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 8,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "19,80",
+                "source": "D(1,6.3019,6.3494,7.5577,6.3501,7.5571,6.6706,6.3013,6.6699)",
+                "span": {
+                  "offset": 1273,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/41"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 9,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-LAS-5",
+                "source": "D(1,0.7046,6.6709,2.0493,6.6702,2.0495,6.9874,0.7048,6.9879)",
+                "span": {
+                  "offset": 1299,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/42"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 9,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Holzlasur 5 L",
+                "source": "D(1,2.0493,6.6702,5.0374,6.6699,5.0375,6.987,2.0495,6.9874)",
+                "span": {
+                  "offset": 1317,
+                  "length": 13
+                },
+                "elements": [
+                  "/paragraphs/43"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 9,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "36,50",
+                "source": "D(1,5.0374,6.6699,6.3013,6.6699,6.3016,6.9872,5.0375,6.987)",
+                "span": {
+                  "offset": 1340,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/44"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 9,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "36,50",
+                "source": "D(1,6.3013,6.6699,7.5571,6.6706,7.5574,6.9879,6.3016,6.9872)",
+                "span": {
+                  "offset": 1355,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/45"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 10,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-INN-10",
+                "source": "D(1,0.7048,6.9879,2.0495,6.9874,2.0492,7.3063,0.7045,7.3069)",
+                "span": {
+                  "offset": 1381,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/46"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 10,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Innenfarbe weiß 10 L",
+                "source": "D(1,2.0495,6.9874,5.0375,6.987,5.0375,7.3059,2.0492,7.3063)",
+                "span": {
+                  "offset": 1400,
+                  "length": 20
+                },
+                "elements": [
+                  "/paragraphs/47"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 10,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "29,90",
+                "source": "D(1,5.0375,6.987,6.3016,6.9872,6.3018,7.306,5.0375,7.3059)",
+                "span": {
+                  "offset": 1430,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/48"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 10,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "29,90",
+                "source": "D(1,6.3016,6.9872,7.5574,6.9879,7.5572,7.3066,6.3018,7.306)",
+                "span": {
+                  "offset": 1445,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/49"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 11,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-LAC-075",
+                "source": "D(1,0.7045,7.3069,2.0492,7.3063,2.05,7.6242,0.705,7.6251)",
+                "span": {
+                  "offset": 1471,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/50"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 11,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Buntlack 0,75 L",
+                "source": "D(1,2.0492,7.3063,5.0375,7.3059,5.0384,7.6237,2.05,7.6242)",
+                "span": {
+                  "offset": 1491,
+                  "length": 15
+                },
+                "elements": [
+                  "/paragraphs/51"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 11,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "13,70",
+                "source": "D(1,5.0375,7.3059,6.3018,7.306,6.3026,7.6238,5.0384,7.6237)",
+                "span": {
+                  "offset": 1516,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/52"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 11,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "13,70",
+                "source": "D(1,6.3018,7.306,7.5572,7.3066,7.5577,7.6244,6.3026,7.6238)",
+                "span": {
+                  "offset": 1531,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/53"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 12,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-VER-1",
+                "source": "D(1,0.705,7.6251,2.05,7.6242,2.0493,7.947,0.7052,7.9474)",
+                "span": {
+                  "offset": 1557,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/54"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 12,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Verdünnung 1 L",
+                "source": "D(1,2.05,7.6242,5.0384,7.6237,5.0384,7.9465,2.0493,7.947)",
+                "span": {
+                  "offset": 1575,
+                  "length": 14
+                },
+                "elements": [
+                  "/paragraphs/55"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 12,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "6,40",
+                "source": "D(1,5.0384,7.6237,6.3026,7.6238,6.3022,7.9466,5.0384,7.9465)",
+                "span": {
+                  "offset": 1599,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/56"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 12,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "6,40",
+                "source": "D(1,6.3026,7.6238,7.5577,7.6244,7.5582,7.9471,6.3022,7.9466)",
+                "span": {
+                  "offset": 1613,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/57"
+                ]
+              }
+            ],
+            "source": "D(1,0.6809,3.7756,7.5497,3.7842,7.5537,7.9448,0.6845,7.9448)",
+            "span": {
+              "offset": 463,
+              "length": 1174
+            }
+          }
+        ],
+        "analyzerId": "prebuilt-layout",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

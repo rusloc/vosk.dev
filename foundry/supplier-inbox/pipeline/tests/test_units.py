@@ -129,7 +129,7 @@ def test_iban_stops_before_the_next_word():
 
 
 def test_custom_adapter_quote_and_contract():
-    for doc_id, analyzer in (("D01", "kestrel-quote"), ("D15", "kestrel-contract")):
+    for doc_id, analyzer in (("D01", "kestrel_quote"), ("D15", "kestrel_contract")):
         exp = _golden_doc(doc_id)
         doc = adapter.normalize(doc_id, "em-x", analyzer, builders.custom_content(exp))
         contracts.check(doc, "document")
@@ -161,9 +161,9 @@ def test_routing_by_triage_type(tmp_path):
 
     routes = context(tmp_path).stage_config("read-docs")["routes"]
     assert read_documents.route("invoice", routes) == "prebuilt-invoice"
-    assert read_documents.route("credit_note", routes) == "prebuilt-invoice"  # D17, a letter in a credit-note email
-    assert read_documents.route("quote", routes) == "kestrel-quote"
-    assert read_documents.route("contract", routes) == "kestrel-contract"
+    assert read_documents.route("credit_note", routes) == "prebuilt-invoice"  # without route_requires: by type only
+    assert read_documents.route("quote", routes) == "kestrel_quote"
+    assert read_documents.route("contract", routes) == "kestrel_contract"
     assert read_documents.route("price_list", routes) == "prebuilt-layout"
     assert read_documents.route("follow_up", routes) == "prebuilt-layout"
 
@@ -172,13 +172,13 @@ def test_doc_key_depends_on_bytes_analyzer_and_definition(tmp_path):
     from fops.tests.fakes import context
 
     ctx = context(tmp_path)
-    a = read_documents.doc_key(ctx, "kestrel-quote", b"pdf-1")
-    assert a == read_documents.doc_key(ctx, "kestrel-quote", b"pdf-1")
-    assert a != read_documents.doc_key(ctx, "kestrel-quote", b"pdf-2")
+    a = read_documents.doc_key(ctx, "kestrel_quote", b"pdf-1")
+    assert a == read_documents.doc_key(ctx, "kestrel_quote", b"pdf-1")
+    assert a != read_documents.doc_key(ctx, "kestrel_quote", b"pdf-2")
     assert a != read_documents.doc_key(ctx, "prebuilt-invoice", b"pdf-1")
     ctx.project.raw["content_understanding"]["completion_model"] = "gpt-5.4"
     ctx.project.raw["content_understanding"]["expected_defaults"]["gpt-5.4"] = "gpt-5.4"
-    assert a != read_documents.doc_key(ctx, "kestrel-quote", b"pdf-1")
+    assert a != read_documents.doc_key(ctx, "kestrel_quote", b"pdf-1")
 
 
 def test_completion_deployment_per_analyzer_from_cu_defaults(tmp_path):
@@ -190,14 +190,14 @@ def test_completion_deployment_per_analyzer_from_cu_defaults(tmp_path):
     custom = cu["expected_defaults"][cu["completion_model"]]
     assert (invoice, custom) == ("gpt-4.1", "gpt-5.4-mini")  # fops.toml today; the code names no model
     assert read_documents.completion_model(ctx, "prebuilt-invoice") == invoice
-    assert read_documents.completion_model(ctx, "kestrel-quote") == custom
+    assert read_documents.completion_model(ctx, "kestrel_quote") == custom
     assert read_documents.completion_model(ctx, "prebuilt-layout") is None
     plan = read_documents.plan(ctx)
     calls = {c.target: c for c in plan.calls if c.op == "cu.analyze" and c.pages == 1}
     assert calls["prebuilt-invoice"].est_usd == pytest.approx(ctx.prices.cu_estimate(1, invoice))
     assert calls["prebuilt-invoice"].max_usd == pytest.approx(ctx.prices.cu_estimate(1, invoice, worst=True))
-    assert calls["kestrel-quote"].est_usd == pytest.approx(ctx.prices.cu_estimate(1, custom))
-    assert calls["prebuilt-invoice"].est_usd > calls["kestrel-quote"].est_usd
+    assert calls["kestrel_quote"].est_usd == pytest.approx(ctx.prices.cu_estimate(1, custom))
+    assert calls["prebuilt-invoice"].est_usd > calls["kestrel_quote"].est_usd
     assert "prebuilt-invoice -> gpt-4.1" in " ".join(plan.notes)
 
 
@@ -206,7 +206,7 @@ def test_remapping_an_alias_rekeys_only_its_documents(tmp_path):
     from fops.tests.fakes import context
 
     ctx = context(tmp_path)
-    ids = ("prebuilt-invoice", "kestrel-quote", "kestrel-contract", "prebuilt-layout")
+    ids = ("prebuilt-invoice", "kestrel_quote", "kestrel_contract", "prebuilt-layout")
     before = {a: read_documents.doc_key(ctx, a, b"pdf") for a in ids}
     mapping = ctx.project.raw["content_understanding"]["expected_defaults"]
     mapping["prebuilt-analyzer-completion-mini"] = "something-else"  # an alias no routed analyzer uses
@@ -239,3 +239,87 @@ def test_triage_gates_pass_on_golden_and_fail_on_three_misses():
     assert t2["gates"]["triage.type_28_of_30"] is False and t2["gates"]["triage.noise_no_case"] is False
     partial = checks.score_triage(GOLDEN, {"em-019": perfect["em-019"]})
     assert partial["gates"]["triage.type_28_of_30"] is None and partial["gates"]["triage.em019_flags"] is True
+
+
+def test_references_only_in_attachments_are_not_scored_in_triage():
+    perfect = {e: g["triage"] for e, g in GOLDEN.items()}
+    t = checks.score_triage(GOLDEN, perfect, EMAILS)
+    assert t["attachment_only_refs"] == ["em-014 quote Q-118", "em-017 po PO-7708", "em-028 invoice INV-5498"]
+    assert t["fields"]["references"] == [30, 30]
+    email_only = json.loads(json.dumps(perfect))
+    for eid, key in (("em-014", "quote"), ("em-017", "po"), ("em-028", "invoice")):
+        del email_only[eid]["references"][key]  # what triage returns when it reads the email text only
+    assert checks.score_triage(GOLDEN, email_only, EMAILS)["fields"]["references"] == [30, 30]
+    assert checks.score_triage(GOLDEN, email_only)["fields"]["references"] == [27, 30]  # without emails: strict
+    wrong = json.loads(json.dumps(perfect))
+    wrong["em-014"]["references"]["po"] = "PO-0000"  # a reference the email does show still counts
+    assert checks.score_triage(GOLDEN, wrong, EMAILS)["fields"]["references"] == [29, 30]
+
+
+def test_custom_analyzer_ids_are_valid_for_content_understanding(tmp_path):
+    from fops import analyzers
+    from fops.config import ConfigError
+    from fops.tests.fakes import context
+
+    ctx = context(tmp_path)
+    for analyzer_id in analyzers.custom_ids(ctx.project):
+        analyzers.definition(ctx.project, analyzer_id)  # raises on an id CU would reject
+    ctx.project.raw["content_understanding"]["custom_analyzers"]["kestrel-quote"] = "pipeline/analyzers/quote.json"
+    with pytest.raises(ConfigError, match="letters, digits"):
+        analyzers.definition(ctx.project, "kestrel-quote")
+
+
+# -- M3-close fixes (12-04) -------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("value,markdown,expected", [
+    ("7695", "<td>Ihre Bestellnummer</td><td>PO-7695</td>", "PO-7695"),  # D10, 12-03
+    (7695, "Your order PO-7695", "PO-7695"),
+    ("7695", "no prefixed form here, just 7695", "7695"),
+    ("7695", "PO-7695 or ORD-7695?", "7695"),  # two prefixed forms: ambiguous, kept as read
+    ("7695", "PO-17695 and PO-76950", "7695"),  # other digits are not this number
+    ("PO-7695", "PO-7695", "PO-7695"),
+    ("INV 2041", "INV-2041", "INV 2041"),  # not bare digits: untouched
+])
+def test_restore_prefix(value, markdown, expected):
+    field = {"value": value, "confidence": 0.08, "page": 1, "region": [1.0, 2.0]}
+    out = adapter.restore_prefix(field, markdown)
+    assert out["value"] == expected and out["confidence"] == 0.08 and out["page"] == 1
+
+
+def test_invoice_adapter_restores_a_bare_po_from_the_markdown():
+    content = builders.invoice_content(_golden_doc("D10"))
+    content["fields"]["PONumber"]["valueString"] = "7695"
+    content["markdown"] += "\n<table><tr><td>Ihre Bestellnummer</td><td>PO-7695</td></tr></table>\n"
+    doc = adapter.normalize("D10", "em-012", "prebuilt-invoice", content)
+    assert doc["fields"]["po_number"]["value"] == "PO-7695"
+
+
+def test_credit_note_route_needs_a_credit_note_reference(tmp_path):
+    from fops.tests.fakes import context
+
+    ctx = context(tmp_path)
+    cfg = ctx.stage_config("read-docs")
+    assert cfg["route_requires"] == {"credit_note": "credit_note"}
+    em024 = {"type": "credit_note", "references": {"credit_note": "DT-CN-0102", "invoice": "DT-INV-4371"}}
+    em028 = {"type": "credit_note", "references": {"po": "PO-7719"}}  # the dispute letter D17
+    assert read_documents.route_for(ctx, em024) == "prebuilt-invoice"
+    assert read_documents.route_for(ctx, em028) == "prebuilt-layout"
+    assert read_documents.route_for(ctx, {"type": "invoice", "references": {}}) == "prebuilt-invoice"
+    for g in GOLDEN.values():  # golden's analyzer for every document follows from golden's triage
+        for d in g["documents"]:
+            assert read_documents.route_for(ctx, g["triage"]).replace("_", "-") == d["analyzer"], d["id"]
+
+
+@pytest.mark.parametrize("text,markdown,ok", [
+    ("93.00", "EUR 93,00 net", True), ("93.00", "EUR 93.00 net", True), ("1,234.50", "1.234,50", True),
+    ("93.00", "EUR 94,00", False), ("20 lengths", "20 lengths", True), ("INV-5498", "INV 5498", False),
+])
+def test_must_contain_accepts_a_decimal_comma(text, markdown, ok):
+    assert checks.contains_number(markdown, text) is ok
+
+
+def test_doc_kind_follows_the_route_not_the_analyzer_guess():
+    assert read_documents.doc_kind("prebuilt-invoice", "credit_note", []) == "credit_note"
+    assert read_documents.doc_kind("prebuilt-invoice", "invoice", []) == "invoice"
+    assert read_documents.doc_kind("prebuilt-layout", "credit_note", []) == "letter"
+    assert read_documents.doc_kind("prebuilt-layout", "price_list", [{"sku": "X-1"}]) == "price_list"
+    assert read_documents.doc_kind("kestrel_quote", "quote", []) == "quote"

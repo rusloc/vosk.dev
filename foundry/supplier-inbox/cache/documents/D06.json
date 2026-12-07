@@ -1,0 +1,3789 @@
+{
+  "key": "2d27ee1737e147f09e49bb2d4be65d47d5abf7cd85fc193bd3fcfaa21e13e117",
+  "stage": "read-docs",
+  "item": "D06",
+  "email_id": "em-008",
+  "analyzer": "prebuilt-invoice",
+  "api_version": "2025-11-01",
+  "operation_id": "0e733c39-7cd8-491c-8df5-926950c09fae",
+  "created_at": "2026-12-03T20:22:15+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "text-embedding-3-large": 584,
+      "gpt-4.1-input": 8815,
+      "gpt-4.1-output": 618
+    }
+  },
+  "document": {
+    "id": "D06",
+    "email_id": "em-008",
+    "analyzer": "prebuilt-invoice",
+    "fields": {
+      "number": {
+        "value": "INV-2036",
+        "confidence": 0.633,
+        "page": 1,
+        "region": [
+          6.8476,
+          1.164,
+          7.4214,
+          1.1674,
+          7.4206,
+          1.3044,
+          6.8468,
+          1.301
+        ]
+      },
+      "date": {
+        "value": "2026-11-18",
+        "confidence": 0.619,
+        "page": 1,
+        "region": [
+          6.254,
+          1.3861,
+          7.4206,
+          1.3831,
+          7.421,
+          1.5284,
+          6.2544,
+          1.5314
+        ]
+      },
+      "due_date": {
+        "value": "2026-12-18",
+        "confidence": 0.555,
+        "page": 1,
+        "region": [
+          6.2542,
+          1.6051,
+          7.4206,
+          1.6033,
+          7.4208,
+          1.7489,
+          6.2544,
+          1.7507
+        ]
+      },
+      "po_number": {
+        "value": "PO-7688",
+        "confidence": 0.096,
+        "page": 1,
+        "region": [
+          6.8758,
+          1.8251,
+          7.4206,
+          1.8251,
+          7.4206,
+          1.9624,
+          6.8758,
+          1.9624
+        ]
+      },
+      "supplier_name": {
+        "value": "Alder Fasteners Ltd",
+        "confidence": 0.499,
+        "page": 1,
+        "region": [
+          2.0397,
+          5.6642,
+          3.212,
+          5.6651,
+          3.2119,
+          5.8134,
+          2.0396,
+          5.8125
+        ]
+      },
+      "subtotal": {
+        "value": 1445,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "tax": {
+        "value": 332.35,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "total": {
+        "value": 1777.35,
+        "confidence": 0.517,
+        "page": 1,
+        "region": [
+          6.8718,
+          4.9701,
+          7.3963,
+          4.9675,
+          7.3963,
+          5.1099,
+          6.8718,
+          5.1129
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "iban": {
+        "value": "IE00 ALDR 0000 0011 2233 44",
+        "confidence": null,
+        "page": 1,
+        "region": null
+      }
+    },
+    "line_items": [
+      {
+        "sku": "AF-WS-440",
+        "description": "Wood screw 4.0 x 40, countersunk, box of 200",
+        "qty": 150,
+        "unit_price": 6.9,
+        "amount": 1035,
+        "confidence": 0.341,
+        "page": 1
+      },
+      {
+        "sku": "AF-AN-M10",
+        "description": "M10 x 100 through-bolt anchor",
+        "qty": 500,
+        "unit_price": 0.82,
+        "amount": 410,
+        "confidence": 0.318,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.096,
+    "markdown": "Alder Fasteners Ltd\nFixings for trade since 1987\n\n22 Foundry Row\nKilmorran\nIreland\nwww.alder-fasteners.example\n\n\n# INVOICE\n\n\n<table>\n<tr>\n<td>Invoice no.</td>\n<td>INV-2036</td>\n</tr>\n<tr>\n<td>Invoice date</td>\n<td>18 November 2026</td>\n</tr>\n<tr>\n<td>Due date</td>\n<td>18 December 2026</td>\n</tr>\n<tr>\n<td>Your order no.</td>\n<td>PO-7688</td>\n</tr>\n</table>\n\n\nBill to\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n<table>\n<tr>\n<th>Item code</th>\n<th>Description</th>\n<th>Qty</th>\n<th>Unit price</th>\n<th>Amount</th>\n</tr>\n<tr>\n<td>AF-WS-440</td>\n<td>Wood screw 4.0 x 40, countersunk, box of 200</td>\n<td>150</td>\n<td>6.90</td>\n<td>1,035.00</td>\n</tr>\n<tr>\n<td>AF-AN-M10</td>\n<td>M10 x 100 through-bolt anchor</td>\n<td>500</td>\n<td>0.82</td>\n<td>410.00</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td>Subtotal</td>\n<td>1,445.00</td>\n</tr>\n<tr>\n<td>VAT 23%</td>\n<td>332.35</td>\n</tr>\n<tr>\n<td>Total due EUR</td>\n<td>1,777.35</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td colspan=\"2\">Payment details</td>\n</tr>\n<tr>\n<td>Account name</td>\n<td>Alder Fasteners Ltd</td>\n</tr>\n<tr>\n<td>Bank</td>\n<td>Kilmorran Commercial Bank</td>\n</tr>\n<tr>\n<td>IBAN</td>\n<td>IE00 ALDR 0000 0011 2233 44</td>\n</tr>\n<tr>\n<td>BIC</td>\n<td>ALDRIE00</td>\n</tr>\n</table>\n\n\nPayment terms: 30 days net from invoice date. Please quote the invoice number with your payment.\n\n<!-- PageFooter: Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A -->\n<!-- PageNumber: Page 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "prebuilt-invoice",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:22:04Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "Alder Fasteners Ltd\nFixings for trade since 1987\n\n22 Foundry Row\nKilmorran\nIreland\nwww.alder-fasteners.example\n\n\n# INVOICE\n\n\n<table>\n<tr>\n<td>Invoice no.</td>\n<td>INV-2036</td>\n</tr>\n<tr>\n<td>Invoice date</td>\n<td>18 November 2026</td>\n</tr>\n<tr>\n<td>Due date</td>\n<td>18 December 2026</td>\n</tr>\n<tr>\n<td>Your order no.</td>\n<td>PO-7688</td>\n</tr>\n</table>\n\n\nBill to\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n<table>\n<tr>\n<th>Item code</th>\n<th>Description</th>\n<th>Qty</th>\n<th>Unit price</th>\n<th>Amount</th>\n</tr>\n<tr>\n<td>AF-WS-440</td>\n<td>Wood screw 4.0 x 40, countersunk, box of 200</td>\n<td>150</td>\n<td>6.90</td>\n<td>1,035.00</td>\n</tr>\n<tr>\n<td>AF-AN-M10</td>\n<td>M10 x 100 through-bolt anchor</td>\n<td>500</td>\n<td>0.82</td>\n<td>410.00</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td>Subtotal</td>\n<td>1,445.00</td>\n</tr>\n<tr>\n<td>VAT 23%</td>\n<td>332.35</td>\n</tr>\n<tr>\n<td>Total due EUR</td>\n<td>1,777.35</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td colspan=\"2\">Payment details</td>\n</tr>\n<tr>\n<td>Account name</td>\n<td>Alder Fasteners Ltd</td>\n</tr>\n<tr>\n<td>Bank</td>\n<td>Kilmorran Commercial Bank</td>\n</tr>\n<tr>\n<td>IBAN</td>\n<td>IE00 ALDR 0000 0011 2233 44</td>\n</tr>\n<tr>\n<td>BIC</td>\n<td>ALDRIE00</td>\n</tr>\n</table>\n\n\nPayment terms: 30 days net from invoice date. Please quote the invoice number with your payment.\n\n<!-- PageFooter: Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A -->\n<!-- PageNumber: Page 1 -->\n",
+        "fields": {
+          "AmountDue": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 1777.35,
+                "spans": [
+                  {
+                    "offset": 954,
+                    "length": 8
+                  }
+                ],
+                "confidence": 0.747,
+                "source": "D(1,6.8718,4.9701,7.3963,4.9675,7.3963,5.1099,6.8718,5.1129)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "BalanceForward": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.93
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "BillingAddress": {
+            "type": "string",
+            "valueString": "Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "spans": [
+              {
+                "offset": 391,
+                "length": 30
+              },
+              {
+                "offset": 422,
+                "length": 11
+              },
+              {
+                "offset": 434,
+                "length": 7
+              }
+            ],
+            "confidence": 0.415,
+            "source": "D(1,0.7833,2.5584,2.5522,2.5576,2.5523,2.7121,0.7834,2.7129);D(1,0.7838,2.7413,1.4214,2.7443,1.4214,2.8949,0.7838,2.8941);D(1,0.7818,2.9276,1.2004,2.9285,1.2004,3.0653,0.7823,3.0628)"
+          },
+          "BillingAddressRecipient": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 368,
+                "length": 22
+              }
+            ],
+            "confidence": 0.613,
+            "source": "D(1,0.7803,2.3772,2.2156,2.3799,2.2153,2.5441,0.7800,2.5414)"
+          },
+          "CountryRegion": {
+            "type": "string",
+            "valueString": "IRL"
+          },
+          "CustomerAddress": {
+            "type": "string",
+            "valueString": "Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "spans": [
+              {
+                "offset": 391,
+                "length": 30
+              },
+              {
+                "offset": 422,
+                "length": 11
+              },
+              {
+                "offset": 434,
+                "length": 7
+              }
+            ],
+            "confidence": 0.554,
+            "source": "D(1,0.7833,2.5584,2.5522,2.5576,2.5523,2.7121,0.7834,2.7129);D(1,0.7838,2.7413,1.4214,2.7443,1.4214,2.8949,0.7838,2.8941);D(1,0.7818,2.9276,1.2004,2.9285,1.2004,3.0653,0.7823,3.0628)"
+          },
+          "CustomerAddressRecipient": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 368,
+                "length": 22
+              }
+            ],
+            "confidence": 0.693,
+            "source": "D(1,0.7803,2.3772,2.2156,2.3799,2.2153,2.5441,0.7800,2.5414)"
+          },
+          "CustomerId": {
+            "type": "string",
+            "confidence": 0.878
+          },
+          "CustomerName": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 368,
+                "length": 22
+              }
+            ],
+            "confidence": 0.693,
+            "source": "D(1,0.7803,2.3772,2.2156,2.3799,2.2153,2.5441,0.7800,2.5414)"
+          },
+          "CustomerTaxId": {
+            "type": "string",
+            "valueString": "IE0000451K",
+            "spans": [
+              {
+                "offset": 450,
+                "length": 10
+              }
+            ],
+            "confidence": 0.535,
+            "source": "D(1,1.2223,3.0945,1.8451,3.0976,1.8451,3.2288,1.2229,3.2257)"
+          },
+          "DueDate": {
+            "type": "date",
+            "valueDate": "2026-12-18",
+            "spans": [
+              {
+                "offset": 269,
+                "length": 16
+              }
+            ],
+            "confidence": 0.555,
+            "source": "D(1,6.2542,1.6051,7.4206,1.6033,7.4208,1.7489,6.2544,1.7507)"
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-11-18",
+            "spans": [
+              {
+                "offset": 214,
+                "length": 16
+              }
+            ],
+            "confidence": 0.619,
+            "source": "D(1,6.2540,1.3861,7.4206,1.3831,7.4210,1.5284,6.2544,1.5314)"
+          },
+          "InvoiceId": {
+            "type": "string",
+            "valueString": "INV-2036",
+            "spans": [
+              {
+                "offset": 163,
+                "length": 8
+              }
+            ],
+            "confidence": 0.633,
+            "source": "D(1,6.8476,1.1640,7.4214,1.1674,7.4206,1.3044,6.8468,1.3010)"
+          },
+          "LineItems": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Date": {
+                    "type": "date",
+                    "confidence": 0.744
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "Wood screw 4.0 x 40, countersunk, box of 200",
+                    "spans": [
+                      {
+                        "offset": 599,
+                        "length": 44
+                      }
+                    ],
+                    "confidence": 0.549,
+                    "source": "D(1,1.9136,3.7613,4.6444,3.7613,4.6444,3.9189,1.9136,3.9189)"
+                  },
+                  "ProductCode": {
+                    "type": "string",
+                    "valueString": "AF-WS-440",
+                    "spans": [
+                      {
+                        "offset": 580,
+                        "length": 9
+                      }
+                    ],
+                    "confidence": 0.419,
+                    "source": "D(1,0.7359,3.7593,1.4423,3.7633,1.4415,3.9083,0.7351,3.9043)"
+                  },
+                  "Quantity": {
+                    "type": "number",
+                    "valueNumber": 150,
+                    "spans": [
+                      {
+                        "offset": 653,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.341,
+                    "source": "D(1,5.2456,3.7671,5.4635,3.7671,5.4635,3.8983,5.2456,3.8983)"
+                  },
+                  "QuantityUnit": {
+                    "type": "string",
+                    "confidence": 0.843
+                  },
+                  "TaxAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.93
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "TaxRate": {
+                    "type": "number",
+                    "confidence": 0.508
+                  },
+                  "TotalAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 1035,
+                        "spans": [
+                          {
+                            "offset": 680,
+                            "length": 8
+                          }
+                        ],
+                        "confidence": 0.495,
+                        "source": "D(1,7.0009,3.7682,7.5134,3.7696,7.5134,3.9116,7.0009,3.9122)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "UnitPrice": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 6.9,
+                        "spans": [
+                          {
+                            "offset": 666,
+                            "length": 4
+                          }
+                        ],
+                        "confidence": 0.416,
+                        "source": "D(1,6.1818,3.7671,6.4521,3.7671,6.4521,3.8983,6.1818,3.8983)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "Date": {
+                    "type": "date",
+                    "confidence": 0.744
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "M10 x 100 through-bolt anchor",
+                    "spans": [
+                      {
+                        "offset": 728,
+                        "length": 29
+                      }
+                    ],
+                    "confidence": 0.532,
+                    "source": "D(1,1.9157,4.0494,3.7347,4.0514,3.7345,4.2153,1.9155,4.2133)"
+                  },
+                  "ProductCode": {
+                    "type": "string",
+                    "valueString": "AF-AN-M10",
+                    "spans": [
+                      {
+                        "offset": 709,
+                        "length": 9
+                      }
+                    ],
+                    "confidence": 0.502,
+                    "source": "D(1,0.7324,4.0540,1.4508,4.0548,1.4506,4.2000,0.7322,4.1992)"
+                  },
+                  "Quantity": {
+                    "type": "number",
+                    "valueNumber": 500,
+                    "spans": [
+                      {
+                        "offset": 767,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.318,
+                    "source": "D(1,5.2416,4.0628,5.4676,4.0606,5.4676,4.1934,5.2416,4.1961)"
+                  },
+                  "QuantityUnit": {
+                    "type": "string",
+                    "confidence": 0.843
+                  },
+                  "TaxAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.93
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "TaxRate": {
+                    "type": "number",
+                    "confidence": 0.508
+                  },
+                  "TotalAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 410,
+                        "spans": [
+                          {
+                            "offset": 794,
+                            "length": 6
+                          }
+                        ],
+                        "confidence": 0.427,
+                        "source": "D(1,7.0977,4.0608,7.5134,4.0601,7.5134,4.1937,7.0977,4.1926)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "UnitPrice": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 0.82,
+                        "spans": [
+                          {
+                            "offset": 780,
+                            "length": 4
+                          }
+                        ],
+                        "confidence": 0.413,
+                        "source": "D(1,6.1818,4.0583,6.4521,4.0586,6.4521,4.1927,6.1818,4.1923)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "PaymentTerm": {
+            "type": "string",
+            "valueString": "30 days net from invoice date.",
+            "spans": [
+              {
+                "offset": 1293,
+                "length": 30
+              }
+            ],
+            "confidence": 0.128,
+            "source": "D(1,1.5907,6.7352,3.0780,6.7343,3.0781,6.8843,1.5908,6.8853)"
+          },
+          "PONumber": {
+            "type": "string",
+            "valueString": "PO-7688",
+            "spans": [
+              {
+                "offset": 330,
+                "length": 7
+              }
+            ],
+            "confidence": 0.096,
+            "source": "D(1,6.8758,1.8251,7.4206,1.8251,7.4206,1.9624,6.8758,1.9624)"
+          },
+          "RemittanceAddress": {
+            "type": "string",
+            "confidence": 0.833
+          },
+          "RemittanceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.929
+          },
+          "ServiceAddress": {
+            "type": "string",
+            "confidence": 0.834
+          },
+          "ServiceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.975
+          },
+          "ShippingAddress": {
+            "type": "string",
+            "confidence": 0.61
+          },
+          "ShippingAddressRecipient": {
+            "type": "string",
+            "confidence": 0.851
+          },
+          "SubtotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 1445
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TaxDetails": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Amount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 332.35,
+                        "spans": [
+                          {
+                            "offset": 904,
+                            "length": 6
+                          }
+                        ],
+                        "confidence": 0.415,
+                        "source": "D(1,6.9727,4.7095,7.3883,4.7085,7.3883,4.8454,6.9727,4.8464)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "VAT 23%",
+                    "spans": [
+                      {
+                        "offset": 887,
+                        "length": 7
+                      }
+                    ],
+                    "confidence": 0.403,
+                    "source": "D(1,5.6411,4.7020,6.2100,4.7022,6.2100,4.8483,5.6411,4.8481)"
+                  },
+                  "NetAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.899
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "Rate": {
+                    "type": "number",
+                    "valueNumber": 0.23,
+                    "spans": [
+                      {
+                        "offset": 891,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.318,
+                    "source": "D(1,5.9327,4.7026,6.2100,4.7027,6.2100,4.8480,5.9327,4.8479)"
+                  }
+                }
+              }
+            ]
+          },
+          "TotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 1777.35,
+                "spans": [
+                  {
+                    "offset": 954,
+                    "length": 8
+                  }
+                ],
+                "confidence": 0.517,
+                "source": "D(1,6.8718,4.9701,7.3963,4.9675,7.3963,5.1099,6.8718,5.1129)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TotalDiscountAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.957
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "TotalTaxAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 332.35
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "VendorAddress": {
+            "type": "string",
+            "valueString": "22 Foundry Row Kilmorran Ireland",
+            "spans": [
+              {
+                "offset": 50,
+                "length": 14
+              },
+              {
+                "offset": 65,
+                "length": 9
+              },
+              {
+                "offset": 75,
+                "length": 7
+              }
+            ],
+            "confidence": 0.475,
+            "source": "D(1,0.6981,1.2296,1.6817,1.2366,1.6806,1.3915,0.6970,1.3845);D(1,0.7006,1.4157,1.2781,1.4155,1.2781,1.5470,0.7006,1.5470);D(1,0.6991,1.5965,1.1157,1.5934,1.1157,1.7277,0.6996,1.7291)"
+          },
+          "VendorAddressRecipient": {
+            "type": "string",
+            "valueString": "Alder Fasteners Ltd",
+            "spans": [
+              {
+                "offset": 0,
+                "length": 19
+              }
+            ],
+            "confidence": 0.609,
+            "source": "D(1,0.6978,0.7949,2.9335,0.7923,2.9338,1.0198,0.6981,1.0224)"
+          },
+          "VendorName": {
+            "type": "string",
+            "valueString": "Alder Fasteners Ltd",
+            "spans": [
+              {
+                "offset": 1072,
+                "length": 19
+              }
+            ],
+            "confidence": 0.499,
+            "source": "D(1,2.0397,5.6642,3.2120,5.6651,3.2119,5.8134,2.0396,5.8125)"
+          },
+          "VendorTaxId": {
+            "type": "string",
+            "valueString": "IE0000118A",
+            "spans": [
+              {
+                "offset": 1460,
+                "length": 10
+              }
+            ],
+            "confidence": 0.608,
+            "source": "D(1,3.8364,11.1447,4.4225,11.1443,4.4225,11.2684,3.8365,11.2707)"
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806,
+            "spans": [
+              {
+                "offset": 0,
+                "length": 1503
+              }
+            ],
+            "words": [
+              {
+                "content": "Alder",
+                "span": {
+                  "offset": 0,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.6981,0.7964,1.3174,0.7958,1.3174,1.0206,0.6981,1.0198)"
+              },
+              {
+                "content": "Fasteners",
+                "span": {
+                  "offset": 6,
+                  "length": 9
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.3778,0.7958,2.4766,0.7936,2.4766,1.0203,1.3778,1.0207)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 16,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.5484,0.7934,2.9335,0.7923,2.9335,1.0197,2.5484,1.0202)"
+              },
+              {
+                "content": "Fixings",
+                "span": {
+                  "offset": 20,
+                  "length": 7
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.6981,1.0364,1.0509,1.037,1.0509,1.1706,0.6981,1.1704)"
+              },
+              {
+                "content": "for",
+                "span": {
+                  "offset": 28,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0818,1.037,1.2185,1.037,1.2185,1.1705,1.0818,1.1706)"
+              },
+              {
+                "content": "trade",
+                "span": {
+                  "offset": 32,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.2405,1.037,1.4941,1.0365,1.4941,1.1696,1.2405,1.1704)"
+              },
+              {
+                "content": "since",
+                "span": {
+                  "offset": 38,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,1.5272,1.0364,1.7874,1.0353,1.7874,1.1682,1.5272,1.1695)"
+              },
+              {
+                "content": "1987",
+                "span": {
+                  "offset": 44,
+                  "length": 4
+                },
+                "confidence": 0.989,
+                "source": "D(1,1.8227,1.0351,2.074,1.0338,2.074,1.1663,1.8227,1.1679)"
+              },
+              {
+                "content": "22",
+                "span": {
+                  "offset": 50,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.6981,1.2306,0.8465,1.2308,0.8465,1.3831,0.6981,1.3828)"
+              },
+              {
+                "content": "Foundry",
+                "span": {
+                  "offset": 53,
+                  "length": 7
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.8823,1.2309,1.371,1.2344,1.371,1.3866,0.8823,1.3831)"
+              },
+              {
+                "content": "Row",
+                "span": {
+                  "offset": 61,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.4043,1.2349,1.6806,1.2395,1.6806,1.3915,1.4043,1.3871)"
+              },
+              {
+                "content": "Kilmorran",
+                "span": {
+                  "offset": 65,
+                  "length": 9
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7006,1.4157,1.2781,1.4155,1.2781,1.547,0.7006,1.547)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 75,
+                  "length": 7
+                },
+                "confidence": 0.657,
+                "source": "D(1,0.6991,1.5965,1.1157,1.5934,1.1157,1.7277,0.6996,1.7291)"
+              },
+              {
+                "content": "www.alder-fasteners.example",
+                "span": {
+                  "offset": 83,
+                  "length": 27
+                },
+                "confidence": 0.876,
+                "source": "D(1,0.694,1.772,2.179,1.7701,2.179,1.9009,0.695,1.8982)"
+              },
+              {
+                "content": "INVOICE",
+                "span": {
+                  "offset": 115,
+                  "length": 7
+                },
+                "confidence": 0.988,
+                "source": "D(1,6.549,0.8243,7.4206,0.8227,7.4206,1.022,6.549,1.0249)"
+              },
+              {
+                "content": "Invoice",
+                "span": {
+                  "offset": 142,
+                  "length": 7
+                },
+                "confidence": 0.962,
+                "source": "D(1,4.253,1.1949,4.6127,1.1967,4.6127,1.3153,4.253,1.3133)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 150,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.6473,1.1968,4.7692,1.1971,4.7692,1.3163,4.6473,1.3155)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 152,
+                  "length": 1
+                },
+                "confidence": 0.996,
+                "source": "D(1,4.7753,1.1971,4.8058,1.1972,4.8058,1.3165,4.7753,1.3163)"
+              },
+              {
+                "content": "INV",
+                "span": {
+                  "offset": 163,
+                  "length": 3
+                },
+                "confidence": 0.992,
+                "source": "D(1,6.8476,1.1668,7.0669,1.1654,7.0669,1.2999,6.8476,1.3001)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 166,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,7.0692,1.1654,7.1117,1.1656,7.1117,1.3002,7.0692,1.2999)"
+              },
+              {
+                "content": "2036",
+                "span": {
+                  "offset": 167,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,7.1095,1.1656,7.4206,1.1695,7.4206,1.3044,7.1095,1.3002)"
+              },
+              {
+                "content": "Invoice",
+                "span": {
+                  "offset": 192,
+                  "length": 7
+                },
+                "confidence": 0.965,
+                "source": "D(1,4.253,1.4176,4.6084,1.4173,4.6084,1.5348,4.253,1.5344)"
+              },
+              {
+                "content": "date",
+                "span": {
+                  "offset": 200,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.6414,1.4173,4.8744,1.4178,4.8744,1.5354,4.6414,1.5348)"
+              },
+              {
+                "content": "18",
+                "span": {
+                  "offset": 214,
+                  "length": 2
+                },
+                "confidence": 0.991,
+                "source": "D(1,6.2544,1.3867,6.3977,1.3861,6.3977,1.5289,6.2544,1.5297)"
+              },
+              {
+                "content": "November",
+                "span": {
+                  "offset": 217,
+                  "length": 8
+                },
+                "confidence": 0.992,
+                "source": "D(1,6.4366,1.3859,7.0853,1.384,7.0853,1.5273,6.4366,1.5287)"
+              },
+              {
+                "content": "2026",
+                "span": {
+                  "offset": 226,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,7.112,1.384,7.4206,1.3839,7.4206,1.5284,7.112,1.5274)"
+              },
+              {
+                "content": "Due",
+                "span": {
+                  "offset": 251,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,4.257,1.6415,4.4639,1.641,4.4639,1.7579,4.257,1.758)"
+              },
+              {
+                "content": "date",
+                "span": {
+                  "offset": 255,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.4929,1.6411,4.7211,1.6429,4.7211,1.7598,4.4929,1.758)"
+              },
+              {
+                "content": "18",
+                "span": {
+                  "offset": 269,
+                  "length": 2
+                },
+                "confidence": 0.954,
+                "source": "D(1,6.2544,1.6055,6.4026,1.6056,6.4026,1.7502,6.2544,1.7507)"
+              },
+              {
+                "content": "December",
+                "span": {
+                  "offset": 272,
+                  "length": 8
+                },
+                "confidence": 0.986,
+                "source": "D(1,6.4439,1.6056,7.0853,1.6047,7.0853,1.749,6.4439,1.7501)"
+              },
+              {
+                "content": "2026",
+                "span": {
+                  "offset": 281,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,7.1096,1.6046,7.4206,1.6033,7.4206,1.7489,7.1096,1.749)"
+              },
+              {
+                "content": "Your",
+                "span": {
+                  "offset": 306,
+                  "length": 4
+                },
+                "confidence": 0.995,
+                "source": "D(1,4.253,1.8611,4.5027,1.8604,4.5027,1.9846,4.253,1.985)"
+              },
+              {
+                "content": "order",
+                "span": {
+                  "offset": 311,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,4.5254,1.8605,4.7957,1.8613,4.7957,1.9852,4.5254,1.9846)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 317,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,4.8204,1.8615,4.9422,1.8623,4.9422,1.9858,4.8204,1.9853)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 319,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.9442,1.8623,4.9793,1.8625,4.9793,1.9859,4.9442,1.9858)"
+              },
+              {
+                "content": "PO",
+                "span": {
+                  "offset": 330,
+                  "length": 2
+                },
+                "confidence": 0.973,
+                "source": "D(1,6.8758,1.8256,7.0687,1.8251,7.0687,1.9618,6.8758,1.9615)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 332,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.0733,1.8251,7.1164,1.8251,7.1164,1.9619,7.0733,1.9619)"
+              },
+              {
+                "content": "7688",
+                "span": {
+                  "offset": 333,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,7.1141,1.8251,7.4206,1.8256,7.4206,1.9624,7.1141,1.9619)"
+              },
+              {
+                "content": "Bill",
+                "span": {
+                  "offset": 360,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7853,2.2343,0.9341,2.238,0.9341,2.3604,0.7853,2.357)"
+              },
+              {
+                "content": "to",
+                "span": {
+                  "offset": 365,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.9635,2.2381,1.0673,2.2351,1.0673,2.3578,0.9635,2.3605)"
+              },
+              {
+                "content": "Kestrel",
+                "span": {
+                  "offset": 368,
+                  "length": 7
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.7803,2.3841,1.2287,2.3805,1.2291,2.5392,0.7808,2.5414)"
+              },
+              {
+                "content": "Supply",
+                "span": {
+                  "offset": 376,
+                  "length": 6
+                },
+                "confidence": 0.992,
+                "source": "D(1,1.2709,2.3802,1.7114,2.3791,1.7116,2.5381,1.2713,2.539)"
+              },
+              {
+                "content": "Co",
+                "span": {
+                  "offset": 383,
+                  "length": 2
+                },
+                "confidence": 0.963,
+                "source": "D(1,1.7431,2.379,1.9172,2.3795,1.9173,2.5382,1.7433,2.538)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 385,
+                  "length": 1
+                },
+                "confidence": 0.959,
+                "source": "D(1,1.9225,2.3795,1.9541,2.3796,1.9542,2.5383,1.9226,2.5382)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 387,
+                  "length": 3
+                },
+                "confidence": 0.955,
+                "source": "D(1,1.999,2.3798,2.2153,2.3804,2.2153,2.5385,1.999,2.5383)"
+              },
+              {
+                "content": "Unit",
+                "span": {
+                  "offset": 391,
+                  "length": 4
+                },
+                "confidence": 0.959,
+                "source": "D(1,0.7833,2.559,1.0276,2.5586,1.028,2.7119,0.7838,2.712)"
+              },
+              {
+                "content": "7",
+                "span": {
+                  "offset": 396,
+                  "length": 1
+                },
+                "confidence": 0.977,
+                "source": "D(1,1.0584,2.5586,1.1278,2.5585,1.1282,2.7119,1.0588,2.7119)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 397,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.133,2.5585,1.1613,2.5584,1.1617,2.7118,1.1334,2.7119)"
+              },
+              {
+                "content": "Millrace",
+                "span": {
+                  "offset": 399,
+                  "length": 8
+                },
+                "confidence": 0.993,
+                "source": "D(1,1.2024,2.5584,1.6549,2.558,1.6552,2.7118,1.2028,2.7118)"
+              },
+              {
+                "content": "Business",
+                "span": {
+                  "offset": 408,
+                  "length": 8
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.696,2.558,2.2257,2.558,2.2258,2.7119,1.6963,2.7118)"
+              },
+              {
+                "content": "Park",
+                "span": {
+                  "offset": 417,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.2668,2.558,2.5522,2.5581,2.5522,2.7121,2.2669,2.712)"
+              },
+              {
+                "content": "Ballyderrin",
+                "span": {
+                  "offset": 422,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7838,2.7413,1.4214,2.7443,1.4214,2.8949,0.7838,2.8941)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 434,
+                  "length": 7
+                },
+                "confidence": 0.705,
+                "source": "D(1,0.7818,2.9276,1.2004,2.9285,1.2004,3.0653,0.7823,3.0628)"
+              },
+              {
+                "content": "VAT",
+                "span": {
+                  "offset": 442,
+                  "length": 3
+                },
+                "confidence": 0.937,
+                "source": "D(1,0.7763,3.0996,1.0047,3.0964,1.0054,3.2276,0.7773,3.2308)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 446,
+                  "length": 2
+                },
+                "confidence": 0.924,
+                "source": "D(1,1.0327,3.096,1.1555,3.0946,1.1561,3.2258,1.0334,3.2272)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 448,
+                  "length": 1
+                },
+                "confidence": 0.961,
+                "source": "D(1,1.1576,3.0946,1.1813,3.0946,1.182,3.2257,1.1583,3.2258)"
+              },
+              {
+                "content": "IE0000451K",
+                "span": {
+                  "offset": 450,
+                  "length": 10
+                },
+                "confidence": 0.728,
+                "source": "D(1,1.2223,3.0945,1.8451,3.0976,1.8451,3.2288,1.2229,3.2257)"
+              },
+              {
+                "content": "Item",
+                "span": {
+                  "offset": 480,
+                  "length": 4
+                },
+                "confidence": 0.92,
+                "source": "D(1,0.7389,3.4807,1.007,3.476,1.0076,3.6157,0.7399,3.6204)"
+              },
+              {
+                "content": "code",
+                "span": {
+                  "offset": 485,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.049,3.4761,1.3729,3.4823,1.3729,3.622,1.0495,3.6158)"
+              },
+              {
+                "content": "Description",
+                "span": {
+                  "offset": 499,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.9197,3.4771,2.6591,3.4788,2.6591,3.6325,1.9197,3.6334)"
+              },
+              {
+                "content": "Qty",
+                "span": {
+                  "offset": 520,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,5.2416,3.4819,5.4716,3.4819,5.4716,3.6302,5.2416,3.6302)"
+              },
+              {
+                "content": "Unit",
+                "span": {
+                  "offset": 533,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.8307,3.4792,6.0974,3.4736,6.0974,3.6276,5.8307,3.6332)"
+              },
+              {
+                "content": "price",
+                "span": {
+                  "offset": 538,
+                  "length": 5
+                },
+                "confidence": 0.999,
+                "source": "D(1,6.1259,3.4735,6.4521,3.4772,6.4521,3.6312,6.1259,3.6275)"
+              },
+              {
+                "content": "Amount",
+                "span": {
+                  "offset": 553,
+                  "length": 6
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.0009,3.4785,7.5174,3.4786,7.5174,3.6151,7.0009,3.6141)"
+              },
+              {
+                "content": "AF",
+                "span": {
+                  "offset": 580,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7359,3.761,0.91,3.7607,0.9104,3.9033,0.7364,3.9036)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 582,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.91,3.7607,0.9587,3.7606,0.9591,3.9032,0.9104,3.9033)"
+              },
+              {
+                "content": "WS",
+                "span": {
+                  "offset": 583,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.9471,3.7606,1.1607,3.7618,1.1609,3.9044,0.9475,3.9032)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 585,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.163,3.7619,1.2094,3.7622,1.2096,3.9048,1.1632,3.9044)"
+              },
+              {
+                "content": "440",
+                "span": {
+                  "offset": 586,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.2025,3.7621,1.4415,3.7657,1.4415,3.9083,1.2026,3.9047)"
+              },
+              {
+                "content": "Wood",
+                "span": {
+                  "offset": 599,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.9136,3.7613,2.2627,3.7623,2.2627,3.9168,1.9136,3.9154)"
+              },
+              {
+                "content": "screw",
+                "span": {
+                  "offset": 604,
+                  "length": 5
+                },
+                "confidence": 0.966,
+                "source": "D(1,2.3041,3.7624,2.6506,3.7633,2.6506,3.9182,2.3041,3.9169)"
+              },
+              {
+                "content": "4.0",
+                "span": {
+                  "offset": 610,
+                  "length": 3
+                },
+                "confidence": 0.877,
+                "source": "D(1,2.6765,3.7634,2.8653,3.7638,2.8653,3.9189,2.6765,3.9183)"
+              },
+              {
+                "content": "x",
+                "span": {
+                  "offset": 614,
+                  "length": 1
+                },
+                "confidence": 0.784,
+                "source": "D(1,2.9015,3.7638,2.9713,3.7639,2.9713,3.9189,2.9015,3.9189)"
+              },
+              {
+                "content": "40",
+                "span": {
+                  "offset": 616,
+                  "length": 2
+                },
+                "confidence": 0.88,
+                "source": "D(1,2.9997,3.7639,3.1497,3.7639,3.1497,3.9189,2.9997,3.9189)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 618,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.1575,3.7639,3.1859,3.7639,3.1859,3.9189,3.1575,3.9189)"
+              },
+              {
+                "content": "countersunk",
+                "span": {
+                  "offset": 620,
+                  "length": 11
+                },
+                "confidence": 0.989,
+                "source": "D(1,3.2299,3.7639,3.954,3.7636,3.954,3.9181,3.2299,3.9189)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 631,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,3.9488,3.7637,3.9798,3.7636,3.9798,3.918,3.9488,3.9181)"
+              },
+              {
+                "content": "box",
+                "span": {
+                  "offset": 633,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,4.0238,3.7635,4.2358,3.7631,4.2358,3.917,4.0238,3.9178)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 637,
+                  "length": 2
+                },
+                "confidence": 0.985,
+                "source": "D(1,4.272,3.763,4.391,3.7627,4.391,3.9164,4.272,3.9169)"
+              },
+              {
+                "content": "200",
+                "span": {
+                  "offset": 640,
+                  "length": 3
+                },
+                "confidence": 0.93,
+                "source": "D(1,4.4168,3.7627,4.6444,3.7622,4.6444,3.9155,4.4168,3.9163)"
+              },
+              {
+                "content": "150",
+                "span": {
+                  "offset": 653,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.2456,3.7671,5.4635,3.7671,5.4635,3.8983,5.2456,3.8983)"
+              },
+              {
+                "content": "6.90",
+                "span": {
+                  "offset": 666,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.1818,3.7671,6.4521,3.7671,6.4521,3.8983,6.1818,3.8983)"
+              },
+              {
+                "content": "1,035.00",
+                "span": {
+                  "offset": 680,
+                  "length": 8
+                },
+                "confidence": 0.984,
+                "source": "D(1,7.0009,3.7682,7.5134,3.7696,7.5134,3.9116,7.0009,3.9122)"
+              },
+              {
+                "content": "AF",
+                "span": {
+                  "offset": 709,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7324,4.0558,0.9119,4.0568,0.9123,4.1986,0.7329,4.1961)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 711,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.9119,4.0568,0.9568,4.057,0.9572,4.1992,0.9123,4.1986)"
+              },
+              {
+                "content": "AN",
+                "span": {
+                  "offset": 712,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.9497,4.057,1.1317,4.0569,1.1319,4.1996,0.9501,4.1991)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 714,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.1388,4.0569,1.1789,4.0568,1.1791,4.1997,1.139,4.1996)"
+              },
+              {
+                "content": "M10",
+                "span": {
+                  "offset": 715,
+                  "length": 3
+                },
+                "confidence": 0.99,
+                "source": "D(1,1.1836,4.0568,1.4506,4.0548,1.4506,4.1969,1.1838,4.1997)"
+              },
+              {
+                "content": "M10",
+                "span": {
+                  "offset": 728,
+                  "length": 3
+                },
+                "confidence": 0.933,
+                "source": "D(1,1.9157,4.0494,2.1782,4.0502,2.1782,4.2129,1.9157,4.212)"
+              },
+              {
+                "content": "x",
+                "span": {
+                  "offset": 732,
+                  "length": 1
+                },
+                "confidence": 0.736,
+                "source": "D(1,2.208,4.0503,2.2865,4.0506,2.2865,4.2133,2.208,4.213)"
+              },
+              {
+                "content": "100",
+                "span": {
+                  "offset": 734,
+                  "length": 3
+                },
+                "confidence": 0.961,
+                "source": "D(1,2.3217,4.0507,2.5355,4.0514,2.5355,4.214,2.3217,4.2134)"
+              },
+              {
+                "content": "through",
+                "span": {
+                  "offset": 738,
+                  "length": 7
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.5652,4.0514,3.0199,4.0521,3.02,4.2137,2.5652,4.214)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 745,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,3.0199,4.0521,3.066,4.0522,3.066,4.2137,3.02,4.2137)"
+              },
+              {
+                "content": "bolt",
+                "span": {
+                  "offset": 746,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,3.0687,4.0522,3.2852,4.0522,3.2852,4.2129,3.0687,4.2137)"
+              },
+              {
+                "content": "anchor",
+                "span": {
+                  "offset": 751,
+                  "length": 6
+                },
+                "confidence": 0.995,
+                "source": "D(1,3.3123,4.0522,3.7345,4.0521,3.7345,4.2108,3.3123,4.2128)"
+              },
+              {
+                "content": "500",
+                "span": {
+                  "offset": 767,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.2416,4.0628,5.4676,4.0606,5.4676,4.1934,5.2416,4.1961)"
+              },
+              {
+                "content": "0.82",
+                "span": {
+                  "offset": 780,
+                  "length": 4
+                },
+                "confidence": 0.994,
+                "source": "D(1,6.1818,4.0583,6.4521,4.0586,6.4521,4.1927,6.1818,4.1923)"
+              },
+              {
+                "content": "410.00",
+                "span": {
+                  "offset": 794,
+                  "length": 6
+                },
+                "confidence": 0.993,
+                "source": "D(1,7.0977,4.0608,7.5134,4.0601,7.5134,4.1937,7.0977,4.1926)"
+              },
+              {
+                "content": "Subtotal",
+                "span": {
+                  "offset": 840,
+                  "length": 8
+                },
+                "confidence": 0.995,
+                "source": "D(1,5.7137,4.4453,6.2141,4.4464,6.2141,4.5827,5.7137,4.5827)"
+              },
+              {
+                "content": "1,445.00",
+                "span": {
+                  "offset": 858,
+                  "length": 8
+                },
+                "confidence": 0.977,
+                "source": "D(1,6.8758,4.4471,7.3883,4.4437,7.3883,4.5857,6.8758,4.588)"
+              },
+              {
+                "content": "VAT",
+                "span": {
+                  "offset": 887,
+                  "length": 3
+                },
+                "confidence": 0.982,
+                "source": "D(1,5.6411,4.702,5.9066,4.703,5.9066,4.8475,5.6411,4.8481)"
+              },
+              {
+                "content": "23",
+                "span": {
+                  "offset": 891,
+                  "length": 2
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.9327,4.7031,6.0844,4.703,6.0844,4.8477,5.9327,4.8475)"
+              },
+              {
+                "content": "%",
+                "span": {
+                  "offset": 893,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,6.082,4.703,6.21,4.7027,6.21,4.848,6.082,4.8477)"
+              },
+              {
+                "content": "332.35",
+                "span": {
+                  "offset": 904,
+                  "length": 6
+                },
+                "confidence": 0.996,
+                "source": "D(1,6.9727,4.7095,7.3883,4.7085,7.3883,4.8454,6.9727,4.8464)"
+              },
+              {
+                "content": "Total",
+                "span": {
+                  "offset": 931,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,5.29,4.966,5.6125,4.9656,5.6125,5.1115,5.29,5.1097)"
+              },
+              {
+                "content": "due",
+                "span": {
+                  "offset": 937,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.6462,4.9655,5.8844,4.9648,5.8844,5.1111,5.6462,5.1115)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 941,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.9253,4.9646,6.2141,4.9632,6.2141,5.1084,5.9253,5.1109)"
+              },
+              {
+                "content": "1,777.35",
+                "span": {
+                  "offset": 954,
+                  "length": 8
+                },
+                "confidence": 0.985,
+                "source": "D(1,6.8718,4.9701,7.3963,4.9675,7.3963,5.1099,6.8718,5.1129)"
+              },
+              {
+                "content": "Payment",
+                "span": {
+                  "offset": 1014,
+                  "length": 7
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.8615,5.4207,1.4215,5.4209,1.4218,5.5747,0.862,5.577)"
+              },
+              {
+                "content": "details",
+                "span": {
+                  "offset": 1022,
+                  "length": 7
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.4522,5.4208,1.8844,5.4181,1.8844,5.5725,1.4524,5.5746)"
+              },
+              {
+                "content": "Account",
+                "span": {
+                  "offset": 1050,
+                  "length": 7
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.8585,5.7091,1.2704,5.7091,1.2709,5.8317,0.8595,5.8317)"
+              },
+              {
+                "content": "name",
+                "span": {
+                  "offset": 1058,
+                  "length": 4
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2975,5.7091,1.5908,5.7091,1.5908,5.8317,1.2979,5.8317)"
+              },
+              {
+                "content": "Alder",
+                "span": {
+                  "offset": 1072,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,2.0397,5.665,2.3645,5.665,2.3653,5.8099,2.0408,5.8125)"
+              },
+              {
+                "content": "Fasteners",
+                "span": {
+                  "offset": 1078,
+                  "length": 9
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.3987,5.665,2.9775,5.665,2.9777,5.8105,2.3994,5.8096)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 1088,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,3.0166,5.665,3.2119,5.6651,3.2119,5.8124,3.0167,5.8108)"
+              },
+              {
+                "content": "Bank",
+                "span": {
+                  "offset": 1112,
+                  "length": 4
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.8615,5.9543,1.1379,5.9543,1.1379,6.0684,0.8625,6.0684)"
+              },
+              {
+                "content": "Kilmorran",
+                "span": {
+                  "offset": 1126,
+                  "length": 9
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.0438,5.916,2.6054,5.9132,2.6067,6.0615,2.0458,6.0643)"
+              },
+              {
+                "content": "Commercial",
+                "span": {
+                  "offset": 1136,
+                  "length": 10
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.6449,5.9134,3.3525,5.9175,3.3529,6.0658,2.6462,6.0616)"
+              },
+              {
+                "content": "Bank",
+                "span": {
+                  "offset": 1147,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,3.3945,5.918,3.7062,5.9217,3.7062,6.07,3.3949,6.0663)"
+              },
+              {
+                "content": "IBAN",
+                "span": {
+                  "offset": 1172,
+                  "length": 4
+                },
+                "confidence": 0.986,
+                "source": "D(1,0.8681,6.2053,1.1399,6.2053,1.1399,6.3194,0.8681,6.3194)"
+              },
+              {
+                "content": "IE00",
+                "span": {
+                  "offset": 1186,
+                  "length": 4
+                },
+                "confidence": 0.912,
+                "source": "D(1,2.0448,6.1654,2.3156,6.1654,2.3156,6.3137,2.0448,6.3137)"
+              },
+              {
+                "content": "ALDR",
+                "span": {
+                  "offset": 1191,
+                  "length": 4
+                },
+                "confidence": 0.992,
+                "source": "D(1,2.35,6.1654,2.702,6.1654,2.702,6.3137,2.35,6.3137)"
+              },
+              {
+                "content": "0000",
+                "span": {
+                  "offset": 1196,
+                  "length": 4
+                },
+                "confidence": 0.96,
+                "source": "D(1,2.7414,6.1654,3.0343,6.1654,3.0343,6.3137,2.7414,6.3137)"
+              },
+              {
+                "content": "0011",
+                "span": {
+                  "offset": 1201,
+                  "length": 4
+                },
+                "confidence": 0.945,
+                "source": "D(1,3.0737,6.1654,3.3519,6.1654,3.3519,6.3137,3.0737,6.3137)"
+              },
+              {
+                "content": "2233",
+                "span": {
+                  "offset": 1206,
+                  "length": 4
+                },
+                "confidence": 0.929,
+                "source": "D(1,3.4011,6.1654,3.6965,6.1654,3.6965,6.3137,3.4011,6.3137)"
+              },
+              {
+                "content": "44",
+                "span": {
+                  "offset": 1211,
+                  "length": 2
+                },
+                "confidence": 0.975,
+                "source": "D(1,3.726,6.1654,3.8959,6.1654,3.8959,6.3137,3.726,6.3137)"
+              },
+              {
+                "content": "BIC",
+                "span": {
+                  "offset": 1234,
+                  "length": 3
+                },
+                "confidence": 0.988,
+                "source": "D(1,0.8635,6.4508,1.0653,6.4496,1.0653,6.5751,0.8635,6.5763)"
+              },
+              {
+                "content": "ALDRIE00",
+                "span": {
+                  "offset": 1247,
+                  "length": 8
+                },
+                "confidence": 0.942,
+                "source": "D(1,2.0387,6.4246,2.6813,6.4238,2.6813,6.5656,2.0387,6.5684)"
+              },
+              {
+                "content": "Payment",
+                "span": {
+                  "offset": 1278,
+                  "length": 7
+                },
+                "confidence": 0.993,
+                "source": "D(1,0.7803,6.7366,1.2314,6.736,1.2318,6.8842,0.7808,6.8844)"
+              },
+              {
+                "content": "terms",
+                "span": {
+                  "offset": 1286,
+                  "length": 5
+                },
+                "confidence": 0.987,
+                "source": "D(1,1.2537,6.736,1.5288,6.7357,1.5292,6.8841,1.2541,6.8842)"
+              },
+              {
+                "content": ":",
+                "span": {
+                  "offset": 1291,
+                  "length": 1
+                },
+                "confidence": 0.992,
+                "source": "D(1,1.5313,6.7357,1.556,6.7357,1.5565,6.8841,1.5317,6.8841)"
+              },
+              {
+                "content": "30",
+                "span": {
+                  "offset": 1293,
+                  "length": 2
+                },
+                "confidence": 0.945,
+                "source": "D(1,1.5907,6.7356,1.7097,6.7355,1.7101,6.884,1.5912,6.8841)"
+              },
+              {
+                "content": "days",
+                "span": {
+                  "offset": 1296,
+                  "length": 4
+                },
+                "confidence": 0.972,
+                "source": "D(1,1.7444,6.7355,1.9848,6.7352,1.9852,6.8839,1.7448,6.884)"
+              },
+              {
+                "content": "net",
+                "span": {
+                  "offset": 1301,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.017,6.7351,2.1732,6.735,2.1735,6.8838,2.0174,6.8839)"
+              },
+              {
+                "content": "from",
+                "span": {
+                  "offset": 1305,
+                  "length": 4
+                },
+                "confidence": 0.994,
+                "source": "D(1,2.2005,6.7349,2.4136,6.7347,2.4139,6.8837,2.2008,6.8838)"
+              },
+              {
+                "content": "invoice",
+                "span": {
+                  "offset": 1310,
+                  "length": 7
+                },
+                "confidence": 0.981,
+                "source": "D(1,2.4508,6.7347,2.7953,6.735,2.7956,6.884,2.4511,6.8837)"
+              },
+              {
+                "content": "date",
+                "span": {
+                  "offset": 1318,
+                  "length": 4
+                },
+                "confidence": 0.188,
+                "source": "D(1,2.8275,6.7351,3.0481,6.7353,3.0484,6.8843,2.8278,6.8841)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1322,
+                  "length": 1
+                },
+                "confidence": 0.846,
+                "source": "D(1,3.053,6.7353,3.0778,6.7353,3.0781,6.8843,3.0533,6.8843)"
+              },
+              {
+                "content": "Please",
+                "span": {
+                  "offset": 1324,
+                  "length": 6
+                },
+                "confidence": 0.198,
+                "source": "D(1,3.1175,6.7353,3.4397,6.7356,3.4399,6.8846,3.1177,6.8843)"
+              },
+              {
+                "content": "quote",
+                "span": {
+                  "offset": 1331,
+                  "length": 5
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.4694,6.7357,3.7545,6.7359,3.7546,6.8849,3.4697,6.8847)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 1337,
+                  "length": 3
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.7842,6.7359,3.9403,6.7361,3.9405,6.8851,3.7844,6.885)"
+              },
+              {
+                "content": "invoice",
+                "span": {
+                  "offset": 1341,
+                  "length": 7
+                },
+                "confidence": 0.991,
+                "source": "D(1,3.975,6.7361,4.3096,6.737,4.3098,6.8858,3.9752,6.8851)"
+              },
+              {
+                "content": "number",
+                "span": {
+                  "offset": 1349,
+                  "length": 6
+                },
+                "confidence": 0.995,
+                "source": "D(1,4.3443,6.7371,4.7285,6.7382,4.7286,6.8868,4.3445,6.8859)"
+              },
+              {
+                "content": "with",
+                "span": {
+                  "offset": 1356,
+                  "length": 4
+                },
+                "confidence": 0.991,
+                "source": "D(1,4.7533,6.7383,4.954,6.7389,4.9541,6.8873,4.7534,6.8868)"
+              },
+              {
+                "content": "your",
+                "span": {
+                  "offset": 1361,
+                  "length": 4
+                },
+                "confidence": 0.992,
+                "source": "D(1,4.9813,6.739,5.2019,6.7396,5.2019,6.8879,4.9814,6.8874)"
+              },
+              {
+                "content": "payment",
+                "span": {
+                  "offset": 1366,
+                  "length": 7
+                },
+                "confidence": 0.987,
+                "source": "D(1,5.2267,6.7397,5.6604,6.741,5.6604,6.8889,5.2267,6.8879)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1373,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,5.6604,6.741,5.6976,6.7411,5.6976,6.889,5.6604,6.8889)"
+              },
+              {
+                "content": "Alder",
+                "span": {
+                  "offset": 1393,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.6915,11.1511,0.952,11.1504,0.9529,11.2756,0.6925,11.2755)"
+              },
+              {
+                "content": "Fasteners",
+                "span": {
+                  "offset": 1399,
+                  "length": 9
+                },
+                "confidence": 0.993,
+                "source": "D(1,0.9793,11.1503,1.4373,11.1489,1.4381,11.2756,0.9803,11.2756)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 1409,
+                  "length": 3
+                },
+                "confidence": 0.981,
+                "source": "D(1,1.4688,11.1488,1.6116,11.1484,1.6124,11.2756,1.4696,11.2756)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1413,
+                  "length": 1
+                },
+                "confidence": 0.964,
+                "source": "D(1,1.639,11.1483,1.6684,11.1482,1.6691,11.2756,1.6397,11.2756)"
+              },
+              {
+                "content": "22",
+                "span": {
+                  "offset": 1415,
+                  "length": 2
+                },
+                "confidence": 0.94,
+                "source": "D(1,1.6936,11.1481,1.8112,11.1478,1.8119,11.2756,1.6943,11.2756)"
+              },
+              {
+                "content": "Foundry",
+                "span": {
+                  "offset": 1418,
+                  "length": 7
+                },
+                "confidence": 0.97,
+                "source": "D(1,1.8427,11.1477,2.2314,11.1469,2.232,11.2751,1.8434,11.2756)"
+              },
+              {
+                "content": "Row",
+                "span": {
+                  "offset": 1426,
+                  "length": 3
+                },
+                "confidence": 0.999,
+                "source": "D(1,2.2587,11.1468,2.4604,11.1465,2.4609,11.2747,2.2593,11.275)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1429,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.4583,11.1465,2.4856,11.1464,2.4861,11.2746,2.4588,11.2747)"
+              },
+              {
+                "content": "Kilmorran",
+                "span": {
+                  "offset": 1431,
+                  "length": 9
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.5171,11.1463,2.9624,11.1455,2.9628,11.2737,2.5176,11.2745)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1440,
+                  "length": 1
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.9645,11.1455,2.9897,11.1455,2.9901,11.2736,2.9649,11.2737)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 1442,
+                  "length": 7
+                },
+                "confidence": 0.795,
+                "source": "D(1,3.0276,11.1454,3.3343,11.145,3.3346,11.2727,3.0279,11.2736)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1450,
+                  "length": 1
+                },
+                "confidence": 0.966,
+                "source": "D(1,3.3679,11.145,3.3973,11.145,3.3976,11.2724,3.3682,11.2725)"
+              },
+              {
+                "content": "VAT",
+                "span": {
+                  "offset": 1452,
+                  "length": 3
+                },
+                "confidence": 0.328,
+                "source": "D(1,3.4246,11.145,3.6347,11.1448,3.6349,11.2715,3.4249,11.2723)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 1456,
+                  "length": 2
+                },
+                "confidence": 0.499,
+                "source": "D(1,3.6599,11.1448,3.7754,11.1447,3.7756,11.2709,3.6601,11.2714)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1458,
+                  "length": 1
+                },
+                "confidence": 0.878,
+                "source": "D(1,3.7775,11.1447,3.7985,11.1447,3.7987,11.2708,3.7777,11.2709)"
+              },
+              {
+                "content": "IE0000118A",
+                "span": {
+                  "offset": 1460,
+                  "length": 10
+                },
+                "confidence": 0.716,
+                "source": "D(1,3.8364,11.1447,4.4225,11.1443,4.4225,11.2684,3.8365,11.2707)"
+              },
+              {
+                "content": "Page",
+                "span": {
+                  "offset": 1492,
+                  "length": 4
+                },
+                "confidence": 0.987,
+                "source": "D(1,7.2107,11.1497,7.4616,11.154,7.4616,11.2795,7.2107,11.2752)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1497,
+                  "length": 1
+                },
+                "confidence": 0.973,
+                "source": "D(1,7.4937,11.1552,7.5537,11.1574,7.5537,11.2829,7.4937,11.2807)"
+              }
+            ],
+            "lines": [
+              {
+                "content": "Alder Fasteners Ltd",
+                "source": "D(1,0.6978,0.7955,2.9335,0.7923,2.9338,1.0197,0.6981,1.0209)",
+                "span": {
+                  "offset": 0,
+                  "length": 19
+                }
+              },
+              {
+                "content": "Fixings for trade since 1987",
+                "source": "D(1,0.6978,1.0364,2.074,1.0338,2.0743,1.1689,0.6981,1.1715)",
+                "span": {
+                  "offset": 20,
+                  "length": 28
+                }
+              },
+              {
+                "content": "22 Foundry Row",
+                "source": "D(1,0.6981,1.2283,1.682,1.237,1.6806,1.3915,0.6967,1.3828)",
+                "span": {
+                  "offset": 50,
+                  "length": 14
+                }
+              },
+              {
+                "content": "Kilmorran",
+                "source": "D(1,0.7006,1.4154,1.2781,1.4154,1.2781,1.547,0.7006,1.547)",
+                "span": {
+                  "offset": 65,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Ireland",
+                "source": "D(1,0.6989,1.5954,1.1157,1.5934,1.1164,1.7277,0.6996,1.7297)",
+                "span": {
+                  "offset": 75,
+                  "length": 7
+                }
+              },
+              {
+                "content": "www.alder-fasteners.example",
+                "source": "D(1,0.694,1.7686,2.1791,1.7701,2.179,1.9009,0.6939,1.8994)",
+                "span": {
+                  "offset": 83,
+                  "length": 27
+                }
+              },
+              {
+                "content": "INVOICE",
+                "source": "D(1,6.5486,0.8243,7.4206,0.8227,7.4209,1.0237,6.549,1.0254)",
+                "span": {
+                  "offset": 115,
+                  "length": 7
+                }
+              },
+              {
+                "content": "Invoice no.",
+                "source": "D(1,4.253,1.1949,4.8063,1.1972,4.8058,1.3165,4.2525,1.3142)",
+                "span": {
+                  "offset": 142,
+                  "length": 11
+                }
+              },
+              {
+                "content": "INV-2036",
+                "source": "D(1,6.8476,1.1635,7.4216,1.1675,7.4206,1.3044,6.8466,1.3001)",
+                "span": {
+                  "offset": 163,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Invoice date",
+                "source": "D(1,4.253,1.4167,4.8746,1.4176,4.8744,1.5354,4.2528,1.5344)",
+                "span": {
+                  "offset": 192,
+                  "length": 12
+                }
+              },
+              {
+                "content": "18 November 2026",
+                "source": "D(1,6.2542,1.3849,7.4206,1.3836,7.4207,1.5284,6.2544,1.5297)",
+                "span": {
+                  "offset": 214,
+                  "length": 16
+                }
+              },
+              {
+                "content": "Due date",
+                "source": "D(1,4.257,1.6401,4.7215,1.6419,4.7211,1.7598,4.2566,1.758)",
+                "span": {
+                  "offset": 251,
+                  "length": 8
+                }
+              },
+              {
+                "content": "18 December 2026",
+                "source": "D(1,6.2542,1.6051,7.4206,1.6033,7.4208,1.7489,6.2544,1.7507)",
+                "span": {
+                  "offset": 269,
+                  "length": 16
+                }
+              },
+              {
+                "content": "Your order no.",
+                "source": "D(1,4.253,1.8601,4.9795,1.861,4.9793,1.9859,4.2528,1.985)",
+                "span": {
+                  "offset": 306,
+                  "length": 14
+                }
+              },
+              {
+                "content": "PO-7688",
+                "source": "D(1,6.8758,1.8251,7.4208,1.8254,7.4206,1.9624,6.8756,1.9616)",
+                "span": {
+                  "offset": 330,
+                  "length": 7
+                }
+              },
+              {
+                "content": "Bill to",
+                "source": "D(1,0.7853,2.2343,1.0676,2.2351,1.0673,2.3608,0.785,2.36)",
+                "span": {
+                  "offset": 360,
+                  "length": 7
+                }
+              },
+              {
+                "content": "Kestrel Supply Co. Ltd",
+                "source": "D(1,0.7803,2.3809,2.2153,2.3783,2.2156,2.5385,0.7806,2.5414)",
+                "span": {
+                  "offset": 368,
+                  "length": 22
+                }
+              },
+              {
+                "content": "Unit 7, Millrace Business Park",
+                "source": "D(1,0.7833,2.5578,2.5522,2.5579,2.5522,2.7121,0.7833,2.712)",
+                "span": {
+                  "offset": 391,
+                  "length": 30
+                }
+              },
+              {
+                "content": "Ballyderrin",
+                "source": "D(1,0.7838,2.7407,1.4216,2.7415,1.4214,2.8949,0.7836,2.8941)",
+                "span": {
+                  "offset": 422,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Ireland",
+                "source": "D(1,0.7818,2.9267,1.201,2.9283,1.2004,3.0653,0.7813,3.0636)",
+                "span": {
+                  "offset": 434,
+                  "length": 7
+                }
+              },
+              {
+                "content": "VAT no. IE0000451K",
+                "source": "D(1,0.7762,3.0953,1.845,3.0933,1.8453,3.2288,0.7765,3.2308)",
+                "span": {
+                  "offset": 442,
+                  "length": 18
+                }
+              },
+              {
+                "content": "Item code",
+                "source": "D(1,0.7389,3.4753,1.3733,3.4769,1.3729,3.622,0.7386,3.6204)",
+                "span": {
+                  "offset": 480,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Description",
+                "source": "D(1,1.9197,3.4771,2.6591,3.4771,2.6591,3.6334,1.9197,3.6334)",
+                "span": {
+                  "offset": 499,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Qty",
+                "source": "D(1,5.2416,3.4819,5.4716,3.4819,5.4716,3.6302,5.2416,3.6302)",
+                "span": {
+                  "offset": 520,
+                  "length": 3
+                }
+              },
+              {
+                "content": "Unit price",
+                "source": "D(1,5.8302,3.4745,6.4521,3.4725,6.4526,3.6312,5.8307,3.6332)",
+                "span": {
+                  "offset": 533,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Amount",
+                "source": "D(1,7.0009,3.4785,7.5174,3.4786,7.5174,3.6189,7.0009,3.6189)",
+                "span": {
+                  "offset": 553,
+                  "length": 6
+                }
+              },
+              {
+                "content": "AF-WS-440",
+                "source": "D(1,0.7359,3.759,1.4425,3.7637,1.4415,3.9083,0.7349,3.9035)",
+                "span": {
+                  "offset": 580,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Wood screw 4.0 x 40, countersunk, box of 200",
+                "source": "D(1,1.9136,3.7613,4.6445,3.7622,4.6444,3.9195,1.9136,3.9186)",
+                "span": {
+                  "offset": 599,
+                  "length": 44
+                }
+              },
+              {
+                "content": "150",
+                "source": "D(1,5.2456,3.7671,5.4635,3.7671,5.4635,3.8983,5.2456,3.8983)",
+                "span": {
+                  "offset": 653,
+                  "length": 3
+                }
+              },
+              {
+                "content": "6.90",
+                "source": "D(1,6.1818,3.7671,6.4521,3.7671,6.4521,3.8983,6.1818,3.8983)",
+                "span": {
+                  "offset": 666,
+                  "length": 4
+                }
+              },
+              {
+                "content": "1,035.00",
+                "source": "D(1,7.0009,3.7682,7.5138,3.7696,7.5133,3.9161,7.0005,3.9146)",
+                "span": {
+                  "offset": 680,
+                  "length": 8
+                }
+              },
+              {
+                "content": "AF-AN-M10",
+                "source": "D(1,0.7324,4.0558,1.4506,4.0548,1.4508,4.1994,0.7326,4.2004)",
+                "span": {
+                  "offset": 709,
+                  "length": 9
+                }
+              },
+              {
+                "content": "M10 x 100 through-bolt anchor",
+                "source": "D(1,1.9157,4.0494,3.7347,4.0521,3.7345,4.2148,1.9154,4.2131)",
+                "span": {
+                  "offset": 728,
+                  "length": 29
+                }
+              },
+              {
+                "content": "500",
+                "source": "D(1,5.2403,4.0629,5.4676,4.0606,5.4689,4.1938,5.2416,4.1961)",
+                "span": {
+                  "offset": 767,
+                  "length": 3
+                }
+              },
+              {
+                "content": "0.82",
+                "source": "D(1,6.1818,4.0583,6.4523,4.0586,6.4521,4.1947,6.1816,4.1944)",
+                "span": {
+                  "offset": 780,
+                  "length": 4
+                }
+              },
+              {
+                "content": "410.00",
+                "source": "D(1,7.0975,4.0608,7.5134,4.0601,7.5136,4.1947,7.0978,4.1954)",
+                "span": {
+                  "offset": 794,
+                  "length": 6
+                }
+              },
+              {
+                "content": "Subtotal",
+                "source": "D(1,5.7137,4.4448,6.2141,4.4448,6.2141,4.5827,5.7137,4.5827)",
+                "span": {
+                  "offset": 840,
+                  "length": 8
+                }
+              },
+              {
+                "content": "1,445.00",
+                "source": "D(1,6.8752,4.4447,7.3883,4.4429,7.3889,4.5857,6.8758,4.588)",
+                "span": {
+                  "offset": 858,
+                  "length": 8
+                }
+              },
+              {
+                "content": "VAT 23%",
+                "source": "D(1,5.6411,4.702,6.21,4.702,6.21,4.8481,5.6411,4.8481)",
+                "span": {
+                  "offset": 887,
+                  "length": 7
+                }
+              },
+              {
+                "content": "332.35",
+                "source": "D(1,6.9723,4.7086,7.3883,4.7076,7.3886,4.8454,6.9727,4.8464)",
+                "span": {
+                  "offset": 904,
+                  "length": 6
+                }
+              },
+              {
+                "content": "Total due EUR",
+                "source": "D(1,5.2896,4.966,6.2141,4.9632,6.2145,5.1102,5.29,5.113)",
+                "span": {
+                  "offset": 931,
+                  "length": 13
+                }
+              },
+              {
+                "content": "1,777.35",
+                "source": "D(1,6.8714,4.9701,7.3963,4.9675,7.3964,5.1121,6.8718,5.1146)",
+                "span": {
+                  "offset": 954,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Payment details",
+                "source": "D(1,0.8615,5.4207,1.8844,5.4181,1.8848,5.5744,0.8619,5.577)",
+                "span": {
+                  "offset": 1014,
+                  "length": 15
+                }
+              },
+              {
+                "content": "Account name",
+                "source": "D(1,0.8585,5.7091,1.5908,5.7091,1.5908,5.8317,0.8585,5.8317)",
+                "span": {
+                  "offset": 1050,
+                  "length": 12
+                }
+              },
+              {
+                "content": "Alder Fasteners Ltd",
+                "source": "D(1,2.0397,5.665,3.2119,5.6649,3.2119,5.8125,2.0397,5.8125)",
+                "span": {
+                  "offset": 1072,
+                  "length": 19
+                }
+              },
+              {
+                "content": "Bank",
+                "source": "D(1,0.8615,5.9543,1.1379,5.9543,1.1379,6.0684,0.8615,6.0684)",
+                "span": {
+                  "offset": 1112,
+                  "length": 4
+                }
+              },
+              {
+                "content": "Kilmorran Commercial Bank",
+                "source": "D(1,2.0438,5.9113,3.7068,5.917,3.7062,6.07,2.0433,6.0643)",
+                "span": {
+                  "offset": 1126,
+                  "length": 25
+                }
+              },
+              {
+                "content": "IBAN",
+                "source": "D(1,0.8681,6.2053,1.1399,6.2053,1.1399,6.3194,0.8681,6.3194)",
+                "span": {
+                  "offset": 1172,
+                  "length": 4
+                }
+              },
+              {
+                "content": "IE00 ALDR 0000 0011 2233 44",
+                "source": "D(1,2.0448,6.1654,3.8959,6.1654,3.8959,6.3137,2.0448,6.3137)",
+                "span": {
+                  "offset": 1186,
+                  "length": 27
+                }
+              },
+              {
+                "content": "BIC",
+                "source": "D(1,0.8628,6.4507,1.0653,6.4496,1.066,6.5751,0.8635,6.5763)",
+                "span": {
+                  "offset": 1234,
+                  "length": 3
+                }
+              },
+              {
+                "content": "ALDRIE00",
+                "source": "D(1,2.0381,6.4172,2.6813,6.4145,2.6819,6.5656,2.0387,6.5684)",
+                "span": {
+                  "offset": 1247,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Payment terms: 30 days net from invoice date. Please quote the invoice number with your payment.",
+                "source": "D(1,0.7803,6.7332,5.6977,6.7377,5.6976,6.889,0.7802,6.8844)",
+                "span": {
+                  "offset": 1278,
+                  "length": 96
+                }
+              },
+              {
+                "content": "Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A",
+                "source": "D(1,0.6915,11.1497,4.4225,11.1428,4.4227,11.2711,0.6917,11.2779)",
+                "span": {
+                  "offset": 1393,
+                  "length": 77
+                }
+              },
+              {
+                "content": "Page 1",
+                "source": "D(1,7.2108,11.1481,7.5562,11.1558,7.5537,11.2829,7.2081,11.2751)",
+                "span": {
+                  "offset": 1492,
+                  "length": 6
+                }
+              }
+            ]
+          }
+        ],
+        "paragraphs": [
+          {
+            "content": "Alder Fasteners Ltd Fixings for trade since 1987",
+            "source": "D(1,0.6975,0.7955,2.9335,0.7923,2.9341,1.1684,0.698,1.1715)",
+            "span": {
+              "offset": 0,
+              "length": 48
+            }
+          },
+          {
+            "content": "22 Foundry Row Kilmorran Ireland www.alder-fasteners.example",
+            "source": "D(1,0.6946,1.2283,2.1796,1.2297,2.179,1.9009,0.6939,1.8994)",
+            "span": {
+              "offset": 50,
+              "length": 60
+            }
+          },
+          {
+            "role": "title",
+            "content": "INVOICE",
+            "source": "D(1,6.5486,0.8243,7.4206,0.8227,7.4209,1.0237,6.549,1.0254)",
+            "span": {
+              "offset": 113,
+              "length": 9
+            }
+          },
+          {
+            "content": "Invoice no.",
+            "source": "D(1,4.253,1.1948,4.8063,1.1972,4.8058,1.3165,4.2525,1.314)",
+            "span": {
+              "offset": 142,
+              "length": 11
+            }
+          },
+          {
+            "content": "INV-2036",
+            "source": "D(1,6.8476,1.164,7.4214,1.1674,7.4205,1.3044,6.8468,1.3009)",
+            "span": {
+              "offset": 163,
+              "length": 8
+            }
+          },
+          {
+            "content": "Invoice date",
+            "source": "D(1,4.253,1.4165,4.8746,1.4178,4.8744,1.5357,4.2528,1.5344)",
+            "span": {
+              "offset": 192,
+              "length": 12
+            }
+          },
+          {
+            "content": "18 November 2026",
+            "source": "D(1,6.254,1.3861,7.4205,1.3831,7.4209,1.5284,6.2544,1.5314)",
+            "span": {
+              "offset": 214,
+              "length": 16
+            }
+          },
+          {
+            "content": "Due date",
+            "source": "D(1,4.2571,1.6392,4.722,1.6429,4.7211,1.7617,4.2561,1.758)",
+            "span": {
+              "offset": 251,
+              "length": 8
+            }
+          },
+          {
+            "content": "18 December 2026",
+            "source": "D(1,6.2542,1.6052,7.4206,1.6033,7.4208,1.7489,6.2544,1.7507)",
+            "span": {
+              "offset": 269,
+              "length": 16
+            }
+          },
+          {
+            "content": "Your order no.",
+            "source": "D(1,4.253,1.8583,4.98,1.8623,4.9793,1.989,4.2523,1.985)",
+            "span": {
+              "offset": 306,
+              "length": 14
+            }
+          },
+          {
+            "content": "PO-7688",
+            "source": "D(1,6.8758,1.8249,7.4207,1.8254,7.4206,1.9624,6.8757,1.962)",
+            "span": {
+              "offset": 330,
+              "length": 7
+            }
+          },
+          {
+            "content": "Bill to Kestrel Supply Co. Ltd Unit 7, Millrace Business Park Ballyderrin Ireland VAT no. IE0000451K",
+            "source": "D(1,0.7786,2.2343,2.5535,2.2391,2.5508,3.2356,0.7759,3.2308)",
+            "span": {
+              "offset": 360,
+              "length": 100
+            }
+          },
+          {
+            "content": "Item code",
+            "source": "D(1,0.7391,3.4701,1.3756,3.4824,1.3727,3.6326,0.7362,3.6203)",
+            "span": {
+              "offset": 480,
+              "length": 9
+            }
+          },
+          {
+            "content": "Description",
+            "source": "D(1,1.9197,3.4771,2.6592,3.4775,2.6591,3.6338,1.9196,3.6334)",
+            "span": {
+              "offset": 499,
+              "length": 11
+            }
+          },
+          {
+            "content": "Qty",
+            "source": "D(1,5.2416,3.4819,5.4716,3.4819,5.4716,3.6302,5.2416,3.6302)",
+            "span": {
+              "offset": 520,
+              "length": 3
+            }
+          },
+          {
+            "content": "Unit price",
+            "source": "D(1,5.8308,3.4702,6.4539,3.4773,6.452,3.6402,5.829,3.6331)",
+            "span": {
+              "offset": 533,
+              "length": 10
+            }
+          },
+          {
+            "content": "Amount",
+            "source": "D(1,7.0009,3.478,7.5175,3.4786,7.5174,3.6151,7.0008,3.6146)",
+            "span": {
+              "offset": 553,
+              "length": 6
+            }
+          },
+          {
+            "content": "AF-WS-440",
+            "source": "D(1,0.7359,3.7593,1.4424,3.7634,1.4415,3.9083,0.7351,3.9042)",
+            "span": {
+              "offset": 580,
+              "length": 9
+            }
+          },
+          {
+            "content": "Wood screw 4.0 x 40, countersunk, box of 200",
+            "source": "D(1,1.9136,3.7613,4.6444,3.7618,4.6444,3.9192,1.9136,3.9187)",
+            "span": {
+              "offset": 599,
+              "length": 44
+            }
+          },
+          {
+            "content": "150",
+            "source": "D(1,5.2456,3.7671,5.4635,3.7671,5.4635,3.8983,5.2456,3.8983)",
+            "span": {
+              "offset": 653,
+              "length": 3
+            }
+          },
+          {
+            "content": "6.90",
+            "source": "D(1,6.1818,3.7671,6.4521,3.7671,6.4521,3.8983,6.1818,3.8983)",
+            "span": {
+              "offset": 666,
+              "length": 4
+            }
+          },
+          {
+            "content": "1,035.00",
+            "source": "D(1,7.0009,3.7682,7.5135,3.7686,7.5134,3.9126,7.0008,3.9122)",
+            "span": {
+              "offset": 680,
+              "length": 8
+            }
+          },
+          {
+            "content": "AF-AN-M10",
+            "source": "D(1,0.7324,4.054,1.4508,4.0548,1.4506,4.2,0.7322,4.1992)",
+            "span": {
+              "offset": 709,
+              "length": 9
+            }
+          },
+          {
+            "content": "M10 x 100 through-bolt anchor",
+            "source": "D(1,1.9157,4.0494,3.7346,4.0501,3.7345,4.2145,1.9156,4.2138)",
+            "span": {
+              "offset": 728,
+              "length": 29
+            }
+          },
+          {
+            "content": "500",
+            "source": "D(1,5.2402,4.0629,5.4676,4.0604,5.469,4.1936,5.2416,4.1961)",
+            "span": {
+              "offset": 767,
+              "length": 3
+            }
+          },
+          {
+            "content": "0.82",
+            "source": "D(1,6.1818,4.0583,6.4523,4.0586,6.4521,4.1927,6.1816,4.1923)",
+            "span": {
+              "offset": 780,
+              "length": 4
+            }
+          },
+          {
+            "content": "410.00",
+            "source": "D(1,7.0977,4.0599,7.5134,4.0601,7.5134,4.1937,7.0977,4.1935)",
+            "span": {
+              "offset": 794,
+              "length": 6
+            }
+          },
+          {
+            "content": "Subtotal",
+            "source": "D(1,5.7137,4.4453,6.2142,4.4459,6.2141,4.5833,5.7135,4.5827)",
+            "span": {
+              "offset": 840,
+              "length": 8
+            }
+          },
+          {
+            "content": "1,445.00",
+            "source": "D(1,6.875,4.4466,7.3883,4.4437,7.3891,4.5857,6.8758,4.5885)",
+            "span": {
+              "offset": 858,
+              "length": 8
+            }
+          },
+          {
+            "content": "VAT 23%",
+            "source": "D(1,5.6411,4.702,6.2101,4.7021,6.21,4.8483,5.641,4.8481)",
+            "span": {
+              "offset": 887,
+              "length": 7
+            }
+          },
+          {
+            "content": "332.35",
+            "source": "D(1,6.9723,4.7095,7.3883,4.7085,7.3886,4.8454,6.9727,4.8464)",
+            "span": {
+              "offset": 904,
+              "length": 6
+            }
+          },
+          {
+            "content": "Total due EUR",
+            "source": "D(1,5.2897,4.9652,6.2141,4.9632,6.2144,5.1104,5.29,5.1125)",
+            "span": {
+              "offset": 931,
+              "length": 13
+            }
+          },
+          {
+            "content": "1,777.35",
+            "source": "D(1,6.871,4.9701,7.3963,4.9673,7.3971,5.1101,6.8718,5.1129)",
+            "span": {
+              "offset": 954,
+              "length": 8
+            }
+          },
+          {
+            "content": "Payment details",
+            "source": "D(1,0.8615,5.4199,1.8844,5.4181,1.8847,5.5751,0.8618,5.577)",
+            "span": {
+              "offset": 1014,
+              "length": 15
+            }
+          },
+          {
+            "content": "Account name",
+            "source": "D(1,0.8585,5.7091,1.5908,5.7091,1.5908,5.8317,0.8585,5.8317)",
+            "span": {
+              "offset": 1050,
+              "length": 12
+            }
+          },
+          {
+            "content": "Alder Fasteners Ltd",
+            "source": "D(1,2.0397,5.6641,3.2121,5.6651,3.2119,5.8135,2.0396,5.8125)",
+            "span": {
+              "offset": 1072,
+              "length": 19
+            }
+          },
+          {
+            "content": "Bank",
+            "source": "D(1,0.8615,5.9543,1.1379,5.9543,1.1379,6.0684,0.8615,6.0684)",
+            "span": {
+              "offset": 1112,
+              "length": 4
+            }
+          },
+          {
+            "content": "Kilmorran Commercial Bank",
+            "source": "D(1,2.0438,5.9099,3.7071,5.9195,3.7062,6.0739,2.0429,6.0643)",
+            "span": {
+              "offset": 1126,
+              "length": 25
+            }
+          },
+          {
+            "content": "IBAN",
+            "source": "D(1,0.8681,6.2053,1.1399,6.2053,1.1399,6.3194,0.8681,6.3194)",
+            "span": {
+              "offset": 1172,
+              "length": 4
+            }
+          },
+          {
+            "content": "IE00 ALDR 0000 0011 2233 44",
+            "source": "D(1,2.0448,6.1654,3.8959,6.1654,3.8959,6.3137,2.0448,6.3137)",
+            "span": {
+              "offset": 1186,
+              "length": 27
+            }
+          },
+          {
+            "content": "BIC",
+            "source": "D(1,0.8628,6.4508,1.0653,6.4496,1.066,6.5751,0.8635,6.5763)",
+            "span": {
+              "offset": 1234,
+              "length": 3
+            }
+          },
+          {
+            "content": "ALDRIE00",
+            "source": "D(1,2.0383,6.4246,2.6813,6.4228,2.6817,6.5666,2.0387,6.5684)",
+            "span": {
+              "offset": 1247,
+              "length": 8
+            }
+          },
+          {
+            "content": "Payment terms: 30 days net from invoice date. Please quote the invoice number with your payment.",
+            "source": "D(1,0.7803,6.7332,5.6977,6.7377,5.6976,6.889,0.7802,6.8844)",
+            "span": {
+              "offset": 1278,
+              "length": 96
+            }
+          },
+          {
+            "role": "pageFooter",
+            "content": "Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A",
+            "source": "D(1,0.6915,11.1497,4.4225,11.1428,4.4227,11.2711,0.6917,11.2779)",
+            "span": {
+              "offset": 1376,
+              "length": 98
+            }
+          },
+          {
+            "role": "pageNumber",
+            "content": "Page 1",
+            "source": "D(1,7.2108,11.1481,7.5566,11.1558,7.5537,11.2829,7.2079,11.2751)",
+            "span": {
+              "offset": 1475,
+              "length": 27
+            }
+          }
+        ],
+        "sections": [
+          {
+            "span": {
+              "offset": 0,
+              "length": 1374
+            },
+            "elements": [
+              "/sections/1",
+              "/sections/2"
+            ]
+          },
+          {
+            "span": {
+              "offset": 0,
+              "length": 110
+            },
+            "elements": [
+              "/paragraphs/0",
+              "/paragraphs/1"
+            ]
+          },
+          {
+            "span": {
+              "offset": 113,
+              "length": 1261
+            },
+            "elements": [
+              "/paragraphs/2",
+              "/tables/0",
+              "/paragraphs/11",
+              "/tables/1",
+              "/tables/2",
+              "/tables/3",
+              "/paragraphs/42"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "rowCount": 4,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "rowHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Invoice no.",
+                "source": "D(1,4.2,1.1498,6.1879,1.1453,6.1877,1.3575,4.2002,1.3626)",
+                "span": {
+                  "offset": 142,
+                  "length": 11
+                },
+                "elements": [
+                  "/paragraphs/3"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "INV-2036",
+                "source": "D(1,6.1879,1.1453,7.4524,1.1461,7.4519,1.3581,6.1877,1.3575)",
+                "span": {
+                  "offset": 163,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/4"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Invoice date",
+                "source": "D(1,4.2002,1.3626,6.1877,1.3575,6.1887,1.5738,4.2002,1.5771)",
+                "span": {
+                  "offset": 192,
+                  "length": 12
+                },
+                "elements": [
+                  "/paragraphs/5"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "18 November 2026",
+                "source": "D(1,6.1877,1.3575,7.4519,1.3581,7.4525,1.5742,6.1887,1.5738)",
+                "span": {
+                  "offset": 214,
+                  "length": 16
+                },
+                "elements": [
+                  "/paragraphs/6"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Due date",
+                "source": "D(1,4.2002,1.5771,6.1887,1.5738,6.1884,1.7923,4.1999,1.7975)",
+                "span": {
+                  "offset": 251,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/7"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "18 December 2026",
+                "source": "D(1,6.1887,1.5738,7.4525,1.5742,7.4524,1.7921,6.1884,1.7923)",
+                "span": {
+                  "offset": 269,
+                  "length": 16
+                },
+                "elements": [
+                  "/paragraphs/8"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 3,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Your order no.",
+                "source": "D(1,4.1999,1.7975,6.1884,1.7923,6.1888,1.9969,4.2005,2.0013)",
+                "span": {
+                  "offset": 306,
+                  "length": 14
+                },
+                "elements": [
+                  "/paragraphs/9"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "PO-7688",
+                "source": "D(1,6.1884,1.7923,7.4524,1.7921,7.4529,1.9969,6.1888,1.9969)",
+                "span": {
+                  "offset": 330,
+                  "length": 7
+                },
+                "elements": [
+                  "/paragraphs/10"
+                ]
+              }
+            ],
+            "source": "D(1,4.2167,1.1514,7.4407,1.1457,7.4488,1.9933,4.2369,1.9948)",
+            "span": {
+              "offset": 125,
+              "length": 232
+            }
+          },
+          {
+            "rowCount": 3,
+            "columnCount": 5,
+            "cells": [
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Item code",
+                "source": "D(1,0.6793,3.4291,1.7638,3.4289,1.7633,3.6908,0.6811,3.6913)",
+                "span": {
+                  "offset": 480,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/12"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Description",
+                "source": "D(1,1.7638,3.4289,4.9933,3.4285,4.9944,3.6908,1.7633,3.6908)",
+                "span": {
+                  "offset": 499,
+                  "length": 11
+                },
+                "elements": [
+                  "/paragraphs/13"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Qty",
+                "source": "D(1,4.9933,3.4285,5.6777,3.4287,5.6778,3.6907,4.9944,3.6908)",
+                "span": {
+                  "offset": 520,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/14"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Unit price",
+                "source": "D(1,5.6777,3.4287,6.7428,3.4285,6.7426,3.6907,5.6778,3.6907)",
+                "span": {
+                  "offset": 533,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/15"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Amount",
+                "source": "D(1,6.7428,3.4285,7.5735,3.4291,7.5733,3.6914,6.7426,3.6907)",
+                "span": {
+                  "offset": 553,
+                  "length": 6
+                },
+                "elements": [
+                  "/paragraphs/16"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "AF-WS-440",
+                "source": "D(1,0.6811,3.6913,1.7633,3.6908,1.7616,3.9846,0.6809,3.9856)",
+                "span": {
+                  "offset": 580,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/17"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Wood screw 4.0 x 40, countersunk, box of 200",
+                "source": "D(1,1.7633,3.6908,4.9944,3.6908,4.9938,3.9845,1.7616,3.9846)",
+                "span": {
+                  "offset": 599,
+                  "length": 44
+                },
+                "elements": [
+                  "/paragraphs/18"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "150",
+                "source": "D(1,4.9944,3.6908,5.6778,3.6907,5.6772,3.9845,4.9938,3.9845)",
+                "span": {
+                  "offset": 653,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/19"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "6.90",
+                "source": "D(1,5.6778,3.6907,6.7426,3.6907,6.7422,3.9846,5.6772,3.9845)",
+                "span": {
+                  "offset": 666,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/20"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "1,035.00",
+                "source": "D(1,6.7426,3.6907,7.5733,3.6914,7.5732,3.9857,6.7422,3.9846)",
+                "span": {
+                  "offset": 680,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/21"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "AF-AN-M10",
+                "source": "D(1,0.6809,3.9856,1.7616,3.9846,1.7597,4.2765,0.6796,4.277)",
+                "span": {
+                  "offset": 709,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/22"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "M10 x 100 through-bolt anchor",
+                "source": "D(1,1.7616,3.9846,4.9938,3.9845,4.9931,4.276,1.7597,4.2765)",
+                "span": {
+                  "offset": 728,
+                  "length": 29
+                },
+                "elements": [
+                  "/paragraphs/23"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "500",
+                "source": "D(1,4.9938,3.9845,5.6772,3.9845,5.6771,4.2762,4.9931,4.276)",
+                "span": {
+                  "offset": 767,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/24"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "0.82",
+                "source": "D(1,5.6772,3.9845,6.7422,3.9846,6.7424,4.2762,5.6771,4.2762)",
+                "span": {
+                  "offset": 780,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/25"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "410.00",
+                "source": "D(1,6.7422,3.9846,7.5732,3.9857,7.5735,4.2771,6.7424,4.2762)",
+                "span": {
+                  "offset": 794,
+                  "length": 6
+                },
+                "elements": [
+                  "/paragraphs/26"
+                ]
+              }
+            ],
+            "source": "D(1,0.6799,3.4306,7.5658,3.4334,7.5699,4.2775,0.6819,4.2804)",
+            "span": {
+              "offset": 463,
+              "length": 357
+            }
+          },
+          {
+            "rowCount": 3,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "rowHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Subtotal",
+                "source": "D(1,4.5047,4.3858,6.7078,4.3862,6.7063,4.6364,4.504,4.6369)",
+                "span": {
+                  "offset": 840,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/27"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "1,445.00",
+                "source": "D(1,6.7078,4.3862,7.48,4.3865,7.48,4.6366,6.7063,4.6364)",
+                "span": {
+                  "offset": 858,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/28"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "VAT 23%",
+                "source": "D(1,4.504,4.6369,6.7063,4.6364,6.7074,4.912,4.5046,4.9119)",
+                "span": {
+                  "offset": 887,
+                  "length": 7
+                },
+                "elements": [
+                  "/paragraphs/29"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "332.35",
+                "source": "D(1,6.7063,4.6364,7.48,4.6366,7.4807,4.912,6.7074,4.912)",
+                "span": {
+                  "offset": 904,
+                  "length": 6
+                },
+                "elements": [
+                  "/paragraphs/30"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Total due EUR",
+                "source": "D(1,4.5046,4.9119,6.7074,4.912,6.7055,5.1534,4.5053,5.1536)",
+                "span": {
+                  "offset": 931,
+                  "length": 13
+                },
+                "elements": [
+                  "/paragraphs/31"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "1,777.35",
+                "source": "D(1,6.7074,4.912,7.4807,4.912,7.4808,5.1532,6.7055,5.1534)",
+                "span": {
+                  "offset": 954,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/32"
+                ]
+              }
+            ],
+            "source": "D(1,4.5032,4.4315,7.4851,4.4201,7.4892,5.1331,4.5032,5.1388)",
+            "span": {
+              "offset": 823,
+              "length": 159
+            }
+          },
+          {
+            "rowCount": 5,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "rowHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 2,
+                "content": "Payment details",
+                "source": "D(1,0.7912,5.3711,5.1167,5.3713,5.1167,5.6251,0.7908,5.6262)",
+                "span": {
+                  "offset": 1014,
+                  "length": 15
+                },
+                "elements": [
+                  "/paragraphs/33"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Account name",
+                "source": "D(1,0.7908,5.6262,1.8709,5.6254,1.8733,5.8804,0.792,5.8809)",
+                "span": {
+                  "offset": 1050,
+                  "length": 12
+                },
+                "elements": [
+                  "/paragraphs/34"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Alder Fasteners Ltd",
+                "source": "D(1,1.8709,5.6254,5.1167,5.6251,5.1171,5.8808,1.8733,5.8804)",
+                "span": {
+                  "offset": 1072,
+                  "length": 19
+                },
+                "elements": [
+                  "/paragraphs/35"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Bank",
+                "source": "D(1,0.792,5.8809,1.8733,5.8804,1.8721,6.1147,0.7923,6.1155)",
+                "span": {
+                  "offset": 1112,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/36"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Kilmorran Commercial Bank",
+                "source": "D(1,1.8733,5.8804,5.1171,5.8808,5.117,6.1148,1.8721,6.1147)",
+                "span": {
+                  "offset": 1126,
+                  "length": 25
+                },
+                "elements": [
+                  "/paragraphs/37"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 3,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "IBAN",
+                "source": "D(1,0.7923,6.1155,1.8721,6.1147,1.8733,6.372,0.7921,6.3726)",
+                "span": {
+                  "offset": 1172,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/38"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "IE00 ALDR 0000 0011 2233 44",
+                "source": "D(1,1.8721,6.1147,5.117,6.1148,5.1179,6.3715,1.8733,6.372)",
+                "span": {
+                  "offset": 1186,
+                  "length": 27
+                },
+                "elements": [
+                  "/paragraphs/39"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 4,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "BIC",
+                "source": "D(1,0.7921,6.3726,1.8733,6.372,1.8706,6.6191,0.7918,6.6194)",
+                "span": {
+                  "offset": 1234,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/40"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "ALDRIE00",
+                "source": "D(1,1.8733,6.372,5.1179,6.3715,5.1182,6.6195,1.8706,6.6191)",
+                "span": {
+                  "offset": 1247,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/41"
+                ]
+              }
+            ],
+            "source": "D(1,0.7838,5.4268,5.1084,5.4296,5.1084,6.6273,0.7808,6.6216)",
+            "span": {
+              "offset": 985,
+              "length": 290
+            }
+          }
+        ],
+        "analyzerId": "prebuilt-invoice",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "key": "dae965b90c250775a12e77e5d47a0dd2d915ad5953fd5190854d6ea5a672dcd5",
+  "stage": "read-docs",
+  "item": "D15",
+  "email_id": "em-015",
+  "analyzer": "kestrel_contract",
+  "api_version": "2025-11-01",
+  "operation_id": "e5915223-0b81-48f8-b87f-ad4f36ccae57",
+  "created_at": "2026-12-03T20:25:09+00:00",
+  "usage": {
+    "documentPagesStandard": 2,
+    "contextualizationTokens": 2000,
+    "tokens": {
+      "gpt-5.4-mini-input": 4419,
+      "gpt-5.4-mini-output": 245
+    }
+  },
+  "document": {
+    "id": "D15",
+    "email_id": "em-015",
+    "analyzer": "kestrel_contract",
+    "fields": {
+      "number": {
+        "value": "FI-SA-2024-017",
+        "confidence": 0.959,
+        "page": 1,
+        "region": [
+          2.5034,
+          2.148,
+          3.9106,
+          2.1429,
+          3.9114,
+          2.3664,
+          2.5042,
+          2.3715
+        ]
+      },
+      "supplier_name": {
+        "value": "Fenwick Insulation Ltd",
+        "confidence": 0.951,
+        "page": 1,
+        "region": [
+          0.6925,
+          0.7982,
+          3.0727,
+          0.7979,
+          3.0727,
+          1.0222,
+          0.6925,
+          1.0225
+        ]
+      },
+      "title": {
+        "value": "Supply Agreement FI-SA-2024-017: Renewal Terms",
+        "confidence": 0.922,
+        "page": 1,
+        "region": [
+          0.7833,
+          2.154,
+          5.4393,
+          2.1375,
+          5.4401,
+          2.3649,
+          0.7841,
+          2.3813
+        ]
+      },
+      "renewal_date": {
+        "value": "2027-03-31",
+        "confidence": 0.957,
+        "page": 1,
+        "region": [
+          3.2185,
+          4.5396,
+          4.1064,
+          4.5396,
+          4.1064,
+          4.7058,
+          3.2185,
+          4.7058
+        ]
+      },
+      "notice_period_days": {
+        "value": 60,
+        "confidence": 0.952,
+        "page": 1,
+        "region": [
+          6.8133,
+          5.2442,
+          6.956,
+          5.2445,
+          6.956,
+          5.4164,
+          6.8133,
+          5.4161
+        ]
+      },
+      "auto_renews": {
+        "value": true,
+        "confidence": 0.948,
+        "page": 1,
+        "region": [
+          1.6097,
+          5.2425,
+          1.918,
+          5.2421,
+          1.9188,
+          5.4132,
+          1.6106,
+          5.4136
+        ]
+      },
+      "price_clause_summary": {
+        "value": "The Supplier may adjust its prices with effect from the Renewal Date, but any increase shall not exceed four per cent (4%) of the prices in force immediately before the Renewal Date.",
+        "confidence": 0.873,
+        "page": 1,
+        "region": [
+          0.7803,
+          6.1607,
+          4.6367,
+          6.157,
+          4.6369,
+          6.3303,
+          0.7805,
+          6.334
+        ]
+      }
+    },
+    "line_items": [],
+    "rows": [],
+    "min_confidence": 0.873,
+    "markdown": "<!-- PageHeader: Fenwick Insulation Ltd Thermal and acoustic insulation -->\n<!-- PageHeader: 31 Canal Works Fenwick Cross Ireland www.fenwick-insulation.example -->\n\n\n# Supply Agreement FI-SA-2024-017: Renewal Terms\n\nIssued 20 November 2026\n\n\n## Parties\n\nThis document sets out the renewal terms of Supply Agreement FI-SA-2024-017 (the \"Agreement\") between Fenwick\nInsulation Ltd of 31 Canal Works, Fenwick Cross, Ireland (the \"Supplier\") and Kestrel Supply Co. Ltd of Unit 7,\nMillrace Business Park, Ballyderrin, Ireland (the \"Customer\").\n\n\n## 1. Background\n\nThe Supplier has supplied thermal and acoustic insulation products to the Customer under the Agreement since 1 April\n2024. The parties wish to record the terms on which the Agreement continues after the end of its current term.\n\n\n## 2. Current term\n\nThe current term of the Agreement ends on 31 March 2027 (the \"Renewal Date\").\n\n\n## 3. Renewal and notice\n\nThe Agreement shall renew automatically for a further period of twelve (12) months commencing on the Renewal Date\n(the \"Renewal Term\"), unless either party gives the other written notice of non-renewal not less than sixty (60) days\nbefore the Renewal Date. Notice must be sent by email to the other party's nominated contact and is effective on the\nday it is received.\n\n\n## 4. Prices during the Renewal Term\n\nThe Supplier may adjust its prices with effect from the Renewal Date. Any increase shall not exceed four per cent\n(4%) of the prices in force immediately before the Renewal Date. The Supplier shall notify the Customer of the adjusted\nprices at least thirty (30) days before the Renewal Date.\n\n<!-- PageFooter: Fenwick Insulation Ltd . 31 Canal Works, Fenwick Cross, Ireland . VAT no. IE0000364F -->\n<!-- PageNumber: Page 1 -->\n<!-- PageBreak -->\n\n\n## 5. Volume rebate\n\nWhere the Customer's net purchases in the Renewal Term exceed EUR 60,000, the Supplier shall credit a rebate of two\nper cent (2%) of net purchases within thirty (30) days of the end of the Renewal Term.\n\n\n## 6. Payment\n\nInvoices are payable within thirty (30) days of the invoice date. All other terms of the Agreement, including delivery,\nquality and liability, continue unchanged.\n\n\n## 7. Termination for cause\n\nNothing in these renewal terms limits either party's right to terminate the Agreement for material breach in accordance\nwith clause 14 of the Agreement.\n\n\n## 8. Governing law\n\nThese renewal terms are governed by the same law as the Agreement, and the same courts have jurisdiction.\n\nFor and on behalf of the Supplier\n\nGareth Molloy, Account Manager, Fenwick Insulation Ltd\n\nFor and on behalf of the Customer\n\nName, title, date\n\n<!-- PageFooter: Fenwick Insulation Ltd . 31 Canal Works, Fenwick Cross, Ireland . VAT no. IE0000364F -->\n<!-- PageNumber: Page 2 -->\n"
+  },
+  "result": {
+    "analyzerId": "kestrel_contract",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:25:04Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "<!-- PageHeader: Fenwick Insulation Ltd Thermal and acoustic insulation -->\n<!-- PageHeader: 31 Canal Works Fenwick Cross Ireland www.fenwick-insulation.example -->\n\n\n# Supply Agreement FI-SA-2024-017: Renewal Terms\n\nIssued 20 November 2026\n\n\n## Parties\n\nThis document sets out the renewal terms of Supply Agreement FI-SA-2024-017 (the \"Agreement\") between Fenwick\nInsulation Ltd of 31 Canal Works, Fenwick Cross, Ireland (the \"Supplier\") and Kestrel Supply Co. Ltd of Unit 7,\nMillrace Business Park, Ballyderrin, Ireland (the \"Customer\").\n\n\n## 1. Background\n\nThe Supplier has supplied thermal and acoustic insulation products to the Customer under the Agreement since 1 April\n2024. The parties wish to record the terms on which the Agreement continues after the end of its current term.\n\n\n## 2. Current term\n\nThe current term of the Agreement ends on 31 March 2027 (the \"Renewal Date\").\n\n\n## 3. Renewal and notice\n\nThe Agreement shall renew automatically for a further period of twelve (12) months commencing on the Renewal Date\n(the \"Renewal Term\"), unless either party gives the other written notice of non-renewal not less than sixty (60) days\nbefore the Renewal Date. Notice must be sent by email to the other party's nominated contact and is effective on the\nday it is received.\n\n\n## 4. Prices during the Renewal Term\n\nThe Supplier may adjust its prices with effect from the Renewal Date. Any increase shall not exceed four per cent\n(4%) of the prices in force immediately before the Renewal Date. The Supplier shall notify the Customer of the adjusted\nprices at least thirty (30) days before the Renewal Date.\n\n<!-- PageFooter: Fenwick Insulation Ltd . 31 Canal Works, Fenwick Cross, Ireland . VAT no. IE0000364F -->\n<!-- PageNumber: Page 1 -->\n<!-- PageBreak -->\n\n\n## 5. Volume rebate\n\nWhere the Customer's net purchases in the Renewal Term exceed EUR 60,000, the Supplier shall credit a rebate of two\nper cent (2%) of net purchases within thirty (30) days of the end of the Renewal Term.\n\n\n## 6. Payment\n\nInvoices are payable within thirty (30) days of the invoice date. All other terms of the Agreement, including delivery,\nquality and liability, continue unchanged.\n\n\n## 7. Termination for cause\n\nNothing in these renewal terms limits either party's right to terminate the Agreement for material breach in accordance\nwith clause 14 of the Agreement.\n\n\n## 8. Governing law\n\nThese renewal terms are governed by the same law as the Agreement, and the same courts have jurisdiction.\n\nFor and on behalf of the Supplier\n\nGareth Molloy, Account Manager, Fenwick Insulation Ltd\n\nFor and on behalf of the Customer\n\nName, title, date\n\n<!-- PageFooter: Fenwick Insulation Ltd . 31 Canal Works, Fenwick Cross, Ireland . VAT no. IE0000364F -->\n<!-- PageNumber: Page 2 -->\n",
+        "fields": {
+          "number": {
+            "type": "string",
+            "valueString": "FI-SA-2024-017",
+            "spans": [
+              {
+                "offset": 186,
+                "length": 14
+              }
+            ],
+            "confidence": 0.959,
+            "source": "D(1,2.5034,2.1480,3.9106,2.1429,3.9114,2.3664,2.5042,2.3715)"
+          },
+          "supplier_name": {
+            "type": "string",
+            "valueString": "Fenwick Insulation Ltd",
+            "spans": [
+              {
+                "offset": 17,
+                "length": 22
+              }
+            ],
+            "confidence": 0.951,
+            "source": "D(1,0.6925,0.7982,3.0727,0.7979,3.0727,1.0222,0.6925,1.0225)"
+          },
+          "title": {
+            "type": "string",
+            "valueString": "Supply Agreement FI-SA-2024-017: Renewal Terms",
+            "spans": [
+              {
+                "offset": 169,
+                "length": 46
+              }
+            ],
+            "confidence": 0.922,
+            "source": "D(1,0.7833,2.1540,5.4393,2.1375,5.4401,2.3649,0.7841,2.3813)"
+          },
+          "renewal_date": {
+            "type": "date",
+            "valueDate": "2027-03-31",
+            "spans": [
+              {
+                "offset": 852,
+                "length": 13
+              }
+            ],
+            "confidence": 0.957,
+            "source": "D(1,3.2185,4.5396,4.1064,4.5396,4.1064,4.7058,3.2185,4.7058)"
+          },
+          "notice_period_days": {
+            "type": "number",
+            "valueNumber": 60,
+            "spans": [
+              {
+                "offset": 1139,
+                "length": 2
+              }
+            ],
+            "confidence": 0.952,
+            "source": "D(1,6.8133,5.2442,6.9560,5.2445,6.9560,5.4164,6.8133,5.4161)"
+          },
+          "auto_renews": {
+            "type": "boolean",
+            "valueBoolean": true,
+            "spans": [
+              {
+                "offset": 1044,
+                "length": 4
+              },
+              {
+                "offset": 1052,
+                "length": 6
+              }
+            ],
+            "confidence": 0.948,
+            "source": "D(1,1.6097,5.2425,1.9180,5.2421,1.9188,5.4132,1.6106,5.4136);D(1,2.0836,5.2420,2.4347,5.2416,2.4354,5.4126,2.0844,5.4130)"
+          },
+          "price_clause_summary": {
+            "type": "string",
+            "valueString": "The Supplier may adjust its prices with effect from the Renewal Date, but any increase shall not exceed four per cent (4%) of the prices in force immediately before the Renewal Date.",
+            "spans": [
+              {
+                "offset": 1325,
+                "length": 68
+              },
+              {
+                "offset": 1395,
+                "length": 43
+              },
+              {
+                "offset": 1439,
+                "length": 64
+              }
+            ],
+            "confidence": 0.873,
+            "source": "D(1,0.7803,6.1607,4.6367,6.1570,4.6369,6.3303,0.7805,6.3340);D(1,4.7018,6.1592,7.1868,6.1630,7.1865,6.3341,4.7015,6.3303);D(1,0.7798,6.3536,4.4248,6.3536,4.4248,6.5247,0.7798,6.5247)"
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 2,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          },
+          {
+            "pageNumber": 2,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          }
+        ],
+        "analyzerId": "kestrel_contract",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

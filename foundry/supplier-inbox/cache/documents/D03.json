@@ -1,0 +1,429 @@
+{
+  "key": "71cddb3c61f5d229c2a2dcaea00c87c5495bd06ac52e1721358aca71d7044f56",
+  "stage": "read-docs",
+  "item": "D03",
+  "email_id": "em-004",
+  "analyzer": "kestrel_quote",
+  "api_version": "2025-11-01",
+  "operation_id": "f3c801f0-6560-457a-822e-0064dc5408f1",
+  "created_at": "2026-12-03T20:21:59+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "gpt-5.4-mini-input": 4503,
+      "gpt-5.4-mini-cached-input": 3328,
+      "gpt-5.4-mini-output": 384
+    }
+  },
+  "document": {
+    "id": "D03",
+    "email_id": "em-004",
+    "analyzer": "kestrel_quote",
+    "fields": {
+      "number": {
+        "value": "CC-A-2291",
+        "confidence": 0.972,
+        "page": 1,
+        "region": [
+          6.7427,
+          1.1652,
+          7.4128,
+          1.1666,
+          7.4125,
+          1.3049,
+          6.7424,
+          1.3035
+        ]
+      },
+      "date": {
+        "value": "2026-11-17",
+        "confidence": 0.99,
+        "page": 1,
+        "region": [
+          6.7507,
+          1.3891,
+          7.4165,
+          1.3889,
+          7.4165,
+          1.5258,
+          6.7507,
+          1.5268
+        ]
+      },
+      "valid_until": {
+        "value": "2026-12-17",
+        "confidence": 0.992,
+        "page": 1,
+        "region": [
+          6.7507,
+          1.6081,
+          7.4165,
+          1.6072,
+          7.4165,
+          1.7466,
+          6.7507,
+          1.7469
+        ]
+      },
+      "supplier_name": {
+        "value": "Corvane Coatings GmbH",
+        "confidence": 0.949,
+        "page": 1,
+        "region": [
+          0.7041,
+          0.7852,
+          3.5029,
+          0.7893,
+          3.5025,
+          1.0438,
+          0.7037,
+          1.0397
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": 0.734,
+        "page": 1,
+        "region": [
+          5.9284,
+          4.859,
+          6.2141,
+          4.8576,
+          6.2141,
+          5.0189,
+          5.9284,
+          5.0193
+        ]
+      },
+      "subtotal": {
+        "value": 3982,
+        "confidence": 0.97,
+        "page": 1,
+        "region": [
+          6.8637,
+          4.3379,
+          7.3923,
+          4.3379,
+          7.3923,
+          4.4824,
+          6.8637,
+          4.4806
+        ]
+      },
+      "tax": {
+        "value": 0,
+        "confidence": 0.951,
+        "page": 1,
+        "region": [
+          7.126,
+          4.605,
+          7.3883,
+          4.6032,
+          7.3883,
+          4.7458,
+          7.126,
+          4.7476
+        ]
+      },
+      "total": {
+        "value": 3982,
+        "confidence": 0.972,
+        "page": 1,
+        "region": [
+          6.8597,
+          4.8569,
+          7.3883,
+          4.8573,
+          7.3883,
+          5.0028,
+          6.8597,
+          5.0024
+        ]
+      }
+    },
+    "line_items": [
+      {
+        "sku": "CC-FAS-10W",
+        "description": "Fassadenfarbe weiß 10 L",
+        "qty": 80,
+        "unit_price": 38.9,
+        "amount": 3112,
+        "confidence": 0.809,
+        "page": 1
+      },
+      {
+        "sku": "CC-GRU-5",
+        "description": "Tiefgrund 5 L",
+        "qty": 60,
+        "unit_price": 14.5,
+        "amount": 870,
+        "confidence": 0.538,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.538,
+    "markdown": "Corvane Coatings GmbH\nFarben . Lacke . Dichtstoffe\n\nLackfabrikstraBe 9\n00000 Neuhallstadt\nDeutschland\nwww.corvane-coatings.example\n\nANGEBOT\n\n\n| | |\n| - | - |\n| Angebotsnummer | CC-A-2291 |\n| Datum | 17.11.2026 |\n| Gültig bis | 17.12.2026 |\n\n\nAngebot für\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nUSt-IdNr. IE0000451K\n\n\n| Pos. | Art.-Nr. | Bezeichnung | Menge | Einzelpreis | Gesamt |\n| - | - | - | - | - | - |\n| 1 | CC-FAS-10W | Fassadenfarbe weiß 10 L | 80 | 38,90 | 3.112,00 |\n| 2 | CC-GRU-5 | Tiefgrund 5 L | 60 | 14,50 | 870,00 |\n\n\n| | |\n| - | - |\n| Zwischensumme | 3.982,00 |\n| USt. 0 % | 0,00 |\n| Gesamtbetrag EUR | 3.982,00 |\n\n\nSteuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.\nAlle Preise in EUR, ab Werk. Es gelten unsere Allgemeinen Verkaufsbedingungen.\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "kestrel_quote",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:21:54Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "Corvane Coatings GmbH\nFarben . Lacke . Dichtstoffe\n\nLackfabrikstraBe 9\n00000 Neuhallstadt\nDeutschland\nwww.corvane-coatings.example\n\nANGEBOT\n\n\n| | |\n| - | - |\n| Angebotsnummer | CC-A-2291 |\n| Datum | 17.11.2026 |\n| Gültig bis | 17.12.2026 |\n\n\nAngebot für\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nUSt-IdNr. IE0000451K\n\n\n| Pos. | Art.-Nr. | Bezeichnung | Menge | Einzelpreis | Gesamt |\n| - | - | - | - | - | - |\n| 1 | CC-FAS-10W | Fassadenfarbe weiß 10 L | 80 | 38,90 | 3.112,00 |\n| 2 | CC-GRU-5 | Tiefgrund 5 L | 60 | 14,50 | 870,00 |\n\n\n| | |\n| - | - |\n| Zwischensumme | 3.982,00 |\n| USt. 0 % | 0,00 |\n| Gesamtbetrag EUR | 3.982,00 |\n\n\nSteuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.\nAlle Preise in EUR, ab Werk. Es gelten unsere Allgemeinen Verkaufsbedingungen.\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n",
+        "fields": {
+          "number": {
+            "type": "string",
+            "valueString": "CC-A-2291",
+            "spans": [
+              {
+                "offset": 177,
+                "length": 9
+              }
+            ],
+            "confidence": 0.972,
+            "source": "D(1,6.7427,1.1652,7.4128,1.1666,7.4125,1.3049,6.7424,1.3035)"
+          },
+          "date": {
+            "type": "date",
+            "valueDate": "2026-11-17",
+            "spans": [
+              {
+                "offset": 199,
+                "length": 10
+              }
+            ],
+            "confidence": 0.99,
+            "source": "D(1,6.7507,1.3891,7.4165,1.3889,7.4165,1.5258,6.7507,1.5268)"
+          },
+          "valid_until": {
+            "type": "date",
+            "valueDate": "2026-12-17",
+            "spans": [
+              {
+                "offset": 227,
+                "length": 10
+              }
+            ],
+            "confidence": 0.992,
+            "source": "D(1,6.7507,1.6081,7.4165,1.6072,7.4165,1.7466,6.7507,1.7469)"
+          },
+          "supplier_name": {
+            "type": "string",
+            "valueString": "Corvane Coatings GmbH",
+            "spans": [
+              {
+                "offset": 0,
+                "length": 21
+              }
+            ],
+            "confidence": 0.949,
+            "source": "D(1,0.7041,0.7852,3.5029,0.7893,3.5025,1.0438,0.7037,1.0397)"
+          },
+          "currency": {
+            "type": "string",
+            "valueString": "EUR",
+            "spans": [
+              {
+                "offset": 648,
+                "length": 3
+              }
+            ],
+            "confidence": 0.734,
+            "source": "D(1,5.9284,4.8590,6.2141,4.8576,6.2141,5.0189,5.9284,5.0193)"
+          },
+          "subtotal": {
+            "type": "number",
+            "valueNumber": 3982,
+            "spans": [
+              {
+                "offset": 602,
+                "length": 8
+              }
+            ],
+            "confidence": 0.97,
+            "source": "D(1,6.8637,4.3379,7.3923,4.3379,7.3923,4.4824,6.8637,4.4806)"
+          },
+          "tax": {
+            "type": "number",
+            "valueNumber": 0,
+            "spans": [
+              {
+                "offset": 626,
+                "length": 4
+              }
+            ],
+            "confidence": 0.951,
+            "source": "D(1,7.1260,4.6050,7.3883,4.6032,7.3883,4.7458,7.1260,4.7476)"
+          },
+          "total": {
+            "type": "number",
+            "valueNumber": 3982,
+            "spans": [
+              {
+                "offset": 654,
+                "length": 8
+              }
+            ],
+            "confidence": 0.972,
+            "source": "D(1,6.8597,4.8569,7.3883,4.8573,7.3883,5.0028,6.8597,5.0024)"
+          },
+          "line_items": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "CC-FAS-10W",
+                    "spans": [
+                      {
+                        "offset": 448,
+                        "length": 10
+                      }
+                    ],
+                    "confidence": 0.823,
+                    "source": "D(1,1.1338,3.6481,1.9570,3.6476,1.9571,3.7926,1.1339,3.7931)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "Fassadenfarbe weiß 10 L",
+                    "spans": [
+                      {
+                        "offset": 461,
+                        "length": 23
+                      }
+                    ],
+                    "confidence": 0.849,
+                    "source": "D(1,2.3141,3.6419,3.8194,3.6441,3.8192,3.7992,2.3139,3.7970)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 80,
+                    "spans": [
+                      {
+                        "offset": 487,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.809,
+                    "source": "D(1,5.3183,3.6539,5.4635,3.6543,5.4635,3.7855,5.3183,3.7851)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 38.9,
+                    "spans": [
+                      {
+                        "offset": 492,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.88,
+                    "source": "D(1,6.1091,3.6489,6.4481,3.6499,6.4481,3.7924,6.1091,3.7915)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 3112,
+                    "spans": [
+                      {
+                        "offset": 500,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.892,
+                    "source": "D(1,6.9848,3.6485,7.5134,3.6486,7.5134,3.7911,6.9848,3.7911)"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "CC-GRU-5",
+                    "spans": [
+                      {
+                        "offset": 517,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.795,
+                    "source": "D(1,1.1345,3.9436,1.7946,3.9373,1.7960,4.0827,1.1359,4.0890)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "Tiefgrund 5 L",
+                    "spans": [
+                      {
+                        "offset": 528,
+                        "length": 13
+                      }
+                    ],
+                    "confidence": 0.831,
+                    "source": "D(1,2.3141,3.9376,3.1012,3.9386,3.1010,4.0989,2.3139,4.0979)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 60,
+                    "spans": [
+                      {
+                        "offset": 544,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.538,
+                    "source": "D(1,5.3102,3.9481,5.4676,3.9388,5.4676,4.0729,5.3102,4.0798)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 14.5,
+                    "spans": [
+                      {
+                        "offset": 549,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.805,
+                    "source": "D(1,6.1172,3.9444,6.4521,3.9463,6.4521,4.0894,6.1172,4.0878)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 870,
+                    "spans": [
+                      {
+                        "offset": 557,
+                        "length": 6
+                      }
+                    ],
+                    "confidence": 0.852,
+                    "source": "D(1,7.0977,3.9445,7.5134,3.9463,7.5134,4.0889,7.0977,4.0871)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          }
+        ],
+        "analyzerId": "kestrel_quote",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

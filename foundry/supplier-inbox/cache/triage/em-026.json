@@ -1,31 +1,31 @@
 {
-  "key": "df992523f6ee980634657ad88a34ba901c3a979c522f98f136f8d57220e5e3c5",
+  "key": "d66aed22b4970fe64610e5818f0048a6658892f2f414ae3f412fce4e883c8fd9",
   "stage": "triage",
   "item": "em-026",
   "model": "gpt-5.4-mini",
-  "prompt_version": "triage-v1",
-  "created_at": "2026-12-03T12:09:43+00:00",
+  "prompt_version": "triage-v2",
+  "created_at": "2026-12-03T20:18:35+00:00",
   "response": {
-    "id": "resp_07ef4cc94964c24b016b115c057c088196aa210ade418b4abc",
+    "id": "resp_06ef5e7dcbcb78e6016b11ce9652488193af098d96860c0fef",
     "model": "gpt-5.4-mini",
     "status": "completed",
     "usage": {
-      "input_tokens": 1163,
+      "input_tokens": 1248,
       "input_tokens_details": {
         "cache_write_tokens": 0,
         "cached_tokens": 0,
         "cache_write_tokens_details": null
       },
-      "output_tokens": 155,
+      "output_tokens": 115,
       "output_tokens_details": {
-        "reasoning_tokens": 81
+        "reasoning_tokens": 40
       },
-      "total_tokens": 1318
+      "total_tokens": 1363
     }
   },
   "model_output": {
-    "type": "invoice",
-    "intent": "request_payment",
+    "type": "follow_up",
+    "intent": "ask_question",
     "urgency": "normal",
     "language": "en",
     "references": {
@@ -41,8 +41,8 @@
   },
   "triage": {
     "email_id": "em-026",
-    "type": "invoice",
-    "intent": "request_payment",
+    "type": "follow_up",
+    "intent": "ask_question",
     "supplier": "Alder Fasteners",
     "language": "en",
     "urgency": "normal",

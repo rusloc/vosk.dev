@@ -1,8 +1,16 @@
 # Rates in USD used by `plan` estimates and the ledger. A model with no row here can't be planned (the plan refuses),
 # so no paid call runs on an unknown price. Every rate is marked verified = false until the owner reads it off the
 # Azure price page for Sweden Central (on 2026-12-01 that page still showed "$-" placeholders for these rows).
+#
+# Rows are keyed by deployment name (Responses calls are priced by the deployment they name; CU reports tokens under
+# the model name, which equals the deployment name here). A deployed row carries the rate of its deployment type:
+# since 12-03 those are inferred from Azure's own cost metric (FoundryModelEstimatedCost, preview), not read off a
+# price page: regional Standard = 1.21 x Global list, Data Zone Standard = 1.1 x Global list. With these rates the
+# 12-03 usage reproduces Azure's estimate exactly (.log/report/2026-12-03-foundry-telemetry.html, section 2.3).
+# The Global list rates are kept as list_* for reference.
 
 [models."gpt-5.4-nano"]
+# Not deployed yet (Global Standard quota requested 12-03): Global list rates.
 input_per_1m = 0.20
 cached_input_per_1m = 0.02
 output_per_1m = 1.25
@@ -10,26 +18,38 @@ source = "Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2
 verified = false
 
 [models."gpt-5.4-mini"]
-input_per_1m = 0.75
-cached_input_per_1m = 0.075
-output_per_1m = 4.50
-source = "Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2026-03-17, Standard Global (read 2026-12-01)"
+# Deployed as Data Zone Standard: 1.1 x Global list.
+input_per_1m = 0.825
+cached_input_per_1m = 0.0825
+output_per_1m = 4.95
+list_input_per_1m = 0.75
+list_cached_input_per_1m = 0.075
+list_output_per_1m = 4.50
+basis = "inferred from Azure's cost metric 12-03, not a price page: Data Zone Standard = 1.1 x Global list"
+source = "Global list: Microsoft Foundry blog, 'Introducing GPT-5.4 mini and GPT-5.4 nano', 2026-03-17 (read 2026-12-01)"
 verified = false
 
 [models."gpt-4.1"]
-# Mapped to CU's prebuilt-analyzer-completion (prebuilt-invoice) since 12-03, so the ledger can price its CU token usage
-# ("gpt-4.1-input" / "-output"). Deployed as regional Standard; these are the Global list rates.
-input_per_1m = 2.00
-cached_input_per_1m = 0.50
-output_per_1m = 8.00
-source = "OpenAI / Azure list price for gpt-4.1 (2025-04-14), Global; regional Standard may be higher, not checked"
+# Mapped to CU's prebuilt-analyzer-completion (prebuilt-invoice) since 12-03. Deployed as regional Standard:
+# 1.21 x Global list.
+input_per_1m = 2.42
+cached_input_per_1m = 0.605
+output_per_1m = 9.68
+list_input_per_1m = 2.00
+list_cached_input_per_1m = 0.50
+list_output_per_1m = 8.00
+basis = "inferred from Azure's cost metric 12-03, not a price page: regional Standard = 1.21 x Global list"
+source = "Global list: OpenAI / Azure list price for gpt-4.1 (2025-04-14)"
 verified = false
 
 [models."text-embedding-3-large"]
-input_per_1m = 0.13
-cached_input_per_1m = 0.13
+# Used by prebuilt-invoice inside CU (one embedding call per invoice, live 12-03). Deployed as regional Standard.
+input_per_1m = 0.157
+cached_input_per_1m = 0.157
 output_per_1m = 0.0
-source = "list price, not checked on Azure; CU bills embeddings only for labelled training data, which this project has none of"
+list_input_per_1m = 0.13
+basis = "inferred from Azure's cost metric 12-03, not a price page: regional Standard = 1.21 x list (~0.157)"
+source = "list price 0.13, not checked on Azure"
 verified = false
 
 [content_understanding]
@@ -41,9 +61,37 @@ document_pages_basic_per_1k = 5.00
 document_pages_minimal_per_1k = 5.00
 contextualization_per_1m = 1.00          # standard rate stated on Learn; 1,000 tokens per page -> $1 / 1,000 pages
 contextualization_tokens_per_page = 1000
-# Field-extraction tokens per page on the completion deployment. Learn's prebuilt-invoice example with source and
-# confidence on: ~5,200 input and ~180 output tokens per page. The plan's worst case doubles both.
+# Fallback for a completion deployment with no token profile below: Learn's prebuilt-invoice example with source and
+# confidence on, ~5,200 input and ~180 output tokens per page; the worst case doubles both.
 field_input_tokens_per_page = 5200
 field_output_tokens_per_page = 180
+# With a token profile, the worst case per document is the observed maximum per page (all tokens fresh, pages and
+# contextualization included) times this factor. On 12-03 D06 cost 0.0334 against the old worst case of 0.0297.
+worst_factor = 1.5
 source = "learn.microsoft.com/azure/ai-services/content-understanding/pricing-explainer (updated 2026-11-10, read 2026-12-01)"
 verified = false
+
+# Token profiles per completion deployment, measured from cache/ledger.jsonl (run 20261203T202138Z-5620). Input counts
+# include the cached tokens, as CU reports them. A test checks that every recorded analyze call stays under its worst case.
+
+[content_understanding.token_profiles."gpt-4.1"]
+# prebuilt-invoice (alias prebuilt-analyzer-completion -> gpt-4.1): 10 one-page invoices, ~1.8x Learn's 5,200 / 180.
+analyzers = "prebuilt-invoice"
+input_tokens_per_page = 9412             # mean, 8,815-10,894
+cached_input_share = 0.67                # 62,336 of 93,119 input tokens were cached (the first invoice had none)
+output_tokens_per_page = 793             # mean, 609-1,129
+embedding_model = "text-embedding-3-large"
+embedding_tokens_per_page = 588          # mean, 381-721
+max_input_tokens_per_page = 10894
+max_output_tokens_per_page = 1129
+max_embedding_tokens_per_page = 721
+
+[content_understanding.token_profiles."gpt-5.4-mini"]
+# kestrel_quote (4 one-page quotes) and kestrel_contract (one 2-page contract, 4,419 tokens): counted per page, so a
+# multi-page contract is over-estimated.
+analyzers = "kestrel_quote, kestrel_contract"
+input_tokens_per_page = 4446             # mean of the quotes, 4,401-4,503
+cached_input_share = 0.45                # 9,984 of 22,204 input tokens were cached
+output_tokens_per_page = 403             # mean of the quotes, 371-465
+max_input_tokens_per_page = 4503
+max_output_tokens_per_page = 465

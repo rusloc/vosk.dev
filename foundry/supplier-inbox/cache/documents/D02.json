@@ -1,0 +1,429 @@
+{
+  "key": "0036f41d1edc73f37376f12390aabd4d3c5dbe407c45c4106580419cfb9a3128",
+  "stage": "read-docs",
+  "item": "D02",
+  "email_id": "em-002",
+  "analyzer": "kestrel_quote",
+  "api_version": "2025-11-01",
+  "operation_id": "5de5fd09-f159-42b0-aebe-1cec61864b22",
+  "created_at": "2026-12-03T20:21:55+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "gpt-5.4-mini-input": 4401,
+      "gpt-5.4-mini-cached-input": 3328,
+      "gpt-5.4-mini-output": 371
+    }
+  },
+  "document": {
+    "id": "D02",
+    "email_id": "em-002",
+    "analyzer": "kestrel_quote",
+    "fields": {
+      "number": {
+        "value": "BT-Q-0457",
+        "confidence": 0.973,
+        "page": 1,
+        "region": [
+          6.8314,
+          1.9762,
+          7.469,
+          1.9762,
+          7.469,
+          2.1189,
+          6.8314,
+          2.1189
+        ]
+      },
+      "date": {
+        "value": "2026-11-16",
+        "confidence": 0.965,
+        "page": 1,
+        "region": [
+          6.4116,
+          2.1983,
+          7.477,
+          2.1965,
+          7.4772,
+          2.341,
+          6.4118,
+          2.3428
+        ]
+      },
+      "valid_until": {
+        "value": "2026-11-30",
+        "confidence": 0.969,
+        "page": 1,
+        "region": [
+          6.4032,
+          2.4153,
+          7.477,
+          2.4115,
+          7.4775,
+          2.5609,
+          6.4037,
+          2.5647
+        ]
+      },
+      "supplier_name": {
+        "value": "Brightline Timber Ltd",
+        "confidence": 0.949,
+        "page": 1,
+        "region": [
+          2.9134,
+          0.7627,
+          5.3383,
+          0.7448,
+          5.3403,
+          1.0128,
+          2.9154,
+          1.0307
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": 0.78,
+        "page": 1,
+        "region": [
+          5.9248,
+          5.4649,
+          6.2141,
+          5.4659,
+          6.2141,
+          5.6028,
+          5.9248,
+          5.6017
+        ]
+      },
+      "subtotal": {
+        "value": 3306,
+        "confidence": 0.968,
+        "page": 1,
+        "region": [
+          6.9121,
+          4.9363,
+          7.3883,
+          4.9363,
+          7.3883,
+          5.0811,
+          6.9121,
+          5.0793
+        ]
+      },
+      "tax": {
+        "value": 760.38,
+        "confidence": 0.958,
+        "page": 1,
+        "region": [
+          7.017,
+          5.2117,
+          7.3923,
+          5.2063,
+          7.3923,
+          5.3417,
+          7.017,
+          5.3465
+        ]
+      },
+      "total": {
+        "value": 4066.38,
+        "confidence": 0.968,
+        "page": 1,
+        "region": [
+          6.9162,
+          5.4752,
+          7.3963,
+          5.4641,
+          7.3963,
+          5.6007,
+          6.9162,
+          5.6113
+        ]
+      }
+    },
+    "line_items": [
+      {
+        "sku": "BT-C24-47100",
+        "description": "C24 sawn timber 47 x 100 mm, 4.8 m",
+        "qty": 180,
+        "unit_price": 11.2,
+        "amount": 2016,
+        "confidence": 0.717,
+        "page": 1
+      },
+      {
+        "sku": "BT-OSB-18",
+        "description": "OSB3 board 18 mm, 2440 x 1220",
+        "qty": 60,
+        "unit_price": 21.5,
+        "amount": 1290,
+        "confidence": 0.776,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.717,
+    "markdown": "<!-- PageHeader: Brightline Timber Ltd Graded structural timber and sheet materials Sawmill Road, Glenarrow, Ireland . www.brightline-timber.example -->\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | BT-Q-0457 |\n| Date | 16 November 2026 |\n| Valid until | 30 November 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Code | Description | Qty | Rate | Value |\n| - | - | - | - | - |\n| BT-C24-47100 | C24 sawn timber 47 x 100 mm, 4.8 m | 180 | 11.20 | 2,016.00 |\n| BT-OSB-18 | OSB3 board 18 mm, 2440 x 1220 | 60 | 21.50 | 1,290.00 |\n\n\n| | |\n| - | - |\n| Subtotal | 3,306.00 |\n| VAT 23% | 760.38 |\n| Total EUR | 4,066.38 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Brightline Timber Ltd . Sawmill Road, Glenarrow, Ireland . VAT no. IE0000732T -->\n<!-- PageNumber: Page 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "kestrel_quote",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:21:50Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "<!-- PageHeader: Brightline Timber Ltd Graded structural timber and sheet materials Sawmill Road, Glenarrow, Ireland . www.brightline-timber.example -->\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | BT-Q-0457 |\n| Date | 16 November 2026 |\n| Valid until | 30 November 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Code | Description | Qty | Rate | Value |\n| - | - | - | - | - |\n| BT-C24-47100 | C24 sawn timber 47 x 100 mm, 4.8 m | 180 | 11.20 | 2,016.00 |\n| BT-OSB-18 | OSB3 board 18 mm, 2440 x 1220 | 60 | 21.50 | 1,290.00 |\n\n\n| | |\n| - | - |\n| Subtotal | 3,306.00 |\n| VAT 23% | 760.38 |\n| Total EUR | 4,066.38 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Brightline Timber Ltd . Sawmill Road, Glenarrow, Ireland . VAT no. IE0000732T -->\n<!-- PageNumber: Page 1 -->\n",
+        "fields": {
+          "number": {
+            "type": "string",
+            "valueString": "BT-Q-0457",
+            "spans": [
+              {
+                "offset": 203,
+                "length": 9
+              }
+            ],
+            "confidence": 0.973,
+            "source": "D(1,6.8314,1.9762,7.4690,1.9762,7.4690,2.1189,6.8314,2.1189)"
+          },
+          "date": {
+            "type": "date",
+            "valueDate": "2026-11-16",
+            "spans": [
+              {
+                "offset": 224,
+                "length": 16
+              }
+            ],
+            "confidence": 0.965,
+            "source": "D(1,6.4116,2.1983,7.4770,2.1965,7.4772,2.3410,6.4118,2.3428)"
+          },
+          "valid_until": {
+            "type": "date",
+            "valueDate": "2026-11-30",
+            "spans": [
+              {
+                "offset": 259,
+                "length": 16
+              }
+            ],
+            "confidence": 0.969,
+            "source": "D(1,6.4032,2.4153,7.4770,2.4115,7.4775,2.5609,6.4037,2.5647)"
+          },
+          "supplier_name": {
+            "type": "string",
+            "valueString": "Brightline Timber Ltd",
+            "spans": [
+              {
+                "offset": 17,
+                "length": 21
+              }
+            ],
+            "confidence": 0.949,
+            "source": "D(1,2.9134,0.7627,5.3383,0.7448,5.3403,1.0128,2.9154,1.0307)"
+          },
+          "currency": {
+            "type": "string",
+            "valueString": "EUR",
+            "spans": [
+              {
+                "offset": 674,
+                "length": 3
+              }
+            ],
+            "confidence": 0.78,
+            "source": "D(1,5.9248,5.4649,6.2141,5.4659,6.2141,5.6028,5.9248,5.6017)"
+          },
+          "subtotal": {
+            "type": "number",
+            "valueNumber": 3306,
+            "spans": [
+              {
+                "offset": 634,
+                "length": 8
+              }
+            ],
+            "confidence": 0.968,
+            "source": "D(1,6.9121,4.9363,7.3883,4.9363,7.3883,5.0811,6.9121,5.0793)"
+          },
+          "tax": {
+            "type": "number",
+            "valueNumber": 760.38,
+            "spans": [
+              {
+                "offset": 657,
+                "length": 6
+              }
+            ],
+            "confidence": 0.958,
+            "source": "D(1,7.0170,5.2117,7.3923,5.2063,7.3923,5.3417,7.0170,5.3465)"
+          },
+          "total": {
+            "type": "number",
+            "valueNumber": 4066.38,
+            "spans": [
+              {
+                "offset": 680,
+                "length": 8
+              }
+            ],
+            "confidence": 0.968,
+            "source": "D(1,6.9162,5.4752,7.3963,5.4641,7.3963,5.6007,6.9162,5.6113)"
+          },
+          "line_items": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "BT-C24-47100",
+                    "spans": [
+                      {
+                        "offset": 456,
+                        "length": 12
+                      }
+                    ],
+                    "confidence": 0.821,
+                    "source": "D(1,0.7374,4.2535,1.5616,4.2511,1.5620,4.3945,0.7378,4.3969)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "C24 sawn timber 47 x 100 mm, 4.8 m",
+                    "spans": [
+                      {
+                        "offset": 471,
+                        "length": 34
+                      }
+                    ],
+                    "confidence": 0.795,
+                    "source": "D(1,1.9197,4.2498,3.9404,4.2505,3.9403,4.4003,1.9196,4.3996)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 180,
+                    "spans": [
+                      {
+                        "offset": 508,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.717,
+                    "source": "D(1,5.2698,4.2609,5.4716,4.2579,5.4716,4.3888,5.2698,4.3888)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 11.2,
+                    "spans": [
+                      {
+                        "offset": 514,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.884,
+                    "source": "D(1,6.1495,4.2576,6.4562,4.2576,6.4562,4.3888,6.1495,4.3888)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 2016,
+                    "spans": [
+                      {
+                        "offset": 522,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.816,
+                    "source": "D(1,7.0413,4.2622,7.5174,4.2547,7.5174,4.3973,7.0413,4.4048)"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "BT-OSB-18",
+                    "spans": [
+                      {
+                        "offset": 535,
+                        "length": 9
+                      }
+                    ],
+                    "confidence": 0.821,
+                    "source": "D(1,0.7359,4.5515,1.4012,4.5494,1.4016,4.6882,0.7363,4.6903)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "OSB3 board 18 mm, 2440 x 1220",
+                    "spans": [
+                      {
+                        "offset": 547,
+                        "length": 29
+                      }
+                    ],
+                    "confidence": 0.791,
+                    "source": "D(1,1.9192,4.5500,3.7204,4.5443,3.7209,4.6936,1.9197,4.6993)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 60,
+                    "spans": [
+                      {
+                        "offset": 579,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.776,
+                    "source": "D(1,5.3304,4.5608,5.4676,4.5578,5.4676,4.6788,5.3304,4.6809)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 21.5,
+                    "spans": [
+                      {
+                        "offset": 584,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.923,
+                    "source": "D(1,6.1414,4.5530,6.4521,4.5542,6.4521,4.6853,6.1414,4.6842)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 1290,
+                    "spans": [
+                      {
+                        "offset": 592,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.832,
+                    "source": "D(1,7.0493,4.5499,7.5174,4.5561,7.5174,4.6987,7.0493,4.6925)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          }
+        ],
+        "analyzerId": "kestrel_quote",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

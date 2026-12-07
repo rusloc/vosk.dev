@@ -8,6 +8,10 @@ Commands
   triage | read-docs     shortcuts for `run triage` and `run read-docs`
   checks [--strict]      scores the cached outputs against data/golden.jsonl (offline)
   cache stats            cached / stale items per stage, ledger totals (offline)
+  runs [--date D]        one line per run from the ledger: calls, tokens, wall time, cost counted vs repriced (offline)
+  run <run_id>           one run call by call: start, duration, gap, tokens, cost (offline; a unique part of the id works)
+  viewer [--out PATH]    the HTML run viewer, default <repo>/.log/report/<today>-supplier-inbox-run.html (offline)
+  metrics [--run ID]     Azure Monitor platform metrics for a run's window matched to the ledger (free GETs, read-only)
   infra plan|apply       not built yet
 
 Exit codes: 0 ok (a dry run is ok), 1 error or failed check, 2 refused (gate), 3 stopped by the spend cap.
@@ -22,7 +26,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from fops import config, cu_defaults, doctor, ledger
+from fops import config, cu_defaults, doctor, ledger, runs
 from fops.cache import Store
 from fops.context import Context
 from fops.plan import StagePlan, render
@@ -50,8 +54,9 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("stages", nargs="*")
     pl.add_argument("--json", action="store_true")
     _common(pl)
-    r = sub.add_parser("run", help="run a stage (dry run unless --go)")
-    r.add_argument("stage")
+    r = sub.add_parser("run", help="run a stage (dry run unless --go), or show a recorded run by its id")
+    r.add_argument("stage", help="a stage from fops.toml, or a run id from `fops runs` (a unique part of it works)")
+    r.add_argument("--json", action="store_true", help="with a run id: the run and its ledger lines as JSON")
     _common(r)
     _go(r)
     for name in ("triage", "read-docs"):
@@ -62,6 +67,15 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--strict", action="store_true", help="exit 1 when a gate fails or the cache is incomplete")
     cs = sub.add_parser("cache", help="cache statistics")
     cs.add_argument("action", choices=["stats"])
+    rs = sub.add_parser("runs", help="runs in the ledger (offline)")
+    rs.add_argument("run_id", nargs="?", help="show this run call by call (same as `run <run_id>`)")
+    rs.add_argument("--date", metavar="YYYY-MM-DD", help="only runs that started on this UTC date")
+    rs.add_argument("--json", action="store_true")
+    v = sub.add_parser("viewer", help="write the HTML run viewer (offline)")
+    v.add_argument("--out", type=Path, help="output file (default <repo>/.log/report/<today>-supplier-inbox-run.html)")
+    m = sub.add_parser("metrics", help="Azure Monitor metrics for a run, matched to the ledger (free, read-only)")
+    m.add_argument("--run", dest="run_id", metavar="ID", help="run id or a unique part of it (default: the latest run)")
+    m.add_argument("--date", metavar="YYYY-MM-DD", help="every run that started on this UTC date instead of one run")
     inf = sub.add_parser("infra", help="infrastructure as code (not built yet)")
     inf.add_argument("action", choices=["plan", "apply"])
     return p
@@ -185,7 +199,25 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd in ("triage", "read-docs"):
             return cmd_run(project, args.cmd, args)
         if args.cmd == "run":
+            if args.stage not in project.stages():
+                rows = ledger.read(project.ledger_path)
+                if runs.looks_like_run(args.stage, runs.group(rows, Prices.load())):
+                    if args.go:
+                        print("refused: --go runs a stage; a run id only shows a recorded run.")
+                        return 2
+                    return runs.run_command(rows, Prices.load(), ref=args.stage, as_json=args.json)
             return cmd_run(project, args.stage, args)
+        if args.cmd == "runs":
+            return runs.run_command(ledger.read(project.ledger_path), Prices.load(), ref=args.run_id, day=args.date,
+                                    as_json=args.json)
+        if args.cmd == "viewer":
+            from fops import viewer  # reads the pipeline modules; only this command needs them
+
+            return viewer.run(project, args.out)
+        if args.cmd == "metrics":
+            from fops import metrics
+
+            return metrics.run(project, Prices.load(), run_ref=args.run_id, day=args.date)
         if args.cmd == "checks":
             return cmd_checks(project, args)
         if args.cmd == "cache":
@@ -193,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "infra":
             print(f"infra {args.action}: not built yet (later: Bicep under infra/, what-if then deployment create).")
             return 0
-    except (config.ConfigError, UnknownPrice) as exc:
+    except (config.ConfigError, UnknownPrice, runs.RunNotFound) as exc:
         print(f"error: {exc}")
         return 1
     return 1

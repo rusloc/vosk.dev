@@ -3,7 +3,8 @@ fields'). Every header field becomes {value, confidence, page, region}; `source`
 page and the polygon.
 
 prebuilt-invoice (GA schema 2025-11-01) has no IBAN field, so the IBAN is read from the markdown in code: confidence
-None, page from the markdown span.
+None, page from the markdown span. An invoice number or PO read as bare digits takes the prefixed form the markdown
+prints (restore_prefix; D10's PO "7695" -> "PO-7695", 12-04).
 """
 
 from __future__ import annotations
@@ -92,6 +93,18 @@ def find_iban(content: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def restore_prefix(field: dict[str, Any], markdown: str) -> dict[str, Any]:
+    """An identifier read as bare digits ("7695") takes the prefixed form the document prints ("PO-7695"), when the
+    markdown holds exactly one such token for those digits; otherwise the value is kept as read (reconcile then reports
+    it as not a PO-format number). Generic: any `LETTERS-...-<digits>` token, not one document's prefix."""
+    value = field.get("value")
+    digits = str(value).strip() if isinstance(value, (str, int)) and not isinstance(value, bool) else ""
+    if not digits.isdigit():
+        return field
+    found = set(re.findall(rf"(?<![\w-])((?:[A-Z][A-Z0-9]*-)+{re.escape(digits)})(?![\w-])", markdown))
+    return {**field, "value": found.pop()} if len(found) == 1 else field
+
+
 def _line_item(obj: dict[str, Any], names: dict[str, str]) -> dict[str, Any]:
     cells = {k: (obj.get(v) or {}) for k, v in names.items()}
     confidences = [c for c in (_grounded(f).get("confidence") for f in cells.values() if f) if c is not None]
@@ -117,6 +130,9 @@ def normalize(doc_id: str, email_id: str, analyzer_id: str, content: dict[str, A
         for name, native_name in INVOICE_FIELDS.items():
             if native_name in native:
                 fields[name] = record(native[native_name])
+        for name in ("number", "po_number"):  # D10: prebuilt-invoice returned PO "7695"; the page prints "PO-7695"
+            if name in fields:
+                fields[name] = restore_prefix(fields[name], markdown)
         if "total" not in fields and "AmountDue" in native:
             fields["total"] = record(native["AmountDue"])
         for money in ("TotalAmount", "SubtotalAmount", "AmountDue"):

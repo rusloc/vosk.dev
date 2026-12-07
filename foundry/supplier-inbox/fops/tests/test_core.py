@@ -83,16 +83,23 @@ def test_token_arithmetic():
     assert p.tokens_usd("gpt-5.4-nano", 1_000_000, 0) == pytest.approx(0.20)
     assert p.tokens_usd("gpt-5.4-nano", 0, 1_000_000) == pytest.approx(1.25)
     usage = {"input_tokens": 2000, "input_tokens_details": {"cached_tokens": 1000}, "output_tokens": 1000}
-    assert p.response_usd("gpt-5.4-mini", usage) == pytest.approx((1000 * 0.75 + 1000 * 0.075 + 1000 * 4.5) / 1e6)
+    assert p.response_usd("gpt-5.4-mini", usage) == pytest.approx((1000 * 0.825 + 1000 * 0.0825 + 1000 * 4.95) / 1e6)
 
 
 def test_cu_usage_cost_matches_learn_usage_shape():
     p = Prices.load()
     usage = {"documentPagesStandard": 2, "contextualizationTokens": 2000,
              "tokens": {"gpt-5.4-mini-input": 10400, "gpt-5.4-mini-output": 360}}
-    expect = 2 * 5 / 1000 + 2000 / 1e6 + (10400 * 0.75 + 360 * 4.5) / 1e6
+    expect = 2 * 5 / 1000 + 2000 / 1e6 + (10400 * 0.825 + 360 * 4.95) / 1e6
     assert p.cu_usd(usage) == pytest.approx(expect)
     assert split_token_key("gpt-5.4-mini-cached-input") == ("gpt-5.4-mini", "cached-input")
+    # prebuilt-invoice usage as recorded live on 12-03: bare embedding key + cached input, which `-input` includes
+    live = {"documentPagesStandard": 1, "contextualizationTokens": 1000,
+            "tokens": {"gpt-4.1-cached-input": 6912, "gpt-4.1-input": 10894, "gpt-4.1-output": 736,
+                       "text-embedding-3-large": 721}}
+    fresh = 10894 - 6912
+    assert p.cu_usd(live) == pytest.approx(
+        5 / 1000 + 1000 / 1e6 + (fresh * 2.42 + 6912 * 0.605 + 736 * 9.68 + 721 * 0.157) / 1e6)
     assert p.cu_estimate(4, None) == pytest.approx(0.02)  # layout: pages only
     assert p.cu_estimate(1, "gpt-5.4-mini", worst=True) > p.cu_estimate(1, "gpt-5.4-mini")
 

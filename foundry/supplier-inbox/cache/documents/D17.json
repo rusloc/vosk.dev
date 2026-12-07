@@ -1,0 +1,3557 @@
+{
+  "key": "099e411c5f51a285037a1c0b4400a2175aca2002333f7541eec749af642dedc5",
+  "stage": "read-docs",
+  "item": "D17",
+  "email_id": "em-028",
+  "analyzer": "prebuilt-invoice",
+  "api_version": "2025-11-01",
+  "operation_id": "a95e5db5-e5e1-47a4-83d5-10bace9b4097",
+  "created_at": "2026-12-03T20:30:36+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "text-embedding-3-large": 382,
+      "gpt-4.1-input": 8938,
+      "gpt-4.1-cached-input": 6912,
+      "gpt-4.1-output": 816
+    }
+  },
+  "document": {
+    "id": "D17",
+    "email_id": "em-028",
+    "analyzer": "prebuilt-invoice",
+    "fields": {
+      "number": {
+        "value": "INV-5498",
+        "confidence": 0.57,
+        "page": 1,
+        "region": [
+          4.0215,
+          3.365,
+          4.6162,
+          3.349,
+          4.6202,
+          3.5,
+          4.0256,
+          3.516
+        ]
+      },
+      "date": {
+        "value": "2026-11-26",
+        "confidence": 0.566,
+        "page": 1,
+        "region": [
+          6.3286,
+          1.5315,
+          7.3762,
+          1.5112,
+          7.3788,
+          1.643,
+          6.3311,
+          1.6633
+        ]
+      },
+      "due_date": {
+        "value": null,
+        "confidence": 0.977,
+        "page": null,
+        "region": null
+      },
+      "po_number": {
+        "value": "7719",
+        "confidence": 0.341,
+        "page": 1,
+        "region": [
+          2.9745,
+          3.391,
+          3.2584,
+          3.384,
+          3.2648,
+          3.5374,
+          2.9805,
+          3.5445
+        ]
+      },
+      "supplier_name": {
+        "value": "Brightline Timber Ltd",
+        "confidence": 0.608,
+        "page": 1,
+        "region": [
+          2.787,
+          0.7947,
+          5.2102,
+          0.7248,
+          5.2176,
+          0.979,
+          2.7943,
+          1.0489
+        ]
+      },
+      "subtotal": {
+        "value": 93,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "tax": {
+        "value": 21.39,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "total": {
+        "value": 114.39,
+        "confidence": 0.609,
+        "page": 1,
+        "region": [
+          1.599,
+          5.2169,
+          1.972,
+          5.2083,
+          1.9773,
+          5.356,
+          1.6041,
+          5.3629
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": null,
+        "page": null,
+        "region": null
+      }
+    },
+    "line_items": [
+      {
+        "sku": "BT-C16-4750",
+        "description": "C16 sawn timber 47 x 50 mm, 3.6 m",
+        "qty": 20,
+        "unit_price": 4.65,
+        "amount": 114.39,
+        "confidence": 0.233,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.233,
+    "markdown": "<!-- PageHeader: Brightline Timber Ltd Graded structural timber and sheet materials Sawmill Road, Glenarrow, Ireland - www.brightline-timber.example -->\n\n26 November 2026\nOur ref: BT-CS-2291\n\nMarta Keane\nPurchasing Lead\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\n\n\n# Short delivery against your order PO-7719, our invoice INV-5498\n\nDear Marta,\n\nThank you for your email of 24 November about the delivery we made against the above order. We have now checked\nour load sheets and the driver's delivery note.\n\nYou are correct. The invoice bills 120 lengths of C16 sawn timber 47 x 50 mm, 3.6 m (BT-C16-4750), but only 100\nlengths were loaded. You were therefore short by 20 lengths. The battens on the same order were delivered in full.\n\nWe will issue a credit note for the missing lengths: 20 x EUR 4.65 = EUR 93,00 net, plus VAT of EUR 21.39, a total\ncredit of EUR 114.39. The credit note will follow within five working days and can be set against invoice INV-5498.\n\nIf you would rather have the 20 lengths delivered instead of a credit, let me know by the end of next week and we will\nadd them to your next load at no carriage charge.\n\nPlease accept our apologies for the error and for the time it has taken to resolve.\n\nYours sincerely,\n\nDeclan Hurley\nSales Manager\nBrightline Timber Ltd\n\n<!-- PageFooter: Brightline Timber Ltd · Sawmill Road, Glenarrow, Ireland · VAT no. IE0000732T -->\n<!-- PageNumber: Page 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "prebuilt-invoice",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:29:50Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "<!-- PageHeader: Brightline Timber Ltd Graded structural timber and sheet materials Sawmill Road, Glenarrow, Ireland - www.brightline-timber.example -->\n\n26 November 2026\nOur ref: BT-CS-2291\n\nMarta Keane\nPurchasing Lead\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\n\n\n# Short delivery against your order PO-7719, our invoice INV-5498\n\nDear Marta,\n\nThank you for your email of 24 November about the delivery we made against the above order. We have now checked\nour load sheets and the driver's delivery note.\n\nYou are correct. The invoice bills 120 lengths of C16 sawn timber 47 x 50 mm, 3.6 m (BT-C16-4750), but only 100\nlengths were loaded. You were therefore short by 20 lengths. The battens on the same order were delivered in full.\n\nWe will issue a credit note for the missing lengths: 20 x EUR 4.65 = EUR 93,00 net, plus VAT of EUR 21.39, a total\ncredit of EUR 114.39. The credit note will follow within five working days and can be set against invoice INV-5498.\n\nIf you would rather have the 20 lengths delivered instead of a credit, let me know by the end of next week and we will\nadd them to your next load at no carriage charge.\n\nPlease accept our apologies for the error and for the time it has taken to resolve.\n\nYours sincerely,\n\nDeclan Hurley\nSales Manager\nBrightline Timber Ltd\n\n<!-- PageFooter: Brightline Timber Ltd · Sawmill Road, Glenarrow, Ireland · VAT no. IE0000732T -->\n<!-- PageNumber: Page 1 -->\n",
+        "fields": {
+          "AmountDue": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 114.39,
+                "spans": [
+                  {
+                    "offset": 894,
+                    "length": 6
+                  }
+                ],
+                "confidence": 0.609,
+                "source": "D(1,1.5990,5.2169,1.9720,5.2083,1.9773,5.3560,1.6041,5.3629)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "BalanceForward": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.955
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "BillingAddress": {
+            "type": "string",
+            "confidence": 0.701
+          },
+          "BillingAddressRecipient": {
+            "type": "string",
+            "confidence": 0.682
+          },
+          "CountryRegion": {
+            "type": "string",
+            "valueString": "IRL"
+          },
+          "CustomerAddress": {
+            "type": "string",
+            "valueString": "Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "spans": [
+              {
+                "offset": 243,
+                "length": 30
+              },
+              {
+                "offset": 274,
+                "length": 11
+              },
+              {
+                "offset": 286,
+                "length": 7
+              }
+            ],
+            "confidence": 0.385,
+            "source": "D(1,0.7040,2.7009,2.3437,2.6686,2.3465,2.8094,0.7068,2.8417);D(1,0.7112,2.8881,1.3275,2.8816,1.3296,3.0198,0.7132,3.0289);D(1,0.7112,3.0681,1.1066,3.0624,1.1086,3.1879,0.7132,3.1936)"
+          },
+          "CustomerAddressRecipient": {
+            "type": "string",
+            "valueString": "Marta Keane Purchasing Lead Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 192,
+                "length": 11
+              },
+              {
+                "offset": 204,
+                "length": 15
+              },
+              {
+                "offset": 220,
+                "length": 22
+              }
+            ],
+            "confidence": 0.414,
+            "source": "D(1,0.6897,2.1722,1.3911,2.1599,1.3934,2.2899,0.6920,2.3023);D(1,0.6970,2.3417,1.5933,2.3316,1.5950,2.4799,0.6987,2.4900);D(1,0.6994,2.5268,1.9412,2.4962,1.9449,2.6472,0.7031,2.6778)"
+          },
+          "CustomerId": {
+            "type": "string",
+            "confidence": 0.926
+          },
+          "CustomerName": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 220,
+                "length": 22
+              }
+            ],
+            "confidence": 0.364,
+            "source": "D(1,0.6994,2.5268,1.9412,2.4962,1.9449,2.6472,0.7031,2.6778)"
+          },
+          "CustomerTaxId": {
+            "type": "string",
+            "confidence": 0.947
+          },
+          "DueDate": {
+            "type": "date",
+            "confidence": 0.977
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-11-26",
+            "spans": [
+              {
+                "offset": 154,
+                "length": 16
+              }
+            ],
+            "confidence": 0.566,
+            "source": "D(1,6.3286,1.5315,7.3762,1.5112,7.3788,1.6430,6.3311,1.6633)"
+          },
+          "InvoiceId": {
+            "type": "string",
+            "valueString": "INV-5498",
+            "spans": [
+              {
+                "offset": 353,
+                "length": 8
+              }
+            ],
+            "confidence": 0.57,
+            "source": "D(1,4.0215,3.3650,4.6162,3.3490,4.6202,3.5000,4.0256,3.5160)"
+          },
+          "LineItems": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Date": {
+                    "type": "date",
+                    "confidence": 0.845
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "C16 sawn timber 47 x 50 mm, 3.6 m",
+                    "spans": [
+                      {
+                        "offset": 587,
+                        "length": 33
+                      }
+                    ],
+                    "confidence": 0.335,
+                    "source": "D(1,3.4704,4.4672,5.5095,4.4184,5.5132,4.5747,3.4741,4.6235)"
+                  },
+                  "ProductCode": {
+                    "type": "string",
+                    "valueString": "BT-C16-4750",
+                    "spans": [
+                      {
+                        "offset": 622,
+                        "length": 11
+                      }
+                    ],
+                    "confidence": 0.56,
+                    "source": "D(1,5.5900,4.4174,6.3774,4.3990,6.3810,4.5538,5.5936,4.5723)"
+                  },
+                  "Quantity": {
+                    "type": "number",
+                    "valueNumber": 20,
+                    "spans": [
+                      {
+                        "offset": 698,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.233,
+                    "source": "D(1,3.5246,4.6692,3.6685,4.6657,3.6745,4.8195,3.5306,4.8230)"
+                  },
+                  "QuantityUnit": {
+                    "type": "string",
+                    "valueString": "lengths",
+                    "spans": [
+                      {
+                        "offset": 649,
+                        "length": 7
+                      }
+                    ],
+                    "confidence": 0.594,
+                    "source": "D(1,0.7520,4.7415,1.1532,4.7308,1.1575,4.8806,0.7561,4.8903)"
+                  },
+                  "TaxAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 21.39,
+                        "spans": [
+                          {
+                            "offset": 865,
+                            "length": 5
+                          }
+                        ],
+                        "confidence": 0.541,
+                        "source": "D(1,6.5358,4.8957,6.8475,4.8888,6.8553,5.0419,6.5433,5.0496)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "TaxRate": {
+                    "type": "number",
+                    "confidence": 0.852
+                  },
+                  "TotalAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 114.39,
+                        "spans": [
+                          {
+                            "offset": 894,
+                            "length": 6
+                          }
+                        ],
+                        "confidence": 0.414,
+                        "source": "D(1,1.5990,5.2169,1.9720,5.2083,1.9773,5.3560,1.6041,5.3629)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "UnitPrice": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 4.65,
+                        "spans": [
+                          {
+                            "offset": 827,
+                            "length": 4
+                          }
+                        ],
+                        "confidence": 0.342,
+                        "source": "D(1,4.1935,4.9497,4.4461,4.9435,4.4521,5.1009,4.1994,5.1070)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "PaymentTerm": {
+            "type": "string",
+            "confidence": 0.975
+          },
+          "PONumber": {
+            "type": "string",
+            "valueString": "7719",
+            "spans": [
+              {
+                "offset": 335,
+                "length": 4
+              }
+            ],
+            "confidence": 0.341,
+            "source": "D(1,2.9745,3.3910,3.2584,3.3840,3.2648,3.5374,2.9805,3.5445)"
+          },
+          "RemittanceAddress": {
+            "type": "string",
+            "confidence": 0.835
+          },
+          "RemittanceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.974
+          },
+          "ServiceAddress": {
+            "type": "string",
+            "confidence": 0.844
+          },
+          "ServiceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.976
+          },
+          "ShippingAddress": {
+            "type": "string",
+            "confidence": 0.666
+          },
+          "ShippingAddressRecipient": {
+            "type": "string",
+            "confidence": 0.877
+          },
+          "SubtotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 93
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TaxDetails": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Amount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 21.39,
+                        "spans": [
+                          {
+                            "offset": 865,
+                            "length": 5
+                          }
+                        ],
+                        "confidence": 0.534,
+                        "source": "D(1,6.5358,4.8957,6.8475,4.8888,6.8553,5.0419,6.5433,5.0496)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "VAT",
+                    "spans": [
+                      {
+                        "offset": 854,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.525,
+                    "source": "D(1,5.7550,4.9130,6.0359,4.9068,6.0431,5.0620,5.7620,5.0689)"
+                  },
+                  "NetAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 93,
+                        "spans": [
+                          {
+                            "offset": 838,
+                            "length": 5
+                          }
+                        ],
+                        "confidence": 0.491,
+                        "source": "D(1,4.9047,4.9323,5.2190,4.9248,5.2257,5.0822,4.9111,5.0898)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "Rate": {
+                    "type": "number",
+                    "confidence": 0.848
+                  }
+                }
+              }
+            ]
+          },
+          "TotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 114.39,
+                "spans": [
+                  {
+                    "offset": 894,
+                    "length": 6
+                  }
+                ],
+                "confidence": 0.609,
+                "source": "D(1,1.5990,5.2169,1.9720,5.2083,1.9773,5.3560,1.6041,5.3629)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TotalDiscountAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.955
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "TotalTaxAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 21.39
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "VendorAddress": {
+            "type": "string",
+            "valueString": "Sawmill Road, Glenarrow, Ireland",
+            "spans": [
+              {
+                "offset": 84,
+                "length": 32
+              }
+            ],
+            "confidence": 0.365,
+            "source": "D(1,2.4856,1.2518,4.0210,1.2170,4.0238,1.3409,2.4884,1.3757)"
+          },
+          "VendorAddressRecipient": {
+            "type": "string",
+            "valueString": "Brightline Timber Ltd",
+            "spans": [
+              {
+                "offset": 17,
+                "length": 21
+              }
+            ],
+            "confidence": 0.608,
+            "source": "D(1,2.7870,0.7947,5.2102,0.7248,5.2176,0.9790,2.7943,1.0489)"
+          },
+          "VendorName": {
+            "type": "string",
+            "valueString": "Brightline Timber Ltd",
+            "spans": [
+              {
+                "offset": 17,
+                "length": 21
+              }
+            ],
+            "confidence": 0.608,
+            "source": "D(1,2.7870,0.7947,5.2102,0.7248,5.2176,0.9790,2.7943,1.0489)"
+          },
+          "VendorTaxId": {
+            "type": "string",
+            "valueString": "IE0000732T",
+            "spans": [
+              {
+                "offset": 1405,
+                "length": 10
+              }
+            ],
+            "confidence": 0.605,
+            "source": "D(1,3.7480,11.1613,4.2853,11.1466,4.2853,11.2687,3.7483,11.2842)"
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": -1.2345,
+            "width": 8.2639,
+            "height": 11.6806,
+            "spans": [
+              {
+                "offset": 0,
+                "length": 1448
+              }
+            ],
+            "words": [
+              {
+                "content": "Brightline",
+                "span": {
+                  "offset": 17,
+                  "length": 10
+                },
+                "confidence": 0.992,
+                "source": "D(1,2.7903,0.7946,3.8737,0.7638,3.8798,1.0176,2.7943,1.0472)"
+              },
+              {
+                "content": "Timber",
+                "span": {
+                  "offset": 28,
+                  "length": 6
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.9367,0.7621,4.7557,0.7417,4.7631,0.9887,3.9429,1.0156)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 35,
+                  "length": 3
+                },
+                "confidence": 0.991,
+                "source": "D(1,4.8061,0.7406,5.2093,0.7312,5.2174,0.9726,4.8136,0.9869)"
+              },
+              {
+                "content": "Graded",
+                "span": {
+                  "offset": 39,
+                  "length": 6
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.8326,1.0715,3.2171,1.0629,3.2205,1.1966,2.8367,1.2045)"
+              },
+              {
+                "content": "structural",
+                "span": {
+                  "offset": 46,
+                  "length": 10
+                },
+                "confidence": 0.997,
+                "source": "D(1,3.2507,1.0622,3.7514,1.0508,3.7539,1.1853,3.254,1.1959)"
+              },
+              {
+                "content": "timber",
+                "span": {
+                  "offset": 57,
+                  "length": 6
+                },
+                "confidence": 0.997,
+                "source": "D(1,3.7805,1.0502,4.1359,1.0417,4.1377,1.1762,3.7829,1.1846)"
+              },
+              {
+                "content": "and",
+                "span": {
+                  "offset": 64,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.1627,1.0411,4.3594,1.0364,4.3609,1.1709,4.1645,1.1755)"
+              },
+              {
+                "content": "sheet",
+                "span": {
+                  "offset": 68,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,4.3907,1.0357,4.6679,1.0287,4.6688,1.1628,4.3921,1.1702)"
+              },
+              {
+                "content": "materials",
+                "span": {
+                  "offset": 74,
+                  "length": 9
+                },
+                "confidence": 0.997,
+                "source": "D(1,4.6925,1.0281,5.1932,1.0155,5.1932,1.1487,4.6934,1.1621)"
+              },
+              {
+                "content": "Sawmill",
+                "span": {
+                  "offset": 84,
+                  "length": 7
+                },
+                "confidence": 0.991,
+                "source": "D(1,2.4856,1.2534,2.8526,1.2445,2.8562,1.366,2.4897,1.374)"
+              },
+              {
+                "content": "Road",
+                "span": {
+                  "offset": 92,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.8812,1.2438,3.1177,1.2381,3.1209,1.3603,2.8847,1.3654)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 96,
+                  "length": 1
+                },
+                "confidence": 0.97,
+                "source": "D(1,3.1177,1.2381,3.1401,1.2375,3.1433,1.3598,3.1209,1.3603)"
+              },
+              {
+                "content": "Glenarrow",
+                "span": {
+                  "offset": 98,
+                  "length": 9
+                },
+                "confidence": 0.976,
+                "source": "D(1,3.1707,1.2368,3.6519,1.2254,3.6544,1.3488,3.1739,1.3592)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 107,
+                  "length": 1
+                },
+                "confidence": 0.914,
+                "source": "D(1,3.6478,1.2255,3.6723,1.2249,3.6748,1.3484,3.6504,1.3489)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 109,
+                  "length": 7
+                },
+                "confidence": 0.951,
+                "source": "D(1,3.7049,1.2242,4.021,1.2172,4.023,1.3409,3.7074,1.3477)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 117,
+                  "length": 1
+                },
+                "confidence": 0.589,
+                "source": "D(1,4.0454,1.2167,4.078,1.216,4.08,1.3397,4.0474,1.3404)"
+              },
+              {
+                "content": "www.brightline-timber.example",
+                "span": {
+                  "offset": 119,
+                  "length": 29
+                },
+                "confidence": 0.93,
+                "source": "D(1,4.0984,1.2155,5.5523,1.1855,5.5523,1.3087,4.1004,1.3393)"
+              },
+              {
+                "content": "26",
+                "span": {
+                  "offset": 154,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,6.3311,1.5318,6.4704,1.5291,6.4704,1.6603,6.3311,1.6627)"
+              },
+              {
+                "content": "November",
+                "span": {
+                  "offset": 157,
+                  "length": 8
+                },
+                "confidence": 0.639,
+                "source": "D(1,6.4987,1.5285,7.0692,1.5173,7.0692,1.649,6.4987,1.6599)"
+              },
+              {
+                "content": "2026",
+                "span": {
+                  "offset": 166,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,7.0888,1.5169,7.3762,1.5112,7.3762,1.642,7.0888,1.6486)"
+              },
+              {
+                "content": "Our",
+                "span": {
+                  "offset": 171,
+                  "length": 3
+                },
+                "confidence": 0.987,
+                "source": "D(1,6.2221,1.7115,6.4318,1.7061,6.4318,1.8402,6.2221,1.8454)"
+              },
+              {
+                "content": "ref",
+                "span": {
+                  "offset": 175,
+                  "length": 3
+                },
+                "confidence": 0.979,
+                "source": "D(1,6.4608,1.7053,6.6191,1.7012,6.6191,1.8356,6.4608,1.8395)"
+              },
+              {
+                "content": ":",
+                "span": {
+                  "offset": 178,
+                  "length": 1
+                },
+                "confidence": 0.997,
+                "source": "D(1,6.6124,1.7014,6.6414,1.7007,6.6414,1.8351,6.6124,1.8358)"
+              },
+              {
+                "content": "BT",
+                "span": {
+                  "offset": 180,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,6.6726,1.7,6.8444,1.6961,6.8444,1.8303,6.6726,1.8343)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 182,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,6.8466,1.696,6.8867,1.6951,6.8868,1.8292,6.8466,1.8302)"
+              },
+              {
+                "content": "CS",
+                "span": {
+                  "offset": 183,
+                  "length": 2
+                },
+                "confidence": 0.997,
+                "source": "D(1,6.8845,1.6952,7.0496,1.6916,7.0496,1.8254,6.8845,1.8293)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 185,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,7.054,1.6916,7.0919,1.6908,7.092,1.8245,7.054,1.8253)"
+              },
+              {
+                "content": "2291",
+                "span": {
+                  "offset": 186,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,7.0942,1.6908,7.3641,1.6855,7.3641,1.8182,7.0942,1.8244)"
+              },
+              {
+                "content": "Marta",
+                "span": {
+                  "offset": 192,
+                  "length": 5
+                },
+                "confidence": 0.57,
+                "source": "D(1,0.69,2.174,1.0055,2.1668,1.0075,2.2953,0.692,2.3023)"
+              },
+              {
+                "content": "Keane",
+                "span": {
+                  "offset": 198,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0362,2.1661,1.3911,2.16,1.3931,2.2882,1.0382,2.2946)"
+              },
+              {
+                "content": "Purchasing",
+                "span": {
+                  "offset": 204,
+                  "length": 10
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.6971,2.3479,1.285,2.3395,1.287,2.4834,0.6991,2.4882)"
+              },
+              {
+                "content": "Lead",
+                "span": {
+                  "offset": 215,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.3153,2.3388,1.5929,2.3316,1.5949,2.4738,1.3174,2.4826)"
+              },
+              {
+                "content": "Kestrel",
+                "span": {
+                  "offset": 220,
+                  "length": 7
+                },
+                "confidence": 0.988,
+                "source": "D(1,0.7011,2.5278,1.081,2.5175,1.0837,2.6683,0.7031,2.6767)"
+              },
+              {
+                "content": "Supply",
+                "span": {
+                  "offset": 228,
+                  "length": 6
+                },
+                "confidence": 0.956,
+                "source": "D(1,1.1135,2.5166,1.4934,2.5073,1.4968,2.6582,1.1162,2.6676)"
+              },
+              {
+                "content": "Co",
+                "span": {
+                  "offset": 235,
+                  "length": 2
+                },
+                "confidence": 0.875,
+                "source": "D(1,1.5184,2.5067,1.6734,2.5033,1.677,2.6534,1.5218,2.6576)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 237,
+                  "length": 1
+                },
+                "confidence": 0.88,
+                "source": "D(1,1.6759,2.5033,1.7034,2.5027,1.7071,2.6525,1.6796,2.6533)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 239,
+                  "length": 3
+                },
+                "confidence": 0.861,
+                "source": "D(1,1.7384,2.5019,1.9409,2.4975,1.9449,2.646,1.7421,2.6516)"
+              },
+              {
+                "content": "Unit",
+                "span": {
+                  "offset": 243,
+                  "length": 4
+                },
+                "confidence": 0.985,
+                "source": "D(1,0.7041,2.7037,0.9385,2.6993,0.9417,2.8369,0.7072,2.8417)"
+              },
+              {
+                "content": "7",
+                "span": {
+                  "offset": 248,
+                  "length": 1
+                },
+                "confidence": 0.98,
+                "source": "D(1,0.9704,2.6987,1.0363,2.6974,1.0396,2.8349,0.9735,2.8362)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 249,
+                  "length": 1
+                },
+                "confidence": 0.991,
+                "source": "D(1,1.0386,2.6974,1.0659,2.6969,1.0692,2.8343,1.0418,2.8348)"
+              },
+              {
+                "content": "Millrace",
+                "span": {
+                  "offset": 251,
+                  "length": 8
+                },
+                "confidence": 0.983,
+                "source": "D(1,1.1001,2.6963,1.5506,2.687,1.5541,2.8239,1.1033,2.8336)"
+              },
+              {
+                "content": "Business",
+                "span": {
+                  "offset": 260,
+                  "length": 8
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.5847,2.6863,2.0534,2.6756,2.0573,2.8124,1.5883,2.8231)"
+              },
+              {
+                "content": "Park",
+                "span": {
+                  "offset": 269,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.0853,2.6748,2.3424,2.6686,2.3464,2.8057,2.0891,2.8117)"
+              },
+              {
+                "content": "Ballyderrin",
+                "span": {
+                  "offset": 274,
+                  "length": 11
+                },
+                "confidence": 0.968,
+                "source": "D(1,0.7112,2.8881,1.3275,2.8816,1.3296,3.0198,0.7132,3.0289)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 286,
+                  "length": 7
+                },
+                "confidence": 0.99,
+                "source": "D(1,0.7112,3.0681,1.1066,3.0624,1.1086,3.1879,0.7132,3.1936)"
+              },
+              {
+                "content": "Short",
+                "span": {
+                  "offset": 298,
+                  "length": 5
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7182,3.4462,1.0554,3.438,1.0589,3.5893,0.7213,3.5966)"
+              },
+              {
+                "content": "delivery",
+                "span": {
+                  "offset": 304,
+                  "length": 8
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0833,3.4373,1.5675,3.4255,1.5717,3.5782,1.0868,3.5887)"
+              },
+              {
+                "content": "against",
+                "span": {
+                  "offset": 313,
+                  "length": 7
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.5979,3.4248,2.0264,3.4143,2.0312,3.5683,1.6022,3.5776)"
+              },
+              {
+                "content": "your",
+                "span": {
+                  "offset": 321,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.0492,3.4138,2.3356,3.4067,2.3409,3.5605,2.054,3.5677)"
+              },
+              {
+                "content": "order",
+                "span": {
+                  "offset": 326,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,2.3661,3.406,2.7007,3.3977,2.7064,3.5514,2.3713,3.5598)"
+              },
+              {
+                "content": "PO",
+                "span": {
+                  "offset": 332,
+                  "length": 2
+                },
+                "confidence": 0.994,
+                "source": "D(1,2.7311,3.397,2.9288,3.3921,2.9348,3.5457,2.7368,3.5506)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 334,
+                  "length": 1
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.9314,3.392,2.9795,3.3909,2.9856,3.5444,2.9374,3.5456)"
+              },
+              {
+                "content": "7719",
+                "span": {
+                  "offset": 335,
+                  "length": 4
+                },
+                "confidence": 0.987,
+                "source": "D(1,2.9745,3.391,3.2584,3.384,3.2648,3.5374,2.9805,3.5445)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 339,
+                  "length": 1
+                },
+                "confidence": 0.997,
+                "source": "D(1,3.2584,3.384,3.2914,3.3832,3.2978,3.5366,3.2648,3.5374)"
+              },
+              {
+                "content": "our",
+                "span": {
+                  "offset": 341,
+                  "length": 3
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.3294,3.3822,3.5347,3.3771,3.5415,3.5297,3.3359,3.5356)"
+              },
+              {
+                "content": "invoice",
+                "span": {
+                  "offset": 345,
+                  "length": 7
+                },
+                "confidence": 0.919,
+                "source": "D(1,3.5651,3.3764,3.9885,3.3658,3.9958,3.5168,3.5719,3.5289)"
+              },
+              {
+                "content": "INV",
+                "span": {
+                  "offset": 353,
+                  "length": 3
+                },
+                "confidence": 0.936,
+                "source": "D(1,4.0215,3.365,4.2724,3.3587,4.2801,3.5087,4.0288,3.5159)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 356,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.2699,3.3588,4.3155,3.3576,4.3232,3.5075,4.2775,3.5088)"
+              },
+              {
+                "content": "5498",
+                "span": {
+                  "offset": 357,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,4.313,3.3577,4.6121,3.3503,4.6202,3.4991,4.3207,3.5076)"
+              },
+              {
+                "content": "Dear",
+                "span": {
+                  "offset": 363,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7304,3.7452,1.0043,3.743,1.0064,3.8744,0.7324,3.876)"
+              },
+              {
+                "content": "Marta",
+                "span": {
+                  "offset": 368,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.0279,3.7428,1.3704,3.7397,1.3724,3.8699,1.0299,3.8742)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 373,
+                  "length": 1
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.3704,3.7397,1.4153,3.7393,1.4173,3.8692,1.3724,3.8699)"
+              },
+              {
+                "content": "Thank",
+                "span": {
+                  "offset": 376,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7364,4.0424,1.0983,4.0335,1.1016,4.185,0.7394,4.1933)"
+              },
+              {
+                "content": "you",
+                "span": {
+                  "offset": 382,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.121,4.0329,1.3336,4.0276,1.3371,4.1796,1.1244,4.1845)"
+              },
+              {
+                "content": "for",
+                "span": {
+                  "offset": 386,
+                  "length": 3
+                },
+                "confidence": 0.988,
+                "source": "D(1,1.364,4.0269,1.536,4.0226,1.5397,4.175,1.3675,4.1789)"
+              },
+              {
+                "content": "your",
+                "span": {
+                  "offset": 390,
+                  "length": 4
+                },
+                "confidence": 0.983,
+                "source": "D(1,1.5563,4.0221,1.8295,4.0154,1.8335,4.1683,1.56,4.1745)"
+              },
+              {
+                "content": "email",
+                "span": {
+                  "offset": 395,
+                  "length": 5
+                },
+                "confidence": 0.968,
+                "source": "D(1,1.8523,4.0148,2.1661,4.007,2.1703,4.1606,1.8563,4.1678)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 401,
+                  "length": 2
+                },
+                "confidence": 0.958,
+                "source": "D(1,2.1965,4.0063,2.3204,4.0032,2.3248,4.1571,2.2007,4.1599)"
+              },
+              {
+                "content": "24",
+                "span": {
+                  "offset": 404,
+                  "length": 2
+                },
+                "confidence": 0.715,
+                "source": "D(1,2.3407,4.0027,2.4824,3.9992,2.4869,4.1534,2.345,4.1566)"
+              },
+              {
+                "content": "November",
+                "span": {
+                  "offset": 407,
+                  "length": 8
+                },
+                "confidence": 0.914,
+                "source": "D(1,2.5178,3.9983,3.1099,3.9838,3.1149,4.1386,2.5223,4.1525)"
+              },
+              {
+                "content": "about",
+                "span": {
+                  "offset": 416,
+                  "length": 5
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.1352,3.9831,3.4516,3.9755,3.4568,4.1301,3.1402,4.138)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 422,
+                  "length": 3
+                },
+                "confidence": 0.989,
+                "source": "D(1,3.4794,3.9748,3.654,3.9705,3.6594,4.125,3.4847,4.1294)"
+              },
+              {
+                "content": "delivery",
+                "span": {
+                  "offset": 426,
+                  "length": 8
+                },
+                "confidence": 0.961,
+                "source": "D(1,3.6818,3.9699,4.1449,3.9586,4.1507,4.1127,3.6872,4.1243)"
+              },
+              {
+                "content": "we",
+                "span": {
+                  "offset": 435,
+                  "length": 2
+                },
+                "confidence": 0.949,
+                "source": "D(1,4.1727,3.9579,4.3347,3.954,4.3406,4.108,4.1785,4.112)"
+              },
+              {
+                "content": "made",
+                "span": {
+                  "offset": 438,
+                  "length": 4
+                },
+                "confidence": 0.963,
+                "source": "D(1,4.3676,3.9532,4.6738,3.9458,4.6799,4.0995,4.3735,4.1071)"
+              },
+              {
+                "content": "against",
+                "span": {
+                  "offset": 443,
+                  "length": 7
+                },
+                "confidence": 0.986,
+                "source": "D(1,4.7067,3.945,5.1065,3.9352,5.113,4.0886,4.7129,4.0987)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 451,
+                  "length": 3
+                },
+                "confidence": 0.983,
+                "source": "D(1,5.1343,3.9346,5.3038,3.9305,5.3105,4.0833,5.1408,4.0879)"
+              },
+              {
+                "content": "above",
+                "span": {
+                  "offset": 455,
+                  "length": 5
+                },
+                "confidence": 0.954,
+                "source": "D(1,5.3342,3.9298,5.6708,3.9218,5.6777,4.0733,5.3409,4.0825)"
+              },
+              {
+                "content": "order",
+                "span": {
+                  "offset": 461,
+                  "length": 5
+                },
+                "confidence": 0.526,
+                "source": "D(1,5.7037,3.921,6.0023,3.9139,6.0094,4.0643,5.7106,4.0725)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 466,
+                  "length": 1
+                },
+                "confidence": 0.812,
+                "source": "D(1,5.9997,3.9139,6.0276,3.9133,6.0347,4.0636,6.0069,4.0644)"
+              },
+              {
+                "content": "We",
+                "span": {
+                  "offset": 468,
+                  "length": 2
+                },
+                "confidence": 0.678,
+                "source": "D(1,6.0605,3.9125,6.2578,3.9078,6.2652,4.0574,6.0676,4.0627)"
+              },
+              {
+                "content": "have",
+                "span": {
+                  "offset": 471,
+                  "length": 4
+                },
+                "confidence": 0.867,
+                "source": "D(1,6.2907,3.907,6.5539,3.9007,6.5614,4.0493,6.2981,4.0565)"
+              },
+              {
+                "content": "now",
+                "span": {
+                  "offset": 476,
+                  "length": 3
+                },
+                "confidence": 0.978,
+                "source": "D(1,6.5843,3.9,6.8297,3.8941,6.8374,4.0418,6.5918,4.0485)"
+              },
+              {
+                "content": "checked",
+                "span": {
+                  "offset": 480,
+                  "length": 7
+                },
+                "confidence": 0.93,
+                "source": "D(1,6.8576,3.8935,7.3358,3.8821,7.3439,4.028,6.8653,4.041)"
+              },
+              {
+                "content": "our",
+                "span": {
+                  "offset": 488,
+                  "length": 3
+                },
+                "confidence": 0.982,
+                "source": "D(1,0.7364,4.2386,0.9305,4.2345,0.9336,4.3825,0.7394,4.386)"
+              },
+              {
+                "content": "load",
+                "span": {
+                  "offset": 492,
+                  "length": 4
+                },
+                "confidence": 0.986,
+                "source": "D(1,0.9554,4.2339,1.1968,4.2288,1.2,4.3776,0.9585,4.382)"
+              },
+              {
+                "content": "sheets",
+                "span": {
+                  "offset": 497,
+                  "length": 6
+                },
+                "confidence": 0.993,
+                "source": "D(1,1.2291,4.2281,1.57,4.2207,1.5734,4.3708,1.2324,4.377)"
+              },
+              {
+                "content": "and",
+                "span": {
+                  "offset": 504,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.6024,4.2201,1.8089,4.2156,1.8124,4.3659,1.6058,4.3702)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 508,
+                  "length": 3
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.8388,4.215,2.013,4.2112,2.0165,4.3618,1.8423,4.3653)"
+              },
+              {
+                "content": "driver's",
+                "span": {
+                  "offset": 512,
+                  "length": 8
+                },
+                "confidence": 0.946,
+                "source": "D(1,2.0453,4.2105,2.4783,4.2012,2.4821,4.3521,2.0489,4.3611)"
+              },
+              {
+                "content": "delivery",
+                "span": {
+                  "offset": 521,
+                  "length": 8
+                },
+                "confidence": 0.975,
+                "source": "D(1,2.5082,4.2005,2.971,4.1905,2.975,4.341,2.5119,4.3515)"
+              },
+              {
+                "content": "note",
+                "span": {
+                  "offset": 530,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.9984,4.19,3.2448,4.1846,3.2488,4.3348,3.0023,4.3404)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 534,
+                  "length": 1
+                },
+                "confidence": 0.969,
+                "source": "D(1,3.2497,4.1845,3.2846,4.1838,3.2886,4.3339,3.2538,4.3347)"
+              },
+              {
+                "content": "You",
+                "span": {
+                  "offset": 537,
+                  "length": 3
+                },
+                "confidence": 0.993,
+                "source": "D(1,0.7525,4.5384,0.9883,4.5321,0.9916,4.6807,0.7556,4.6861)"
+              },
+              {
+                "content": "are",
+                "span": {
+                  "offset": 541,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.0213,4.5313,1.1886,4.5268,1.192,4.6761,1.0245,4.68)"
+              },
+              {
+                "content": "correct",
+                "span": {
+                  "offset": 545,
+                  "length": 7
+                },
+                "confidence": 0.955,
+                "source": "D(1,1.2241,4.5259,1.6095,4.5157,1.6132,4.6665,1.2275,4.6753)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 552,
+                  "length": 1
+                },
+                "confidence": 0.936,
+                "source": "D(1,1.612,4.5157,1.6374,4.515,1.6411,4.6658,1.6158,4.6664)"
+              },
+              {
+                "content": "The",
+                "span": {
+                  "offset": 554,
+                  "length": 3
+                },
+                "confidence": 0.975,
+                "source": "D(1,1.6729,4.5141,1.896,4.5082,1.9,4.6599,1.6767,4.665)"
+              },
+              {
+                "content": "invoice",
+                "span": {
+                  "offset": 558,
+                  "length": 7
+                },
+                "confidence": 0.992,
+                "source": "D(1,1.934,4.5072,2.3346,4.4966,2.3389,4.6499,1.938,4.659)"
+              },
+              {
+                "content": "bills",
+                "span": {
+                  "offset": 566,
+                  "length": 5
+                },
+                "confidence": 0.987,
+                "source": "D(1,2.365,4.4958,2.6084,4.4894,2.613,4.6436,2.3694,4.6492)"
+              },
+              {
+                "content": "120",
+                "span": {
+                  "offset": 572,
+                  "length": 3
+                },
+                "confidence": 0.982,
+                "source": "D(1,2.6515,4.4882,2.8518,4.4829,2.8566,4.638,2.6561,4.6426)"
+              },
+              {
+                "content": "lengths",
+                "span": {
+                  "offset": 576,
+                  "length": 7
+                },
+                "confidence": 0.981,
+                "source": "D(1,2.8949,4.4818,3.2828,4.4723,3.2879,4.6278,2.8997,4.637)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 584,
+                  "length": 2
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.3208,4.4714,3.4425,4.4685,3.4478,4.6239,3.326,4.6269)"
+              },
+              {
+                "content": "C16",
+                "span": {
+                  "offset": 587,
+                  "length": 3
+                },
+                "confidence": 0.876,
+                "source": "D(1,3.4704,4.4678,3.7062,4.4621,3.7117,4.6177,3.4757,4.6233)"
+              },
+              {
+                "content": "sawn",
+                "span": {
+                  "offset": 591,
+                  "length": 4
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.7366,4.4613,4.0282,4.4542,4.0339,4.61,3.7421,4.6169)"
+              },
+              {
+                "content": "timber",
+                "span": {
+                  "offset": 596,
+                  "length": 6
+                },
+                "confidence": 0.988,
+                "source": "D(1,4.0612,4.4534,4.4237,4.4446,4.4298,4.6005,4.0669,4.6092)"
+              },
+              {
+                "content": "47",
+                "span": {
+                  "offset": 603,
+                  "length": 2
+                },
+                "confidence": 0.941,
+                "source": "D(1,4.4516,4.4439,4.5936,4.4405,4.5998,4.5965,4.4577,4.5999)"
+              },
+              {
+                "content": "x",
+                "span": {
+                  "offset": 606,
+                  "length": 1
+                },
+                "confidence": 0.802,
+                "source": "D(1,4.624,4.4397,4.695,4.438,4.7013,4.5941,4.6302,4.5958)"
+              },
+              {
+                "content": "50",
+                "span": {
+                  "offset": 608,
+                  "length": 2
+                },
+                "confidence": 0.902,
+                "source": "D(1,4.7305,4.4371,4.8725,4.4337,4.8789,4.5898,4.7368,4.5932)"
+              },
+              {
+                "content": "mm",
+                "span": {
+                  "offset": 611,
+                  "length": 2
+                },
+                "confidence": 0.924,
+                "source": "D(1,4.9004,4.433,5.1235,4.4277,5.1301,4.5838,4.9068,4.5892)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 613,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,5.1235,4.4277,5.1539,4.4271,5.1606,4.583,5.1301,4.5838)"
+              },
+              {
+                "content": "3.6",
+                "span": {
+                  "offset": 615,
+                  "length": 3
+                },
+                "confidence": 0.782,
+                "source": "D(1,5.1945,4.4262,5.3695,4.4223,5.3762,4.5777,5.2011,4.582)"
+              },
+              {
+                "content": "m",
+                "span": {
+                  "offset": 619,
+                  "length": 1
+                },
+                "confidence": 0.942,
+                "source": "D(1,5.3948,4.4217,5.5064,4.4192,5.5132,4.5743,5.4016,4.577)"
+              },
+              {
+                "content": "(",
+                "span": {
+                  "offset": 621,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,5.5419,4.4184,5.59,4.4174,5.597,4.5722,5.5488,4.5734)"
+              },
+              {
+                "content": "BT",
+                "span": {
+                  "offset": 622,
+                  "length": 2
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.59,4.4174,5.765,4.4135,5.7721,4.5679,5.597,4.5722)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 624,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,5.765,4.4135,5.8081,4.4125,5.8152,4.5668,5.7721,4.5679)"
+              },
+              {
+                "content": "C16",
+                "span": {
+                  "offset": 625,
+                  "length": 3
+                },
+                "confidence": 0.814,
+                "source": "D(1,5.8081,4.4125,6.0464,4.4072,6.0537,4.5609,5.8152,4.5668)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 628,
+                  "length": 1
+                },
+                "confidence": 0.657,
+                "source": "D(1,6.0515,4.4071,6.0921,4.4062,6.0994,4.5598,6.0588,4.5608)"
+              },
+              {
+                "content": "4750",
+                "span": {
+                  "offset": 629,
+                  "length": 4
+                },
+                "confidence": 0.886,
+                "source": "D(1,6.0819,4.4064,6.3735,4.4,6.381,4.5528,6.0892,4.56)"
+              },
+              {
+                "content": ")",
+                "span": {
+                  "offset": 633,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,6.3659,4.4001,6.4116,4.3991,6.4191,4.5518,6.3734,4.553)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 634,
+                  "length": 1
+                },
+                "confidence": 0.989,
+                "source": "D(1,6.409,4.3992,6.4369,4.3985,6.4444,4.5512,6.4165,4.5519)"
+              },
+              {
+                "content": "but",
+                "span": {
+                  "offset": 636,
+                  "length": 3
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.475,4.3977,6.6651,4.3935,6.6728,4.5456,6.4825,4.5503)"
+              },
+              {
+                "content": "only",
+                "span": {
+                  "offset": 640,
+                  "length": 4
+                },
+                "confidence": 0.99,
+                "source": "D(1,6.693,4.3929,6.9542,4.387,6.9621,4.5384,6.7007,4.5449)"
+              },
+              {
+                "content": "100",
+                "span": {
+                  "offset": 645,
+                  "length": 3
+                },
+                "confidence": 0.953,
+                "source": "D(1,6.9897,4.3863,7.2027,4.3815,7.2107,4.5322,6.9976,4.5375)"
+              },
+              {
+                "content": "lengths",
+                "span": {
+                  "offset": 649,
+                  "length": 7
+                },
+                "confidence": 0.99,
+                "source": "D(1,0.752,4.7415,1.1532,4.7308,1.1575,4.8806,0.7561,4.8903)"
+              },
+              {
+                "content": "were",
+                "span": {
+                  "offset": 657,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.186,4.7299,1.4584,4.7227,1.463,4.8732,1.1903,4.8798)"
+              },
+              {
+                "content": "loaded",
+                "span": {
+                  "offset": 662,
+                  "length": 6
+                },
+                "confidence": 0.927,
+                "source": "D(1,1.4937,4.7218,1.8621,4.712,1.8669,4.8635,1.4983,4.8724)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 668,
+                  "length": 1
+                },
+                "confidence": 0.906,
+                "source": "D(1,1.8646,4.712,1.8898,4.7113,1.8947,4.8628,1.8694,4.8634)"
+              },
+              {
+                "content": "You",
+                "span": {
+                  "offset": 670,
+                  "length": 3
+                },
+                "confidence": 0.924,
+                "source": "D(1,1.9277,4.7103,2.1699,4.7039,2.1749,4.8561,1.9325,4.8619)"
+              },
+              {
+                "content": "were",
+                "span": {
+                  "offset": 674,
+                  "length": 4
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.2001,4.7031,2.4751,4.6958,2.4804,4.8487,2.2052,4.8553)"
+              },
+              {
+                "content": "therefore",
+                "span": {
+                  "offset": 679,
+                  "length": 9
+                },
+                "confidence": 0.989,
+                "source": "D(1,2.5079,4.6949,3.01,4.6818,3.0156,4.8357,2.5132,4.8479)"
+              },
+              {
+                "content": "short",
+                "span": {
+                  "offset": 689,
+                  "length": 5
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.0428,4.681,3.3253,4.6741,3.3311,4.8279,3.0484,4.8349)"
+              },
+              {
+                "content": "by",
+                "span": {
+                  "offset": 695,
+                  "length": 2
+                },
+                "confidence": 0.98,
+                "source": "D(1,3.3556,4.6734,3.4994,4.6698,3.5053,4.8236,3.3614,4.8272)"
+              },
+              {
+                "content": "20",
+                "span": {
+                  "offset": 698,
+                  "length": 2
+                },
+                "confidence": 0.845,
+                "source": "D(1,3.5246,4.6692,3.6685,4.6657,3.6745,4.8195,3.5306,4.823)"
+              },
+              {
+                "content": "lengths",
+                "span": {
+                  "offset": 701,
+                  "length": 7
+                },
+                "confidence": 0.523,
+                "source": "D(1,3.7063,4.6648,4.1226,4.6546,4.1289,4.8082,3.7123,4.8185)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 708,
+                  "length": 1
+                },
+                "confidence": 0.951,
+                "source": "D(1,4.1276,4.6544,4.1554,4.6538,4.1617,4.8074,4.1339,4.8081)"
+              },
+              {
+                "content": "The",
+                "span": {
+                  "offset": 710,
+                  "length": 3
+                },
+                "confidence": 0.861,
+                "source": "D(1,4.1907,4.6529,4.4102,4.6475,4.4167,4.8012,4.197,4.8066)"
+              },
+              {
+                "content": "battens",
+                "span": {
+                  "offset": 714,
+                  "length": 7
+                },
+                "confidence": 0.949,
+                "source": "D(1,4.443,4.6467,4.8416,4.6369,4.8484,4.7905,4.4495,4.8003)"
+              },
+              {
+                "content": "on",
+                "span": {
+                  "offset": 722,
+                  "length": 2
+                },
+                "confidence": 0.989,
+                "source": "D(1,4.8744,4.6361,5.0182,4.6326,5.0251,4.7862,4.8812,4.7897)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 725,
+                  "length": 3
+                },
+                "confidence": 0.988,
+                "source": "D(1,5.0485,4.6319,5.2175,4.6281,5.2245,4.7811,5.0554,4.7854)"
+              },
+              {
+                "content": "same",
+                "span": {
+                  "offset": 729,
+                  "length": 4
+                },
+                "confidence": 0.977,
+                "source": "D(1,5.2529,4.6273,5.5405,4.6209,5.5477,4.773,5.2599,4.7802)"
+              },
+              {
+                "content": "order",
+                "span": {
+                  "offset": 734,
+                  "length": 5
+                },
+                "confidence": 0.979,
+                "source": "D(1,5.5733,4.6201,5.8761,4.6133,5.8834,4.7645,5.5805,4.7722)"
+              },
+              {
+                "content": "were",
+                "span": {
+                  "offset": 740,
+                  "length": 4
+                },
+                "confidence": 0.975,
+                "source": "D(1,5.8988,4.6128,6.1763,4.6065,6.1838,4.757,5.9061,4.764)"
+              },
+              {
+                "content": "delivered",
+                "span": {
+                  "offset": 745,
+                  "length": 9
+                },
+                "confidence": 0.978,
+                "source": "D(1,6.2015,4.606,6.7213,4.5943,6.7291,4.7432,6.2091,4.7563)"
+              },
+              {
+                "content": "in",
+                "span": {
+                  "offset": 755,
+                  "length": 2
+                },
+                "confidence": 0.989,
+                "source": "D(1,6.7541,4.5935,6.8676,4.591,6.8756,4.7395,6.7619,4.7424)"
+              },
+              {
+                "content": "full",
+                "span": {
+                  "offset": 758,
+                  "length": 4
+                },
+                "confidence": 0.929,
+                "source": "D(1,6.8929,4.5904,7.0897,4.586,7.0977,4.7339,6.9008,4.7389)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 762,
+                  "length": 1
+                },
+                "confidence": 0.984,
+                "source": "D(1,7.0922,4.5859,7.13,4.585,7.1381,4.7329,7.1002,4.7339)"
+              },
+              {
+                "content": "We",
+                "span": {
+                  "offset": 765,
+                  "length": 2
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.7616,5.0388,0.9523,5.0337,0.9555,5.184,0.7647,5.1885)"
+              },
+              {
+                "content": "will",
+                "span": {
+                  "offset": 768,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.9806,5.033,1.1996,5.0271,1.203,5.1782,0.9838,5.1833)"
+              },
+              {
+                "content": "issue",
+                "span": {
+                  "offset": 773,
+                  "length": 5
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.2357,5.0261,1.5165,5.0186,1.5202,5.1707,1.2391,5.1773)"
+              },
+              {
+                "content": "a",
+                "span": {
+                  "offset": 779,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.55,5.0177,1.6144,5.0159,1.6182,5.1684,1.5537,5.1699)"
+              },
+              {
+                "content": "credit",
+                "span": {
+                  "offset": 781,
+                  "length": 6
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.6479,5.015,1.9648,5.0065,1.9689,5.1602,1.6517,5.1676)"
+              },
+              {
+                "content": "note",
+                "span": {
+                  "offset": 788,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.9906,5.0058,2.2354,4.9993,2.2396,5.1538,1.9947,5.1596)"
+              },
+              {
+                "content": "for",
+                "span": {
+                  "offset": 793,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.2585,4.9987,2.4286,4.9941,2.433,5.1493,2.2628,5.1533)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 797,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.4569,4.9933,2.6321,4.9886,2.6367,5.1445,2.4614,5.1486)"
+              },
+              {
+                "content": "missing",
+                "span": {
+                  "offset": 801,
+                  "length": 7
+                },
+                "confidence": 0.994,
+                "source": "D(1,2.6605,4.9879,3.1011,4.9764,3.1061,5.1333,2.6651,5.1438)"
+              },
+              {
+                "content": "lengths",
+                "span": {
+                  "offset": 809,
+                  "length": 7
+                },
+                "confidence": 0.962,
+                "source": "D(1,3.1346,4.9756,3.5391,4.9657,3.5444,5.1228,3.1396,5.1325)"
+              },
+              {
+                "content": ":",
+                "span": {
+                  "offset": 816,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.5339,4.9658,3.5623,4.9651,3.5676,5.1222,3.5393,5.1229)"
+              },
+              {
+                "content": "20",
+                "span": {
+                  "offset": 818,
+                  "length": 2
+                },
+                "confidence": 0.877,
+                "source": "D(1,3.6061,4.9641,3.7452,4.9607,3.7507,5.1178,3.6115,5.1212)"
+              },
+              {
+                "content": "x",
+                "span": {
+                  "offset": 821,
+                  "length": 1
+                },
+                "confidence": 0.841,
+                "source": "D(1,3.7813,4.9598,3.8534,4.958,3.859,5.1152,3.7868,5.1169)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 823,
+                  "length": 3
+                },
+                "confidence": 0.944,
+                "source": "D(1,3.8843,4.9573,4.1678,4.9503,4.1736,5.1076,3.8899,5.1144)"
+              },
+              {
+                "content": "4.65",
+                "span": {
+                  "offset": 827,
+                  "length": 4
+                },
+                "confidence": 0.954,
+                "source": "D(1,4.1935,4.9497,4.4461,4.9435,4.4521,5.1009,4.1994,5.107)"
+              },
+              {
+                "content": "=",
+                "span": {
+                  "offset": 832,
+                  "length": 1
+                },
+                "confidence": 0.992,
+                "source": "D(1,4.4821,4.9426,4.5543,4.9409,4.5604,5.0983,4.4882,5.1)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 834,
+                  "length": 3
+                },
+                "confidence": 0.98,
+                "source": "D(1,4.5903,4.94,4.8686,4.9332,4.875,5.0907,4.5965,5.0974)"
+              },
+              {
+                "content": "93,00",
+                "span": {
+                  "offset": 838,
+                  "length": 5
+                },
+                "confidence": 0.533,
+                "source": "D(1,4.9047,4.9323,5.219,4.9248,5.2257,5.0822,4.9111,5.0898)"
+              },
+              {
+                "content": "net",
+                "span": {
+                  "offset": 844,
+                  "length": 3
+                },
+                "confidence": 0.97,
+                "source": "D(1,5.2474,4.9242,5.42,4.9204,5.4268,5.0772,5.254,5.0815)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 847,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,5.4175,4.9205,5.4432,4.9199,5.45,5.0766,5.4242,5.0773)"
+              },
+              {
+                "content": "plus",
+                "span": {
+                  "offset": 849,
+                  "length": 4
+                },
+                "confidence": 0.973,
+                "source": "D(1,5.4819,4.919,5.7164,4.9138,5.7233,5.0699,5.4887,5.0757)"
+              },
+              {
+                "content": "VAT",
+                "span": {
+                  "offset": 854,
+                  "length": 3
+                },
+                "confidence": 0.98,
+                "source": "D(1,5.755,4.913,6.0359,4.9068,6.0431,5.062,5.762,5.0689)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 858,
+                  "length": 2
+                },
+                "confidence": 0.971,
+                "source": "D(1,6.0719,4.906,6.1982,4.9032,6.2055,5.058,6.0792,5.0611)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 861,
+                  "length": 3
+                },
+                "confidence": 0.965,
+                "source": "D(1,6.2214,4.9027,6.4997,4.8965,6.5072,5.0505,6.2287,5.0574)"
+              },
+              {
+                "content": "21.39",
+                "span": {
+                  "offset": 865,
+                  "length": 5
+                },
+                "confidence": 0.925,
+                "source": "D(1,6.5358,4.8957,6.8475,4.8888,6.8553,5.0419,6.5433,5.0496)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 870,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,6.8475,4.8888,6.8785,4.8881,6.8863,5.0412,6.8553,5.0419)"
+              },
+              {
+                "content": "a",
+                "span": {
+                  "offset": 872,
+                  "length": 1
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.9145,4.8873,6.979,4.8859,6.9868,5.0387,6.9224,5.0403)"
+              },
+              {
+                "content": "total",
+                "span": {
+                  "offset": 874,
+                  "length": 5
+                },
+                "confidence": 0.88,
+                "source": "D(1,7.0125,4.8851,7.2753,4.8793,7.2834,5.0313,7.0203,5.0378)"
+              },
+              {
+                "content": "credit",
+                "span": {
+                  "offset": 880,
+                  "length": 6
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.7636,5.2361,1.0819,5.2288,1.0866,5.3725,0.7682,5.3784)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 887,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.1142,5.228,1.241,5.2251,1.2458,5.3695,1.119,5.3719)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 890,
+                  "length": 3
+                },
+                "confidence": 0.982,
+                "source": "D(1,1.2609,5.2247,1.5642,5.2177,1.5693,5.3636,1.2657,5.3692)"
+              },
+              {
+                "content": "114.39",
+                "span": {
+                  "offset": 894,
+                  "length": 6
+                },
+                "confidence": 0.878,
+                "source": "D(1,1.599,5.2169,1.972,5.2083,1.9773,5.356,1.6041,5.3629)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 900,
+                  "length": 1
+                },
+                "confidence": 0.898,
+                "source": "D(1,1.9769,5.2082,2.0043,5.2076,2.0096,5.3554,1.9822,5.3559)"
+              },
+              {
+                "content": "The",
+                "span": {
+                  "offset": 902,
+                  "length": 3
+                },
+                "confidence": 0.716,
+                "source": "D(1,2.0416,5.2068,2.2579,5.2018,2.2634,5.3508,2.0469,5.3548)"
+              },
+              {
+                "content": "credit",
+                "span": {
+                  "offset": 906,
+                  "length": 6
+                },
+                "confidence": 0.982,
+                "source": "D(1,2.2927,5.201,2.6134,5.1936,2.6191,5.3442,2.2982,5.3501)"
+              },
+              {
+                "content": "note",
+                "span": {
+                  "offset": 913,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.6432,5.1929,2.8869,5.1874,2.8928,5.3391,2.649,5.3436)"
+              },
+              {
+                "content": "will",
+                "span": {
+                  "offset": 918,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.9192,5.1865,3.133,5.1815,3.139,5.3337,2.9251,5.3385)"
+              },
+              {
+                "content": "follow",
+                "span": {
+                  "offset": 923,
+                  "length": 6
+                },
+                "confidence": 0.997,
+                "source": "D(1,3.1629,5.1808,3.5283,5.172,3.5346,5.3245,3.1689,5.333)"
+              },
+              {
+                "content": "within",
+                "span": {
+                  "offset": 930,
+                  "length": 6
+                },
+                "confidence": 0.993,
+                "source": "D(1,3.5631,5.1712,3.9261,5.1624,3.9326,5.3152,3.5694,5.3236)"
+              },
+              {
+                "content": "five",
+                "span": {
+                  "offset": 937,
+                  "length": 4
+                },
+                "confidence": 0.994,
+                "source": "D(1,3.9535,5.1618,4.1698,5.1566,4.1763,5.3095,3.9599,5.3146)"
+              },
+              {
+                "content": "working",
+                "span": {
+                  "offset": 942,
+                  "length": 7
+                },
+                "confidence": 0.992,
+                "source": "D(1,4.2021,5.1558,4.6695,5.1446,4.6763,5.2979,4.2087,5.3088)"
+              },
+              {
+                "content": "days",
+                "span": {
+                  "offset": 950,
+                  "length": 4
+                },
+                "confidence": 0.988,
+                "source": "D(1,4.6993,5.1439,4.9529,5.1378,4.9599,5.2913,4.7062,5.2972)"
+              },
+              {
+                "content": "and",
+                "span": {
+                  "offset": 955,
+                  "length": 3
+                },
+                "confidence": 0.968,
+                "source": "D(1,4.9852,5.137,5.1916,5.1319,5.1987,5.2853,4.9923,5.2905)"
+              },
+              {
+                "content": "can",
+                "span": {
+                  "offset": 959,
+                  "length": 3
+                },
+                "confidence": 0.95,
+                "source": "D(1,5.2239,5.1311,5.4203,5.1262,5.4275,5.2789,5.2311,5.2844)"
+              },
+              {
+                "content": "be",
+                "span": {
+                  "offset": 963,
+                  "length": 2
+                },
+                "confidence": 0.907,
+                "source": "D(1,5.4477,5.1255,5.5869,5.122,5.5942,5.2742,5.4549,5.2782)"
+              },
+              {
+                "content": "set",
+                "span": {
+                  "offset": 966,
+                  "length": 3
+                },
+                "confidence": 0.838,
+                "source": "D(1,5.6217,5.1211,5.7783,5.1172,5.7857,5.2689,5.629,5.2733)"
+              },
+              {
+                "content": "against",
+                "span": {
+                  "offset": 970,
+                  "length": 7
+                },
+                "confidence": 0.878,
+                "source": "D(1,5.8082,5.1164,6.2034,5.1065,6.211,5.2569,5.8156,5.268)"
+              },
+              {
+                "content": "invoice",
+                "span": {
+                  "offset": 978,
+                  "length": 7
+                },
+                "confidence": 0.919,
+                "source": "D(1,6.2358,5.1057,6.641,5.0955,6.6488,5.2446,6.2434,5.256)"
+              },
+              {
+                "content": "INV",
+                "span": {
+                  "offset": 986,
+                  "length": 3
+                },
+                "confidence": 0.935,
+                "source": "D(1,6.6833,5.0945,6.9244,5.0884,6.9323,5.2367,6.6911,5.2434)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 989,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,6.9194,5.0885,6.9667,5.0873,6.9746,5.2355,6.9274,5.2368)"
+              },
+              {
+                "content": "5498",
+                "span": {
+                  "offset": 990,
+                  "length": 4
+                },
+                "confidence": 0.975,
+                "source": "D(1,6.9667,5.0873,7.2501,5.0802,7.2582,5.2275,6.9746,5.2355)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 994,
+                  "length": 1
+                },
+                "confidence": 0.988,
+                "source": "D(1,7.2551,5.0801,7.2874,5.0793,7.2955,5.2265,7.2631,5.2274)"
+              },
+              {
+                "content": "If",
+                "span": {
+                  "offset": 997,
+                  "length": 2
+                },
+                "confidence": 0.982,
+                "source": "D(1,0.7712,5.5414,0.8796,5.5385,0.8828,5.6867,0.7742,5.6892)"
+              },
+              {
+                "content": "you",
+                "span": {
+                  "offset": 1000,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.8998,5.538,1.1066,5.5325,1.1099,5.6813,0.9029,5.6862)"
+              },
+              {
+                "content": "would",
+                "span": {
+                  "offset": 1004,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.1394,5.5317,1.4899,5.5224,1.4935,5.6722,1.1427,5.6805)"
+              },
+              {
+                "content": "rather",
+                "span": {
+                  "offset": 1010,
+                  "length": 6
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.5227,5.5215,1.8555,5.5127,1.8594,5.6635,1.5263,5.6714)"
+              },
+              {
+                "content": "have",
+                "span": {
+                  "offset": 1017,
+                  "length": 4
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.8807,5.512,2.1455,5.505,2.1497,5.6567,1.8847,5.6629)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 1022,
+                  "length": 3
+                },
+                "confidence": 0.964,
+                "source": "D(1,2.1758,5.5042,2.3472,5.4997,2.3516,5.6519,2.18,5.656)"
+              },
+              {
+                "content": "20",
+                "span": {
+                  "offset": 1026,
+                  "length": 2
+                },
+                "confidence": 0.644,
+                "source": "D(1,2.3825,5.4987,2.5263,5.4949,2.5308,5.6477,2.3869,5.6511)"
+              },
+              {
+                "content": "lengths",
+                "span": {
+                  "offset": 1029,
+                  "length": 7
+                },
+                "confidence": 0.877,
+                "source": "D(1,2.5616,5.494,2.955,5.4836,2.9598,5.6375,2.5661,5.6468)"
+              },
+              {
+                "content": "delivered",
+                "span": {
+                  "offset": 1037,
+                  "length": 9
+                },
+                "confidence": 0.989,
+                "source": "D(1,2.9877,5.4828,3.5047,5.4698,3.51,5.6238,2.9926,5.6367)"
+              },
+              {
+                "content": "instead",
+                "span": {
+                  "offset": 1047,
+                  "length": 7
+                },
+                "confidence": 0.978,
+                "source": "D(1,3.5425,5.4689,3.9384,5.459,3.944,5.613,3.5478,5.6229)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 1055,
+                  "length": 2
+                },
+                "confidence": 0.975,
+                "source": "D(1,3.9712,5.4582,4.0948,5.4551,4.1005,5.6091,3.9768,5.6122)"
+              },
+              {
+                "content": "a",
+                "span": {
+                  "offset": 1058,
+                  "length": 1
+                },
+                "confidence": 0.969,
+                "source": "D(1,4.115,5.4546,4.178,5.453,4.1838,5.6071,4.1207,5.6086)"
+              },
+              {
+                "content": "credit",
+                "span": {
+                  "offset": 1060,
+                  "length": 6
+                },
+                "confidence": 0.961,
+                "source": "D(1,4.2108,5.4522,4.5235,5.4444,4.5295,5.5985,4.2166,5.6063)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1066,
+                  "length": 1
+                },
+                "confidence": 0.993,
+                "source": "D(1,4.5336,5.4441,4.5638,5.4434,4.5699,5.5975,4.5396,5.5982)"
+              },
+              {
+                "content": "let",
+                "span": {
+                  "offset": 1068,
+                  "length": 3
+                },
+                "confidence": 0.984,
+                "source": "D(1,4.6092,5.4423,4.7479,5.4388,4.7541,5.5929,4.6153,5.5963)"
+              },
+              {
+                "content": "me",
+                "span": {
+                  "offset": 1072,
+                  "length": 2
+                },
+                "confidence": 0.966,
+                "source": "D(1,4.7731,5.4382,4.9497,5.4337,4.956,5.5879,4.7794,5.5923)"
+              },
+              {
+                "content": "know",
+                "span": {
+                  "offset": 1075,
+                  "length": 4
+                },
+                "confidence": 0.948,
+                "source": "D(1,4.9749,5.4331,5.28,5.4257,5.2866,5.5795,4.9813,5.5873)"
+              },
+              {
+                "content": "by",
+                "span": {
+                  "offset": 1080,
+                  "length": 2
+                },
+                "confidence": 0.964,
+                "source": "D(1,5.3153,5.4248,5.4591,5.4215,5.4658,5.5748,5.322,5.5786)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 1083,
+                  "length": 3
+                },
+                "confidence": 0.897,
+                "source": "D(1,5.4893,5.4208,5.6633,5.4167,5.6702,5.5695,5.4961,5.5741)"
+              },
+              {
+                "content": "end",
+                "span": {
+                  "offset": 1087,
+                  "length": 3
+                },
+                "confidence": 0.916,
+                "source": "D(1,5.6986,5.4158,5.9004,5.4111,5.9074,5.5633,5.7056,5.5686)"
+              },
+              {
+                "content": "of",
+                "span": {
+                  "offset": 1091,
+                  "length": 2
+                },
+                "confidence": 0.891,
+                "source": "D(1,5.9407,5.4101,6.0618,5.4073,6.069,5.5591,5.9478,5.5623)"
+              },
+              {
+                "content": "next",
+                "span": {
+                  "offset": 1094,
+                  "length": 4
+                },
+                "confidence": 0.879,
+                "source": "D(1,6.0845,5.4068,6.3291,5.401,6.3365,5.5522,6.0917,5.5585)"
+              },
+              {
+                "content": "week",
+                "span": {
+                  "offset": 1099,
+                  "length": 4
+                },
+                "confidence": 0.911,
+                "source": "D(1,6.3568,5.4004,6.6544,5.3934,6.662,5.5437,6.3642,5.5514)"
+              },
+              {
+                "content": "and",
+                "span": {
+                  "offset": 1104,
+                  "length": 3
+                },
+                "confidence": 0.914,
+                "source": "D(1,6.6847,5.3927,6.8889,5.3879,6.8967,5.5376,6.6923,5.5429)"
+              },
+              {
+                "content": "we",
+                "span": {
+                  "offset": 1108,
+                  "length": 2
+                },
+                "confidence": 0.878,
+                "source": "D(1,6.9217,5.3871,7.0857,5.3832,7.0935,5.5324,6.9295,5.5367)"
+              },
+              {
+                "content": "will",
+                "span": {
+                  "offset": 1111,
+                  "length": 4
+                },
+                "confidence": 0.919,
+                "source": "D(1,7.121,5.3824,7.3479,5.3771,7.356,5.5256,7.1289,5.5315)"
+              },
+              {
+                "content": "add",
+                "span": {
+                  "offset": 1116,
+                  "length": 3
+                },
+                "confidence": 0.95,
+                "source": "D(1,0.7747,5.7409,0.9756,5.7363,0.9792,5.885,0.7783,5.8891)"
+              },
+              {
+                "content": "them",
+                "span": {
+                  "offset": 1120,
+                  "length": 4
+                },
+                "confidence": 0.901,
+                "source": "D(1,1.0057,5.7356,1.2869,5.7291,1.2906,5.8787,1.0093,5.8844)"
+              },
+              {
+                "content": "to",
+                "span": {
+                  "offset": 1125,
+                  "length": 2
+                },
+                "confidence": 0.963,
+                "source": "D(1,1.3221,5.7283,1.4301,5.7258,1.4337,5.8758,1.3257,5.878)"
+              },
+              {
+                "content": "your",
+                "span": {
+                  "offset": 1128,
+                  "length": 4
+                },
+                "confidence": 0.982,
+                "source": "D(1,1.4627,5.7251,1.7288,5.719,1.7326,5.8697,1.4664,5.8751)"
+              },
+              {
+                "content": "next",
+                "span": {
+                  "offset": 1133,
+                  "length": 4
+                },
+                "confidence": 0.946,
+                "source": "D(1,1.7539,5.7185,1.995,5.7131,1.9988,5.8642,1.7577,5.8692)"
+              },
+              {
+                "content": "load",
+                "span": {
+                  "offset": 1138,
+                  "length": 4
+                },
+                "confidence": 0.938,
+                "source": "D(1,2.0326,5.7123,2.2712,5.7069,2.275,5.8586,2.0364,5.8635)"
+              },
+              {
+                "content": "at",
+                "span": {
+                  "offset": 1143,
+                  "length": 2
+                },
+                "confidence": 0.816,
+                "source": "D(1,2.3063,5.7062,2.4093,5.7039,2.4131,5.8557,2.3102,5.8578)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 1146,
+                  "length": 2
+                },
+                "confidence": 0.792,
+                "source": "D(1,2.4394,5.7032,2.58,5.7001,2.5839,5.8522,2.4433,5.8551)"
+              },
+              {
+                "content": "carriage",
+                "span": {
+                  "offset": 1149,
+                  "length": 8
+                },
+                "confidence": 0.932,
+                "source": "D(1,2.6152,5.6993,3.0621,5.6897,3.066,5.8422,2.619,5.8515)"
+              },
+              {
+                "content": "charge",
+                "span": {
+                  "offset": 1158,
+                  "length": 6
+                },
+                "confidence": 0.977,
+                "source": "D(1,3.0947,5.689,3.4688,5.6809,3.4729,5.8338,3.0987,5.8416)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1164,
+                  "length": 1
+                },
+                "confidence": 0.993,
+                "source": "D(1,3.4714,5.6809,3.5065,5.6801,3.5105,5.833,3.4754,5.8338)"
+              },
+              {
+                "content": "Please",
+                "span": {
+                  "offset": 1167,
+                  "length": 6
+                },
+                "confidence": 0.992,
+                "source": "D(1,0.7823,6.04,1.1401,6.0315,1.1435,6.1823,0.7853,6.1904)"
+              },
+              {
+                "content": "accept",
+                "span": {
+                  "offset": 1174,
+                  "length": 6
+                },
+                "confidence": 0.993,
+                "source": "D(1,1.1701,6.0308,1.5354,6.0222,1.5393,6.1735,1.1736,6.1817)"
+              },
+              {
+                "content": "our",
+                "span": {
+                  "offset": 1181,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.5629,6.0215,1.753,6.017,1.7572,6.1686,1.5668,6.1729)"
+              },
+              {
+                "content": "apologies",
+                "span": {
+                  "offset": 1185,
+                  "length": 9
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.7805,6.0164,2.3134,6.0037,2.3183,6.1559,1.7848,6.168)"
+              },
+              {
+                "content": "for",
+                "span": {
+                  "offset": 1195,
+                  "length": 3
+                },
+                "confidence": 0.989,
+                "source": "D(1,2.3434,6.0029,2.5161,5.9987,2.5211,6.1507,2.3483,6.1551)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 1199,
+                  "length": 3
+                },
+                "confidence": 0.979,
+                "source": "D(1,2.5436,5.998,2.7162,5.9938,2.7215,6.1456,2.5487,6.15)"
+              },
+              {
+                "content": "error",
+                "span": {
+                  "offset": 1203,
+                  "length": 5
+                },
+                "confidence": 0.981,
+                "source": "D(1,2.7487,5.993,3.0264,5.9861,3.0321,6.1377,2.7541,6.1448)"
+              },
+              {
+                "content": "and",
+                "span": {
+                  "offset": 1209,
+                  "length": 3
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.0539,5.9855,3.2566,5.9805,3.2625,6.1318,3.0596,6.137)"
+              },
+              {
+                "content": "for",
+                "span": {
+                  "offset": 1213,
+                  "length": 3
+                },
+                "confidence": 0.97,
+                "source": "D(1,3.2866,5.9797,3.4542,5.9756,3.4604,6.1267,3.2926,6.131)"
+              },
+              {
+                "content": "the",
+                "span": {
+                  "offset": 1217,
+                  "length": 3
+                },
+                "confidence": 0.974,
+                "source": "D(1,3.4818,5.9749,3.6544,5.9707,3.6608,6.1216,3.4879,6.126)"
+              },
+              {
+                "content": "time",
+                "span": {
+                  "offset": 1221,
+                  "length": 4
+                },
+                "confidence": 0.952,
+                "source": "D(1,3.6869,5.9699,3.9346,5.9636,3.9413,6.1138,3.6933,6.1208)"
+              },
+              {
+                "content": "it",
+                "span": {
+                  "offset": 1226,
+                  "length": 2
+                },
+                "confidence": 0.965,
+                "source": "D(1,3.9696,5.9627,4.0496,5.9607,4.0565,6.1105,3.9763,6.1128)"
+              },
+              {
+                "content": "has",
+                "span": {
+                  "offset": 1229,
+                  "length": 3
+                },
+                "confidence": 0.853,
+                "source": "D(1,4.0797,5.9599,4.2673,5.9552,4.2743,6.1043,4.0865,6.1097)"
+              },
+              {
+                "content": "taken",
+                "span": {
+                  "offset": 1233,
+                  "length": 5
+                },
+                "confidence": 0.937,
+                "source": "D(1,4.3023,5.9543,4.605,5.9466,4.6124,6.0946,4.3094,6.1033)"
+              },
+              {
+                "content": "to",
+                "span": {
+                  "offset": 1239,
+                  "length": 2
+                },
+                "confidence": 0.983,
+                "source": "D(1,4.6351,5.9458,4.7451,5.943,4.7527,6.0905,4.6425,6.0937)"
+              },
+              {
+                "content": "resolve",
+                "span": {
+                  "offset": 1242,
+                  "length": 7
+                },
+                "confidence": 0.987,
+                "source": "D(1,4.7776,5.9422,5.1829,5.9318,5.191,6.0779,4.7852,6.0896)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1249,
+                  "length": 1
+                },
+                "confidence": 0.987,
+                "source": "D(1,5.1854,5.9318,5.2255,5.9308,5.2335,6.0767,5.1935,6.0779)"
+              },
+              {
+                "content": "Yours",
+                "span": {
+                  "offset": 1252,
+                  "length": 5
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.8,6.4463,1.1392,6.4412,1.1406,6.5895,0.801,6.5946)"
+              },
+              {
+                "content": "sincerely",
+                "span": {
+                  "offset": 1258,
+                  "length": 9
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.1716,6.4409,1.678,6.4392,1.68,6.5875,1.173,6.5892)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1267,
+                  "length": 1
+                },
+                "confidence": 0.974,
+                "source": "D(1,1.678,6.4392,1.7179,6.4392,1.72,6.5875,1.68,6.5875)"
+              },
+              {
+                "content": "Declan",
+                "span": {
+                  "offset": 1270,
+                  "length": 6
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.8106,7.0002,1.191,6.9885,1.191,7.1311,0.8106,7.1428)"
+              },
+              {
+                "content": "Hurley",
+                "span": {
+                  "offset": 1277,
+                  "length": 6
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.2213,6.9878,1.5949,6.9832,1.5949,7.1258,1.2213,7.1304)"
+              },
+              {
+                "content": "Sales",
+                "span": {
+                  "offset": 1284,
+                  "length": 5
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.8106,7.1803,1.0925,7.1761,1.0925,7.3123,0.8106,7.3181)"
+              },
+              {
+                "content": "Manager",
+                "span": {
+                  "offset": 1290,
+                  "length": 7
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.1221,7.1757,1.611,7.1689,1.611,7.3104,1.1221,7.3121)"
+              },
+              {
+                "content": "Brightline",
+                "span": {
+                  "offset": 1298,
+                  "length": 10
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.8181,7.3518,1.3497,7.3456,1.3539,7.4876,0.8206,7.494)"
+              },
+              {
+                "content": "Timber",
+                "span": {
+                  "offset": 1309,
+                  "length": 6
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.3799,7.345,1.7837,7.3349,1.7891,7.4739,1.3841,7.4868)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 1316,
+                  "length": 3
+                },
+                "confidence": 0.989,
+                "source": "D(1,1.8069,7.3341,2.0065,7.3278,2.0125,7.4646,1.8124,7.4729)"
+              },
+              {
+                "content": "Brightline",
+                "span": {
+                  "offset": 1338,
+                  "length": 10
+                },
+                "confidence": 0.96,
+                "source": "D(1,0.8267,11.2365,1.2467,11.2262,1.2485,11.351,0.8287,11.3614)"
+              },
+              {
+                "content": "Timber",
+                "span": {
+                  "offset": 1349,
+                  "length": 6
+                },
+                "confidence": 0.96,
+                "source": "D(1,1.2734,11.2255,1.5884,11.2178,1.59,11.3425,1.2752,11.3503)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 1356,
+                  "length": 3
+                },
+                "confidence": 0.89,
+                "source": "D(1,1.609,11.2173,1.7552,11.2137,1.7567,11.3384,1.6106,11.342)"
+              },
+              {
+                "content": "·",
+                "span": {
+                  "offset": 1360,
+                  "length": 1
+                },
+                "confidence": 0.48,
+                "source": "D(1,1.7737,11.2132,1.8025,11.2125,1.804,11.3372,1.7752,11.338)"
+              },
+              {
+                "content": "Sawmill",
+                "span": {
+                  "offset": 1362,
+                  "length": 7
+                },
+                "confidence": 0.933,
+                "source": "D(1,1.8334,11.2118,2.1793,11.203,2.1805,11.3275,1.8349,11.3365)"
+              },
+              {
+                "content": "Road",
+                "span": {
+                  "offset": 1370,
+                  "length": 4
+                },
+                "confidence": 0.984,
+                "source": "D(1,2.204,11.2023,2.4243,11.1966,2.4254,11.3209,2.2052,11.3268)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1374,
+                  "length": 1
+                },
+                "confidence": 0.63,
+                "source": "D(1,2.4263,11.1966,2.449,11.196,2.4501,11.3203,2.4274,11.3209)"
+              },
+              {
+                "content": "Glenarrow",
+                "span": {
+                  "offset": 1376,
+                  "length": 9
+                },
+                "confidence": 0.956,
+                "source": "D(1,2.4757,11.1953,2.9184,11.1838,2.9192,11.3077,2.4768,11.3196)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1385,
+                  "length": 1
+                },
+                "confidence": 0.894,
+                "source": "D(1,2.9225,11.1837,2.9472,11.183,2.948,11.3069,2.9233,11.3076)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 1387,
+                  "length": 7
+                },
+                "confidence": 0.927,
+                "source": "D(1,2.9739,11.1823,3.2683,11.1745,3.2689,11.2981,2.9747,11.3062)"
+              },
+              {
+                "content": "·",
+                "span": {
+                  "offset": 1395,
+                  "length": 1
+                },
+                "confidence": 0.609,
+                "source": "D(1,3.2971,11.1737,3.326,11.1729,3.3265,11.2964,3.2977,11.2972)"
+              },
+              {
+                "content": "VAT",
+                "span": {
+                  "offset": 1397,
+                  "length": 3
+                },
+                "confidence": 0.943,
+                "source": "D(1,3.3507,11.1722,3.5606,11.1665,3.5611,11.2896,3.3512,11.2957)"
+              },
+              {
+                "content": "no",
+                "span": {
+                  "offset": 1401,
+                  "length": 2
+                },
+                "confidence": 0.906,
+                "source": "D(1,3.5812,11.1659,3.6903,11.1629,3.6907,11.2859,3.5817,11.289)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1403,
+                  "length": 1
+                },
+                "confidence": 0.927,
+                "source": "D(1,3.6965,11.1627,3.7192,11.1621,3.7195,11.285,3.6969,11.2857)"
+              },
+              {
+                "content": "IE0000732T",
+                "span": {
+                  "offset": 1405,
+                  "length": 10
+                },
+                "confidence": 0.845,
+                "source": "D(1,3.748,11.1613,4.2853,11.1466,4.2853,11.2687,3.7483,11.2842)"
+              },
+              {
+                "content": "Page",
+                "span": {
+                  "offset": 1437,
+                  "length": 4
+                },
+                "confidence": 0.956,
+                "source": "D(1,7.3923,11.0826,7.5983,11.0773,7.5983,11.1908,7.3923,11.197)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1442,
+                  "length": 1
+                },
+                "confidence": 0.877,
+                "source": "D(1,7.6297,11.0762,7.6748,11.0747,7.6748,11.1892,7.6296,11.1901)"
+              }
+            ],
+            "lines": [
+              {
+                "content": "Brightline Timber Ltd",
+                "source": "D(1,2.7869,0.7947,5.2101,0.73,5.2176,0.9789,2.7944,1.0494)",
+                "span": {
+                  "offset": 17,
+                  "length": 21
+                }
+              },
+              {
+                "content": "Graded structural timber and sheet materials",
+                "source": "D(1,2.8326,1.0715,5.1932,1.0155,5.1935,1.1511,2.8359,1.2071)",
+                "span": {
+                  "offset": 39,
+                  "length": 44
+                }
+              },
+              {
+                "content": "Sawmill Road, Glenarrow, Ireland - www.brightline-timber.example",
+                "source": "D(1,2.4855,1.2495,5.5523,1.1841,5.553,1.3086,2.4882,1.374)",
+                "span": {
+                  "offset": 84,
+                  "length": 64
+                }
+              },
+              {
+                "content": "26 November 2026",
+                "source": "D(1,6.3292,1.5318,7.3762,1.5112,7.3788,1.6431,6.3311,1.6637)",
+                "span": {
+                  "offset": 154,
+                  "length": 16
+                }
+              },
+              {
+                "content": "Our ref: BT-CS-2291",
+                "source": "D(1,6.2207,1.7107,7.364,1.6835,7.3672,1.8182,6.2221,1.8454)",
+                "span": {
+                  "offset": 171,
+                  "length": 19
+                }
+              },
+              {
+                "content": "Marta Keane",
+                "source": "D(1,0.6894,2.1731,1.3911,2.159,1.3937,2.2882,0.692,2.3023)",
+                "span": {
+                  "offset": 192,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Purchasing Lead",
+                "source": "D(1,0.6965,2.3479,1.5929,2.3316,1.5955,2.4778,0.6992,2.4924)",
+                "span": {
+                  "offset": 204,
+                  "length": 15
+                }
+              },
+              {
+                "content": "Kestrel Supply Co. Ltd",
+                "source": "D(1,0.6994,2.5268,1.9412,2.4961,1.9449,2.6471,0.7031,2.6778)",
+                "span": {
+                  "offset": 220,
+                  "length": 22
+                }
+              },
+              {
+                "content": "Unit 7, Millrace Business Park",
+                "source": "D(1,0.7041,2.7037,2.3435,2.6686,2.3464,2.8071,0.7071,2.8422)",
+                "span": {
+                  "offset": 243,
+                  "length": 30
+                }
+              },
+              {
+                "content": "Ballyderrin",
+                "source": "D(1,0.7111,2.8871,1.3275,2.8802,1.3296,3.0198,0.7132,3.0289)",
+                "span": {
+                  "offset": 274,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Ireland",
+                "source": "D(1,0.7112,3.0675,1.1068,3.0618,1.1086,3.1879,0.713,3.1936)",
+                "span": {
+                  "offset": 286,
+                  "length": 7
+                }
+              },
+              {
+                "content": "Short delivery against your order PO-7719, our invoice INV-5498",
+                "source": "D(1,0.7176,3.4462,4.6165,3.3501,4.6203,3.5045,0.7214,3.5988)",
+                "span": {
+                  "offset": 298,
+                  "length": 63
+                }
+              },
+              {
+                "content": "Dear Marta,",
+                "source": "D(1,0.7304,3.7452,1.4162,3.7393,1.4173,3.871,0.7315,3.8768)",
+                "span": {
+                  "offset": 363,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Thank you for your email of 24 November about the delivery we made against the above order. We have now checked",
+                "source": "D(1,0.7362,4.0414,7.3403,3.881,7.3441,4.036,0.7395,4.1965)",
+                "span": {
+                  "offset": 376,
+                  "length": 111
+                }
+              },
+              {
+                "content": "our load sheets and the driver's delivery note.",
+                "source": "D(1,0.7363,4.2386,3.2854,4.1838,3.2886,4.3348,0.7395,4.3897)",
+                "span": {
+                  "offset": 488,
+                  "length": 47
+                }
+              },
+              {
+                "content": "You are correct. The invoice bills 120 lengths of C16 sawn timber 47 x 50 mm, 3.6 m (BT-C16-4750), but only 100",
+                "source": "D(1,0.7519,4.5318,7.207,4.3802,7.2108,4.5342,0.7556,4.6881)",
+                "span": {
+                  "offset": 537,
+                  "length": 111
+                }
+              },
+              {
+                "content": "lengths were loaded. You were therefore short by 20 lengths. The battens on the same order were delivered in full.",
+                "source": "D(1,0.7519,4.7375,7.1343,4.5801,7.1381,4.734,0.7557,4.8914)",
+                "span": {
+                  "offset": 649,
+                  "length": 114
+                }
+              },
+              {
+                "content": "We will issue a credit note for the missing lengths: 20 x EUR 4.65 = EUR 93,00 net, plus VAT of EUR 21.39, a total",
+                "source": "D(1,0.7609,5.0321,7.2796,4.8764,7.2834,5.0327,0.7647,5.1898)",
+                "span": {
+                  "offset": 765,
+                  "length": 114
+                }
+              },
+              {
+                "content": "credit of EUR 114.39. The credit note will follow within five working days and can be set against invoice INV-5498.",
+                "source": "D(1,0.7636,5.2361,7.2919,5.0792,7.2957,5.2353,0.7674,5.384)",
+                "span": {
+                  "offset": 880,
+                  "length": 115
+                }
+              },
+              {
+                "content": "If you would rather have the 20 lengths delivered instead of a credit, let me know by the end of next week and we will",
+                "source": "D(1,0.7705,5.5376,7.3522,5.374,7.3561,5.5282,0.7743,5.6918)",
+                "span": {
+                  "offset": 997,
+                  "length": 118
+                }
+              },
+              {
+                "content": "add them to your next load at no carriage charge.",
+                "source": "D(1,0.7747,5.739,3.5072,5.6801,3.5105,5.833,0.778,5.8916)",
+                "span": {
+                  "offset": 1116,
+                  "length": 49
+                }
+              },
+              {
+                "content": "Please accept our apologies for the error and for the time it has taken to resolve.",
+                "source": "D(1,0.7819,6.04,5.2299,5.9306,5.2337,6.0843,0.7854,6.1936)",
+                "span": {
+                  "offset": 1167,
+                  "length": 83
+                }
+              },
+              {
+                "content": "Yours sincerely,",
+                "source": "D(1,0.7998,6.4438,1.7188,6.4367,1.72,6.5875,0.801,6.5946)",
+                "span": {
+                  "offset": 1252,
+                  "length": 16
+                }
+              },
+              {
+                "content": "Declan Hurley",
+                "source": "D(1,0.8104,6.9968,1.5948,6.981,1.598,7.1257,0.8106,7.1428)",
+                "span": {
+                  "offset": 1270,
+                  "length": 13
+                }
+              },
+              {
+                "content": "Sales Manager",
+                "source": "D(1,0.8104,7.1766,1.611,7.1689,1.6124,7.3104,0.8106,7.3181)",
+                "span": {
+                  "offset": 1284,
+                  "length": 13
+                }
+              },
+              {
+                "content": "Brightline Timber Ltd",
+                "source": "D(1,0.8178,7.3518,2.0097,7.3278,2.0127,7.4749,0.8207,7.4943)",
+                "span": {
+                  "offset": 1298,
+                  "length": 21
+                }
+              },
+              {
+                "content": "Brightline Timber Ltd · Sawmill Road, Glenarrow, Ireland · VAT no. IE0000732T",
+                "source": "D(1,0.8255,11.2365,4.2853,11.1466,4.286,11.2729,0.8287,11.3628)",
+                "span": {
+                  "offset": 1338,
+                  "length": 77
+                }
+              },
+              {
+                "content": "Page 1",
+                "source": "D(1,7.3907,11.0826,7.6748,11.0747,7.6761,11.1891,7.3923,11.197)",
+                "span": {
+                  "offset": 1437,
+                  "length": 6
+                }
+              }
+            ]
+          }
+        ],
+        "paragraphs": [
+          {
+            "role": "pageHeader",
+            "content": "Brightline Timber Ltd Graded structural timber and sheet materials Sawmill Road, Glenarrow, Ireland - www.brightline-timber.example",
+            "source": "D(1,2.4757,0.7884,5.5424,0.7229,5.5549,1.3086,2.4882,1.374)",
+            "span": {
+              "offset": 0,
+              "length": 152
+            }
+          },
+          {
+            "content": "26 November 2026 Our ref: BT-CS-2291",
+            "source": "D(1,6.2147,1.5346,7.3761,1.5069,7.3835,1.8178,6.2221,1.8454)",
+            "span": {
+              "offset": 154,
+              "length": 36
+            }
+          },
+          {
+            "content": "Marta Keane Purchasing Lead Kestrel Supply Co. Ltd Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "source": "D(1,0.6894,2.1731,2.333,2.1401,2.3536,3.1628,0.71,3.1959)",
+            "span": {
+              "offset": 192,
+              "length": 101
+            }
+          },
+          {
+            "role": "title",
+            "content": "Short delivery against your order PO-7719, our invoice INV-5498",
+            "source": "D(1,0.7176,3.4462,4.6165,3.3501,4.6203,3.5045,0.7214,3.6005)",
+            "span": {
+              "offset": 296,
+              "length": 65
+            }
+          },
+          {
+            "content": "Dear Marta,",
+            "source": "D(1,0.7304,3.7452,1.4162,3.7393,1.4173,3.871,0.7315,3.8768)",
+            "span": {
+              "offset": 363,
+              "length": 11
+            }
+          },
+          {
+            "content": "Thank you for your email of 24 November about the delivery we made against the above order. We have now checked our load sheets and the driver's delivery note.",
+            "source": "D(1,0.731,4.0416,7.3403,3.881,7.3489,4.2361,0.7397,4.3968)",
+            "span": {
+              "offset": 376,
+              "length": 159
+            }
+          },
+          {
+            "content": "You are correct. The invoice bills 120 lengths of C16 sawn timber 47 x 50 mm, 3.6 m (BT-C16-4750), but only 100 lengths were loaded. You were therefore short by 20 lengths. The battens on the same order were delivered in full.",
+            "source": "D(1,0.747,4.532,7.2069,4.3756,7.2156,4.735,0.7557,4.8914)",
+            "span": {
+              "offset": 537,
+              "length": 226
+            }
+          },
+          {
+            "content": "We will issue a credit note for the missing lengths: 20 x EUR 4.65 = EUR 93,00 net, plus VAT of EUR 21.39, a total credit of EUR 114.39. The credit note will follow within five working days and can be set against invoice INV-5498.",
+            "source": "D(1,0.7588,5.0321,7.2871,4.8762,7.2957,5.2353,0.7673,5.3912)",
+            "span": {
+              "offset": 765,
+              "length": 230
+            }
+          },
+          {
+            "content": "If you would rather have the 20 lengths delivered instead of a credit, let me know by the end of next week and we will add them to your next load at no carriage charge.",
+            "source": "D(1,0.7692,5.5376,7.3522,5.374,7.3613,5.7373,0.7782,5.901)",
+            "span": {
+              "offset": 997,
+              "length": 168
+            }
+          },
+          {
+            "content": "Please accept our apologies for the error and for the time it has taken to resolve.",
+            "source": "D(1,0.7816,6.04,5.2299,5.9306,5.2337,6.0843,0.7854,6.1937)",
+            "span": {
+              "offset": 1167,
+              "length": 83
+            }
+          },
+          {
+            "content": "Yours sincerely,",
+            "source": "D(1,0.7998,6.4438,1.7188,6.4367,1.72,6.5875,0.801,6.5946)",
+            "span": {
+              "offset": 1252,
+              "length": 16
+            }
+          },
+          {
+            "content": "Declan Hurley Sales Manager Brightline Timber Ltd",
+            "source": "D(1,0.8053,6.9938,2.0046,6.9743,2.0127,7.4749,0.8134,7.4944)",
+            "span": {
+              "offset": 1270,
+              "length": 49
+            }
+          },
+          {
+            "role": "pageFooter",
+            "content": "Brightline Timber Ltd · Sawmill Road, Glenarrow, Ireland · VAT no. IE0000732T",
+            "source": "D(1,0.8255,11.2365,4.2853,11.1466,4.2886,11.2729,0.8287,11.3628)",
+            "span": {
+              "offset": 1321,
+              "length": 98
+            }
+          },
+          {
+            "role": "pageNumber",
+            "content": "Page 1",
+            "source": "D(1,7.3891,11.0827,7.6748,11.0747,7.678,11.189,7.3923,11.197)",
+            "span": {
+              "offset": 1420,
+              "length": 27
+            }
+          }
+        ],
+        "sections": [
+          {
+            "span": {
+              "offset": 154,
+              "length": 1165
+            },
+            "elements": [
+              "/sections/1",
+              "/sections/2"
+            ]
+          },
+          {
+            "span": {
+              "offset": 154,
+              "length": 139
+            },
+            "elements": [
+              "/paragraphs/1",
+              "/paragraphs/2"
+            ]
+          },
+          {
+            "span": {
+              "offset": 296,
+              "length": 1023
+            },
+            "elements": [
+              "/paragraphs/3",
+              "/paragraphs/4",
+              "/paragraphs/5",
+              "/paragraphs/6",
+              "/paragraphs/7",
+              "/paragraphs/8",
+              "/paragraphs/9",
+              "/paragraphs/10",
+              "/paragraphs/11"
+            ]
+          }
+        ],
+        "analyzerId": "prebuilt-invoice",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

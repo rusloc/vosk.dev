@@ -84,6 +84,20 @@ def cached(ctx: Context, email: dict[str, Any], prompt: Prompt | None = None) ->
     return rec["triage"] if rec else None
 
 
+def best_available(ctx: Context, prompt: Prompt | None = None) -> dict[str, tuple[dict[str, Any], str | None]]:
+    """Per email: (triage, None) when cached for today's prompt and model, else (triage, '<prompt_version> <model>')
+    from a file cached for an older prompt or model (stale: shown and labelled, never scored as current)."""
+    prompt = prompt or load_prompt(ctx)
+    folder = ctx.stage_config(STAGE).get("cache", STAGE)
+    out: dict[str, tuple[dict[str, Any], str | None]] = {}
+    for email in data.emails(ctx.project.data_dir):
+        rec = ctx.store.read(folder, email["id"])
+        if rec and "triage" in rec:
+            current = rec.get("key") == cache_key(prompt, email)
+            out[email["id"]] = (rec["triage"], None if current else f"{rec.get('prompt_version')} {rec.get('model')}")
+    return out
+
+
 def plan(ctx: Context) -> StagePlan:
     prompt = load_prompt(ctx)
     folder = ctx.stage_config(STAGE).get("cache", STAGE)

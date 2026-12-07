@@ -1,0 +1,503 @@
+{
+  "key": "10681873841d384b397b223e5aeb3b87ced4ec0e307ae55f4385fd8a5365f61a",
+  "stage": "read-docs",
+  "item": "D04",
+  "email_id": "em-005",
+  "analyzer": "kestrel_quote",
+  "api_version": "2025-11-01",
+  "operation_id": "bc0b228d-10eb-40e1-9254-d6b580bbbb35",
+  "created_at": "2026-12-03T20:22:04+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "gpt-5.4-mini-input": 4471,
+      "gpt-5.4-mini-cached-input": 3328,
+      "gpt-5.4-mini-output": 465
+    }
+  },
+  "document": {
+    "id": "D04",
+    "email_id": "em-005",
+    "analyzer": "kestrel_quote",
+    "fields": {
+      "number": {
+        "value": "DT-Q-880",
+        "confidence": 0.978,
+        "page": 1,
+        "region": [
+          6.8718,
+          2.0101,
+          7.4731,
+          2.0107,
+          7.473,
+          2.1539,
+          6.8717,
+          2.1533
+        ]
+      },
+      "date": {
+        "value": "2026-11-17",
+        "confidence": 0.97,
+        "page": 1,
+        "region": [
+          6.3068,
+          2.2299,
+          7.477,
+          2.229,
+          7.4771,
+          2.3786,
+          6.3069,
+          2.3795
+        ]
+      },
+      "valid_until": {
+        "value": "2026-12-01",
+        "confidence": 0.97,
+        "page": 1,
+        "region": [
+          6.3834,
+          2.4551,
+          7.477,
+          2.4546,
+          7.4771,
+          2.6056,
+          6.3835,
+          2.6061
+        ]
+      },
+      "supplier_name": {
+        "value": "Dunmore Tools Ltd",
+        "confidence": 0.952,
+        "page": 1,
+        "region": [
+          0.8403,
+          0.8891,
+          3.0122,
+          0.8848,
+          3.0127,
+          1.1189,
+          0.8408,
+          1.1232
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": 0.873,
+        "page": 1,
+        "region": [
+          1.4381,
+          6.1939,
+          1.6685,
+          6.1939,
+          1.6693,
+          6.3422,
+          1.439,
+          6.3422
+        ]
+      },
+      "subtotal": {
+        "value": 3573.6,
+        "confidence": 0.972,
+        "page": 1,
+        "region": [
+          6.8597,
+          5.2697,
+          7.3883,
+          5.2678,
+          7.3883,
+          5.4131,
+          6.8597,
+          5.4149
+        ]
+      },
+      "tax": {
+        "value": 821.93,
+        "confidence": 0.954,
+        "page": 1,
+        "region": [
+          6.9727,
+          5.5323,
+          7.3883,
+          5.5316,
+          7.3883,
+          5.6742,
+          6.9727,
+          5.6723
+        ]
+      },
+      "total": {
+        "value": 4395.53,
+        "confidence": 0.972,
+        "page": 1,
+        "region": [
+          6.8556,
+          5.7981,
+          7.3883,
+          5.7949,
+          7.3883,
+          5.9429,
+          6.8556,
+          5.9429
+        ]
+      }
+    },
+    "line_items": [
+      {
+        "sku": "DT-CL-180D",
+        "description": "18V combi drill kit, 2 x 5.0Ah",
+        "qty": 12,
+        "unit_price": 149,
+        "amount": 1788,
+        "confidence": 0.668,
+        "page": 1
+      },
+      {
+        "sku": "DT-CL-IMP",
+        "description": "18V impact driver, body only",
+        "qty": 12,
+        "unit_price": 119,
+        "amount": 1428,
+        "confidence": 0.533,
+        "page": 1
+      },
+      {
+        "sku": "DT-AC-BIT32",
+        "description": "32-piece screwdriver bit set",
+        "qty": 24,
+        "unit_price": 14.9,
+        "amount": 357.6,
+        "confidence": 0.602,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.533,
+    "markdown": "<!-- PageHeader: Dunmore Tools Ltd -->\n<!-- PageHeader: Professional power tools and accessories -->\n\n5 Quayside Trade Centre, Port Dunmore, Ireland . www.dunmore-tools.example\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | DT-Q-880 |\n| Date | 17 November 2026 |\n| Valid until | 1 December 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Description | Part no. | Qty | Price each | Line total |\n| - | - | - | - | - |\n| 18V combi drill kit, 2 x 5.0Ah | DT-CL-180D | 12 | 149.00 | 1,788.00 |\n| 18V impact driver, body only | DT-CL-IMP | 12 | 119.00 | 1,428.00 |\n| 32-piece screwdriver bit set | DT-AC-BIT32 | 24 | 14.90 | 357.60 |\n\n\n| | |\n| - | - |\n| Subtotal | 3,573.60 |\n| VAT 23% | 821.93 |\n| Total EUR | 4,395.53 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Dunmore Tools Ltd . 5 Quayside Trade Centre, Port Dunmore, Ireland . VAT no. IE0000906D -->\n<!-- PageNumber: Page 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "kestrel_quote",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:21:59Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "<!-- PageHeader: Dunmore Tools Ltd -->\n<!-- PageHeader: Professional power tools and accessories -->\n\n5 Quayside Trade Centre, Port Dunmore, Ireland . www.dunmore-tools.example\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | DT-Q-880 |\n| Date | 17 November 2026 |\n| Valid until | 1 December 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Description | Part no. | Qty | Price each | Line total |\n| - | - | - | - | - |\n| 18V combi drill kit, 2 x 5.0Ah | DT-CL-180D | 12 | 149.00 | 1,788.00 |\n| 18V impact driver, body only | DT-CL-IMP | 12 | 119.00 | 1,428.00 |\n| 32-piece screwdriver bit set | DT-AC-BIT32 | 24 | 14.90 | 357.60 |\n\n\n| | |\n| - | - |\n| Subtotal | 3,573.60 |\n| VAT 23% | 821.93 |\n| Total EUR | 4,395.53 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Dunmore Tools Ltd . 5 Quayside Trade Centre, Port Dunmore, Ireland . VAT no. IE0000906D -->\n<!-- PageNumber: Page 1 -->\n",
+        "fields": {
+          "number": {
+            "type": "string",
+            "valueString": "DT-Q-880",
+            "spans": [
+              {
+                "offset": 227,
+                "length": 8
+              }
+            ],
+            "confidence": 0.978,
+            "source": "D(1,6.8718,2.0101,7.4731,2.0107,7.4730,2.1539,6.8717,2.1533)"
+          },
+          "date": {
+            "type": "date",
+            "valueDate": "2026-11-17",
+            "spans": [
+              {
+                "offset": 247,
+                "length": 16
+              }
+            ],
+            "confidence": 0.97,
+            "source": "D(1,6.3068,2.2299,7.4770,2.2290,7.4771,2.3786,6.3069,2.3795)"
+          },
+          "valid_until": {
+            "type": "date",
+            "valueDate": "2026-12-01",
+            "spans": [
+              {
+                "offset": 282,
+                "length": 15
+              }
+            ],
+            "confidence": 0.97,
+            "source": "D(1,6.3834,2.4551,7.4770,2.4546,7.4771,2.6056,6.3835,2.6061)"
+          },
+          "supplier_name": {
+            "type": "string",
+            "valueString": "Dunmore Tools Ltd",
+            "spans": [
+              {
+                "offset": 17,
+                "length": 17
+              }
+            ],
+            "confidence": 0.952,
+            "source": "D(1,0.8403,0.8891,3.0122,0.8848,3.0127,1.1189,0.8408,1.1232)"
+          },
+          "currency": {
+            "type": "string",
+            "valueString": "EUR",
+            "spans": [
+              {
+                "offset": 807,
+                "length": 3
+              }
+            ],
+            "confidence": 0.873,
+            "source": "D(1,1.4381,6.1939,1.6685,6.1939,1.6693,6.3422,1.4390,6.3422)"
+          },
+          "subtotal": {
+            "type": "number",
+            "valueNumber": 3573.6,
+            "spans": [
+              {
+                "offset": 734,
+                "length": 8
+              }
+            ],
+            "confidence": 0.972,
+            "source": "D(1,6.8597,5.2697,7.3883,5.2678,7.3883,5.4131,6.8597,5.4149)"
+          },
+          "tax": {
+            "type": "number",
+            "valueNumber": 821.93,
+            "spans": [
+              {
+                "offset": 757,
+                "length": 6
+              }
+            ],
+            "confidence": 0.954,
+            "source": "D(1,6.9727,5.5323,7.3883,5.5316,7.3883,5.6742,6.9727,5.6723)"
+          },
+          "total": {
+            "type": "number",
+            "valueNumber": 4395.53,
+            "spans": [
+              {
+                "offset": 780,
+                "length": 8
+              }
+            ],
+            "confidence": 0.972,
+            "source": "D(1,6.8556,5.7981,7.3883,5.7949,7.3883,5.9429,6.8556,5.9429)"
+          },
+          "line_items": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "DT-CL-180D",
+                    "spans": [
+                      {
+                        "offset": 526,
+                        "length": 10
+                      }
+                    ],
+                    "confidence": 0.784,
+                    "source": "D(1,3.6477,4.2876,4.4023,4.2876,4.4023,4.4382,3.6477,4.4382)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "18V combi drill kit, 2 x 5.0Ah",
+                    "spans": [
+                      {
+                        "offset": 493,
+                        "length": 30
+                      }
+                    ],
+                    "confidence": 0.821,
+                    "source": "D(1,0.7495,4.2890,2.4211,4.2890,2.4211,4.4486,0.7495,4.4486)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 12,
+                    "spans": [
+                      {
+                        "offset": 539,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.668,
+                    "source": "D(1,5.3304,4.2975,5.4676,4.2975,5.4676,4.4287,5.3304,4.4287)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 149,
+                    "spans": [
+                      {
+                        "offset": 544,
+                        "length": 6
+                      }
+                    ],
+                    "confidence": 0.847,
+                    "source": "D(1,6.0446,4.2970,6.4521,4.2978,6.4521,4.4347,6.0446,4.4338)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 1788,
+                    "spans": [
+                      {
+                        "offset": 553,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.85,
+                    "source": "D(1,7.0009,4.2958,7.5134,4.2945,7.5134,4.4429,7.0009,4.4429)"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "DT-CL-IMP",
+                    "spans": [
+                      {
+                        "offset": 597,
+                        "length": 9
+                      }
+                    ],
+                    "confidence": 0.783,
+                    "source": "D(1,3.6450,4.5847,4.3297,4.5817,4.3304,4.7339,3.6457,4.7369)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "18V impact driver, body only",
+                    "spans": [
+                      {
+                        "offset": 566,
+                        "length": 28
+                      }
+                    ],
+                    "confidence": 0.784,
+                    "source": "D(1,0.7485,4.5806,2.4214,4.5836,2.4211,4.7553,0.7482,4.7523)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 12,
+                    "spans": [
+                      {
+                        "offset": 609,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.533,
+                    "source": "D(1,5.3263,4.5815,5.4676,4.5956,5.4676,4.7331,5.3263,4.7122)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 119,
+                    "spans": [
+                      {
+                        "offset": 614,
+                        "length": 6
+                      }
+                    ],
+                    "confidence": 0.847,
+                    "source": "D(1,6.0446,4.5944,6.4521,4.5930,6.4521,4.7299,6.0446,4.7313)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 1428,
+                    "spans": [
+                      {
+                        "offset": 623,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.876,
+                    "source": "D(1,7.0009,4.5915,7.5134,4.5916,7.5134,4.7342,7.0009,4.7341)"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "DT-AC-BIT32",
+                    "spans": [
+                      {
+                        "offset": 667,
+                        "length": 11
+                      }
+                    ],
+                    "confidence": 0.782,
+                    "source": "D(1,3.6457,4.8734,4.4628,4.8734,4.4628,5.0219,3.6457,5.0219)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "32-piece screwdriver bit set",
+                    "spans": [
+                      {
+                        "offset": 636,
+                        "length": 28
+                      }
+                    ],
+                    "confidence": 0.709,
+                    "source": "D(1,0.7349,4.8757,2.3667,4.8762,2.3666,5.0442,0.7348,5.0437)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 24,
+                    "spans": [
+                      {
+                        "offset": 681,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.602,
+                    "source": "D(1,5.3062,4.8824,5.4676,4.8856,5.4676,5.0168,5.3062,5.0136)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 14.9,
+                    "spans": [
+                      {
+                        "offset": 686,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.874,
+                    "source": "D(1,6.1212,4.8936,6.4481,4.8835,6.4481,5.0204,6.1212,5.0304)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 357.6,
+                    "spans": [
+                      {
+                        "offset": 694,
+                        "length": 6
+                      }
+                    ],
+                    "confidence": 0.788,
+                    "source": "D(1,7.0977,4.8838,7.5134,4.8886,7.5134,5.0302,7.0977,5.0195)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          }
+        ],
+        "analyzerId": "kestrel_quote",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

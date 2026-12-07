@@ -1,9 +1,14 @@
 """`checks`: score the cached outputs against data/golden.jsonl (offline, free). SPEC M3 'Accept'.
 
 Triage: per-field accuracy over the cached emails; gates: type >= 28/30, em-019 carries bank_detail_change +
-lookalike_domain + embedded_instruction, the four noise emails make no case (type noise).
+lookalike_domain + embedded_instruction, the four noise emails make no case (type noise). Triage reads the email text
+only, so a golden reference that appears only in the attachments (em-014 Q-118, em-017 PO-7708, em-028 INV-5498) is left
+out of the triage reference score; read-docs covers those through the document fields and must_contain strings.
 Documents: per header field precision (correct / extracted) and recall (correct / expected); header accuracy on
 digital documents >= 0.95 with scans and the photo reported separately; line-item F1 >= 0.90; D13 parses to every row.
+Documents are re-adapted from their cached raw results with today's adapter (read_documents.documents), so an adapter
+fix re-scores for free. A triage file cached for an older prompt is stale: it is not scored and gates over all 30 stay
+None, but the output names the pending emails and shows a labelled projection over current + stale results.
 Arithmetic stays in code; the cache is never written here.
 """
 
@@ -14,7 +19,7 @@ from collections import defaultdict
 from typing import Any
 
 from fops.context import Context
-from pipeline import data, triage
+from pipeline import data, read_documents, triage
 
 TRIAGE_FIELDS = ["type", "intent", "urgency", "supplier", "language", "references", "risk_flags"]
 HEADER_FIELDS = {  # contract fields scored per document kind; price_clause_summary is free text, not scored
@@ -45,6 +50,14 @@ def same(expected: Any, got: Any) -> bool:
     return norm_text(expected) == norm_text(got)
 
 
+def contains_number(markdown: str, text: str) -> bool:
+    """`text` in the markdown, a decimal number also with a decimal comma ("93.00" or "93,00": D17's scan, 12-03)."""
+    if text in markdown:
+        return True
+    m = re.fullmatch(r"(\d[\d,]*)\.(\d+)", text)
+    return bool(m) and f"{m.group(1).replace(',', '.')},{m.group(2)}" in markdown
+
+
 def same_item(expected: dict[str, Any], got: dict[str, Any]) -> bool:
     return (norm_text(expected["sku"]) == norm_text(got.get("sku") or "")
             and all(same(expected[k], got.get(k)) for k in ("qty", "unit_price", "amount")))
@@ -58,16 +71,35 @@ def f1(tp: int, n_pred: int, n_true: int) -> float | None:
     return 0.0 if p + r == 0 else 2 * p * r / (p + r)
 
 
-def score_triage(golden: dict[str, dict[str, Any]], predicted: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def attachment_only_refs(golden_triage: dict[str, Any], email: dict[str, Any] | None) -> dict[str, str]:
+    """Golden references the email's subject and body never mention: triage cannot see them."""
+    if email is None:
+        return {}
+    text = f"{email['subject']}\n{email['body']}"
+    return {k: v for k, v in golden_triage["references"].items() if v and v not in text}
+
+
+def score_triage(golden: dict[str, dict[str, Any]], predicted: dict[str, dict[str, Any]],
+                 emails: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    """With `emails`, references found only in the attachments are dropped from both sides before comparing."""
     per_field: dict[str, list[int]] = {f: [0, 0] for f in TRIAGE_FIELDS}
     misses: list[str] = []
+    excluded: list[str] = []
     for eid, g in sorted(golden.items()):
         p = predicted.get(eid)
         if p is None:
             continue
         exp = g["triage"]
+        skip = attachment_only_refs(exp, (emails or {}).get(eid))
+        excluded += [f"{eid} {k} {v}" for k, v in skip.items()]
         for f in TRIAGE_FIELDS:
-            ok = set(exp[f]) == set(p[f]) if f == "risk_flags" else exp[f] == p[f]
+            if f == "risk_flags":
+                ok = set(exp[f]) == set(p[f])
+            elif f == "references":
+                ok = ({k: v for k, v in exp[f].items() if k not in skip}
+                      == {k: v for k, v in p[f].items() if k not in skip})
+            else:
+                ok = exp[f] == p[f]
             per_field[f][0] += ok
             per_field[f][1] += 1
             if f == "type" and not ok:
@@ -80,6 +112,7 @@ def score_triage(golden: dict[str, dict[str, Any]], predicted: dict[str, dict[st
         "total": len(golden),
         "fields": per_field,
         "type_misses": misses,
+        "attachment_only_refs": excluded,
         "gates": {
             "triage.type_28_of_30": (per_field["type"][0] >= 28) if complete else None,
             "triage.em019_flags": ({"bank_detail_change", "lookalike_domain", "embedded_instruction"} <= set(em019["risk_flags"]))
@@ -102,8 +135,11 @@ def score_documents(golden: dict[str, dict[str, Any]], docs: dict[str, dict[str,
         if rec is None:
             continue
         doc = rec["document"]
-        if doc["analyzer"] != exp["analyzer"]:
-            routing.append(f"{exp['id']}: {doc['analyzer']} (golden {exp['analyzer']})")
+        routed = doc.get("route", doc["analyzer"])  # today's route; a raw cache record has only its analyzer
+        if routed.replace("_", "-") != exp["analyzer"]:  # golden keeps SPEC's kestrel-*; CU ids need "_"
+            routing.append(f"{exp['id']}: routed to {routed}, golden {exp['analyzer']}")
+        if routed != doc["analyzer"]:
+            routing.append(f"{exp['id']}: cached from {doc['analyzer']}, routed today to {routed}: re-read pending (paid)")
         fmt = "digital" if exp["format"] == "digital" else "scan/photo"
         for name in HEADER_FIELDS.get(exp["kind"], []):
             if name not in exp["fields"]:
@@ -132,7 +168,7 @@ def score_documents(golden: dict[str, dict[str, Any]], docs: dict[str, dict[str,
             hit = sum((r["sku"], r["price_2026"], r["price_2027"]) in got_rows for r in exp["rows"])
             rows[exp["id"]] = (hit, len(exp["rows"]))
         if exp.get("must_contain"):
-            must[exp["id"]] = [s for s in exp["must_contain"] if s not in doc["markdown"]]
+            must[exp["id"]] = [s for s in exp["must_contain"] if not contains_number(doc["markdown"], s)]
     digital = by_format.get("digital", [0, 0])
     item_f1 = f1(*items)
     complete = len(docs) >= len(expected_docs)
@@ -162,20 +198,38 @@ def _pct(a: int, b: int) -> str:
 def run(ctx: Context) -> tuple[list[str], dict[str, bool | None]]:
     golden = data.golden(ctx.project.data_dir)
     prompt = triage.load_prompt(ctx)
-    predicted = {}
-    for email in data.emails(ctx.project.data_dir):
-        result = triage.cached(ctx, email, prompt)
-        if result:
-            predicted[email["id"]] = result
-    folder = ctx.stage_config("read-docs").get("cache", "documents")
-    docs = {item: rec for item in ctx.store.items(folder) if (rec := ctx.store.read(folder, item))}
+    emails = {e["id"]: e for e in data.emails(ctx.project.data_dir)}
+    best = triage.best_available(ctx, prompt)
+    predicted = {eid: t for eid, (t, stale) in best.items() if stale is None}
+    stale = {eid: label for eid, (_, label) in best.items() if label is not None}
+    docs = {k: {"document": v} for k, v in read_documents.documents(ctx, {e: t for e, (t, _) in best.items()}).items()}
 
-    t = score_triage(golden, predicted)
-    lines = [f"checks against data/golden.jsonl (offline)", f"triage: {t['scored']}/{t['total']} emails cached for the current prompt and model"]
+    t = score_triage(golden, predicted, emails)
+    lines = [f"checks against data/golden.jsonl (offline)",
+             f"triage: {t['scored']}/{t['total']} emails cached for the current prompt and model ({prompt.version}, {prompt.model})"]
     for f, (ok, n) in t["fields"].items():
         if n:
             lines.append(f"  {f:12} {_pct(ok, n)}")
     lines += [f"  type miss: {m}" for m in t["type_misses"]]
+    if t["attachment_only_refs"]:
+        lines.append("  references only in the attachments, not scored in triage: " + ", ".join(t["attachment_only_refs"]))
+    pending: dict[str, str] = {}
+    if stale:
+        by_label: dict[str, list[str]] = defaultdict(list)
+        for eid, label in sorted(stale.items()):
+            by_label[label].append(eid)
+        for label, ids in by_label.items():
+            lines.append(f"  PENDING: {len(ids)} cached only for an older prompt / model ({label}), not scored: {', '.join(ids)}")
+        missing = len(golden) - len(predicted) - len(stale)
+        lines.append(f"  re-triage pending: {len(stale) + missing} emails (paid; `python -m fops plan triage` prints the digest)")
+        proj = score_triage(golden, {eid: tr for eid, (tr, _) in best.items()}, emails)
+        lines.append(f"  projection over {len(predicted)} current + {len(stale)} stale (NOT a gate): "
+                     + ", ".join(f"{f} {ok}/{n}" for f, (ok, n) in proj["fields"].items() if n)
+                     + "; " + ", ".join(f"{g} {'PASS' if v else 'FAIL' if v is False else 'None'}"
+                                        for g, v in proj["gates"].items() if t["gates"][g] is None))
+        for g, v in t["gates"].items():
+            if v is None:
+                pending[g] = f"pending: {len(stale)} stale triage files ({', '.join(sorted(set(stale.values())))})"
 
     d = score_documents(golden, docs)
     lines.append(f"documents: {d['scored']}/{d['total']} cached (scored as cached, whatever triage routed them)")
@@ -191,9 +245,10 @@ def run(ctx: Context) -> tuple[list[str], dict[str, bool | None]]:
         lines.append(f"  price-list rows {doc_id}: {_pct(hit, n)}")
     for doc_id, missing in sorted(d["must_contain_missing"].items()):
         lines.append(f"  {doc_id} markdown: " + ("all expected strings present" if not missing else f"missing {missing}"))
-    lines += [f"  routing differs from golden: {r}" for r in d["routing"]]
+    lines += [f"  routing: {r}" for r in d["routing"]]
 
     gates = {**t["gates"], **d["gates"]}
     lines.append("gates (None = not enough cached to judge)")
-    lines += [f"  {name:28} {'PASS' if v else 'FAIL' if v is False else 'None'}" for name, v in gates.items()]
+    lines += [f"  {name:28} {'PASS' if v else 'FAIL' if v is False else 'None'}"
+              + (f"  ({pending[name]})" if v is None and name in pending else "") for name, v in gates.items()]
     return lines, gates

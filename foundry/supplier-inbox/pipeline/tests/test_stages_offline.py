@@ -76,14 +76,14 @@ def test_read_docs_waits_for_triage_then_reads_creates_analyzers_and_replays(ctx
     assert plan.final
     t = plan.totals()
     assert (t["paid_calls"], t["pages"]) == (17, 21)
-    assert [c.item for c in plan.to_run if c.op == "cu.create_analyzer"] == ["kestrel-contract", "kestrel-quote"]
+    assert [c.item for c in plan.to_run if c.op == "cu.create_analyzer"] == ["kestrel_contract", "kestrel_quote"]
 
     cu = perfect_cu()
     ctx.foundry = fakes.foundry(ctx, cu=cu)
     lines = read_documents.run(ctx, plan)
     assert lines[-1] == "read-docs: 17 cached, 0 rejected"
-    assert sorted(cu.created) == ["kestrel-contract", "kestrel-quote"] and len(cu.analyze_calls) == 17
-    assert cu.analyzers["kestrel-quote"]["models"] == {"completion": "gpt-5.4-mini"}
+    assert sorted(cu.created) == ["kestrel_contract", "kestrel_quote"] and len(cu.analyze_calls) == 17
+    assert cu.analyzers["kestrel_quote"]["models"] == {"completion": "gpt-5.4-mini"}
 
     again = read_documents.plan(ctx)
     assert again.to_run == []  # second run: zero paid calls, analyzers known current
@@ -92,7 +92,8 @@ def test_read_docs_waits_for_triage_then_reads_creates_analyzers_and_replays(ctx
 
     report, gates = checks.run(ctx)
     assert all(v is True for v in gates.values()), "\n".join(report)
-    assert any("D17: prebuilt-invoice (golden prebuilt-layout)" in line for line in report)
+    assert not any(line.startswith("  routing:") for line in report)  # D17 (em-028 names no credit note) -> layout
+    assert ctx.store.read("documents", "D17")["analyzer"] == "prebuilt-layout"
     rows = ledger.read(ctx.project.ledger_path)
     assert sum(r["op"] == "cu.analyze" for r in rows) == 17 and sum(r["op"] == "cu.create_analyzer" for r in rows) == 2
 
@@ -102,10 +103,10 @@ def test_analyzer_already_current_is_not_recreated(ctx):
     triage.run(ctx, triage.plan(ctx))
     from fops import analyzers
 
-    body, _ = analyzers.definition(ctx.project, "kestrel-quote")
+    body, _ = analyzers.definition(ctx.project, "kestrel_quote")
     cu = perfect_cu()
-    cu.analyzers["kestrel-quote"] = body
+    cu.analyzers["kestrel_quote"] = body
     ctx.only = {"D01"}
     ctx.foundry = fakes.foundry(ctx, cu=cu)
     lines = read_documents.run(ctx, read_documents.plan(ctx))
-    assert "analyzer kestrel-quote: already current" in lines[0] and cu.created == []
+    assert "analyzer kestrel_quote: already current" in lines[0] and cu.created == []

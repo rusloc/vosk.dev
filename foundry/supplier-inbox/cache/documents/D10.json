@@ -1,0 +1,3958 @@
+{
+  "key": "93a6ee92ee5172e5d3ecf48db5df4d45f392a93f804559398f3427d66120d4ae",
+  "stage": "read-docs",
+  "item": "D10",
+  "email_id": "em-012",
+  "analyzer": "prebuilt-invoice",
+  "api_version": "2025-11-01",
+  "operation_id": "48d3d41c-b341-40c2-a459-cb7a67501061",
+  "created_at": "2026-12-03T20:24:17+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "text-embedding-3-large": 721,
+      "gpt-4.1-input": 10894,
+      "gpt-4.1-cached-input": 6912,
+      "gpt-4.1-output": 736
+    }
+  },
+  "document": {
+    "id": "D10",
+    "email_id": "em-012",
+    "analyzer": "prebuilt-invoice",
+    "fields": {
+      "number": {
+        "value": "RE-88213",
+        "confidence": 0.679,
+        "page": 1,
+        "region": [
+          6.8098,
+          1.1678,
+          7.4205,
+          1.1614,
+          7.422,
+          1.3041,
+          6.8114,
+          1.3105
+        ]
+      },
+      "date": {
+        "value": "2026-11-19",
+        "confidence": 0.795,
+        "page": 1,
+        "region": [
+          6.7548,
+          1.3887,
+          7.4206,
+          1.3893,
+          7.4206,
+          1.5262,
+          6.7548,
+          1.5263
+        ]
+      },
+      "due_date": {
+        "value": "2026-12-19",
+        "confidence": 0.635,
+        "page": 1,
+        "region": [
+          6.7467,
+          1.6076,
+          7.4165,
+          1.6087,
+          7.4165,
+          1.7482,
+          6.7467,
+          1.747
+        ]
+      },
+      "po_number": {
+        "value": "7695",
+        "confidence": 0.086,
+        "page": 1,
+        "region": [
+          7.1119,
+          1.825,
+          7.4206,
+          1.8262,
+          7.4206,
+          1.9631,
+          7.1119,
+          1.9619
+        ]
+      },
+      "supplier_name": {
+        "value": "Corvane Coatings GmbH",
+        "confidence": 0.631,
+        "page": 1,
+        "region": [
+          0.7046,
+          0.7849,
+          3.5029,
+          0.7888,
+          3.5025,
+          1.044,
+          0.7042,
+          1.0401
+        ]
+      },
+      "subtotal": {
+        "value": 2562,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "tax": {
+        "value": 0,
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "total": {
+        "value": 2562,
+        "confidence": 0.774,
+        "page": 1,
+        "region": [
+          6.8597,
+          4.9651,
+          7.3923,
+          4.9653,
+          7.3923,
+          5.1131,
+          6.8597,
+          5.111
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": null,
+        "page": null,
+        "region": null
+      },
+      "iban": {
+        "value": "DE00 0000 0000 0012 3456 78",
+        "confidence": null,
+        "page": 1,
+        "region": null
+      }
+    },
+    "line_items": [
+      {
+        "sku": "CC-ACR-310",
+        "description": "Acryl-Dichtstoff 310 ml",
+        "qty": 600,
+        "unit_price": 2.95,
+        "amount": 1770,
+        "confidence": 0.364,
+        "page": 1
+      },
+      {
+        "sku": "CC-LAS-25",
+        "description": "Holzlasur 2,5 L",
+        "qty": 40,
+        "unit_price": 19.8,
+        "amount": 792,
+        "confidence": 0.339,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.086,
+    "markdown": "Corvane Coatings GmbH\nFarben . Lacke . Dichtstoffe\n\nLackfabrikstraBe 9\n00000 Neuhallstadt\nDeutschland\nwww.corvane-coatings.example\n\n\n# RECHNUNG\n\n\n<table>\n<tr>\n<th>Rechnungsnummer</th>\n<th>RE-88213</th>\n</tr>\n<tr>\n<td>Rechnungsdatum</td>\n<td>19.11.2026</td>\n</tr>\n<tr>\n<td>Fällig am</td>\n<td>19.12.2026</td>\n</tr>\n<tr>\n<td>Ihre Bestellnummer</td>\n<td>PO-7695</td>\n</tr>\n</table>\n\n\nRechnungsempfänger\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nUSt-IdNr. IE0000451K\n\n\n<table>\n<tr>\n<th>Pos.</th>\n<th>Art.-Nr.</th>\n<th>Bezeichnung</th>\n<th>Menge</th>\n<th>Einzelpreis</th>\n<th>Gesamt</th>\n</tr>\n<tr>\n<td>1</td>\n<td>CC-ACR-310</td>\n<td>Acryl-Dichtstoff 310 ml</td>\n<td>600</td>\n<td>2,95</td>\n<td>1.770,00</td>\n</tr>\n<tr>\n<td>2</td>\n<td>CC-LAS-25</td>\n<td>Holzlasur 2,5 L</td>\n<td>40</td>\n<td>19,80</td>\n<td>792,00</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td>Zwischensumme</td>\n<td>2.562,00</td>\n</tr>\n<tr>\n<td>USt. 0 %</td>\n<td>0,00</td>\n</tr>\n<tr>\n<td>Gesamtbetrag EUR</td>\n<td>2.562,00</td>\n</tr>\n</table>\n\n\nSteuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.\n\n\n<table>\n<tr>\n<td colspan=\"2\">Bankverbindung</td>\n</tr>\n<tr>\n<td>Kontoinhaber</td>\n<td>Corvane Coatings GmbH</td>\n</tr>\n<tr>\n<td>Bank</td>\n<td>Neuhallstädter Handelsbank</td>\n</tr>\n<tr>\n<td>IBAN</td>\n<td>DE00 0000 0000 0012 3456 78</td>\n</tr>\n<tr>\n<td>BIC</td>\n<td>CORVDE00</td>\n</tr>\n</table>\n\n\nZahlungsbedingungen: 30 Tage netto ab Rechnungsdatum. Bitte geben Sie bei der Zahlung die Rechnungsnummer an.\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "prebuilt-invoice",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:22:59Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "Corvane Coatings GmbH\nFarben . Lacke . Dichtstoffe\n\nLackfabrikstraBe 9\n00000 Neuhallstadt\nDeutschland\nwww.corvane-coatings.example\n\n\n# RECHNUNG\n\n\n<table>\n<tr>\n<th>Rechnungsnummer</th>\n<th>RE-88213</th>\n</tr>\n<tr>\n<td>Rechnungsdatum</td>\n<td>19.11.2026</td>\n</tr>\n<tr>\n<td>Fällig am</td>\n<td>19.12.2026</td>\n</tr>\n<tr>\n<td>Ihre Bestellnummer</td>\n<td>PO-7695</td>\n</tr>\n</table>\n\n\nRechnungsempfänger\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nUSt-IdNr. IE0000451K\n\n\n<table>\n<tr>\n<th>Pos.</th>\n<th>Art.-Nr.</th>\n<th>Bezeichnung</th>\n<th>Menge</th>\n<th>Einzelpreis</th>\n<th>Gesamt</th>\n</tr>\n<tr>\n<td>1</td>\n<td>CC-ACR-310</td>\n<td>Acryl-Dichtstoff 310 ml</td>\n<td>600</td>\n<td>2,95</td>\n<td>1.770,00</td>\n</tr>\n<tr>\n<td>2</td>\n<td>CC-LAS-25</td>\n<td>Holzlasur 2,5 L</td>\n<td>40</td>\n<td>19,80</td>\n<td>792,00</td>\n</tr>\n</table>\n\n\n<table>\n<tr>\n<td>Zwischensumme</td>\n<td>2.562,00</td>\n</tr>\n<tr>\n<td>USt. 0 %</td>\n<td>0,00</td>\n</tr>\n<tr>\n<td>Gesamtbetrag EUR</td>\n<td>2.562,00</td>\n</tr>\n</table>\n\n\nSteuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.\n\n\n<table>\n<tr>\n<td colspan=\"2\">Bankverbindung</td>\n</tr>\n<tr>\n<td>Kontoinhaber</td>\n<td>Corvane Coatings GmbH</td>\n</tr>\n<tr>\n<td>Bank</td>\n<td>Neuhallstädter Handelsbank</td>\n</tr>\n<tr>\n<td>IBAN</td>\n<td>DE00 0000 0000 0012 3456 78</td>\n</tr>\n<tr>\n<td>BIC</td>\n<td>CORVDE00</td>\n</tr>\n</table>\n\n\nZahlungsbedingungen: 30 Tage netto ab Rechnungsdatum. Bitte geben Sie bei der Zahlung die Rechnungsnummer an.\n\n<!-- PageFooter: Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000 -->\n<!-- PageNumber: Seite 1 -->\n",
+        "fields": {
+          "AmountDue": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 2562,
+                "spans": [
+                  {
+                    "offset": 998,
+                    "length": 8
+                  }
+                ],
+                "confidence": 0.713,
+                "source": "D(1,6.8597,4.9651,7.3923,4.9653,7.3923,5.1131,6.8597,5.1110)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "BalanceForward": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.965
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "BillingAddress": {
+            "type": "string",
+            "valueString": "Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "spans": [
+              {
+                "offset": 422,
+                "length": 30
+              },
+              {
+                "offset": 453,
+                "length": 11
+              },
+              {
+                "offset": 465,
+                "length": 7
+              }
+            ],
+            "confidence": 0.342,
+            "source": "D(1,0.7833,2.5579,2.5502,2.5579,2.5502,2.7116,0.7833,2.7116);D(1,0.7838,2.7488,1.4214,2.7411,1.4214,2.8930,0.7838,2.9019);D(1,0.7853,2.9250,1.2004,2.9216,1.2004,3.0585,0.7853,3.0619)"
+          },
+          "BillingAddressRecipient": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 399,
+                "length": 22
+              }
+            ],
+            "confidence": 0.483,
+            "source": "D(1,0.7803,2.3782,2.2155,2.3803,2.2153,2.5403,0.7801,2.5382)"
+          },
+          "CountryRegion": {
+            "type": "string",
+            "valueString": "DEU"
+          },
+          "CustomerAddress": {
+            "type": "string",
+            "valueString": "Unit 7, Millrace Business Park Ballyderrin Ireland",
+            "spans": [
+              {
+                "offset": 422,
+                "length": 30
+              },
+              {
+                "offset": 453,
+                "length": 11
+              },
+              {
+                "offset": 465,
+                "length": 7
+              }
+            ],
+            "confidence": 0.612,
+            "source": "D(1,0.7833,2.5579,2.5502,2.5579,2.5502,2.7116,0.7833,2.7116);D(1,0.7838,2.7488,1.4214,2.7411,1.4214,2.8930,0.7838,2.9019);D(1,0.7853,2.9250,1.2004,2.9216,1.2004,3.0585,0.7853,3.0619)"
+          },
+          "CustomerAddressRecipient": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 399,
+                "length": 22
+              }
+            ],
+            "confidence": 0.705,
+            "source": "D(1,0.7803,2.3782,2.2155,2.3803,2.2153,2.5403,0.7801,2.5382)"
+          },
+          "CustomerId": {
+            "type": "string",
+            "confidence": 0.862
+          },
+          "CustomerName": {
+            "type": "string",
+            "valueString": "Kestrel Supply Co. Ltd",
+            "spans": [
+              {
+                "offset": 399,
+                "length": 22
+              }
+            ],
+            "confidence": 0.609,
+            "source": "D(1,0.7803,2.3782,2.2155,2.3803,2.2153,2.5403,0.7801,2.5382)"
+          },
+          "CustomerTaxId": {
+            "type": "string",
+            "valueString": "IE0000451K",
+            "spans": [
+              {
+                "offset": 483,
+                "length": 10
+              }
+            ],
+            "confidence": 0.728,
+            "source": "D(1,1.2835,3.0938,1.9066,3.0929,1.9066,3.2241,1.2841,3.2250)"
+          },
+          "DueDate": {
+            "type": "date",
+            "valueDate": "2026-12-19",
+            "spans": [
+              {
+                "offset": 291,
+                "length": 10
+              }
+            ],
+            "confidence": 0.635,
+            "source": "D(1,6.7467,1.6076,7.4165,1.6087,7.4165,1.7482,6.7467,1.7470)"
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-11-19",
+            "spans": [
+              {
+                "offset": 241,
+                "length": 10
+              }
+            ],
+            "confidence": 0.795,
+            "source": "D(1,6.7548,1.3887,7.4206,1.3893,7.4206,1.5262,6.7548,1.5263)"
+          },
+          "InvoiceId": {
+            "type": "string",
+            "valueString": "RE-88213",
+            "spans": [
+              {
+                "offset": 188,
+                "length": 8
+              }
+            ],
+            "confidence": 0.679,
+            "source": "D(1,6.8098,1.1678,7.4205,1.1614,7.4220,1.3041,6.8114,1.3105)"
+          },
+          "LineItems": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Date": {
+                    "type": "date",
+                    "confidence": 0.883
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "Acryl-Dichtstoff 310 ml",
+                    "spans": [
+                      {
+                        "offset": 660,
+                        "length": 23
+                      }
+                    ],
+                    "confidence": 0.571,
+                    "source": "D(1,2.3054,3.7615,3.6477,3.7553,3.6485,3.9172,2.3061,3.9234)"
+                  },
+                  "ProductCode": {
+                    "type": "string",
+                    "valueString": "CC-ACR-310",
+                    "spans": [
+                      {
+                        "offset": 640,
+                        "length": 10
+                      }
+                    ],
+                    "confidence": 0.537,
+                    "source": "D(1,1.1357,3.7609,1.9237,3.7601,1.9239,3.9036,1.1359,3.9045)"
+                  },
+                  "Quantity": {
+                    "type": "number",
+                    "valueNumber": 600,
+                    "spans": [
+                      {
+                        "offset": 693,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.364,
+                    "source": "D(1,5.2376,3.7658,5.4635,3.7668,5.4635,3.8980,5.2376,3.8969)"
+                  },
+                  "QuantityUnit": {
+                    "type": "string",
+                    "confidence": 0.852
+                  },
+                  "TaxAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.914
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "TaxRate": {
+                    "type": "number",
+                    "confidence": 0.775
+                  },
+                  "TotalAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 1770,
+                        "spans": [
+                          {
+                            "offset": 720,
+                            "length": 8
+                          }
+                        ],
+                        "confidence": 0.461,
+                        "source": "D(1,7.0009,3.7659,7.5134,3.7695,7.5134,3.9130,7.0009,3.9086)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "UnitPrice": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 2.95,
+                        "spans": [
+                          {
+                            "offset": 706,
+                            "length": 4
+                          }
+                        ],
+                        "confidence": 0.414,
+                        "source": "D(1,6.1777,3.7696,6.4521,3.7693,6.4521,3.9090,6.1777,3.9093)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "Date": {
+                    "type": "date",
+                    "confidence": 0.839
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "Holzlasur 2,5 L",
+                    "spans": [
+                      {
+                        "offset": 779,
+                        "length": 15
+                      }
+                    ],
+                    "confidence": 0.605,
+                    "source": "D(1,2.3116,4.0561,3.2079,4.0529,3.2084,4.2067,2.3121,4.2099)"
+                  },
+                  "ProductCode": {
+                    "type": "string",
+                    "valueString": "CC-LAS-25",
+                    "spans": [
+                      {
+                        "offset": 760,
+                        "length": 9
+                      }
+                    ],
+                    "confidence": 0.538,
+                    "source": "D(1,1.1359,4.0561,1.8241,4.0571,1.8239,4.1998,1.1357,4.1988)"
+                  },
+                  "Quantity": {
+                    "type": "number",
+                    "valueNumber": 40,
+                    "spans": [
+                      {
+                        "offset": 804,
+                        "length": 2
+                      }
+                    ],
+                    "confidence": 0.339,
+                    "source": "D(1,5.3062,4.0628,5.4676,4.0649,5.4676,4.1916,5.3062,4.1886)"
+                  },
+                  "QuantityUnit": {
+                    "type": "string",
+                    "confidence": 0.852
+                  },
+                  "TaxAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.971
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "TaxRate": {
+                    "type": "number",
+                    "confidence": 0.574
+                  },
+                  "TotalAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 792,
+                        "spans": [
+                          {
+                            "offset": 831,
+                            "length": 6
+                          }
+                        ],
+                        "confidence": 0.415,
+                        "source": "D(1,7.1018,4.0576,7.5134,4.0542,7.5134,4.2020,7.1018,4.2011)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "UnitPrice": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 19.8,
+                        "spans": [
+                          {
+                            "offset": 816,
+                            "length": 5
+                          }
+                        ],
+                        "confidence": 0.538,
+                        "source": "D(1,6.1172,4.0581,6.4521,4.0575,6.4521,4.2001,6.1172,4.2007)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "PaymentTerm": {
+            "type": "string",
+            "valueString": "30 Tage netto ab Rechnungsdatum. Bitte geben Sie bei der Zahlung die Rechnungsnummer an.",
+            "spans": [
+              {
+                "offset": 1471,
+                "length": 88
+              }
+            ],
+            "confidence": 0.129,
+            "source": "D(1,1.9404,7.0112,6.6782,7.0150,6.6781,7.1756,1.9403,7.1718)"
+          },
+          "PONumber": {
+            "type": "string",
+            "valueString": "7695",
+            "spans": [
+              {
+                "offset": 353,
+                "length": 4
+              }
+            ],
+            "confidence": 0.086,
+            "source": "D(1,7.1119,1.8250,7.4206,1.8262,7.4206,1.9631,7.1119,1.9619)"
+          },
+          "RemittanceAddress": {
+            "type": "string",
+            "confidence": 0.972
+          },
+          "RemittanceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.874
+          },
+          "ServiceAddress": {
+            "type": "string",
+            "confidence": 0.877
+          },
+          "ServiceAddressRecipient": {
+            "type": "string",
+            "confidence": 0.982
+          },
+          "ShippingAddress": {
+            "type": "string",
+            "confidence": 0.845
+          },
+          "ShippingAddressRecipient": {
+            "type": "string",
+            "confidence": 0.928
+          },
+          "SubtotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 2562
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TaxDetails": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "Amount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "valueNumber": 0,
+                        "spans": [
+                          {
+                            "offset": 947,
+                            "length": 4
+                          }
+                        ],
+                        "confidence": 0.317,
+                        "source": "D(1,7.1260,4.7065,7.3923,4.7051,7.3923,4.8482,7.1260,4.8492)"
+                      },
+                      "CurrencyCode": {
+                        "type": "string",
+                        "valueString": "EUR"
+                      }
+                    }
+                  },
+                  "Description": {
+                    "type": "string",
+                    "valueString": "USt. 0 %",
+                    "spans": [
+                      {
+                        "offset": 929,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.414,
+                    "source": "D(1,5.6814,4.7024,6.2060,4.7024,6.2060,4.8485,5.6814,4.8485)"
+                  },
+                  "NetAmount": {
+                    "type": "object",
+                    "valueObject": {
+                      "Amount": {
+                        "type": "number",
+                        "confidence": 0.914
+                      },
+                      "CurrencyCode": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "Rate": {
+                    "type": "number",
+                    "valueNumber": 0,
+                    "spans": [
+                      {
+                        "offset": 934,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.347,
+                    "source": "D(1,5.9713,4.7024,6.2060,4.7022,6.2061,4.8483,5.9714,4.8485)"
+                  }
+                }
+              }
+            ]
+          },
+          "TotalAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 2562,
+                "spans": [
+                  {
+                    "offset": 998,
+                    "length": 8
+                  }
+                ],
+                "confidence": 0.774,
+                "source": "D(1,6.8597,4.9651,7.3923,4.9653,7.3923,5.1131,6.8597,5.1110)"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "TotalDiscountAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "confidence": 0.974
+              },
+              "CurrencyCode": {
+                "type": "string"
+              }
+            }
+          },
+          "TotalTaxAmount": {
+            "type": "object",
+            "valueObject": {
+              "Amount": {
+                "type": "number",
+                "valueNumber": 0
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "valueString": "EUR"
+              }
+            }
+          },
+          "VendorAddress": {
+            "type": "string",
+            "valueString": "LackfabrikstraBe 9 00000 Neuhallstadt Deutschland",
+            "spans": [
+              {
+                "offset": 52,
+                "length": 18
+              },
+              {
+                "offset": 71,
+                "length": 18
+              },
+              {
+                "offset": 90,
+                "length": 11
+              }
+            ],
+            "confidence": 0.24,
+            "source": "D(1,0.7001,1.2327,1.7986,1.2290,1.7991,1.3698,0.7006,1.3735);D(1,0.6991,1.4070,1.8541,1.4073,1.8541,1.5510,0.6991,1.5508);D(1,0.7001,1.5931,1.4456,1.5926,1.4456,1.7295,0.7011,1.7300)"
+          },
+          "VendorAddressRecipient": {
+            "type": "string",
+            "valueString": "Corvane Coatings GmbH",
+            "spans": [
+              {
+                "offset": 0,
+                "length": 21
+              }
+            ],
+            "confidence": 0.726,
+            "source": "D(1,0.7046,0.7849,3.5029,0.7888,3.5025,1.0440,0.7042,1.0401)"
+          },
+          "VendorName": {
+            "type": "string",
+            "valueString": "Corvane Coatings GmbH",
+            "spans": [
+              {
+                "offset": 0,
+                "length": 21
+              }
+            ],
+            "confidence": 0.631,
+            "source": "D(1,0.7046,0.7849,3.5029,0.7888,3.5025,1.0440,0.7042,1.0401)"
+          },
+          "VendorTaxId": {
+            "type": "string",
+            "valueString": "DE000000000",
+            "spans": [
+              {
+                "offset": 1666,
+                "length": 11
+              }
+            ],
+            "confidence": 0.574,
+            "source": "D(1,4.9576,11.1371,5.6290,11.1361,5.6290,11.2730,4.9577,11.2740)"
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806,
+            "spans": [
+              {
+                "offset": 0,
+                "length": 1711
+              }
+            ],
+            "words": [
+              {
+                "content": "Corvane",
+                "span": {
+                  "offset": 0,
+                  "length": 7
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7046,0.7917,1.6414,0.7884,1.6414,1.0392,0.7046,1.032)"
+              },
+              {
+                "content": "Coatings",
+                "span": {
+                  "offset": 8,
+                  "length": 8
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.7122,0.7883,2.7031,0.7877,2.7031,1.0429,1.7122,1.0395)"
+              },
+              {
+                "content": "GmbH",
+                "span": {
+                  "offset": 17,
+                  "length": 4
+                },
+                "confidence": 0.996,
+                "source": "D(1,2.7822,0.7879,3.5025,0.789,3.5025,1.0431,2.7822,1.043)"
+              },
+              {
+                "content": "Farben",
+                "span": {
+                  "offset": 22,
+                  "length": 6
+                },
+                "confidence": 0.979,
+                "source": "D(1,0.6991,1.0381,1.0517,1.0376,1.0525,1.1609,0.7001,1.1617)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 29,
+                  "length": 1
+                },
+                "confidence": 0.964,
+                "source": "D(1,1.0789,1.0375,1.1123,1.0375,1.113,1.1607,1.0796,1.1608)"
+              },
+              {
+                "content": "Lacke",
+                "span": {
+                  "offset": 31,
+                  "length": 5
+                },
+                "confidence": 0.925,
+                "source": "D(1,1.1436,1.0375,1.4461,1.0367,1.4466,1.1604,1.1442,1.1607)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 37,
+                  "length": 1
+                },
+                "confidence": 0.966,
+                "source": "D(1,1.4691,1.0367,1.5025,1.0366,1.5029,1.1604,1.4695,1.1604)"
+              },
+              {
+                "content": "Dichtstoffe",
+                "span": {
+                  "offset": 39,
+                  "length": 11
+                },
+                "confidence": 0.98,
+                "source": "D(1,1.5359,1.0365,2.068,1.0347,2.068,1.1609,1.5363,1.1604)"
+              },
+              {
+                "content": "LackfabrikstraBe",
+                "span": {
+                  "offset": 52,
+                  "length": 16
+                },
+                "confidence": 0.255,
+                "source": "D(1,0.7001,1.2347,1.6705,1.2296,1.6706,1.3694,0.7011,1.3735)"
+              },
+              {
+                "content": "9",
+                "span": {
+                  "offset": 69,
+                  "length": 1
+                },
+                "confidence": 0.991,
+                "source": "D(1,1.7094,1.2294,1.7986,1.229,1.7986,1.3692,1.7095,1.3694)"
+              },
+              {
+                "content": "00000",
+                "span": {
+                  "offset": 71,
+                  "length": 5
+                },
+                "confidence": 0.989,
+                "source": "D(1,0.6991,1.4086,1.0673,1.4072,1.0679,1.5495,0.7001,1.5508)"
+              },
+              {
+                "content": "Neuhallstadt",
+                "span": {
+                  "offset": 77,
+                  "length": 12
+                },
+                "confidence": 0.991,
+                "source": "D(1,1.1106,1.4071,1.8541,1.4073,1.8541,1.5495,1.1112,1.5494)"
+              },
+              {
+                "content": "Deutschland",
+                "span": {
+                  "offset": 90,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7001,1.5931,1.4456,1.5926,1.4456,1.7295,0.7011,1.73)"
+              },
+              {
+                "content": "www.corvane-coatings.example",
+                "span": {
+                  "offset": 102,
+                  "length": 28
+                },
+                "confidence": 0.839,
+                "source": "D(1,0.694,1.7721,2.2839,1.7676,2.2839,1.9021,0.695,1.9007)"
+              },
+              {
+                "content": "RECHNUNG",
+                "span": {
+                  "offset": 135,
+                  "length": 8
+                },
+                "confidence": 0.995,
+                "source": "D(1,6.202,0.8227,7.4125,0.8252,7.4125,1.0251,6.202,1.0278)"
+              },
+              {
+                "content": "Rechnungsnummer",
+                "span": {
+                  "offset": 163,
+                  "length": 15
+                },
+                "confidence": 0.985,
+                "source": "D(1,4.257,1.1909,5.2416,1.1971,5.2416,1.3325,4.257,1.3276)"
+              },
+              {
+                "content": "RE",
+                "span": {
+                  "offset": 188,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,6.8113,1.1708,6.9927,1.166,6.9927,1.301,6.8113,1.3057)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 190,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,6.9994,1.1658,7.042,1.1654,7.042,1.3004,6.9994,1.3009)"
+              },
+              {
+                "content": "88213",
+                "span": {
+                  "offset": 191,
+                  "length": 5
+                },
+                "confidence": 0.998,
+                "source": "D(1,7.0397,1.1654,7.4206,1.1694,7.4206,1.3041,7.0397,1.3004)"
+              },
+              {
+                "content": "Rechnungsdatum",
+                "span": {
+                  "offset": 217,
+                  "length": 14
+                },
+                "confidence": 0.99,
+                "source": "D(1,4.257,1.4144,5.1448,1.4148,5.1448,1.5485,4.257,1.5485)"
+              },
+              {
+                "content": "19.11.2026",
+                "span": {
+                  "offset": 241,
+                  "length": 10
+                },
+                "confidence": 0.961,
+                "source": "D(1,6.7548,1.3887,7.4206,1.3893,7.4206,1.5262,6.7548,1.5263)"
+              },
+              {
+                "content": "Fällig",
+                "span": {
+                  "offset": 272,
+                  "length": 6
+                },
+                "confidence": 0.966,
+                "source": "D(1,4.257,1.6378,4.5247,1.6381,4.5247,1.7695,4.257,1.7715)"
+              },
+              {
+                "content": "am",
+                "span": {
+                  "offset": 279,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,4.5538,1.6383,4.7211,1.6395,4.7211,1.7708,4.5537,1.7695)"
+              },
+              {
+                "content": "19.12.2026",
+                "span": {
+                  "offset": 291,
+                  "length": 10
+                },
+                "confidence": 0.977,
+                "source": "D(1,6.7467,1.6076,7.4165,1.6087,7.4165,1.7482,6.7467,1.747)"
+              },
+              {
+                "content": "Ihre",
+                "span": {
+                  "offset": 322,
+                  "length": 4
+                },
+                "confidence": 0.879,
+                "source": "D(1,4.253,1.8596,4.4525,1.8593,4.4525,1.9862,4.253,1.9864)"
+              },
+              {
+                "content": "Bestellnummer",
+                "span": {
+                  "offset": 327,
+                  "length": 13
+                },
+                "confidence": 0.991,
+                "source": "D(1,4.4864,1.8592,5.2376,1.8613,5.2376,1.9874,4.4864,1.9861)"
+              },
+              {
+                "content": "PO",
+                "span": {
+                  "offset": 350,
+                  "length": 2
+                },
+                "confidence": 0.968,
+                "source": "D(1,6.8718,1.8253,7.0684,1.8249,7.0684,1.9618,6.8718,1.9622)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 352,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.0684,1.8249,7.1164,1.825,7.1164,1.9619,7.0684,1.9618)"
+              },
+              {
+                "content": "7695",
+                "span": {
+                  "offset": 353,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,7.1119,1.825,7.4206,1.8262,7.4206,1.9631,7.1119,1.9619)"
+              },
+              {
+                "content": "Rechnungsempfänger",
+                "span": {
+                  "offset": 380,
+                  "length": 18
+                },
+                "confidence": 0.996,
+                "source": "D(1,0.7853,2.2345,1.8915,2.2361,1.8915,2.3723,0.7853,2.3714)"
+              },
+              {
+                "content": "Kestrel",
+                "span": {
+                  "offset": 399,
+                  "length": 7
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.7803,2.38,1.2287,2.3795,1.2294,2.5379,0.7813,2.5382)"
+              },
+              {
+                "content": "Supply",
+                "span": {
+                  "offset": 407,
+                  "length": 6
+                },
+                "confidence": 0.992,
+                "source": "D(1,1.2709,2.3795,1.7114,2.3796,1.7118,2.538,1.2716,2.5379)"
+              },
+              {
+                "content": "Co",
+                "span": {
+                  "offset": 414,
+                  "length": 2
+                },
+                "confidence": 0.963,
+                "source": "D(1,1.7431,2.3796,1.9172,2.3799,1.9174,2.5383,1.7434,2.5381)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 416,
+                  "length": 1
+                },
+                "confidence": 0.959,
+                "source": "D(1,1.9225,2.3799,1.9515,2.38,1.9517,2.5383,1.9227,2.5383)"
+              },
+              {
+                "content": "Ltd",
+                "span": {
+                  "offset": 418,
+                  "length": 3
+                },
+                "confidence": 0.955,
+                "source": "D(1,1.999,2.3801,2.2153,2.3805,2.2153,2.5387,1.9991,2.5384)"
+              },
+              {
+                "content": "Unit",
+                "span": {
+                  "offset": 422,
+                  "length": 4
+                },
+                "confidence": 0.958,
+                "source": "D(1,0.7833,2.5586,1.0273,2.5584,1.0277,2.7113,0.7838,2.7111)"
+              },
+              {
+                "content": "7",
+                "span": {
+                  "offset": 427,
+                  "length": 1
+                },
+                "confidence": 0.975,
+                "source": "D(1,1.0581,2.5583,1.1274,2.5583,1.1278,2.7113,1.0585,2.7113)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 428,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.1326,2.5583,1.1608,2.5582,1.1612,2.7113,1.133,2.7113)"
+              },
+              {
+                "content": "Millrace",
+                "span": {
+                  "offset": 430,
+                  "length": 8
+                },
+                "confidence": 0.993,
+                "source": "D(1,1.2045,2.5582,1.6539,2.5579,1.6542,2.7115,1.2049,2.7114)"
+              },
+              {
+                "content": "Business",
+                "span": {
+                  "offset": 439,
+                  "length": 8
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.6976,2.5579,2.2266,2.558,2.2267,2.7116,1.6978,2.7115)"
+              },
+              {
+                "content": "Park",
+                "span": {
+                  "offset": 448,
+                  "length": 4
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.2703,2.558,2.5502,2.5581,2.5502,2.7116,2.2703,2.7116)"
+              },
+              {
+                "content": "Ballyderrin",
+                "span": {
+                  "offset": 453,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7838,2.7488,1.4214,2.7411,1.4214,2.893,0.7838,2.9019)"
+              },
+              {
+                "content": "Ireland",
+                "span": {
+                  "offset": 465,
+                  "length": 7
+                },
+                "confidence": 0.675,
+                "source": "D(1,0.7853,2.925,1.2004,2.9216,1.2004,3.0585,0.7853,3.0619)"
+              },
+              {
+                "content": "USt",
+                "span": {
+                  "offset": 473,
+                  "length": 3
+                },
+                "confidence": 0.988,
+                "source": "D(1,0.7833,3.0978,0.9742,3.096,0.975,3.2272,0.7843,3.229)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 476,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,0.9742,3.096,1.0071,3.0957,1.0079,3.2269,0.975,3.2272)"
+              },
+              {
+                "content": "IdNr",
+                "span": {
+                  "offset": 477,
+                  "length": 4
+                },
+                "confidence": 0.895,
+                "source": "D(1,1.0115,3.0957,1.2221,3.0941,1.2227,3.2253,1.0123,3.2269)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 481,
+                  "length": 1
+                },
+                "confidence": 0.975,
+                "source": "D(1,1.2221,3.0941,1.244,3.094,1.2446,3.2252,1.2227,3.2253)"
+              },
+              {
+                "content": "IE0000451K",
+                "span": {
+                  "offset": 483,
+                  "length": 10
+                },
+                "confidence": 0.838,
+                "source": "D(1,1.2835,3.0938,1.9066,3.0929,1.9066,3.2241,1.2841,3.225)"
+              },
+              {
+                "content": "Pos",
+                "span": {
+                  "offset": 513,
+                  "length": 3
+                },
+                "confidence": 0.992,
+                "source": "D(1,0.7394,3.4699,0.976,3.4727,0.976,3.6202,0.7394,3.6146)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 516,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.9858,3.4728,1.0175,3.4732,1.0174,3.6212,0.9857,3.6205)"
+              },
+              {
+                "content": "Art",
+                "span": {
+                  "offset": 527,
+                  "length": 3
+                },
+                "confidence": 0.994,
+                "source": "D(1,1.1321,3.4728,1.3345,3.4713,1.3346,3.6198,1.1321,3.6211)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 530,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.3321,3.4714,1.3638,3.4707,1.3638,3.619,1.3321,3.6199)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 531,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,1.3687,3.4706,1.415,3.4695,1.415,3.6174,1.3687,3.6188)"
+              },
+              {
+                "content": "Nr",
+                "span": {
+                  "offset": 532,
+                  "length": 2
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.415,3.4695,1.5589,3.4663,1.5589,3.613,1.415,3.6174)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 534,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.5564,3.4664,1.5979,3.4655,1.5979,3.6119,1.5564,3.6131)"
+              },
+              {
+                "content": "Bezeichnung",
+                "span": {
+                  "offset": 545,
+                  "length": 11
+                },
+                "confidence": 0.995,
+                "source": "D(1,2.3121,3.4732,3.1494,3.4758,3.1494,3.6355,2.3121,3.6329)"
+              },
+              {
+                "content": "Menge",
+                "span": {
+                  "offset": 566,
+                  "length": 5
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.0398,3.4791,5.4676,3.4791,5.4676,3.6331,5.0398,3.6331)"
+              },
+              {
+                "content": "Einzelpreis",
+                "span": {
+                  "offset": 581,
+                  "length": 11
+                },
+                "confidence": 0.987,
+                "source": "D(1,5.7419,3.4736,6.4481,3.4777,6.4481,3.6249,5.7419,3.626)"
+              },
+              {
+                "content": "Gesamt",
+                "span": {
+                  "offset": 602,
+                  "length": 6
+                },
+                "confidence": 0.999,
+                "source": "D(1,7.0211,3.4794,7.5214,3.4821,7.5214,3.6204,7.0211,3.6166)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 629,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.7551,3.772,0.8161,3.7739,0.8161,3.8937,0.7551,3.8918)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 640,
+                  "length": 2
+                },
+                "confidence": 0.996,
+                "source": "D(1,1.1359,3.7611,1.3258,3.7615,1.3258,3.9041,1.1359,3.9037)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 642,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3282,3.7615,1.3751,3.7616,1.3751,3.9042,1.3282,3.9041)"
+              },
+              {
+                "content": "ACR",
+                "span": {
+                  "offset": 643,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,1.3633,3.7616,1.6424,3.7613,1.6424,3.9039,1.3633,3.9042)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 646,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.647,3.7613,1.6916,3.7612,1.6916,3.9037,1.647,3.9039)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 647,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.6916,3.7612,1.9237,3.7601,1.9237,3.9027,1.6916,3.9037)"
+              },
+              {
+                "content": "Acryl",
+                "span": {
+                  "offset": 660,
+                  "length": 5
+                },
+                "confidence": 0.967,
+                "source": "D(1,2.3061,3.7623,2.6127,3.7632,2.6127,3.9219,2.3061,3.9221)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 665,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.6153,3.7633,2.6572,3.7634,2.6572,3.9218,2.6153,3.9219)"
+              },
+              {
+                "content": "Dichtstoff",
+                "span": {
+                  "offset": 666,
+                  "length": 10
+                },
+                "confidence": 0.95,
+                "source": "D(1,2.6572,3.7634,3.2075,3.7613,3.2075,3.9188,2.6572,3.9218)"
+              },
+              {
+                "content": "310",
+                "span": {
+                  "offset": 677,
+                  "length": 3
+                },
+                "confidence": 0.876,
+                "source": "D(1,3.2363,3.7609,3.4617,3.7578,3.4617,3.9158,3.2363,3.9185)"
+              },
+              {
+                "content": "ml",
+                "span": {
+                  "offset": 681,
+                  "length": 2
+                },
+                "confidence": 0.939,
+                "source": "D(1,3.4905,3.7574,3.6477,3.7553,3.6477,3.9136,3.4905,3.9154)"
+              },
+              {
+                "content": "600",
+                "span": {
+                  "offset": 693,
+                  "length": 3
+                },
+                "confidence": 0.998,
+                "source": "D(1,5.2376,3.7658,5.4635,3.7668,5.4635,3.898,5.2376,3.8969)"
+              },
+              {
+                "content": "2,95",
+                "span": {
+                  "offset": 706,
+                  "length": 4
+                },
+                "confidence": 0.997,
+                "source": "D(1,6.1777,3.7696,6.4521,3.7693,6.4521,3.909,6.1777,3.9093)"
+              },
+              {
+                "content": "1.770,00",
+                "span": {
+                  "offset": 720,
+                  "length": 8
+                },
+                "confidence": 0.989,
+                "source": "D(1,7.0009,3.7659,7.5134,3.7695,7.5134,3.913,7.0009,3.9086)"
+              },
+              {
+                "content": "2",
+                "span": {
+                  "offset": 749,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,0.7435,4.0643,0.8277,4.0661,0.8272,4.1916,0.7435,4.1898)"
+              },
+              {
+                "content": "CC",
+                "span": {
+                  "offset": 760,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.1359,4.057,1.3222,4.0567,1.3222,4.1985,1.1359,4.1963)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 762,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3222,4.0567,1.3676,4.0566,1.3676,4.199,1.3222,4.1985)"
+              },
+              {
+                "content": "LAS",
+                "span": {
+                  "offset": 763,
+                  "length": 3
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.3724,4.0566,1.6113,4.0568,1.6113,4.1995,1.3724,4.199)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 766,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.616,4.0568,1.659,4.0569,1.659,4.1992,1.616,4.1994)"
+              },
+              {
+                "content": "25",
+                "span": {
+                  "offset": 767,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,1.6566,4.0569,1.8239,4.0573,1.8239,4.1981,1.6566,4.1992)"
+              },
+              {
+                "content": "Holzlasur",
+                "span": {
+                  "offset": 779,
+                  "length": 9
+                },
+                "confidence": 0.963,
+                "source": "D(1,2.3121,4.0561,2.872,4.0562,2.872,4.2071,2.3121,4.2037)"
+              },
+              {
+                "content": "2,5",
+                "span": {
+                  "offset": 789,
+                  "length": 3
+                },
+                "confidence": 0.936,
+                "source": "D(1,2.9,4.0562,3.0858,4.055,3.0858,4.2069,2.9,4.2072)"
+              },
+              {
+                "content": "L",
+                "span": {
+                  "offset": 793,
+                  "length": 1
+                },
+                "confidence": 0.934,
+                "source": "D(1,3.1239,4.0548,3.2079,4.0543,3.2079,4.2067,3.1239,4.2068)"
+              },
+              {
+                "content": "40",
+                "span": {
+                  "offset": 804,
+                  "length": 2
+                },
+                "confidence": 0.999,
+                "source": "D(1,5.3062,4.0628,5.4676,4.0649,5.4676,4.1916,5.3062,4.1886)"
+              },
+              {
+                "content": "19,80",
+                "span": {
+                  "offset": 816,
+                  "length": 5
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.1172,4.0581,6.4521,4.0575,6.4521,4.2001,6.1172,4.2007)"
+              },
+              {
+                "content": "792,00",
+                "span": {
+                  "offset": 831,
+                  "length": 6
+                },
+                "confidence": 0.99,
+                "source": "D(1,7.1018,4.0576,7.5134,4.0542,7.5134,4.202,7.1018,4.2011)"
+              },
+              {
+                "content": "Zwischensumme",
+                "span": {
+                  "offset": 877,
+                  "length": 13
+                },
+                "confidence": 0.988,
+                "source": "D(1,5.2053,4.4401,6.21,4.4401,6.21,4.5855,5.2053,4.5855)"
+              },
+              {
+                "content": "2.562,00",
+                "span": {
+                  "offset": 900,
+                  "length": 8
+                },
+                "confidence": 0.983,
+                "source": "D(1,6.8597,4.4429,7.3923,4.4429,7.3923,4.5855,6.8597,4.5855)"
+              },
+              {
+                "content": "USt",
+                "span": {
+                  "offset": 929,
+                  "length": 3
+                },
+                "confidence": 0.993,
+                "source": "D(1,5.6814,4.7024,5.9084,4.7024,5.9084,4.8485,5.6814,4.8481)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 932,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,5.9034,4.7024,5.9311,4.7024,5.9311,4.8485,5.9034,4.8485)"
+              },
+              {
+                "content": "0",
+                "span": {
+                  "offset": 934,
+                  "length": 1
+                },
+                "confidence": 0.996,
+                "source": "D(1,5.9714,4.7024,6.0446,4.7025,6.0446,4.8483,5.9714,4.8485)"
+              },
+              {
+                "content": "%",
+                "span": {
+                  "offset": 936,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,6.0774,4.7024,6.206,4.7024,6.206,4.8474,6.0774,4.8481)"
+              },
+              {
+                "content": "0,00",
+                "span": {
+                  "offset": 947,
+                  "length": 4
+                },
+                "confidence": 0.989,
+                "source": "D(1,7.126,4.7065,7.3923,4.7051,7.3923,4.8482,7.126,4.8492)"
+              },
+              {
+                "content": "Gesamtbetrag",
+                "span": {
+                  "offset": 972,
+                  "length": 12
+                },
+                "confidence": 0.994,
+                "source": "D(1,4.9955,4.962,5.8822,4.962,5.8822,5.1226,4.9955,5.1252)"
+              },
+              {
+                "content": "EUR",
+                "span": {
+                  "offset": 985,
+                  "length": 3
+                },
+                "confidence": 0.997,
+                "source": "D(1,5.9285,4.962,6.2141,4.962,6.2141,5.1235,5.9284,5.1227)"
+              },
+              {
+                "content": "2.562,00",
+                "span": {
+                  "offset": 998,
+                  "length": 8
+                },
+                "confidence": 0.987,
+                "source": "D(1,6.8597,4.9651,7.3923,4.9653,7.3923,5.1131,6.8597,5.111)"
+              },
+              {
+                "content": "Steuerfreie",
+                "span": {
+                  "offset": 1029,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,0.7803,5.3763,1.3233,5.3755,1.3242,5.5287,0.7813,5.5284)"
+              },
+              {
+                "content": "innergemeinschaftliche",
+                "span": {
+                  "offset": 1041,
+                  "length": 22
+                },
+                "confidence": 0.989,
+                "source": "D(1,1.3567,5.3755,2.489,5.374,2.4898,5.5293,1.3576,5.5287)"
+              },
+              {
+                "content": "Lieferung",
+                "span": {
+                  "offset": 1064,
+                  "length": 9
+                },
+                "confidence": 0.994,
+                "source": "D(1,2.5225,5.3739,2.9805,5.3733,2.9812,5.5294,2.5232,5.5293)"
+              },
+              {
+                "content": "gemäß",
+                "span": {
+                  "offset": 1074,
+                  "length": 5
+                },
+                "confidence": 0.988,
+                "source": "D(1,3.0166,5.3733,3.3563,5.3729,3.3569,5.5289,3.0172,5.5293)"
+              },
+              {
+                "content": "§",
+                "span": {
+                  "offset": 1080,
+                  "length": 1
+                },
+                "confidence": 0.992,
+                "source": "D(1,3.3871,5.3728,3.4489,5.3728,3.4495,5.5288,3.3877,5.5289)"
+              },
+              {
+                "content": "4",
+                "span": {
+                  "offset": 1082,
+                  "length": 1
+                },
+                "confidence": 0.945,
+                "source": "D(1,3.4798,5.3727,3.5493,5.3726,3.5498,5.5287,3.4804,5.5288)"
+              },
+              {
+                "content": "Nr",
+                "span": {
+                  "offset": 1084,
+                  "length": 2
+                },
+                "confidence": 0.903,
+                "source": "D(1,3.5879,5.3726,3.6985,5.3725,3.6991,5.5285,3.5884,5.5287)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1086,
+                  "length": 1
+                },
+                "confidence": 0.998,
+                "source": "D(1,3.7011,5.3725,3.7268,5.3724,3.7274,5.5285,3.7016,5.5285)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1088,
+                  "length": 1
+                },
+                "confidence": 0.947,
+                "source": "D(1,3.7603,5.3724,3.7989,5.3723,3.7994,5.5284,3.7608,5.5285)"
+              },
+              {
+                "content": "Buchst",
+                "span": {
+                  "offset": 1090,
+                  "length": 6
+                },
+                "confidence": 0.791,
+                "source": "D(1,3.8478,5.3723,4.1926,5.3719,4.1931,5.528,3.8483,5.5284)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1096,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,4.1926,5.3719,4.2183,5.3718,4.2188,5.5279,4.1931,5.528)"
+              },
+              {
+                "content": "b",
+                "span": {
+                  "offset": 1098,
+                  "length": 1
+                },
+                "confidence": 0.985,
+                "source": "D(1,4.2544,5.3718,4.311,5.3717,4.3114,5.5278,4.2548,5.5279)"
+              },
+              {
+                "content": "UStG",
+                "span": {
+                  "offset": 1100,
+                  "length": 4
+                },
+                "confidence": 0.853,
+                "source": "D(1,4.347,5.3717,4.6121,5.3714,4.6125,5.5275,4.3475,5.5278)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1104,
+                  "length": 1
+                },
+                "confidence": 0.991,
+                "source": "D(1,4.6172,5.3714,4.643,5.3713,4.6434,5.5274,4.6176,5.5275)"
+              },
+              {
+                "content": "USt",
+                "span": {
+                  "offset": 1106,
+                  "length": 3
+                },
+                "confidence": 0.941,
+                "source": "D(1,4.6738,5.3713,4.8694,5.371,4.8698,5.5272,4.6742,5.5274)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1109,
+                  "length": 1
+                },
+                "confidence": 0.993,
+                "source": "D(1,4.8668,5.3711,4.9003,5.371,4.9007,5.5271,4.8672,5.5272)"
+              },
+              {
+                "content": "IdNr",
+                "span": {
+                  "offset": 1110,
+                  "length": 4
+                },
+                "confidence": 0.912,
+                "source": "D(1,4.9054,5.371,5.1139,5.3708,5.1142,5.5268,4.9058,5.5271)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1114,
+                  "length": 1
+                },
+                "confidence": 0.991,
+                "source": "D(1,5.1139,5.3708,5.1396,5.3707,5.1399,5.5267,5.1142,5.5268)"
+              },
+              {
+                "content": "des",
+                "span": {
+                  "offset": 1116,
+                  "length": 3
+                },
+                "confidence": 0.982,
+                "source": "D(1,5.1705,5.3707,5.3506,5.3705,5.3509,5.5261,5.1708,5.5266)"
+              },
+              {
+                "content": "Leistungsempfängers",
+                "span": {
+                  "offset": 1120,
+                  "length": 19
+                },
+                "confidence": 0.878,
+                "source": "D(1,5.3867,5.3705,6.452,5.3693,6.4522,5.523,5.3869,5.526)"
+              },
+              {
+                "content": ":",
+                "span": {
+                  "offset": 1139,
+                  "length": 1
+                },
+                "confidence": 0.993,
+                "source": "D(1,6.4546,5.3693,6.4804,5.3693,6.4805,5.5229,6.4547,5.523)"
+              },
+              {
+                "content": "IE0000451K",
+                "span": {
+                  "offset": 1141,
+                  "length": 10
+                },
+                "confidence": 0.841,
+                "source": "D(1,6.5112,5.3693,7.1263,5.3686,7.1263,5.5211,6.5113,5.5228)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1151,
+                  "length": 1
+                },
+                "confidence": 0.988,
+                "source": "D(1,7.1211,5.3686,7.1623,5.3686,7.1623,5.521,7.1211,5.5211)"
+              },
+              {
+                "content": "Bankverbindung",
+                "span": {
+                  "offset": 1184,
+                  "length": 14
+                },
+                "confidence": 0.985,
+                "source": "D(1,0.8635,5.6984,1.9217,5.7034,1.9217,5.8616,0.8635,5.8531)"
+              },
+              {
+                "content": "Kontoinhaber",
+                "span": {
+                  "offset": 1219,
+                  "length": 12
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.86,5.9884,1.5444,5.9835,1.5444,6.114,0.861,6.114)"
+              },
+              {
+                "content": "Corvane",
+                "span": {
+                  "offset": 1241,
+                  "length": 7
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.0448,5.9533,2.547,5.9491,2.547,6.1088,2.0448,6.113)"
+              },
+              {
+                "content": "Coatings",
+                "span": {
+                  "offset": 1249,
+                  "length": 8
+                },
+                "confidence": 0.999,
+                "source": "D(1,2.5842,5.949,3.1023,5.9481,3.1023,6.1078,2.5842,6.1087)"
+              },
+              {
+                "content": "GmbH",
+                "span": {
+                  "offset": 1258,
+                  "length": 4
+                },
+                "confidence": 0.995,
+                "source": "D(1,3.1395,5.9483,3.5327,5.9496,3.5327,6.1092,3.1395,6.1079)"
+              },
+              {
+                "content": "Bank",
+                "span": {
+                  "offset": 1283,
+                  "length": 4
+                },
+                "confidence": 0.999,
+                "source": "D(1,0.8645,6.2369,1.1379,6.2335,1.1379,6.3536,0.8655,6.3536)"
+              },
+              {
+                "content": "Neuhallstädter",
+                "span": {
+                  "offset": 1297,
+                  "length": 14
+                },
+                "confidence": 0.995,
+                "source": "D(1,2.0448,6.2045,2.9025,6.2049,2.9025,6.3532,2.0448,6.3527)"
+              },
+              {
+                "content": "Handelsbank",
+                "span": {
+                  "offset": 1312,
+                  "length": 11
+                },
+                "confidence": 0.997,
+                "source": "D(1,2.9399,6.2049,3.7204,6.2056,3.7204,6.3539,2.9399,6.3532)"
+              },
+              {
+                "content": "IBAN",
+                "span": {
+                  "offset": 1344,
+                  "length": 4
+                },
+                "confidence": 0.984,
+                "source": "D(1,0.8681,6.4836,1.1399,6.4749,1.1399,6.6004,0.8681,6.6091)"
+              },
+              {
+                "content": "DE00",
+                "span": {
+                  "offset": 1358,
+                  "length": 4
+                },
+                "confidence": 0.914,
+                "source": "D(1,2.0468,6.4574,2.3704,6.4526,2.3704,6.6029,2.0468,6.6052)"
+              },
+              {
+                "content": "0000",
+                "span": {
+                  "offset": 1363,
+                  "length": 4
+                },
+                "confidence": 0.971,
+                "source": "D(1,2.414,6.4519,2.7068,6.4479,2.7068,6.6007,2.414,6.6026)"
+              },
+              {
+                "content": "0000",
+                "span": {
+                  "offset": 1368,
+                  "length": 4
+                },
+                "confidence": 0.961,
+                "source": "D(1,2.7479,6.4477,3.0355,6.4459,3.0355,6.5998,2.7479,6.6006)"
+              },
+              {
+                "content": "0012",
+                "span": {
+                  "offset": 1373,
+                  "length": 4
+                },
+                "confidence": 0.903,
+                "source": "D(1,3.074,6.4456,3.3668,6.4445,3.3668,6.5992,3.0741,6.5997)"
+              },
+              {
+                "content": "3456",
+                "span": {
+                  "offset": 1378,
+                  "length": 4
+                },
+                "confidence": 0.967,
+                "source": "D(1,3.4053,6.4446,3.7033,6.4453,3.7033,6.5995,3.4054,6.5992)"
+              },
+              {
+                "content": "78",
+                "span": {
+                  "offset": 1383,
+                  "length": 2
+                },
+                "confidence": 0.987,
+                "source": "D(1,3.7341,6.4454,3.8959,6.4457,3.8959,6.5998,3.7341,6.5996)"
+              },
+              {
+                "content": "BIC",
+                "span": {
+                  "offset": 1406,
+                  "length": 3
+                },
+                "confidence": 0.953,
+                "source": "D(1,0.8645,6.7321,1.0653,6.7309,1.0653,6.8543,0.865,6.8489)"
+              },
+              {
+                "content": "CORVDE00",
+                "span": {
+                  "offset": 1419,
+                  "length": 8
+                },
+                "confidence": 0.982,
+                "source": "D(1,2.0458,6.6951,2.7681,6.7013,2.7681,6.8496,2.0468,6.8434)"
+              },
+              {
+                "content": "Zahlungsbedingungen",
+                "span": {
+                  "offset": 1450,
+                  "length": 19
+                },
+                "confidence": 0.992,
+                "source": "D(1,0.7768,7.0151,1.8729,7.0136,1.8729,7.1688,0.7768,7.1649)"
+              },
+              {
+                "content": ":",
+                "span": {
+                  "offset": 1469,
+                  "length": 1
+                },
+                "confidence": 0.999,
+                "source": "D(1,1.8807,7.0136,1.9066,7.0135,1.9066,7.1689,1.8807,7.1688)"
+              },
+              {
+                "content": "30",
+                "span": {
+                  "offset": 1471,
+                  "length": 2
+                },
+                "confidence": 0.966,
+                "source": "D(1,1.9404,7.0135,2.0573,7.0133,2.0573,7.1694,1.9404,7.169)"
+              },
+              {
+                "content": "Tage",
+                "span": {
+                  "offset": 1474,
+                  "length": 4
+                },
+                "confidence": 0.945,
+                "source": "D(1,2.0885,7.0133,2.3404,7.0129,2.3404,7.1705,2.0884,7.1696)"
+              },
+              {
+                "content": "netto",
+                "span": {
+                  "offset": 1479,
+                  "length": 5
+                },
+                "confidence": 0.993,
+                "source": "D(1,2.3768,7.0129,2.6209,7.0125,2.6209,7.1715,2.3768,7.1706)"
+              },
+              {
+                "content": "ab",
+                "span": {
+                  "offset": 1485,
+                  "length": 2
+                },
+                "confidence": 0.998,
+                "source": "D(1,2.6547,7.0125,2.7794,7.0124,2.7794,7.1719,2.6547,7.1716)"
+              },
+              {
+                "content": "Rechnungsdatum",
+                "span": {
+                  "offset": 1488,
+                  "length": 14
+                },
+                "confidence": 0.981,
+                "source": "D(1,2.8105,7.0124,3.6703,7.0129,3.6703,7.1729,2.8105,7.172)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1502,
+                  "length": 1
+                },
+                "confidence": 0.995,
+                "source": "D(1,3.6755,7.0129,3.7015,7.0129,3.7014,7.1729,3.6755,7.1729)"
+              },
+              {
+                "content": "Bitte",
+                "span": {
+                  "offset": 1504,
+                  "length": 5
+                },
+                "confidence": 0.975,
+                "source": "D(1,3.7378,7.0129,3.969,7.013,3.969,7.1732,3.7378,7.173)"
+              },
+              {
+                "content": "geben",
+                "span": {
+                  "offset": 1510,
+                  "length": 5
+                },
+                "confidence": 0.988,
+                "source": "D(1,4.0002,7.013,4.3118,7.0132,4.3118,7.1736,4.0002,7.1732)"
+              },
+              {
+                "content": "Sie",
+                "span": {
+                  "offset": 1516,
+                  "length": 3
+                },
+                "confidence": 0.99,
+                "source": "D(1,4.3482,7.0132,4.5067,7.0133,4.5066,7.1738,4.3482,7.1736)"
+              },
+              {
+                "content": "bei",
+                "span": {
+                  "offset": 1520,
+                  "length": 3
+                },
+                "confidence": 0.987,
+                "source": "D(1,4.543,7.0133,4.6833,7.0134,4.6833,7.174,4.543,7.1738)"
+              },
+              {
+                "content": "der",
+                "span": {
+                  "offset": 1524,
+                  "length": 3
+                },
+                "confidence": 0.989,
+                "source": "D(1,4.7196,7.0134,4.8833,7.0138,4.8833,7.1737,4.7196,7.174)"
+              },
+              {
+                "content": "Zahlung",
+                "span": {
+                  "offset": 1528,
+                  "length": 7
+                },
+                "confidence": 0.984,
+                "source": "D(1,4.9067,7.0139,5.3067,7.0149,5.3067,7.1731,4.9067,7.1737)"
+              },
+              {
+                "content": "die",
+                "span": {
+                  "offset": 1536,
+                  "length": 3
+                },
+                "confidence": 0.995,
+                "source": "D(1,5.3404,7.015,5.4911,7.0153,5.4911,7.1729,5.3404,7.1731)"
+              },
+              {
+                "content": "Rechnungsnummer",
+                "span": {
+                  "offset": 1540,
+                  "length": 15
+                },
+                "confidence": 0.937,
+                "source": "D(1,5.5248,7.0154,6.4937,7.0178,6.4937,7.1714,5.5248,7.1728)"
+              },
+              {
+                "content": "an",
+                "span": {
+                  "offset": 1556,
+                  "length": 2
+                },
+                "confidence": 0.958,
+                "source": "D(1,6.5171,7.0179,6.6365,7.0182,6.6365,7.1712,6.5171,7.1714)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1558,
+                  "length": 1
+                },
+                "confidence": 0.994,
+                "source": "D(1,6.6443,7.0182,6.6781,7.0183,6.6781,7.1711,6.6443,7.1712)"
+              },
+              {
+                "content": "Corvane",
+                "span": {
+                  "offset": 1578,
+                  "length": 7
+                },
+                "confidence": 0.995,
+                "source": "D(1,0.6966,11.1381,1.0939,11.1384,1.0948,11.2752,0.6976,11.275)"
+              },
+              {
+                "content": "Coatings",
+                "span": {
+                  "offset": 1586,
+                  "length": 8
+                },
+                "confidence": 0.994,
+                "source": "D(1,1.1213,11.1384,1.5346,11.1387,1.5354,11.2756,1.1222,11.2753)"
+              },
+              {
+                "content": "GmbH",
+                "span": {
+                  "offset": 1595,
+                  "length": 4
+                },
+                "confidence": 0.97,
+                "source": "D(1,1.5643,11.1387,1.8634,11.1389,1.8642,11.2758,1.5651,11.2756)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1600,
+                  "length": 1
+                },
+                "confidence": 0.945,
+                "source": "D(1,1.8931,11.1389,1.9228,11.1389,1.9236,11.2758,1.8939,11.2758)"
+              },
+              {
+                "content": "Lackfabrikstraße",
+                "span": {
+                  "offset": 1602,
+                  "length": 16
+                },
+                "confidence": 0.878,
+                "source": "D(1,1.9593,11.139,2.722,11.1391,2.7226,11.276,1.9601,11.2759)"
+              },
+              {
+                "content": "9",
+                "span": {
+                  "offset": 1619,
+                  "length": 1
+                },
+                "confidence": 0.94,
+                "source": "D(1,2.7449,11.1391,2.7997,11.1391,2.8003,11.2759,2.7455,11.276)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1620,
+                  "length": 1
+                },
+                "confidence": 0.965,
+                "source": "D(1,2.8043,11.1391,2.8271,11.139,2.8277,11.2759,2.8048,11.2759)"
+              },
+              {
+                "content": "00000",
+                "span": {
+                  "offset": 1622,
+                  "length": 5
+                },
+                "confidence": 0.742,
+                "source": "D(1,2.8613,11.139,3.1513,11.1389,3.1519,11.2758,2.8619,11.2759)"
+              },
+              {
+                "content": "Neuhallstadt",
+                "span": {
+                  "offset": 1628,
+                  "length": 12
+                },
+                "confidence": 0.984,
+                "source": "D(1,3.1856,11.1389,3.7633,11.1387,3.7637,11.2755,3.1861,11.2758)"
+              },
+              {
+                "content": ",",
+                "span": {
+                  "offset": 1640,
+                  "length": 1
+                },
+                "confidence": 0.99,
+                "source": "D(1,3.7633,11.1387,3.7862,11.1387,3.7865,11.2755,3.7637,11.2755)"
+              },
+              {
+                "content": "Deutschland",
+                "span": {
+                  "offset": 1642,
+                  "length": 11
+                },
+                "confidence": 0.985,
+                "source": "D(1,3.8204,11.1386,4.3936,11.138,4.3938,11.2748,3.8208,11.2755)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1654,
+                  "length": 1
+                },
+                "confidence": 0.954,
+                "source": "D(1,4.4233,11.1379,4.453,11.1379,4.4532,11.2747,4.4235,11.2748)"
+              },
+              {
+                "content": "USt",
+                "span": {
+                  "offset": 1656,
+                  "length": 3
+                },
+                "confidence": 0.95,
+                "source": "D(1,4.4826,11.1378,4.6608,11.1375,4.661,11.2744,4.4829,11.2747)"
+              },
+              {
+                "content": "-",
+                "span": {
+                  "offset": 1659,
+                  "length": 1
+                },
+                "confidence": 0.983,
+                "source": "D(1,4.6608,11.1375,4.6927,11.1375,4.6929,11.2744,4.661,11.2744)"
+              },
+              {
+                "content": "IdNr",
+                "span": {
+                  "offset": 1660,
+                  "length": 4
+                },
+                "confidence": 0.796,
+                "source": "D(1,4.6996,11.1375,4.8982,11.1372,4.8984,11.2741,4.6998,11.2744)"
+              },
+              {
+                "content": ".",
+                "span": {
+                  "offset": 1664,
+                  "length": 1
+                },
+                "confidence": 0.979,
+                "source": "D(1,4.8982,11.1372,4.9211,11.1371,4.9212,11.274,4.8984,11.2741)"
+              },
+              {
+                "content": "DE000000000",
+                "span": {
+                  "offset": 1666,
+                  "length": 11
+                },
+                "confidence": 0.876,
+                "source": "D(1,4.9576,11.1371,5.629,11.1361,5.629,11.273,4.9577,11.274)"
+              },
+              {
+                "content": "Seite",
+                "span": {
+                  "offset": 1699,
+                  "length": 5
+                },
+                "confidence": 0.996,
+                "source": "D(1,7.2188,11.1501,7.4624,11.1501,7.4624,11.2642,7.2188,11.2642)"
+              },
+              {
+                "content": "1",
+                "span": {
+                  "offset": 1705,
+                  "length": 1
+                },
+                "confidence": 0.992,
+                "source": "D(1,7.4947,11.1501,7.5537,11.1501,7.5537,11.2642,7.4947,11.2642)"
+              }
+            ],
+            "lines": [
+              {
+                "content": "Corvane Coatings GmbH",
+                "source": "D(1,0.7046,0.7871,3.5025,0.7877,3.5025,1.0431,0.7046,1.0425)",
+                "span": {
+                  "offset": 0,
+                  "length": 21
+                }
+              },
+              {
+                "content": "Farben . Lacke . Dichtstoffe",
+                "source": "D(1,0.6991,1.0381,2.068,1.0347,2.0683,1.1609,0.6994,1.1635)",
+                "span": {
+                  "offset": 22,
+                  "length": 28
+                }
+              },
+              {
+                "content": "LackfabrikstraBe 9",
+                "source": "D(1,0.7001,1.234,1.7986,1.229,1.7993,1.3692,0.7007,1.3743)",
+                "span": {
+                  "offset": 52,
+                  "length": 18
+                }
+              },
+              {
+                "content": "00000 Neuhallstadt",
+                "source": "D(1,0.6991,1.4076,1.8541,1.4062,1.8543,1.5495,0.6992,1.5508)",
+                "span": {
+                  "offset": 71,
+                  "length": 18
+                }
+              },
+              {
+                "content": "Deutschland",
+                "source": "D(1,0.7001,1.5923,1.4456,1.5918,1.4457,1.7295,0.7002,1.73)",
+                "span": {
+                  "offset": 90,
+                  "length": 11
+                }
+              },
+              {
+                "content": "www.corvane-coatings.example",
+                "source": "D(1,0.694,1.7721,2.2839,1.7676,2.2843,1.9021,0.6944,1.9049)",
+                "span": {
+                  "offset": 102,
+                  "length": 28
+                }
+              },
+              {
+                "content": "RECHNUNG",
+                "source": "D(1,6.202,0.8227,7.4125,0.8227,7.4125,1.0278,6.202,1.0278)",
+                "span": {
+                  "offset": 135,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Rechnungsnummer",
+                "source": "D(1,4.257,1.1894,5.2423,1.1943,5.2416,1.3325,4.2564,1.3276)",
+                "span": {
+                  "offset": 163,
+                  "length": 15
+                }
+              },
+              {
+                "content": "RE-88213",
+                "source": "D(1,6.8109,1.1659,7.4205,1.1644,7.4209,1.3041,6.8113,1.3057)",
+                "span": {
+                  "offset": 188,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Rechnungsdatum",
+                "source": "D(1,4.257,1.4142,5.1448,1.4142,5.1448,1.5485,4.257,1.5485)",
+                "span": {
+                  "offset": 217,
+                  "length": 14
+                }
+              },
+              {
+                "content": "19.11.2026",
+                "source": "D(1,6.7548,1.3859,7.4206,1.3859,7.4206,1.5262,6.7548,1.5263)",
+                "span": {
+                  "offset": 241,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Fällig am",
+                "source": "D(1,4.257,1.6378,4.7211,1.6376,4.7211,1.7713,4.257,1.7715)",
+                "span": {
+                  "offset": 272,
+                  "length": 9
+                }
+              },
+              {
+                "content": "19.12.2026",
+                "source": "D(1,6.7467,1.6071,7.4168,1.6083,7.4165,1.7482,6.7464,1.747)",
+                "span": {
+                  "offset": 291,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Ihre Bestellnummer",
+                "source": "D(1,4.253,1.8587,5.2377,1.8597,5.2376,1.9874,4.2529,1.9864)",
+                "span": {
+                  "offset": 322,
+                  "length": 18
+                }
+              },
+              {
+                "content": "PO-7695",
+                "source": "D(1,6.8718,1.8246,7.4208,1.8255,7.4206,1.9631,6.8715,1.9622)",
+                "span": {
+                  "offset": 350,
+                  "length": 7
+                }
+              },
+              {
+                "content": "Rechnungsempfänger",
+                "source": "D(1,0.7853,2.2338,1.8916,2.2348,1.8915,2.3723,0.7852,2.3714)",
+                "span": {
+                  "offset": 380,
+                  "length": 18
+                }
+              },
+              {
+                "content": "Kestrel Supply Co. Ltd",
+                "source": "D(1,0.7803,2.3793,2.2153,2.3798,2.2153,2.5387,0.7802,2.5382)",
+                "span": {
+                  "offset": 399,
+                  "length": 22
+                }
+              },
+              {
+                "content": "Unit 7, Millrace Business Park",
+                "source": "D(1,0.7833,2.5578,2.5502,2.5579,2.5502,2.7116,0.7833,2.7116)",
+                "span": {
+                  "offset": 422,
+                  "length": 30
+                }
+              },
+              {
+                "content": "Ballyderrin",
+                "source": "D(1,0.7819,2.7489,1.4214,2.7406,1.4233,2.8936,0.7838,2.9019)",
+                "span": {
+                  "offset": 453,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Ireland",
+                "source": "D(1,0.7842,2.925,1.2004,2.9216,1.2016,3.0619,0.7854,3.0652)",
+                "span": {
+                  "offset": 465,
+                  "length": 7
+                }
+              },
+              {
+                "content": "USt-IdNr. IE0000451K",
+                "source": "D(1,0.7833,3.096,1.9066,3.0912,1.9072,3.2241,0.7839,3.229)",
+                "span": {
+                  "offset": 473,
+                  "length": 20
+                }
+              },
+              {
+                "content": "Pos. Art.-Nr.",
+                "source": "D(1,0.7387,3.4699,1.5979,3.4655,1.598,3.6191,0.7395,3.6217)",
+                "span": {
+                  "offset": 513,
+                  "length": 22
+                }
+              },
+              {
+                "content": "Bezeichnung",
+                "source": "D(1,2.3121,3.4732,3.1499,3.4758,3.1494,3.6371,2.3116,3.6346)",
+                "span": {
+                  "offset": 545,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Menge",
+                "source": "D(1,5.0398,3.4791,5.4676,3.4791,5.4676,3.6331,5.0398,3.6331)",
+                "span": {
+                  "offset": 566,
+                  "length": 5
+                }
+              },
+              {
+                "content": "Einzelpreis",
+                "source": "D(1,5.7419,3.4736,6.4481,3.4736,6.4481,3.626,5.7419,3.626)",
+                "span": {
+                  "offset": 581,
+                  "length": 11
+                }
+              },
+              {
+                "content": "Gesamt",
+                "source": "D(1,7.0211,3.4794,7.522,3.4821,7.5214,3.6204,7.0203,3.6176)",
+                "span": {
+                  "offset": 602,
+                  "length": 6
+                }
+              },
+              {
+                "content": "1",
+                "source": "D(1,0.7551,3.7707,0.8161,3.7707,0.8161,3.8937,0.7551,3.8937)",
+                "span": {
+                  "offset": 629,
+                  "length": 1
+                }
+              },
+              {
+                "content": "CC-ACR-310",
+                "source": "D(1,1.1357,3.7611,1.9237,3.7601,1.9239,3.9036,1.1359,3.9046)",
+                "span": {
+                  "offset": 640,
+                  "length": 10
+                }
+              },
+              {
+                "content": "Acryl-Dichtstoff 310 ml",
+                "source": "D(1,2.3057,3.7623,3.6477,3.7553,3.6486,3.9171,2.3061,3.9239)",
+                "span": {
+                  "offset": 660,
+                  "length": 23
+                }
+              },
+              {
+                "content": "600",
+                "source": "D(1,5.2376,3.7658,5.4641,3.7668,5.4635,3.8989,5.2369,3.8978)",
+                "span": {
+                  "offset": 693,
+                  "length": 3
+                }
+              },
+              {
+                "content": "2,95",
+                "source": "D(1,6.1776,3.7696,6.4521,3.7693,6.4523,3.912,6.1777,3.9123)",
+                "span": {
+                  "offset": 706,
+                  "length": 4
+                }
+              },
+              {
+                "content": "1.770,00",
+                "source": "D(1,7.0009,3.7659,7.5144,3.7695,7.5134,3.913,6.9999,3.9095)",
+                "span": {
+                  "offset": 720,
+                  "length": 8
+                }
+              },
+              {
+                "content": "2",
+                "source": "D(1,0.7435,4.0643,0.8277,4.0647,0.8272,4.1944,0.7429,4.194)",
+                "span": {
+                  "offset": 749,
+                  "length": 1
+                }
+              },
+              {
+                "content": "CC-LAS-25",
+                "source": "D(1,1.1359,4.0565,1.8239,4.0568,1.8239,4.1997,1.1358,4.1994)",
+                "span": {
+                  "offset": 760,
+                  "length": 9
+                }
+              },
+              {
+                "content": "Holzlasur 2,5 L",
+                "source": "D(1,2.3119,4.0558,3.2079,4.0543,3.2082,4.2067,2.3121,4.2083)",
+                "span": {
+                  "offset": 779,
+                  "length": 15
+                }
+              },
+              {
+                "content": "40",
+                "source": "D(1,5.3062,4.0628,5.4693,4.065,5.4676,4.1916,5.3045,4.1895)",
+                "span": {
+                  "offset": 804,
+                  "length": 2
+                }
+              },
+              {
+                "content": "19,80",
+                "source": "D(1,6.117,4.0581,6.4521,4.0575,6.4524,4.2015,6.1172,4.202)",
+                "span": {
+                  "offset": 816,
+                  "length": 5
+                }
+              },
+              {
+                "content": "792,00",
+                "source": "D(1,7.1013,4.0556,7.5134,4.0542,7.5139,4.202,7.1018,4.2034)",
+                "span": {
+                  "offset": 831,
+                  "length": 6
+                }
+              },
+              {
+                "content": "Zwischensumme",
+                "source": "D(1,5.2053,4.4401,6.21,4.4401,6.21,4.5855,5.2053,4.5855)",
+                "span": {
+                  "offset": 877,
+                  "length": 13
+                }
+              },
+              {
+                "content": "2.562,00",
+                "source": "D(1,6.8597,4.4429,7.3923,4.4429,7.3923,4.5855,6.8597,4.5855)",
+                "span": {
+                  "offset": 900,
+                  "length": 8
+                }
+              },
+              {
+                "content": "USt. 0 %",
+                "source": "D(1,5.6814,4.7024,6.206,4.7024,6.206,4.8486,5.6814,4.8486)",
+                "span": {
+                  "offset": 929,
+                  "length": 8
+                }
+              },
+              {
+                "content": "0,00",
+                "source": "D(1,7.1255,4.7061,7.3923,4.7051,7.3928,4.8482,7.126,4.8492)",
+                "span": {
+                  "offset": 947,
+                  "length": 4
+                }
+              },
+              {
+                "content": "Gesamtbetrag EUR",
+                "source": "D(1,4.9955,4.962,6.2141,4.962,6.2141,5.1252,4.9955,5.1252)",
+                "span": {
+                  "offset": 972,
+                  "length": 16
+                }
+              },
+              {
+                "content": "2.562,00",
+                "source": "D(1,6.8597,4.9651,7.3924,4.9653,7.3923,5.1164,6.8596,5.1162)",
+                "span": {
+                  "offset": 998,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Steuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.",
+                "source": "D(1,0.7803,5.3758,7.1623,5.3684,7.1624,5.5245,0.7805,5.5319)",
+                "span": {
+                  "offset": 1029,
+                  "length": 123
+                }
+              },
+              {
+                "content": "Bankverbindung",
+                "source": "D(1,0.8635,5.6984,1.9225,5.7034,1.9217,5.8659,0.8627,5.8609)",
+                "span": {
+                  "offset": 1184,
+                  "length": 14
+                }
+              },
+              {
+                "content": "Kontoinhaber",
+                "source": "D(1,0.86,5.9835,1.5444,5.9835,1.5444,6.114,0.86,6.114)",
+                "span": {
+                  "offset": 1219,
+                  "length": 12
+                }
+              },
+              {
+                "content": "Corvane Coatings GmbH",
+                "source": "D(1,2.0444,5.9504,3.5327,5.9467,3.5331,6.1092,2.0448,6.113)",
+                "span": {
+                  "offset": 1241,
+                  "length": 21
+                }
+              },
+              {
+                "content": "Bank",
+                "source": "D(1,0.8645,6.2335,1.1379,6.2335,1.1379,6.3536,0.8645,6.3536)",
+                "span": {
+                  "offset": 1283,
+                  "length": 4
+                }
+              },
+              {
+                "content": "Neuhallstädter Handelsbank",
+                "source": "D(1,2.0448,6.2043,3.7205,6.2054,3.7204,6.3539,2.0447,6.3527)",
+                "span": {
+                  "offset": 1297,
+                  "length": 26
+                }
+              },
+              {
+                "content": "IBAN",
+                "source": "D(1,0.8675,6.4837,1.1399,6.4749,1.1414,6.6026,0.8681,6.6102)",
+                "span": {
+                  "offset": 1344,
+                  "length": 4
+                }
+              },
+              {
+                "content": "DE00 0000 0000 0012 3456 78",
+                "source": "D(1,2.0463,6.4479,3.8959,6.4425,3.8963,6.5998,2.0468,6.6052)",
+                "span": {
+                  "offset": 1358,
+                  "length": 27
+                }
+              },
+              {
+                "content": "BIC",
+                "source": "D(1,0.8645,6.7318,1.0653,6.7309,1.0658,6.8561,0.8651,6.857)",
+                "span": {
+                  "offset": 1406,
+                  "length": 3
+                }
+              },
+              {
+                "content": "CORVDE00",
+                "source": "D(1,2.0458,6.6951,2.7694,6.7014,2.7681,6.8498,2.0445,6.8453)",
+                "span": {
+                  "offset": 1419,
+                  "length": 8
+                }
+              },
+              {
+                "content": "Zahlungsbedingungen: 30 Tage netto ab Rechnungsdatum. Bitte geben Sie bei der Zahlung die Rechnungsnummer an.",
+                "source": "D(1,0.7768,7.0113,6.6782,7.0145,6.6781,7.1749,0.7767,7.1719)",
+                "span": {
+                  "offset": 1450,
+                  "length": 109
+                }
+              },
+              {
+                "content": "Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000",
+                "source": "D(1,0.6966,11.1381,5.629,11.1361,5.629,11.2748,0.6966,11.2768)",
+                "span": {
+                  "offset": 1578,
+                  "length": 99
+                }
+              },
+              {
+                "content": "Seite 1",
+                "source": "D(1,7.2188,11.1501,7.5537,11.1501,7.5537,11.2642,7.2188,11.2642)",
+                "span": {
+                  "offset": 1699,
+                  "length": 7
+                }
+              }
+            ]
+          }
+        ],
+        "paragraphs": [
+          {
+            "content": "Corvane Coatings GmbH Farben . Lacke . Dichtstoffe",
+            "source": "D(1,0.6991,0.7871,3.5025,0.7877,3.5024,1.1641,0.6991,1.1635)",
+            "span": {
+              "offset": 0,
+              "length": 50
+            }
+          },
+          {
+            "content": "LackfabrikstraBe 9 00000 Neuhallstadt Deutschland www.corvane-coatings.example",
+            "source": "D(1,0.6931,1.231,2.2831,1.2281,2.2843,1.9021,0.6943,1.9049)",
+            "span": {
+              "offset": 52,
+              "length": 78
+            }
+          },
+          {
+            "role": "title",
+            "content": "RECHNUNG",
+            "source": "D(1,6.202,0.8227,7.4125,0.8227,7.4125,1.0278,6.202,1.0278)",
+            "span": {
+              "offset": 133,
+              "length": 10
+            }
+          },
+          {
+            "content": "Rechnungsnummer",
+            "source": "D(1,4.257,1.1909,5.2424,1.1964,5.2416,1.3331,4.2563,1.3276)",
+            "span": {
+              "offset": 163,
+              "length": 15
+            }
+          },
+          {
+            "content": "RE-88213",
+            "source": "D(1,6.8098,1.1678,7.4205,1.1613,7.422,1.3041,6.8113,1.3107)",
+            "span": {
+              "offset": 188,
+              "length": 8
+            }
+          },
+          {
+            "content": "Rechnungsdatum",
+            "source": "D(1,4.257,1.4144,5.1448,1.4146,5.1448,1.5487,4.257,1.5485)",
+            "span": {
+              "offset": 217,
+              "length": 14
+            }
+          },
+          {
+            "content": "19.11.2026",
+            "source": "D(1,6.7548,1.3887,7.4206,1.389,7.4206,1.5266,6.7547,1.5263)",
+            "span": {
+              "offset": 241,
+              "length": 10
+            }
+          },
+          {
+            "content": "Fällig am",
+            "source": "D(1,4.257,1.636,4.7221,1.6395,4.721,1.7751,4.256,1.7715)",
+            "span": {
+              "offset": 272,
+              "length": 9
+            }
+          },
+          {
+            "content": "19.12.2026",
+            "source": "D(1,6.7467,1.6076,7.4168,1.6087,7.4165,1.7482,6.7464,1.747)",
+            "span": {
+              "offset": 291,
+              "length": 10
+            }
+          },
+          {
+            "content": "Ihre Bestellnummer",
+            "source": "D(1,4.253,1.8587,5.2378,1.8609,5.2376,1.9886,4.2527,1.9864)",
+            "span": {
+              "offset": 322,
+              "length": 18
+            }
+          },
+          {
+            "content": "PO-7695",
+            "source": "D(1,6.8718,1.8246,7.4208,1.8255,7.4206,1.9631,6.8716,1.9622)",
+            "span": {
+              "offset": 350,
+              "length": 7
+            }
+          },
+          {
+            "content": "Rechnungsempfänger Kestrel Supply Co. Ltd Unit 7, Millrace Business Park Ballyderrin Ireland USt-IdNr. IE0000451K",
+            "source": "D(1,0.7789,2.2339,2.5488,2.2262,2.5531,3.2213,0.7832,3.229)",
+            "span": {
+              "offset": 380,
+              "length": 113
+            }
+          },
+          {
+            "content": "Pos.",
+            "source": "D(1,0.7395,3.4682,1.0201,3.4733,1.0174,3.6212,0.7368,3.6162)",
+            "span": {
+              "offset": 513,
+              "length": 4
+            }
+          },
+          {
+            "content": "Art.-Nr.",
+            "source": "D(1,1.1282,3.4729,1.5978,3.4605,1.6018,3.6128,1.1322,3.6252)",
+            "span": {
+              "offset": 527,
+              "length": 8
+            }
+          },
+          {
+            "content": "Bezeichnung",
+            "source": "D(1,2.3121,3.4732,3.1499,3.4758,3.1494,3.6355,2.3116,3.6329)",
+            "span": {
+              "offset": 545,
+              "length": 11
+            }
+          },
+          {
+            "content": "Menge",
+            "source": "D(1,5.0398,3.4791,5.4676,3.4791,5.4676,3.6331,5.0398,3.6331)",
+            "span": {
+              "offset": 566,
+              "length": 5
+            }
+          },
+          {
+            "content": "Einzelpreis",
+            "source": "D(1,5.7419,3.4736,6.4484,3.4751,6.4481,3.6275,5.7416,3.626)",
+            "span": {
+              "offset": 581,
+              "length": 11
+            }
+          },
+          {
+            "content": "Gesamt",
+            "source": "D(1,7.0211,3.4789,7.5223,3.4821,7.5214,3.6204,7.0202,3.6171)",
+            "span": {
+              "offset": 602,
+              "length": 6
+            }
+          },
+          {
+            "content": "1",
+            "source": "D(1,0.7551,3.772,0.8198,3.774,0.8161,3.8937,0.7514,3.8917)",
+            "span": {
+              "offset": 629,
+              "length": 1
+            }
+          },
+          {
+            "content": "CC-ACR-310",
+            "source": "D(1,1.1358,3.7607,1.9237,3.7601,1.9239,3.9037,1.1359,3.9044)",
+            "span": {
+              "offset": 640,
+              "length": 10
+            }
+          },
+          {
+            "content": "Acryl-Dichtstoff 310 ml",
+            "source": "D(1,2.3053,3.7615,3.6477,3.7553,3.6485,3.9172,2.3061,3.9235)",
+            "span": {
+              "offset": 660,
+              "length": 23
+            }
+          },
+          {
+            "content": "600",
+            "source": "D(1,5.2376,3.7658,5.4641,3.7668,5.4635,3.898,5.237,3.8969)",
+            "span": {
+              "offset": 693,
+              "length": 3
+            }
+          },
+          {
+            "content": "2,95",
+            "source": "D(1,6.1776,3.7696,6.4521,3.7693,6.4523,3.909,6.1777,3.9093)",
+            "span": {
+              "offset": 706,
+              "length": 4
+            }
+          },
+          {
+            "content": "1.770,00",
+            "source": "D(1,7.0009,3.7655,7.5145,3.7695,7.5134,3.913,6.9998,3.9091)",
+            "span": {
+              "offset": 720,
+              "length": 8
+            }
+          },
+          {
+            "content": "2",
+            "source": "D(1,0.7435,4.0643,0.8299,4.0662,0.8272,4.1916,0.7408,4.1898)",
+            "span": {
+              "offset": 749,
+              "length": 1
+            }
+          },
+          {
+            "content": "CC-LAS-25",
+            "source": "D(1,1.1359,4.0562,1.824,4.057,1.8239,4.1997,1.1357,4.1989)",
+            "span": {
+              "offset": 760,
+              "length": 9
+            }
+          },
+          {
+            "content": "Holzlasur 2,5 L",
+            "source": "D(1,2.3116,4.0561,3.2079,4.0527,3.2085,4.2067,2.3121,4.2101)",
+            "span": {
+              "offset": 779,
+              "length": 15
+            }
+          },
+          {
+            "content": "40",
+            "source": "D(1,5.3062,4.0623,5.4696,4.065,5.4676,4.1916,5.3041,4.189)",
+            "span": {
+              "offset": 804,
+              "length": 2
+            }
+          },
+          {
+            "content": "19,80",
+            "source": "D(1,6.117,4.0581,6.4521,4.0575,6.4524,4.2001,6.1172,4.2007)",
+            "span": {
+              "offset": 816,
+              "length": 5
+            }
+          },
+          {
+            "content": "792,00",
+            "source": "D(1,7.1013,4.0555,7.5134,4.0542,7.5138,4.202,7.1018,4.2032)",
+            "span": {
+              "offset": 831,
+              "length": 6
+            }
+          },
+          {
+            "content": "Zwischensumme",
+            "source": "D(1,5.2053,4.4401,6.21,4.4401,6.21,4.5855,5.2053,4.5855)",
+            "span": {
+              "offset": 877,
+              "length": 13
+            }
+          },
+          {
+            "content": "2.562,00",
+            "source": "D(1,6.8597,4.4429,7.3923,4.4429,7.3923,4.5855,6.8597,4.5855)",
+            "span": {
+              "offset": 900,
+              "length": 8
+            }
+          },
+          {
+            "content": "USt. 0 %",
+            "source": "D(1,5.6813,4.7025,6.206,4.7021,6.2061,4.8483,5.6814,4.8487)",
+            "span": {
+              "offset": 929,
+              "length": 8
+            }
+          },
+          {
+            "content": "0,00",
+            "source": "D(1,7.1254,4.7063,7.3923,4.7051,7.3929,4.8482,7.126,4.8494)",
+            "span": {
+              "offset": 947,
+              "length": 4
+            }
+          },
+          {
+            "content": "Gesamtbetrag EUR",
+            "source": "D(1,4.9955,4.9604,6.2143,4.962,6.2141,5.1268,4.9952,5.1252)",
+            "span": {
+              "offset": 972,
+              "length": 16
+            }
+          },
+          {
+            "content": "2.562,00",
+            "source": "D(1,6.8597,4.9641,7.3926,4.9653,7.3923,5.1131,6.8594,5.112)",
+            "span": {
+              "offset": 998,
+              "length": 8
+            }
+          },
+          {
+            "content": "Steuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1 Buchst. b UStG. USt-IdNr. des Leistungsempfängers: IE0000451K.",
+            "source": "D(1,0.7803,5.3758,7.1623,5.3684,7.1625,5.5245,0.7805,5.5319)",
+            "span": {
+              "offset": 1029,
+              "length": 123
+            }
+          },
+          {
+            "content": "Bankverbindung",
+            "source": "D(1,0.8635,5.6966,1.9227,5.7034,1.9217,5.8616,0.8625,5.8549)",
+            "span": {
+              "offset": 1184,
+              "length": 14
+            }
+          },
+          {
+            "content": "Kontoinhaber",
+            "source": "D(1,0.86,5.9859,1.5444,5.9835,1.5449,6.114,0.8604,6.1165)",
+            "span": {
+              "offset": 1219,
+              "length": 12
+            }
+          },
+          {
+            "content": "Corvane Coatings GmbH",
+            "source": "D(1,2.0445,5.95,3.5327,5.9474,3.533,6.1103,2.0448,6.113)",
+            "span": {
+              "offset": 1241,
+              "length": 21
+            }
+          },
+          {
+            "content": "Bank",
+            "source": "D(1,0.8645,6.2352,1.1379,6.2335,1.1387,6.3536,0.8653,6.3553)",
+            "span": {
+              "offset": 1283,
+              "length": 4
+            }
+          },
+          {
+            "content": "Neuhallstädter Handelsbank",
+            "source": "D(1,2.0448,6.2041,3.7205,6.2056,3.7204,6.3542,2.0447,6.3527)",
+            "span": {
+              "offset": 1297,
+              "length": 26
+            }
+          },
+          {
+            "content": "IBAN",
+            "source": "D(1,0.8641,6.4837,1.1399,6.4749,1.1439,6.6003,0.8681,6.6091)",
+            "span": {
+              "offset": 1344,
+              "length": 4
+            }
+          },
+          {
+            "content": "DE00 0000 0000 0012 3456 78",
+            "source": "D(1,2.0464,6.4482,3.8959,6.4431,3.8963,6.6001,2.0468,6.6052)",
+            "span": {
+              "offset": 1358,
+              "length": 27
+            }
+          },
+          {
+            "content": "BIC",
+            "source": "D(1,0.8646,6.7288,1.0666,6.7309,1.0653,6.8543,0.8632,6.8522)",
+            "span": {
+              "offset": 1406,
+              "length": 3
+            }
+          },
+          {
+            "content": "CORVDE00",
+            "source": "D(1,2.0458,6.6951,2.7694,6.7014,2.7681,6.8496,2.0445,6.8434)",
+            "span": {
+              "offset": 1419,
+              "length": 8
+            }
+          },
+          {
+            "content": "Zahlungsbedingungen: 30 Tage netto ab Rechnungsdatum. Bitte geben Sie bei der Zahlung die Rechnungsnummer an.",
+            "source": "D(1,0.7768,7.0113,6.6782,7.0145,6.6781,7.175,0.7767,7.1719)",
+            "span": {
+              "offset": 1450,
+              "length": 109
+            }
+          },
+          {
+            "role": "pageFooter",
+            "content": "Corvane Coatings GmbH . Lackfabrikstraße 9, 00000 Neuhallstadt, Deutschland . USt-IdNr. DE000000000",
+            "source": "D(1,0.6966,11.1381,5.629,11.1361,5.629,11.2748,0.6966,11.2768)",
+            "span": {
+              "offset": 1561,
+              "length": 120
+            }
+          },
+          {
+            "role": "pageNumber",
+            "content": "Seite 1",
+            "source": "D(1,7.2188,11.1501,7.5537,11.1501,7.5537,11.2642,7.2188,11.2642)",
+            "span": {
+              "offset": 1682,
+              "length": 28
+            }
+          }
+        ],
+        "sections": [
+          {
+            "span": {
+              "offset": 0,
+              "length": 1559
+            },
+            "elements": [
+              "/sections/1",
+              "/sections/2"
+            ]
+          },
+          {
+            "span": {
+              "offset": 0,
+              "length": 130
+            },
+            "elements": [
+              "/paragraphs/0",
+              "/paragraphs/1"
+            ]
+          },
+          {
+            "span": {
+              "offset": 133,
+              "length": 1426
+            },
+            "elements": [
+              "/paragraphs/2",
+              "/tables/0",
+              "/paragraphs/11",
+              "/tables/1",
+              "/tables/2",
+              "/paragraphs/36",
+              "/tables/3",
+              "/paragraphs/46"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "rowCount": 4,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Rechnungsnummer",
+                "source": "D(1,4.2074,1.1147,6.6282,1.1092,6.6264,1.3487,4.2074,1.3535)",
+                "span": {
+                  "offset": 163,
+                  "length": 15
+                },
+                "elements": [
+                  "/paragraphs/3"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "RE-88213",
+                "source": "D(1,6.6282,1.1092,7.4548,1.1099,7.4542,1.3494,6.6264,1.3487)",
+                "span": {
+                  "offset": 188,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/4"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Rechnungsdatum",
+                "source": "D(1,4.2074,1.3535,6.6264,1.3487,6.6264,1.5743,4.2077,1.5782)",
+                "span": {
+                  "offset": 217,
+                  "length": 14
+                },
+                "elements": [
+                  "/paragraphs/5"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "19.11.2026",
+                "source": "D(1,6.6264,1.3487,7.4542,1.3494,7.4547,1.5747,6.6264,1.5743)",
+                "span": {
+                  "offset": 241,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/6"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Fällig am",
+                "source": "D(1,4.2077,1.5782,6.6264,1.5743,6.6273,1.7926,4.2071,1.7979)",
+                "span": {
+                  "offset": 272,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/7"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "19.12.2026",
+                "source": "D(1,6.6264,1.5743,7.4547,1.5747,7.4551,1.7927,6.6273,1.7926)",
+                "span": {
+                  "offset": 291,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/8"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 3,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Ihre Bestellnummer",
+                "source": "D(1,4.2071,1.7979,6.6273,1.7926,6.628,1.9984,4.208,2.0038)",
+                "span": {
+                  "offset": 322,
+                  "length": 18
+                },
+                "elements": [
+                  "/paragraphs/9"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "PO-7695",
+                "source": "D(1,6.6273,1.7926,7.4551,1.7927,7.4551,1.9988,6.628,1.9984)",
+                "span": {
+                  "offset": 350,
+                  "length": 7
+                },
+                "elements": [
+                  "/paragraphs/10"
+                ]
+              }
+            ],
+            "source": "D(1,4.2086,1.1414,7.4407,1.1378,7.4488,1.9891,4.2288,1.9948)",
+            "span": {
+              "offset": 146,
+              "length": 231
+            }
+          },
+          {
+            "rowCount": 3,
+            "columnCount": 6,
+            "cells": [
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Pos.",
+                "source": "D(1,0.6805,3.4149,1.0823,3.4145,1.0821,3.6894,0.6814,3.69)",
+                "span": {
+                  "offset": 513,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/12"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Art.-Nr.",
+                "source": "D(1,1.0823,3.4145,2.1212,3.4148,2.1211,3.6893,1.0821,3.6894)",
+                "span": {
+                  "offset": 527,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/13"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Bezeichnung",
+                "source": "D(1,2.1212,3.4148,4.4073,3.4146,4.4088,3.6894,2.1211,3.6893)",
+                "span": {
+                  "offset": 545,
+                  "length": 11
+                },
+                "elements": [
+                  "/paragraphs/14"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Menge",
+                "source": "D(1,4.4073,3.4146,5.6222,3.415,5.6227,3.6896,4.4088,3.6894)",
+                "span": {
+                  "offset": 566,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/15"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Einzelpreis",
+                "source": "D(1,5.6222,3.415,6.7388,3.415,6.7396,3.6895,5.6227,3.6896)",
+                "span": {
+                  "offset": 581,
+                  "length": 11
+                },
+                "elements": [
+                  "/paragraphs/16"
+                ]
+              },
+              {
+                "kind": "columnHeader",
+                "rowIndex": 0,
+                "columnIndex": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Gesamt",
+                "source": "D(1,6.7388,3.415,7.5751,3.4156,7.5744,3.6906,6.7396,3.6895)",
+                "span": {
+                  "offset": 602,
+                  "length": 6
+                },
+                "elements": [
+                  "/paragraphs/17"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "1",
+                "source": "D(1,0.6814,3.69,1.0821,3.6894,1.0812,3.9819,0.6806,3.9826)",
+                "span": {
+                  "offset": 629,
+                  "length": 1
+                },
+                "elements": [
+                  "/paragraphs/18"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-ACR-310",
+                "source": "D(1,1.0821,3.6894,2.1211,3.6893,2.1208,3.982,1.0812,3.9819)",
+                "span": {
+                  "offset": 640,
+                  "length": 10
+                },
+                "elements": [
+                  "/paragraphs/19"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Acryl-Dichtstoff 310 ml",
+                "source": "D(1,2.1211,3.6893,4.4088,3.6894,4.4081,3.9821,2.1208,3.982)",
+                "span": {
+                  "offset": 660,
+                  "length": 23
+                },
+                "elements": [
+                  "/paragraphs/20"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "600",
+                "source": "D(1,4.4088,3.6894,5.6227,3.6896,5.6231,3.9822,4.4081,3.9821)",
+                "span": {
+                  "offset": 693,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/21"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2,95",
+                "source": "D(1,5.6227,3.6896,6.7396,3.6895,6.7396,3.9821,5.6231,3.9822)",
+                "span": {
+                  "offset": 706,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/22"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "1.770,00",
+                "source": "D(1,6.7396,3.6895,7.5744,3.6906,7.5745,3.9833,6.7396,3.9821)",
+                "span": {
+                  "offset": 720,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/23"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2",
+                "source": "D(1,0.6806,3.9826,1.0812,3.9819,1.0808,4.2755,0.6799,4.2761)",
+                "span": {
+                  "offset": 749,
+                  "length": 1
+                },
+                "elements": [
+                  "/paragraphs/24"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CC-LAS-25",
+                "source": "D(1,1.0812,3.9819,2.1208,3.982,2.119,4.2753,1.0808,4.2755)",
+                "span": {
+                  "offset": 760,
+                  "length": 9
+                },
+                "elements": [
+                  "/paragraphs/25"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Holzlasur 2,5 L",
+                "source": "D(1,2.1208,3.982,4.4081,3.9821,4.4059,4.2755,2.119,4.2753)",
+                "span": {
+                  "offset": 779,
+                  "length": 15
+                },
+                "elements": [
+                  "/paragraphs/26"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "40",
+                "source": "D(1,4.4081,3.9821,5.6231,3.9822,5.6226,4.2755,4.4059,4.2755)",
+                "span": {
+                  "offset": 804,
+                  "length": 2
+                },
+                "elements": [
+                  "/paragraphs/27"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "19,80",
+                "source": "D(1,5.6231,3.9822,6.7396,3.9821,6.7392,4.2753,5.6226,4.2755)",
+                "span": {
+                  "offset": 816,
+                  "length": 5
+                },
+                "elements": [
+                  "/paragraphs/28"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "792,00",
+                "source": "D(1,6.7396,3.9821,7.5745,3.9833,7.5752,4.2766,6.7392,4.2753)",
+                "span": {
+                  "offset": 831,
+                  "length": 6
+                },
+                "elements": [
+                  "/paragraphs/29"
+                ]
+              }
+            ],
+            "source": "D(1,0.6774,3.4306,7.5618,3.4306,7.5658,4.2775,0.6809,4.2775)",
+            "span": {
+              "offset": 496,
+              "length": 361
+            }
+          },
+          {
+            "rowCount": 3,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "rowHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Zwischensumme",
+                "source": "D(1,4.5059,4.4043,6.7234,4.4044,6.7226,4.6379,4.5052,4.6379)",
+                "span": {
+                  "offset": 877,
+                  "length": 13
+                },
+                "elements": [
+                  "/paragraphs/30"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 0,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2.562,00",
+                "source": "D(1,6.7234,4.4044,7.479,4.4048,7.4792,4.6384,6.7226,4.6379)",
+                "span": {
+                  "offset": 900,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/31"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "USt. 0 %",
+                "source": "D(1,4.5052,4.6379,6.7226,4.6379,6.7229,4.9114,4.5064,4.911)",
+                "span": {
+                  "offset": 929,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/32"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "0,00",
+                "source": "D(1,6.7226,4.6379,7.4792,4.6384,7.4797,4.9118,6.7229,4.9114)",
+                "span": {
+                  "offset": 947,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/33"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Gesamtbetrag EUR",
+                "source": "D(1,4.5064,4.911,6.7229,4.9114,6.722,5.1358,4.5068,5.1361)",
+                "span": {
+                  "offset": 972,
+                  "length": 16
+                },
+                "elements": [
+                  "/paragraphs/34"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "2.562,00",
+                "source": "D(1,6.7229,4.9114,7.4797,4.9118,7.4798,5.1359,6.722,5.1358)",
+                "span": {
+                  "offset": 998,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/35"
+                ]
+              }
+            ],
+            "source": "D(1,4.4991,4.4258,7.4851,4.423,7.4851,5.1331,4.5032,5.1388)",
+            "span": {
+              "offset": 860,
+              "length": 166
+            }
+          },
+          {
+            "rowCount": 5,
+            "columnCount": 2,
+            "cells": [
+              {
+                "kind": "rowHeader",
+                "rowIndex": 0,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 2,
+                "content": "Bankverbindung",
+                "source": "D(1,0.7902,5.6527,5.1172,5.653,5.1169,5.9199,0.7904,5.9213)",
+                "span": {
+                  "offset": 1184,
+                  "length": 14
+                },
+                "elements": [
+                  "/paragraphs/37"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 1,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Kontoinhaber",
+                "source": "D(1,0.7904,5.9213,1.8819,5.9205,1.8842,6.1585,0.7909,6.159)",
+                "span": {
+                  "offset": 1219,
+                  "length": 12
+                },
+                "elements": [
+                  "/paragraphs/38"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 1,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Corvane Coatings GmbH",
+                "source": "D(1,1.8819,5.9205,5.1169,5.9199,5.1172,6.159,1.8842,6.1585)",
+                "span": {
+                  "offset": 1241,
+                  "length": 21
+                },
+                "elements": [
+                  "/paragraphs/39"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 2,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Bank",
+                "source": "D(1,0.7909,6.159,1.8842,6.1585,1.8822,6.3969,0.7915,6.3976)",
+                "span": {
+                  "offset": 1283,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/40"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 2,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "Neuhallstädter Handelsbank",
+                "source": "D(1,1.8842,6.1585,5.1172,6.159,5.1173,6.3971,1.8822,6.3969)",
+                "span": {
+                  "offset": 1297,
+                  "length": 26
+                },
+                "elements": [
+                  "/paragraphs/41"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 3,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "IBAN",
+                "source": "D(1,0.7915,6.3976,1.8822,6.3969,1.8836,6.6471,0.7913,6.6479)",
+                "span": {
+                  "offset": 1344,
+                  "length": 4
+                },
+                "elements": [
+                  "/paragraphs/42"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 3,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "DE00 0000 0000 0012 3456 78",
+                "source": "D(1,1.8822,6.3969,5.1173,6.3971,5.1179,6.6465,1.8836,6.6471)",
+                "span": {
+                  "offset": 1358,
+                  "length": 27
+                },
+                "elements": [
+                  "/paragraphs/43"
+                ]
+              },
+              {
+                "kind": "rowHeader",
+                "rowIndex": 4,
+                "columnIndex": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "BIC",
+                "source": "D(1,0.7913,6.6479,1.8836,6.6471,1.8801,6.902,0.7911,6.9032)",
+                "span": {
+                  "offset": 1406,
+                  "length": 3
+                },
+                "elements": [
+                  "/paragraphs/44"
+                ]
+              },
+              {
+                "kind": "content",
+                "rowIndex": 4,
+                "columnIndex": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "content": "CORVDE00",
+                "source": "D(1,1.8836,6.6471,5.1179,6.6465,5.1181,6.9026,1.8801,6.902)",
+                "span": {
+                  "offset": 1419,
+                  "length": 8
+                },
+                "elements": [
+                  "/paragraphs/45"
+                ]
+              }
+            ],
+            "source": "D(1,0.7712,5.6435,5.1044,5.6492,5.1004,6.9011,0.7702,6.9068)",
+            "span": {
+              "offset": 1155,
+              "length": 292
+            }
+          }
+        ],
+        "analyzerId": "prebuilt-invoice",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

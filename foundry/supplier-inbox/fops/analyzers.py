@@ -7,10 +7,14 @@ edited field description re-creates the analyzer and re-reads only the documents
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from fops.cache import make_key
 from fops.config import ConfigError, Project
+
+# CU rejects any other character in an analyzer id (live PUT 12-03: "The 'analyzerId' cannot contain '-'").
+ID_PATTERN = re.compile(r"[A-Za-z0-9._]{1,64}")
 
 
 def custom_ids(project: Project) -> list[str]:
@@ -26,6 +30,8 @@ def definition(project: Project, analyzer_id: str) -> tuple[dict[str, Any], str]
     rel = project.cu.get("custom_analyzers", {}).get(analyzer_id)
     if not rel:
         raise ConfigError(f"{analyzer_id} is not a custom analyzer in fops.toml")
+    if not ID_PATTERN.fullmatch(analyzer_id):
+        raise ConfigError(f"custom analyzer id {analyzer_id!r}: Content Understanding allows letters, digits, '.' and '_' only")
     body = json.loads(project.path(rel).read_text(encoding="utf-8"))
     body["models"] = {"completion": project.cu["completion_model"]}
     sha = make_key(body)

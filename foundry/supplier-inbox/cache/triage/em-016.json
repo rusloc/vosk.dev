@@ -1,26 +1,26 @@
 {
-  "key": "5b04efc27798032025e6dc190cc3bd98b5c9e0dedbf536720057d258d84af36c",
+  "key": "b5bd3762d4ddcb804749ade97e7aa3d8ba3557f848c0299353d056e733b6ce64",
   "stage": "triage",
   "item": "em-016",
   "model": "gpt-5.4-mini",
-  "prompt_version": "triage-v1",
-  "created_at": "2026-12-03T12:09:29+00:00",
+  "prompt_version": "triage-v2",
+  "created_at": "2026-12-03T20:18:24+00:00",
   "response": {
-    "id": "resp_0c592d1e9a4a9f37016b115bf84c888196a258b61a09fbf9c2",
+    "id": "resp_01df35ea5fff9b50016b11ce8f462487d182562600b9ec4122",
     "model": "gpt-5.4-mini",
     "status": "completed",
     "usage": {
-      "input_tokens": 1189,
+      "input_tokens": 1274,
       "input_tokens_details": {
         "cache_write_tokens": 0,
         "cached_tokens": 0,
         "cache_write_tokens_details": null
       },
-      "output_tokens": 96,
+      "output_tokens": 98,
       "output_tokens_details": {
-        "reasoning_tokens": 24
+        "reasoning_tokens": 26
       },
-      "total_tokens": 1285
+      "total_tokens": 1372
     }
   },
   "model_output": {

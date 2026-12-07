@@ -35,7 +35,7 @@ cap_usd_per_run = 1.0        # hard stop inside one run; raise per run with --ca
 api_version = "2025-11-01"   # GA
 completion_model = "gpt-5.4-mini"   # CU model *name* in custom analyzers; CU defaults map it to a deployment
 prebuilt_completion_alias = "prebuilt-analyzer-completion"  # the alias prebuilt-invoice uses (Learn, models-deployments)
-custom_analyzers = { "kestrel-quote" = "pipeline/analyzers/quote.json", "kestrel-contract" = "pipeline/analyzers/contract.json" }
+custom_analyzers = { "kestrel_quote" = "pipeline/analyzers/quote.json", "kestrel_contract" = "pipeline/analyzers/contract.json" }
 
 [content_understanding.expected_defaults]
 # CU default mapping, model name or prebuilt alias -> deployment name. `python -m fops cu-defaults` sets it (free PATCH
@@ -53,8 +53,8 @@ custom_analyzers = { "kestrel-quote" = "pipeline/analyzers/quote.json", "kestrel
 module = "pipeline.triage"
 cache = "triage"
 model_role = "triage"
-prompt_version = "triage-v1"
-prompt = "pipeline/prompts/triage-v1.md"
+prompt_version = "triage-v2"
+prompt = "pipeline/prompts/triage-v2.md"
 schema = "pipeline/schemas/triage-model.schema.json"
 reasoning_effort = "low"     # gpt-5.4 family: none | low | medium | high | xhigh ("minimal" is GPT-5 only)
 max_output_tokens = 1200     # covers reasoning + visible tokens; sets the worst-case cost per call
@@ -69,10 +69,15 @@ depends_on = "triage"
 [stages.read-docs.routes]    # email triage type -> analyzer (SPEC "Extracted document fields"); "*" = anything else
 invoice = "prebuilt-invoice"
 credit_note = "prebuilt-invoice"
-quote = "kestrel-quote"
-contract = "kestrel-contract"
+quote = "kestrel_quote"
+contract = "kestrel_contract"
 price_list = "prebuilt-layout"
 "*" = "prebuilt-layout"
+
+[stages.read-docs.route_requires]  # type -> triage reference it needs to take its route above; without it: "*"
+# A credit-note email whose text names no credit-note number carries a letter about a credit (em-028: D17, the
+# dispute reply), not the credit note itself; prebuilt-invoice invented invoice fields for it (12-03). NOTES 12-04.
+credit_note = "credit_note"
 
 [checks]
 module = "pipeline.checks"

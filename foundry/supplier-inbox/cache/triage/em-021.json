@@ -1,32 +1,32 @@
 {
-  "key": "d6d2e23ea21d57c5608ad431fa3ecbd130d8eebbccfb26907d0baf736cf53782",
+  "key": "0f0ac1b4554e16ee51e2ef4415efa525c38992f5187ea4b52ae1412e712f7dd6",
   "stage": "triage",
   "item": "em-021",
   "model": "gpt-5.4-mini",
-  "prompt_version": "triage-v1",
-  "created_at": "2026-12-03T12:09:35+00:00",
+  "prompt_version": "triage-v2",
+  "created_at": "2026-12-03T20:18:29+00:00",
   "response": {
-    "id": "resp_0bbc9fe5fd00f647016b115bfdafa087d19a7d1a48dd7691c5",
+    "id": "resp_0af701d46a15f160016b11ce936de487d186413175c99f6289",
     "model": "gpt-5.4-mini",
     "status": "completed",
     "usage": {
-      "input_tokens": 1164,
+      "input_tokens": 1249,
       "input_tokens_details": {
         "cache_write_tokens": 0,
         "cached_tokens": 0,
         "cache_write_tokens_details": null
       },
-      "output_tokens": 156,
+      "output_tokens": 157,
       "output_tokens_details": {
-        "reasoning_tokens": 80
+        "reasoning_tokens": 81
       },
-      "total_tokens": 1320
+      "total_tokens": 1406
     }
   },
   "model_output": {
-    "type": "delivery_notice",
-    "intent": "notify_delay",
-    "urgency": "high",
+    "type": "follow_up",
+    "intent": "ask_question",
+    "urgency": "normal",
     "language": "en",
     "references": {
       "invoice": null,
@@ -41,11 +41,11 @@
   },
   "triage": {
     "email_id": "em-021",
-    "type": "delivery_notice",
-    "intent": "notify_delay",
+    "type": "follow_up",
+    "intent": "ask_question",
     "supplier": "Elmfield Logistics",
     "language": "en",
-    "urgency": "high",
+    "urgency": "normal",
     "references": {
       "po": "PO-7702",
       "consignment": "EL-448120"

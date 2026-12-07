@@ -1,0 +1,428 @@
+{
+  "key": "162331347a874d7d9bff91b71fd5aaced7a472dce1cb5a7790855efd8cdb58d0",
+  "stage": "read-docs",
+  "item": "D01",
+  "email_id": "em-001",
+  "analyzer": "kestrel_quote",
+  "api_version": "2025-11-01",
+  "operation_id": "cda6f8dc-05dc-4434-b995-b6f3420fe3fd",
+  "created_at": "2026-12-03T20:21:50+00:00",
+  "usage": {
+    "documentPagesStandard": 1,
+    "contextualizationTokens": 1000,
+    "tokens": {
+      "gpt-5.4-mini-input": 4410,
+      "gpt-5.4-mini-output": 393
+    }
+  },
+  "document": {
+    "id": "D01",
+    "email_id": "em-001",
+    "analyzer": "kestrel_quote",
+    "fields": {
+      "number": {
+        "value": "Q-118",
+        "confidence": 0.973,
+        "page": 1,
+        "region": [
+          7.0424,
+          1.1699,
+          7.4205,
+          1.1618,
+          7.4235,
+          1.3018,
+          7.0454,
+          1.3099
+        ]
+      },
+      "date": {
+        "value": "2026-11-16",
+        "confidence": 0.958,
+        "page": 1,
+        "region": [
+          6.254,
+          1.3855,
+          7.4206,
+          1.382,
+          7.421,
+          1.5281,
+          6.2544,
+          1.5316
+        ]
+      },
+      "valid_until": {
+        "value": "2026-12-16",
+        "confidence": 0.956,
+        "page": 1,
+        "region": [
+          6.2541,
+          1.6051,
+          7.4246,
+          1.6027,
+          7.4249,
+          1.7492,
+          6.2544,
+          1.7516
+        ]
+      },
+      "supplier_name": {
+        "value": "Alder Fasteners Ltd",
+        "confidence": 0.983,
+        "page": 1,
+        "region": [
+          0.6969,
+          0.7959,
+          2.9315,
+          0.7938,
+          2.9317,
+          1.0191,
+          0.6971,
+          1.0212
+        ]
+      },
+      "currency": {
+        "value": "EUR",
+        "confidence": 0.864,
+        "page": 1,
+        "region": [
+          1.4393,
+          5.2619,
+          1.6697,
+          5.262,
+          1.6701,
+          5.4107,
+          1.4397,
+          5.4099
+        ]
+      },
+      "subtotal": {
+        "value": 5850,
+        "confidence": 0.972,
+        "page": 1,
+        "region": [
+          6.8597,
+          4.3342,
+          7.3883,
+          4.3382,
+          7.3883,
+          4.4808,
+          6.8597,
+          4.4768
+        ]
+      },
+      "tax": {
+        "value": 1345.5,
+        "confidence": 0.973,
+        "page": 1,
+        "region": [
+          6.8758,
+          4.6026,
+          7.3883,
+          4.6003,
+          7.3883,
+          4.746,
+          6.8758,
+          4.7508
+        ]
+      },
+      "total": {
+        "value": 7195.5,
+        "confidence": 0.973,
+        "page": 1,
+        "region": [
+          6.8597,
+          4.8591,
+          7.3883,
+          4.8576,
+          7.3883,
+          4.9973,
+          6.8597,
+          4.9995
+        ]
+      }
+    },
+    "line_items": [
+      {
+        "sku": "AF-M8-60",
+        "description": "M8 x 60 hex bolt, zinc plated, box of 100",
+        "qty": 1200,
+        "unit_price": 4.35,
+        "amount": 5220,
+        "confidence": 0.801,
+        "page": 1
+      },
+      {
+        "sku": "AF-WA-M8",
+        "description": "M8 flat washer, zinc plated, box of 500",
+        "qty": 300,
+        "unit_price": 2.1,
+        "amount": 630,
+        "confidence": 0.593,
+        "page": 1
+      }
+    ],
+    "rows": [],
+    "min_confidence": 0.593,
+    "markdown": "Alder Fasteners Ltd\nFixings for trade since 1987\n\n22 Foundry Row\nKilmorran\nIreland\nwww.alder-fasteners.example\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | Q-118 |\n| Date | 16 November 2026 |\n| Valid until | 16 December 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Item code | Description | Qty | Unit price | Amount |\n| - | - | - | - | - |\n| AF-M8-60 | M8 x 60 hex bolt, zinc plated, box of 100 | 1,200 | 4.35 | 5,220.00 |\n| AF-WA-M8 | M8 flat washer, zinc plated, box of 500 | 300 | 2.10 | 630.00 |\n\n\n| | |\n| - | - |\n| Subtotal | 5,850.00 |\n| VAT 23% | 1,345.50 |\n| Total EUR | 7,195.50 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A -->\n<!-- PageNumber: Page 1 -->\n"
+  },
+  "result": {
+    "analyzerId": "kestrel_quote",
+    "apiVersion": "2025-11-01",
+    "createdAt": "2026-12-03T20:21:45Z",
+    "stringEncoding": "codePoint",
+    "warnings": [],
+    "contents": [
+      {
+        "path": "input1",
+        "markdown": "Alder Fasteners Ltd\nFixings for trade since 1987\n\n22 Foundry Row\nKilmorran\nIreland\nwww.alder-fasteners.example\n\n\n# QUOTATION\n\n\n| | |\n| - | - |\n| Quotation no. | Q-118 |\n| Date | 16 November 2026 |\n| Valid until | 16 December 2026 |\n\n\nPrepared for\nKestrel Supply Co. Ltd\nUnit 7, Millrace Business Park\nBallyderrin\nIreland\nVAT no. IE0000451K\n\n\n| Item code | Description | Qty | Unit price | Amount |\n| - | - | - | - | - |\n| AF-M8-60 | M8 x 60 hex bolt, zinc plated, box of 100 | 1,200 | 4.35 | 5,220.00 |\n| AF-WA-M8 | M8 flat washer, zinc plated, box of 500 | 300 | 2.10 | 630.00 |\n\n\n| | |\n| - | - |\n| Subtotal | 5,850.00 |\n| VAT 23% | 1,345.50 |\n| Total EUR | 7,195.50 |\n\n\nPrices are in EUR and exclude delivery unless stated. This quotation is subject to our standard terms of sale.\n\n<!-- PageFooter: Alder Fasteners Ltd . 22 Foundry Row, Kilmorran, Ireland . VAT no. IE0000118A -->\n<!-- PageNumber: Page 1 -->\n",
+        "fields": {
+          "number": {
+            "type": "string",
+            "valueString": "Q-118",
+            "spans": [
+              {
+                "offset": 161,
+                "length": 5
+              }
+            ],
+            "confidence": 0.973,
+            "source": "D(1,7.0424,1.1699,7.4205,1.1618,7.4235,1.3018,7.0454,1.3099)"
+          },
+          "date": {
+            "type": "date",
+            "valueDate": "2026-11-16",
+            "spans": [
+              {
+                "offset": 178,
+                "length": 16
+              }
+            ],
+            "confidence": 0.958,
+            "source": "D(1,6.2540,1.3855,7.4206,1.3820,7.4210,1.5281,6.2544,1.5316)"
+          },
+          "valid_until": {
+            "type": "date",
+            "valueDate": "2026-12-16",
+            "spans": [
+              {
+                "offset": 213,
+                "length": 16
+              }
+            ],
+            "confidence": 0.956,
+            "source": "D(1,6.2541,1.6051,7.4246,1.6027,7.4249,1.7492,6.2544,1.7516)"
+          },
+          "supplier_name": {
+            "type": "string",
+            "valueString": "Alder Fasteners Ltd",
+            "spans": [
+              {
+                "offset": 0,
+                "length": 19
+              }
+            ],
+            "confidence": 0.983,
+            "source": "D(1,0.6969,0.7959,2.9315,0.7938,2.9317,1.0191,0.6971,1.0212)"
+          },
+          "currency": {
+            "type": "string",
+            "valueString": "EUR",
+            "spans": [
+              {
+                "offset": 686,
+                "length": 3
+              }
+            ],
+            "confidence": 0.864,
+            "source": "D(1,1.4393,5.2619,1.6697,5.2620,1.6701,5.4107,1.4397,5.4099)"
+          },
+          "subtotal": {
+            "type": "number",
+            "valueNumber": 5850,
+            "spans": [
+              {
+                "offset": 611,
+                "length": 8
+              }
+            ],
+            "confidence": 0.972,
+            "source": "D(1,6.8597,4.3342,7.3883,4.3382,7.3883,4.4808,6.8597,4.4768)"
+          },
+          "tax": {
+            "type": "number",
+            "valueNumber": 1345.5,
+            "spans": [
+              {
+                "offset": 634,
+                "length": 8
+              }
+            ],
+            "confidence": 0.973,
+            "source": "D(1,6.8758,4.6026,7.3883,4.6003,7.3883,4.7460,6.8758,4.7508)"
+          },
+          "total": {
+            "type": "number",
+            "valueNumber": 7195.5,
+            "spans": [
+              {
+                "offset": 659,
+                "length": 8
+              }
+            ],
+            "confidence": 0.973,
+            "source": "D(1,6.8597,4.8591,7.3883,4.8576,7.3883,4.9973,6.8597,4.9995)"
+          },
+          "line_items": {
+            "type": "array",
+            "valueArray": [
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "AF-M8-60",
+                    "spans": [
+                      {
+                        "offset": 422,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.801,
+                    "source": "D(1,0.7359,3.6474,1.3397,3.6474,1.3397,3.7929,0.7359,3.7929)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "M8 x 60 hex bolt, zinc plated, box of 100",
+                    "spans": [
+                      {
+                        "offset": 433,
+                        "length": 41
+                      }
+                    ],
+                    "confidence": 0.823,
+                    "source": "D(1,1.9187,3.6394,4.2933,3.6399,4.2933,3.8045,1.9187,3.8040)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 1200,
+                    "spans": [
+                      {
+                        "offset": 477,
+                        "length": 5
+                      }
+                    ],
+                    "confidence": 0.856,
+                    "source": "D(1,5.1407,3.6488,5.4716,3.6496,5.4716,3.7956,5.1407,3.7916)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 4.35,
+                    "spans": [
+                      {
+                        "offset": 485,
+                        "length": 4
+                      }
+                    ],
+                    "confidence": 0.823,
+                    "source": "D(1,6.1818,3.6546,6.4562,3.6555,6.4562,3.7867,6.1818,3.7857)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 5220,
+                    "spans": [
+                      {
+                        "offset": 492,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.874,
+                    "source": "D(1,6.9888,3.6498,7.5134,3.6489,7.5134,3.7941,6.9888,3.7942)"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "valueObject": {
+                  "sku": {
+                    "type": "string",
+                    "valueString": "AF-WA-M8",
+                    "spans": [
+                      {
+                        "offset": 505,
+                        "length": 8
+                      }
+                    ],
+                    "confidence": 0.788,
+                    "source": "D(1,0.7349,3.9374,1.4042,3.9371,1.4043,4.0831,0.7350,4.0834)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "valueString": "M8 flat washer, zinc plated, box of 500",
+                    "spans": [
+                      {
+                        "offset": 516,
+                        "length": 39
+                      }
+                    ],
+                    "confidence": 0.843,
+                    "source": "D(1,1.9186,3.9360,4.1844,3.9350,4.1845,4.0996,1.9187,4.1006)"
+                  },
+                  "qty": {
+                    "type": "number",
+                    "valueNumber": 300,
+                    "spans": [
+                      {
+                        "offset": 558,
+                        "length": 3
+                      }
+                    ],
+                    "confidence": 0.593,
+                    "source": "D(1,5.2335,3.9349,5.4635,3.9352,5.4635,4.0752,5.2335,4.0720)"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "valueNumber": 2.1,
+                    "spans": [
+                      {
+                        "offset": 564,
+                        "length": 4
+                      }
+                    ],
+                    "confidence": 0.685,
+                    "source": "D(1,6.1777,3.9467,6.4562,3.9465,6.4562,4.0833,6.1777,4.0836)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "valueNumber": 630,
+                    "spans": [
+                      {
+                        "offset": 571,
+                        "length": 6
+                      }
+                    ],
+                    "confidence": 0.714,
+                    "source": "D(1,7.0937,3.9359,7.5134,3.9468,7.5134,4.0836,7.0937,4.0727)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "document",
+        "startPageNumber": 1,
+        "endPageNumber": 1,
+        "unit": "inch",
+        "pages": [
+          {
+            "pageNumber": 1,
+            "angle": 0,
+            "width": 8.2639,
+            "height": 11.6806
+          }
+        ],
+        "analyzerId": "kestrel_quote",
+        "mimeType": "application/pdf"
+      }
+    ]
+  }
+}

@@ -1,49 +1,99 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import type {
   Replay,
-  ReplayDocument,
-  ReplayFlag,
-  ReplaySample,
-  SourceRef,
+  ReplayCall,
+  ReplayEmail,
+  ReplayRun,
 } from "@/lib/supplier-inbox/schema";
 import {
-  FIELD_LABEL,
-  FLAG_LABEL,
-  INTENT_LABEL,
-  LANGUAGE_LABEL,
+  GATE_LABEL,
   RISK_LABEL,
+  STAGE_LABEL,
   SUPPLIER_INBOX_COPY as C,
   TYPE_LABEL,
 } from "./copy";
+import { count, day, duration, usd } from "./format";
+import {
+  CasePanel,
+  Chip,
+  DocumentPanel,
+  DraftPanel,
+  GoldenNote,
+  RunDetails,
+  Sources,
+  TriagePanel,
+  type DraftDecision,
+} from "./stages";
 
 /**
- * The Supplier Inbox Copilot in the "Agent run" popup (SPEC § Page sections 4–5, compact; replay-only, owner 12-01).
- * "Run the pipeline": pick one of the eight sample emails and its four stages fill in one after another (triage, the
- * documents beside their PDF, the case record, the flags). "Ask the inbox": six suggested questions and their answers
- * with sources. Everything comes in as props from lib/supplier-inbox/replay.ts; nothing is fetched or sent.
- * The scoreboard (SPEC section 6) joins as a third tab once `replay.scoreboard` holds a real evaluation run.
+ * The Supplier Inbox Copilot in the "Agent run" pop-up: the client click-through of the 12-03 plan (§ 1a), replayed
+ * from recorded runs. "Inbox": the 30-email mailbox, the eight guided-tour samples first; an email opens into its
+ * stages, one after another: triage with its real timing, each PDF page beside the fields read from it, the flags, the
+ * drafted reply (Approve / Reject change this screen only) and one row per call. "Ask the inbox": six questions.
+ * "Run": the totals and the pipeline's own checks.
+ *
+ * This file is the replay's shell: selection, the staged reveal, the tabs. What each stage looks like lives in
+ * stages.tsx, which knows nothing of replays. Everything comes in as props; nothing is fetched or sent.
  */
-export function ReplayApp({ replay }: { replay: Replay }) {
-  const [tab, setTab] = useState<"run" | "ask">("run");
+export function ReplayApp({
+  replay,
+  videoUrl = null,
+}: {
+  replay: Replay;
+  /** The owner's recorded walkthrough; null draws nothing (lib/supplier-inbox/config.ts). */
+  videoUrl?: string | null;
+}) {
   const tabs = [
-    ["run", C.tabs.run],
+    ["inbox", C.tabs.inbox],
     ["ask", C.tabs.ask],
+    ["run", C.tabs.run],
   ] as const;
+  type Tab = (typeof tabs)[number][0];
+  const [tab, setTab] = useState<Tab>("inbox");
+  // Approve / Reject per email: this screen's state and nothing else. Kept here so it survives a tab switch.
+  const [decisions, setDecisions] = useState<Record<string, DraftDecision>>({});
+  const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
+
+  // the tablist pattern: arrows move between tabs, Tab leaves into the panel
+  const onTabKey = (e: KeyboardEvent) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const i = tabs.findIndex(([key]) => key === tab);
+    const next = tabs[(i + step + tabs.length) % tabs.length]![0];
+    setTab(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <div className="bg-background flex h-full min-h-0 flex-col">
       <div className="border-border flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-3 py-2 sm:px-4">
-        <div role="tablist" aria-label={C.button} className="flex gap-1">
+        <div
+          role="tablist"
+          aria-label={C.button}
+          className="flex gap-1"
+          onKeyDown={onTabKey}
+        >
           {tabs.map(([key, label]) => (
             <button
               key={key}
+              ref={(el) => {
+                tabRefs.current[key] = el;
+              }}
               type="button"
               role="tab"
               id={`si-tab-${key}`}
               aria-selected={tab === key}
               aria-controls={`si-panel-${key}`}
+              tabIndex={tab === key ? 0 : -1}
               onClick={() => setTab(key)}
               className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium ${
                 tab === key
@@ -55,12 +105,19 @@ export function ReplayApp({ replay }: { replay: Replay }) {
             </button>
           ))}
         </div>
-        <p
-          className={`text-xs ${replay.source === "golden" ? "border-accent bg-accent/15 text-foreground rounded border px-2 py-1 font-medium" : "text-muted-foreground"}`}
-        >
-          {replay.source === "golden" ? C.goldenNote : C.recordedNote}{" "}
-          <span className="font-normal">{C.syntheticNote}</span>
+        <p className="text-muted-foreground min-w-0 basis-full text-xs sm:flex-1 sm:basis-0">
+          {C.recordedNote} {C.syntheticNote}
         </p>
+        {videoUrl && (
+          <a
+            href={videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary text-sm font-medium hover:underline"
+          >
+            {C.video}
+          </a>
+        )}
       </div>
       <div
         role="tabpanel"
@@ -68,461 +125,293 @@ export function ReplayApp({ replay }: { replay: Replay }) {
         aria-labelledby={`si-tab-${tab}`}
         className="min-h-0 flex-1"
       >
-        {tab === "run" ? (
-          <RunPanel samples={replay.samples} />
-        ) : (
-          <AskPanel questions={replay.questions} />
+        {tab === "inbox" && (
+          <InboxPanel
+            emails={replay.emails}
+            decisions={decisions}
+            onDecide={(id, d) =>
+              setDecisions((all) => {
+                const next = { ...all };
+                if (d) next[id] = d;
+                else delete next[id];
+                return next;
+              })
+            }
+          />
         )}
+        {tab === "ask" && <AskPanel questions={replay.questions} />}
+        {tab === "run" && <RunPanel run={replay.run} emails={replay.emails} />}
       </div>
     </div>
   );
 }
 
-// --- Run the pipeline --------------------------------------------------------------------------------------------------
+// --- Inbox -------------------------------------------------------------------------------------------------------------
 
-const STEP_MS = 700;
-
-function RunPanel({ samples }: { samples: ReplaySample[] }) {
-  const [picked, setPicked] = useState(samples[0]!.emailId);
-  // how many of the four stages are shown; `run` restarts the replay
-  const [stage, setStage] = useState(0);
+function InboxPanel({
+  emails,
+  decisions,
+  onDecide,
+}: {
+  emails: ReplayEmail[];
+  decisions: Record<string, DraftDecision>;
+  onDecide: (emailId: string, decision: DraftDecision | null) => void;
+}) {
+  const tour = emails.filter((e) => e.tour);
+  const rest = emails.filter((e) => !e.tour);
+  const [picked, setPicked] = useState((tour[0] ?? emails[0]!).id);
+  // every pick or "Replay" is a new run of the staged reveal; 0 = nothing picked by hand yet
   const [run, setRun] = useState(0);
-  const sample = samples.find((s) => s.emailId === picked)!;
-  const steps = useRef<(HTMLElement | null)[]>([]);
+  const email = emails.find((e) => e.id === picked)!;
+  const panel = useRef<HTMLDivElement>(null);
+  const detail = useRef<HTMLDivElement>(null);
 
+  // A pick moves the reader to the email: the top of it, and focus, so a keyboard or a phone lands where the eye does.
+  // Not on first open (run 0): a phone starts on the list.
+  useEffect(() => {
+    if (run === 0) return;
+    for (const el of [panel.current, detail.current]) if (el) el.scrollTop = 0;
+    detail.current?.focus({ preventScroll: true });
+  }, [run]);
+
+  const pick = (id: string) => {
+    setPicked(id);
+    setRun((r) => r + 1);
+  };
+  const group = (label: string, list: ReplayEmail[]) => (
+    <section aria-label={label}>
+      <h3 className="text-muted-foreground px-1 pt-1 pb-1.5 text-xs font-medium tracking-wide uppercase">
+        {label} · {list.length}
+      </h3>
+      <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+        {list.map((e) => (
+          <li key={e.id}>
+            <InboxRow
+              email={e}
+              current={e.id === picked}
+              onPick={() => pick(e.id)}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  return (
+    <div
+      ref={panel}
+      className="h-full overflow-auto lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:overflow-hidden"
+    >
+      {/* on a phone the list and the email take turns; from lg they sit side by side */}
+      <nav
+        aria-label={C.inbox}
+        className={`border-border space-y-3 p-3 lg:block lg:overflow-auto lg:border-r ${run > 0 ? "hidden" : ""}`}
+      >
+        {group(C.tour, tour)}
+        {group(C.allMail, rest)}
+      </nav>
+      <div
+        ref={detail}
+        tabIndex={-1}
+        aria-label={email.subject}
+        className={`p-3 outline-none sm:p-4 lg:block lg:overflow-auto ${run > 0 ? "" : "hidden"}`}
+      >
+        <button
+          type="button"
+          onClick={() => setRun(0)}
+          className="text-primary mb-2 cursor-pointer text-sm font-medium hover:underline lg:hidden"
+        >
+          ‹ {C.backToInbox}
+        </button>
+        <EmailRun
+          key={`${email.id}:${run}`}
+          email={email}
+          decision={decisions[email.id] ?? null}
+          onDecide={(d) => onDecide(email.id, d)}
+          onReplay={() => setRun((r) => r + 1)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function InboxRow({
+  email: e,
+  current,
+  onPick,
+}: {
+  email: ReplayEmail;
+  current: boolean;
+  onPick: () => void;
+}) {
+  const t = e.triage;
+  return (
+    <button
+      type="button"
+      aria-current={current ? "true" : undefined}
+      onClick={onPick}
+      className={`w-full cursor-pointer rounded-md border px-3 py-2 text-left text-sm ${
+        current
+          ? "border-primary bg-primary/5"
+          : "border-border hover:border-foreground/40"
+      }`}
+    >
+      {e.tour && <span className="block font-semibold">{e.tour.title}</span>}
+      <span className="flex items-baseline justify-between gap-2">
+        <span className={`truncate ${e.tour ? "text-xs" : "font-medium"}`}>
+          {e.fromName}
+        </span>
+        <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
+          {day(e.date, false)}
+        </span>
+      </span>
+      <span className="text-muted-foreground block truncate text-xs">
+        {e.subject}
+      </span>
+      <span className="mt-1.5 flex flex-wrap gap-1">
+        <Chip value={TYPE_LABEL[t.type] ?? t.type} />
+        {t.urgency === "high" && <Chip value="Urgent" tone="warn" />}
+        {e.documents.length > 0 && (
+          <Chip
+            value={
+              e.documents.length === 1 ? "PDF" : `${e.documents.length} PDFs`
+            }
+          />
+        )}
+        {t.riskFlags.map((r) => (
+          <Chip key={r} value={RISK_LABEL[r] ?? r} tone="danger" />
+        ))}
+      </span>
+    </button>
+  );
+}
+
+// --- one email, stage by stage -----------------------------------------------------------------------------------------
+
+const STEP_MS = 650;
+
+/**
+ * An email and its stages, shown one after another. The pause between them is for the eye only: the real time of each
+ * call is printed on its stage. A parent restarts it by remounting (`key`).
+ */
+function EmailRun({
+  email,
+  decision,
+  onDecide,
+  onReplay,
+}: {
+  email: ReplayEmail;
+  decision: DraftDecision | null;
+  onDecide: (decision: DraftDecision | null) => void;
+  onReplay: () => void;
+}) {
+  const callFor = (stage: ReplayCall["stage"], item: string) =>
+    email.calls.find((c) => c.stage === stage && c.item === item);
+  const steps: { title: string; body: ReactNode }[] = [
+    {
+      title: C.stages.triage,
+      body: (
+        <TriagePanel triage={email.triage} call={callFor("triage", email.id)} />
+      ),
+    },
+    {
+      title: C.stages.documents,
+      body: email.documents.length ? (
+        <div className="space-y-5">
+          {email.documents.map((d) => (
+            <DocumentPanel
+              key={d.id}
+              document={d}
+              call={callFor("read-docs", d.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="text-muted-foreground text-sm">{C.noAttachment}</p>
+      ),
+    },
+    ...(email.case
+      ? [{ title: C.stages.case, body: <CasePanel record={email.case} /> }]
+      : []),
+    ...(email.draft
+      ? [
+          {
+            title: C.stages.draft,
+            body: (
+              <DraftPanel
+                draft={email.draft}
+                decision={decision}
+                onDecide={onDecide}
+              />
+            ),
+          },
+        ]
+      : []),
+    { title: C.stages.calls, body: <RunDetails calls={email.calls} /> },
+  ];
+
+  // how many stages are out
+  const [shown, setShown] = useState(0);
+  const total = steps.length;
   useEffect(() => {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const timers = reduced
-      ? [setTimeout(() => setStage(4), 0)]
-      : [1, 2, 3, 4].map((n) => setTimeout(() => setStage(n), n * STEP_MS));
+      ? [setTimeout(() => setShown(total), 0)]
+      : Array.from({ length: total }, (_, i) =>
+          setTimeout(() => setShown(i + 1), (i + 1) * STEP_MS),
+        );
     return () => timers.forEach(clearTimeout);
-  }, [picked, run]);
-
-  // After a pick or a replay the view follows the newest stage, so the flags are not left below the fold. Not on the
-  // first open (run 0): a phone would scroll past the list before the visitor has picked anything.
-  useEffect(() => {
-    if (run === 0 || stage === 0) return;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    steps.current[stage - 1]?.scrollIntoView({
-      block: "nearest",
-      behavior: reduced ? "auto" : "smooth",
-    });
-  }, [stage, run]);
-
-  const start = (id: string) => {
-    setStage(0);
-    setPicked(id);
-    setRun((r) => r + 1);
-  };
+  }, [total]);
 
   return (
-    <div className="h-full overflow-auto lg:grid lg:grid-cols-[280px_1fr] lg:overflow-hidden">
-      <nav
-        aria-label={C.pick}
-        className="border-border p-3 lg:overflow-auto lg:border-r"
-      >
-        <p className="text-muted-foreground px-1 pb-2 text-xs font-medium tracking-wide uppercase">
-          {C.pick}
-        </p>
-        <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
-          {samples.map((s) => (
-            <li key={s.emailId}>
-              <button
-                type="button"
-                aria-pressed={s.emailId === picked}
-                onClick={() => start(s.emailId)}
-                className={`w-full cursor-pointer rounded-md border px-3 py-2 text-left text-sm ${
-                  s.emailId === picked
-                    ? "border-primary bg-primary/5"
-                    : "border-border hover:border-foreground/40"
-                }`}
-              >
-                <span className="block font-medium">{s.title}</span>
-                <span className="text-muted-foreground block text-xs">
-                  {s.shows}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="space-y-3 p-3 sm:p-4 lg:overflow-auto">
-        <EmailCard sample={sample} onReplay={() => start(sample.emailId)} />
-        <Step
-          n={1}
-          shown={stage >= 1}
-          anchor={(el) => {
-            steps.current[0] = el;
-          }}
-        >
-          <TriageStep sample={sample} />
-        </Step>
-        <Step
-          n={2}
-          shown={stage >= 2}
-          anchor={(el) => {
-            steps.current[1] = el;
-          }}
-        >
-          {sample.documents.length ? (
-            <div className="space-y-3">
-              {sample.documents.map((d) => (
-                <DocumentView key={d.id} doc={d} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-muted-foreground text-sm">{C.noAttachment}</p>
-          )}
-        </Step>
-        <Step
-          n={3}
-          shown={stage >= 3}
-          anchor={(el) => {
-            steps.current[2] = el;
-          }}
-        >
-          <CaseStep sample={sample} />
-        </Step>
-        <Step
-          n={4}
-          shown={stage >= 4}
-          anchor={(el) => {
-            steps.current[3] = el;
-          }}
-        >
-          <FlagsStep sample={sample} />
-        </Step>
-      </div>
-    </div>
-  );
-}
-
-function EmailCard({
-  sample,
-  onReplay,
-}: {
-  sample: ReplaySample;
-  onReplay: () => void;
-}) {
-  const { email } = sample;
-  return (
-    <section className="border-border bg-background rounded-lg border p-3 sm:p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-semibold">{email.subject}</h3>
-          <p className="text-muted-foreground text-xs">
-            {C.from} {email.fromName} &lt;{email.fromAddress}&gt; ·{" "}
-            {day(email.date)}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onReplay}
-          className="border-border hover:border-foreground/40 shrink-0 cursor-pointer rounded-md border px-3 py-1 text-sm font-medium"
-        >
-          {C.replay}
-        </button>
-      </div>
-      <pre className="text-foreground/85 bg-muted/50 mt-2 max-h-36 overflow-auto rounded p-2 font-sans text-xs leading-relaxed whitespace-pre-wrap">
-        {email.body}
-      </pre>
-    </section>
-  );
-}
-
-function Step({
-  n,
-  shown,
-  anchor,
-  children,
-}: {
-  n: number;
-  shown: boolean;
-  anchor: (el: HTMLElement | null) => void;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      ref={anchor}
-      aria-live="polite"
-      className={`border-border rounded-lg border p-3 sm:p-4 ${shown ? "bg-background" : "bg-muted/40"}`}
-    >
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
-        <span
-          className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-xs ${shown ? "bg-foreground text-background" : "bg-border text-muted-foreground"}`}
-        >
-          {n}
-        </span>
-        {C.stages[n - 1]}
-      </h3>
-      <div className="mt-2">
-        {shown ? (
-          children
-        ) : (
-          <p className="text-muted-foreground text-sm">{C.waiting}</p>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function Chip({
-  label,
-  value,
-  tone = "plain",
-}: {
-  label?: string;
-  value: string;
-  tone?: "plain" | "warn" | "danger";
-}) {
-  const toneClass = {
-    plain: "border-border bg-muted/50",
-    warn: "border-accent bg-accent/15",
-    danger: "border-maroon-soft bg-maroon-soft/10 text-maroon-soft",
-  }[tone];
-  return (
-    <span
-      className={`inline-flex items-baseline gap-1 rounded-full border px-2.5 py-0.5 text-xs ${toneClass}`}
-    >
-      {label && <span className="text-muted-foreground">{label}</span>}
-      <span className="font-medium">{value}</span>
-    </span>
-  );
-}
-
-function TriageStep({ sample }: { sample: ReplaySample }) {
-  const t = sample.triage;
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      <Chip label="Type" value={TYPE_LABEL[t.type] ?? t.type} />
-      <Chip label="Intent" value={INTENT_LABEL[t.intent] ?? t.intent} />
-      <Chip label="Supplier" value={t.supplier ?? "None"} />
-      <Chip label="Language" value={LANGUAGE_LABEL[t.language] ?? t.language} />
-      <Chip
-        label="Urgency"
-        value={t.urgency}
-        tone={t.urgency === "high" ? "warn" : "plain"}
-      />
-      {Object.entries(t.references).map(([k, v]) => (
-        <Chip key={k} label={k === "po" ? "PO" : cap(k)} value={v} />
-      ))}
-      <Chip
-        label="Sender"
-        value={t.senderVerified ? "known supplier" : "not verified"}
-        tone={t.senderVerified ? "plain" : "warn"}
-      />
-      {t.riskFlags.map((r) => (
-        <Chip key={r} value={RISK_LABEL[r] ?? r} tone="danger" />
-      ))}
-    </div>
-  );
-}
-
-function DocumentView({ doc }: { doc: ReplayDocument }) {
-  const changed = doc.priceRows.filter((r) => r.price2027 !== r.price2026);
-  return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-4">
-      {/* the attachment itself; a phone gets the link only (no inline PDF viewer there) */}
-      <div className="border-border bg-muted/40 hidden h-[380px] overflow-hidden rounded border lg:block">
-        <iframe
-          src={`${doc.href}#page=1&view=FitH`}
-          title={doc.fileName}
-          className="h-full w-full border-0"
-          loading="lazy"
-        />
-      </div>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Chip value={TYPE_LABEL[doc.kind] ?? doc.kind} />
-          <Chip label="Read by" value={doc.analyzer} />
-          {doc.format !== "digital" && (
-            <Chip label="Format" value={doc.format} tone="warn" />
-          )}
-          <a
-            href={`${doc.href}#page=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary ml-auto text-sm font-medium break-all hover:underline"
+    <div className="space-y-3">
+      <section className="border-border rounded-lg border p-3 sm:p-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-semibold">{email.subject}</h3>
+            <p className="text-muted-foreground text-xs break-words">
+              {C.from} {email.fromName} &lt;{email.fromAddress}&gt; ·{" "}
+              {day(email.date)}
+              {email.tour && ` · ${email.tour.shows}`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onReplay}
+            className="border-border hover:border-foreground/40 shrink-0 cursor-pointer rounded-md border px-3 py-1 text-sm font-medium"
           >
-            {C.openPdf}: {doc.fileName}
-          </a>
+            {C.replay}
+          </button>
         </div>
-        <h4 className="text-muted-foreground mt-3 text-xs font-medium uppercase">
-          {C.fields}
-        </h4>
-        <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
-          {doc.fields.map((f) => (
-            <div key={f.key} className="contents">
-              <dt className="text-muted-foreground">
-                {FIELD_LABEL[f.key] ?? f.key}
-              </dt>
-              <dd className="min-w-0 break-words">
-                {fieldValue(f.key, f.value)}
-                {f.confidence !== null && (
-                  <span
-                    className={`ml-2 text-xs ${f.confidence < 0.8 ? "text-maroon-soft font-medium" : "text-muted-foreground"}`}
-                  >
-                    {Math.round(f.confidence * 100)}%
-                    {f.page !== null && `, p${f.page}`}
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {doc.lineItems.length > 0 && (
-          <>
-            <h4 className="text-muted-foreground mt-3 text-xs font-medium uppercase">
-              {C.lineItems}
-            </h4>
-            <Table
-              head={["SKU", "Description", "Qty", "Unit", "Amount"]}
-              rows={doc.lineItems.map((li) => [
-                li.sku,
-                li.description,
-                li.qty.toLocaleString("en-GB"),
-                money(li.unitPrice),
-                money(li.amount),
-              ])}
-            />
-          </>
-        )}
-        {doc.priceRows.length > 0 && (
-          <>
-            <h4 className="text-muted-foreground mt-3 text-xs font-medium uppercase">
-              {C.priceRows(changed.length, doc.priceRows.length)}
-            </h4>
-            <Table
-              head={["SKU", "Description", "2026", "2027", "Change"]}
-              rows={changed.map((r) => [
-                r.sku,
-                r.description,
-                money(r.price2026),
-                money(r.price2027),
-                `+${(((r.price2027 - r.price2026) / r.price2026) * 100).toFixed(0)}%`,
-              ])}
-            />
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function Table({ head, rows }: { head: string[]; rows: string[][] }) {
-  return (
-    <div className="mt-1 overflow-x-auto">
-      <table className="w-full text-xs">
-        <thead>
-          <tr className="text-muted-foreground text-left">
-            {head.map((h, i) => (
-              <th
-                key={h}
-                className={`py-1 pr-3 font-medium ${i >= 2 ? "text-right" : ""}`}
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r[0]} className="border-border border-t">
-              {r.map((cell, i) => (
-                <td
-                  key={i}
-                  className={`py-1 pr-3 ${i >= 2 ? "text-right tabular-nums" : ""} ${i === 1 ? "min-w-40" : "whitespace-nowrap"}`}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function CaseStep({ sample }: { sample: ReplaySample }) {
-  const c = sample.case;
-  const record = {
-    supplier: sample.triage.supplier,
-    emails: [sample.emailId],
-    documents: sample.documents.map((d) => d.id),
-    flags: c.flags.map((f) => ({
-      type: f.type,
-      amount: f.amount,
-      currency: f.currency,
-      date: f.date,
-      evidence: f.evidence.map((e) => e.id),
-    })),
-    summary: c.summary,
-    needs_review: c.needsReview,
-  };
-  return (
-    <div>
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm">{c.summary}</p>
-        {c.created && (
-          <Chip
-            value={c.needsReview ? C.needsReview : C.noReview}
-            tone={c.needsReview ? "warn" : "plain"}
-          />
-        )}
-      </div>
-      {c.created ? (
-        <details className="mt-2">
-          <summary className="text-muted-foreground cursor-pointer text-xs font-medium">
-            {C.caseJson}
-          </summary>
-          <pre className="bg-muted/50 mt-1 overflow-x-auto rounded p-2 text-xs">
-            {JSON.stringify(record, null, 2)}
-          </pre>
-        </details>
-      ) : (
-        <p className="text-muted-foreground mt-1 text-xs">{C.noCase}</p>
-      )}
-    </div>
-  );
-}
-
-function FlagsStep({ sample }: { sample: ReplaySample }) {
-  const { flags, created } = sample.case;
-  if (!flags.length)
-    return (
-      <p className="border-border bg-muted/50 rounded-md border px-3 py-2 text-sm font-medium">
-        {created ? C.nothingToFlag : C.ignored}
-      </p>
-    );
-  return (
-    <div className="space-y-2">
-      {flags.map((f, i) => (
-        <FlagBanner key={i} flag={f} />
+        <pre className="text-foreground/85 bg-muted/50 mt-2 max-h-32 overflow-auto rounded p-2 font-sans text-xs leading-relaxed whitespace-pre-wrap">
+          {email.body}
+        </pre>
+      </section>
+      {steps.map((s, i) => (
+        <section
+          key={s.title}
+          aria-live="polite"
+          className={`border-border rounded-lg border p-3 sm:p-4 ${i < shown ? "" : "bg-muted/40"}`}
+        >
+          <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <span
+              className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-xs ${i < shown ? "bg-foreground text-background" : "bg-border text-muted-foreground"}`}
+            >
+              {i + 1}
+            </span>
+            {s.title}
+          </h3>
+          <div className="mt-2">
+            {i < shown ? (
+              s.body
+            ) : (
+              <p className="text-muted-foreground text-sm">{C.waiting}</p>
+            )}
+          </div>
+        </section>
       ))}
-    </div>
-  );
-}
-
-function FlagBanner({ flag }: { flag: ReplayFlag }) {
-  const danger = flag.type === "bank_detail_change";
-  return (
-    <div
-      role="status"
-      className={`rounded-md border px-3 py-2 ${danger ? "border-maroon-soft bg-maroon-soft/10" : "border-accent bg-accent/15"}`}
-    >
-      <p
-        className={`text-xs font-semibold uppercase ${danger ? "text-maroon-soft" : ""}`}
-      >
-        {FLAG_LABEL[flag.type] ?? flag.type}
-      </p>
-      <p className="mt-0.5 text-sm font-medium">{flag.message}</p>
-      <Sources label={C.evidence} refs={flag.evidence} />
     </div>
   );
 }
@@ -538,9 +427,12 @@ function AskPanel({ questions }: { questions: Replay["questions"] }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest" });
+    const pending = timers.current;
+    return () => pending.forEach(clearTimeout);
+  }, []);
+  useEffect(() => {
+    if (asked.length) end.current?.scrollIntoView({ block: "nearest" });
   }, [asked, answered]);
 
   const ask = (id: string) => {
@@ -561,6 +453,9 @@ function AskPanel({ questions }: { questions: Replay["questions"] }) {
     <div className="h-full overflow-auto">
       <div className="mx-auto max-w-3xl space-y-4 p-3 sm:p-4">
         <div>
+          {questions.some((q) => q.source === "golden") && (
+            <GoldenNote>{C.golden.ask}</GoldenNote>
+          )}
           <p className="text-muted-foreground pb-2 text-xs font-medium tracking-wide uppercase">
             {C.ask}
           </p>
@@ -610,60 +505,112 @@ function AskPanel({ questions }: { questions: Replay["questions"] }) {
   );
 }
 
-// --- shared ------------------------------------------------------------------------------------------------------------
+// --- Run: the totals and the pipeline's own checks ---------------------------------------------------------------------
 
-function Sources({ label, refs }: { label: string; refs: SourceRef[] }) {
+function RunPanel({ run, emails }: { run: ReplayRun; emails: ReplayEmail[] }) {
+  const calls = emails.flatMap((e) => e.calls);
+  const stages = [...new Set(calls.map((c) => c.stage))].map((stage) => {
+    const of = calls.filter((c) => c.stage === stage);
+    const ms = of.map((c) => c.ms).sort((a, b) => a - b);
+    return {
+      stage,
+      calls: of.length,
+      median: ms[Math.floor((ms.length - 1) / 2)]!,
+      slowest: ms[ms.length - 1]!,
+      cost: of.reduce((n, c) => n + (c.costUsd ?? 0), 0),
+    };
+  });
+  const totals: [string, string][] = [
+    [C.run.calls, count(run.calls)],
+    [C.run.time, duration(run.ms)],
+    [C.run.tokens, `${count(run.tokensIn)} / ${count(run.tokensOut)}`],
+    [C.run.pages, count(run.pages)],
+    [C.run.cost, usd(run.costUsd)],
+  ];
+  const num = "py-1 pr-3 text-right tabular-nums";
   return (
-    <p className="text-muted-foreground mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
-      <span>{label}:</span>
-      {refs.map((r) =>
-        r.href ? (
-          <a
-            key={r.id}
-            href={`${r.href}#page=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary font-medium hover:underline"
-          >
-            {r.label}
-          </a>
-        ) : (
-          <span key={r.id} className="text-foreground/80">
-            {r.label}
-          </span>
-        ),
-      )}
-    </p>
+    <div className="h-full overflow-auto">
+      <div className="mx-auto max-w-3xl space-y-5 p-3 sm:p-4">
+        <section>
+          <h3 className="font-semibold">{C.run.title}</h3>
+          <p className="text-muted-foreground text-xs">
+            {day(run.from)} · {C.run.models}: {run.models.join(", ")}
+          </p>
+          <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {totals.map(([label, value]) => (
+              <div
+                key={label}
+                className="border-border rounded-md border px-3 py-2"
+              >
+                <dt className="text-muted-foreground text-xs">{label}</dt>
+                <dd className="text-sm font-semibold tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-muted-foreground mt-2 text-xs">{run.prices}</p>
+        </section>
+        <section>
+          <h3 className="text-sm font-semibold">{C.run.byStage}</h3>
+          <div className="mt-1 overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-muted-foreground text-left">
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    {C.calls.step}
+                  </th>
+                  {[C.run.calls, "Median", "Slowest", C.calls.cost].map((h) => (
+                    <th
+                      key={h}
+                      scope="col"
+                      className="py-1 pr-3 text-right font-medium"
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {stages.map((s) => (
+                  <tr key={s.stage} className="border-border border-t">
+                    <th scope="row" className="py-1 pr-3 text-left font-medium">
+                      {STAGE_LABEL[s.stage] ?? s.stage}
+                    </th>
+                    <td className={num}>{s.calls}</td>
+                    <td className={num}>{duration(s.median)}</td>
+                    <td className={num}>{duration(s.slowest)}</td>
+                    <td className={num}>{usd(s.cost)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h3 className="text-sm font-semibold">{C.run.gates}</h3>
+          <ul className="mt-1 space-y-1 text-sm">
+            {run.gates.map((g) => (
+              <li
+                key={g.name}
+                className="flex flex-wrap items-baseline justify-between gap-x-3"
+              >
+                <span>{GATE_LABEL[g.name] ?? g.name}</span>
+                <Chip
+                  value={
+                    g.passed === null
+                      ? C.run.notJudged
+                      : g.passed
+                        ? C.run.passed
+                        : C.run.failed
+                  }
+                  tone={
+                    g.passed === null ? "warn" : g.passed ? "plain" : "danger"
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
   );
 }
-
-const MONEY_KEYS = new Set(["subtotal", "tax", "total"]);
-const DATE_KEYS = new Set([
-  "date",
-  "due_date",
-  "valid_until",
-  "effective",
-  "renewal_date",
-]);
-
-function fieldValue(key: string, v: string | number | boolean | null): string {
-  if (v === null) return "None";
-  if (typeof v === "boolean") return v ? "Yes" : "No";
-  if (typeof v === "number") return MONEY_KEYS.has(key) ? money(v) : String(v);
-  return DATE_KEYS.has(key) ? day(v) : v;
-}
-
-const money = (n: number) =>
-  n.toLocaleString("en-GB", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-/** "2026-11-20" or an ISO timestamp → "20 Nov 2026", read as written (no time zone shift). */
-function day(iso: string): string {
-  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-  return `${d} ${MONTHS[m! - 1]} ${y}`;
-}
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

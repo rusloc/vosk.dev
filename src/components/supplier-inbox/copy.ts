@@ -4,39 +4,114 @@
  */
 export const SUPPLIER_INBOX_COPY = {
   button: "Agent run",
-  tabs: { run: "Run the pipeline", ask: "Ask the inbox" },
-  // Shown while the replay is the answer key, not a recorded run (source "golden"): the page is hidden in production
-  // until then, so this is what the owner sees on a preview.
-  goldenNote:
-    "Preview: expected outputs from the dataset's answer key, not a recorded model run yet.",
-  recordedNote: "Recorded runs, replayed. Live runs are off on this site.",
+  tabs: { inbox: "Inbox", ask: "Ask the inbox", run: "Run" },
+  recordedNote: "Recorded runs, replayed. Nothing runs live on this page.",
   syntheticNote:
     "Kestrel Supply Co. and its suppliers are made up; so is every email and document.",
-  pick: "Pick an email",
+  video: "Watch the walkthrough",
+  // Shown on a stage that is still the dataset's answer key (source "golden"), not a recorded run.
+  golden: {
+    case: "Expected result from the dataset's answer key. The recorded reconcile run replaces it.",
+    draft: "Expected draft from the dataset's answer key, not a recorded run.",
+    ask: "Expected answers from the dataset's answer key. The recorded agent runs replace them.",
+  },
+  inbox: "Inbox",
+  tour: "Guided tour",
+  allMail: "All mail",
+  backToInbox: "Inbox",
   replay: "Replay",
-  stages: ["Triage", "Read documents", "Case record", "Flags"],
+  stages: {
+    triage: "Triage",
+    documents: "Read documents",
+    case: "Flags",
+    draft: "Drafted reply",
+    calls: "Run details",
+  },
   waiting: "Waiting for the previous step…",
   from: "From",
-  attachments: "Attachments",
   noAttachment: "No attachment: the email body is the only source.",
   openPdf: "Open PDF",
   fields: "Fields read",
+  fieldsHint:
+    "Point at a field, or tab to it, to see where it sits on the page.",
   lineItems: "Line items",
   priceRows: (changed: number, total: number) =>
     `${changed} of ${total} rows change price`,
-  caseJson: "Case record (JSON)",
+  page: "Page",
+  pageOf: (n: number, file: string) => `Page ${n} of ${file}`,
+  confidence: "confidence",
+  notLocated: "not located on the page",
   needsReview: "Needs review",
   noReview: "No review needed",
   noCase: "No case: nothing is stored.",
   nothingToFlag: "Nothing to flag.",
   ignored: "Ignored as noise.",
   evidence: "Evidence",
+  draftTo: {
+    supplier: "To the supplier",
+    accounts_payable: "To accounts payable",
+  },
+  approve: "Approve",
+  reject: "Reject",
+  undo: "Undo",
+  neverSent: "Nothing is sent from this page.",
+  approved: "Approved, on this screen only. Nothing was sent.",
+  rejected:
+    "Rejected, on this screen only. Nothing was sent; the case stays with a person.",
+  nextStep: "In a real build:",
+  calls: {
+    step: "Step",
+    target: "Model or analyzer",
+    time: "Time",
+    tokensIn: "Tokens in",
+    tokensOut: "Tokens out",
+    pages: "Pages",
+    cost: "Est. cost",
+    total: "Total",
+    cached: "cached",
+    none: "No call was recorded for this email.",
+  },
+  run: {
+    title: "The recorded run",
+    calls: "Calls",
+    time: "Model and service time",
+    tokens: "Tokens in / out",
+    pages: "PDF pages read",
+    cost: "Estimated cost",
+    models: "Models",
+    gates: "The pipeline's own checks",
+    passed: "Passed",
+    failed: "Failed",
+    notJudged: "Not judged yet",
+    byStage: "By stage",
+  },
   ask: "Pick a question",
   thinking: "Searching the emails and documents…",
   cites: "Sources",
   askNote:
     "Questions are picked from a fixed list here: typed questions reach a live agent, which this site does not run.",
 } as const;
+
+export const STAGE_LABEL: Record<string, string> = {
+  triage: "Triage",
+  "read-docs": "Read document",
+  reconcile: "Reconcile",
+  draft: "Draft reply",
+  answer: "Answer",
+};
+
+/** The pipeline's gate names (foundry/supplier-inbox/pipeline/checks.py), in words. An unknown name shows as it is. */
+export const GATE_LABEL: Record<string, string> = {
+  "triage.type_28_of_30": "Triage: at least 28 of 30 email types right",
+  "triage.em019_flags":
+    "Triage: the bank-detail scam carries all three risk flags",
+  "triage.noise_no_case": "Triage: the four noise emails open no case",
+  "docs.header_digital_0.95":
+    "Documents: header fields at least 95% right on digital PDFs",
+  "docs.line_item_f1_0.90": "Documents: line items F1 at least 0.90",
+  "docs.d13_all_rows":
+    "Documents: every row of the four-page price list parsed",
+};
 
 export const TYPE_LABEL: Record<string, string> = {
   invoice: "Invoice",

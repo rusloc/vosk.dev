@@ -483,10 +483,12 @@ const allShowcases: Showcase[] = [
     updated: "2026-12-02",
     platform: "agent",
     // The Supplier Inbox Copilot (foundry/supplier-inbox/, SPEC milestone 7; review decision 10, 12-01). Replay-only
-    // (owner, 12-01): the popup replays the pipeline and the agent's answers from lib/supplier-inbox/replay.ts, today
-    // the dataset's answer key (data/supplier-inbox/replay.json), later the recorded Foundry runs. Hidden until
-    // SUPPLIER_INBOX_ENABLED is "1" (`showcases` below). DRAFT copy, for the owner's review.
-    // SLOT (owner, later): the recorded video walkthrough and a "Request demo" button, beside "Agent run".
+    // (owner, 12-01; kept 12-04): the popup replays the recorded Foundry runs (data/supplier-inbox/replay.json, written
+    // by foundry/supplier-inbox/tools/export_replay.py, validated in lib/supplier-inbox/replay.ts): triage and the
+    // document reads are recorded, the flags and answers still the dataset's answer key, and the popup says which.
+    // Hidden until SUPPLIER_INBOX_ENABLED is "1" (`showcases` below). DRAFT copy, for the owner's review.
+    // SLOT (owner, 12-04): the pre-recorded YouTube walkthrough, SUPPLIER_INBOX_VIDEO_URL in lib/supplier-inbox/config.ts
+    // (unset draws nothing). A "Request demo" button beside "Agent run" is still to come.
     agent: "supplier-inbox",
     data: "synthetic",
     title: { en: "Supplier inbox copilot on Microsoft Foundry" },
@@ -506,8 +508,8 @@ const allShowcases: Showcase[] = [
     },
     steps: {
       en: [
-        "Open **Agent run** and pick one of eight supplier emails, from a clean invoice to a bank-detail scam.",
-        "Watch it go through the pipeline: triage, the fields read from the attached PDF, the case record and its flags.",
+        "Open **Agent run**: a mailbox of 30 supplier emails, eight of them a guided tour from a clean invoice to a bank-detail scam.",
+        "Pick one and watch it go through: triage with its real timing, the PDF page beside the fields read from it, the flags and each call's cost.",
         "Switch to **Ask the inbox** and pick a question: each answer names the emails and documents it rests on.",
       ],
     },

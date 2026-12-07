@@ -3,6 +3,8 @@
 ## Hot findings (last 30 days)
 
 - 2026-12-06 · CAND-011: home hero text column 580 from 1128 px layout (chart steps 52 px past the nav's right edge; left keeps the logo's edge); text sizes = max(today, k·cqi); 513 px at a 1024 window.
+- 2026-12-06 · Spare height (one-screen pages): home hero 6.3 px at 1280×720, 11 px at 360×740 (after phones-only `py-3` + 32 px button gap; the 9-row lede had scrolled 22 px there); 375×667 overflows (not a required size; owner asked 12-06, unanswered). Showcase: none at 1366×768 (CAND-007). Before adding a word to either, re-measure every required size (daily-2026-12-06 #4-5; dreamer P-010).
+- 2026-12-07 · Glued Tailwind classes, three times (11-26, 11-27: prettier trims a fragment's leading space, O-0020; 12-06: an exact-replace edit ending on a space, O-0028). tsc, eslint and `next build` all stay green; only `prettier --check <file>` catches it. Run it on every file whose className you edited (dreamer P-006).
 - 2026-12-04 · CAND-010: pop-up data as a prop bloats every page view; validate at build, hand the page a stamp, let the lazy chunk import the JSON (supplier inbox replay).
 - 2026-12-03, 12-04 (second hit, promote to conventions on the next pass) · `pricing-drift.test.ts` scans code comments too: a typed dollar figure in a comment fails `pnpm test`. Write "the price from pricing.ts", never "$1,200". (Merged by dreamer 12-06 from CAND-008 and CAND-010.)
 - 2026-12-03 · CAND-008: a public Google Sheet as a report source: `force-dynamic` kills `next.revalidate`; gviz answers the first tab for a wrong tab name (check the header).

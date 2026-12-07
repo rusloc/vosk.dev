@@ -141,3 +141,9 @@ Managed with `optima.py`. Do not hand-edit the meta line.
 - do: End edit strings on a non-space token, never at a space between classes. After editing a className, run prettier --check on the file or grep for glued variants before building.
 - evidence: 2026-12-06 hero edit; prettier diff showed the glued token; fixed and rebuilt
 - meta: status=suspected; seen=1; first=2026-12-06; last=2026-12-06; scope=general; agent=nextjs-react-nerd-reviewer
+
+### O-0029 | gotcha | security | Read deny rules on .env* do not stop a recursive grep run through Bash
+- finding: Deny rules on .env* gate the file tools only. A recursive grep run in the shell opens every file under its path, .env files included; shell prefix denies cannot match it. Seen twice in two weeks: a secret scan, an id search.
+- do: On every recursive search pass --exclude='.env*' (grep) or --glob '!.env*' (rg); never search a folder that may hold secrets without it. Prefer a hook that refuses the command.
+- evidence: daily 2026-11-25 #10 (.env.example opened by a scan); daily 2026-12-06 #14 (.env.local opened, name only)
+- meta: status=confirmed; seen=1; first=2026-12-07; last=2026-12-07; scope=general; agent=dreamer

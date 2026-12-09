@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-<!-- next-id: CAND-011 -->
+<!-- next-id: CAND-013 -->
 
 # Candidates (CAND-NNN)
 
@@ -129,4 +129,15 @@ gradient) or add a modifier class to the module. Never `!important`.
 **Expires:** 2027-03-06
 **Last-refined:** 2026-12-06
 **Related:** CAND-007
+**Status:** candidate
+
+### CAND-012 · home node chain: nodes sit on the fixed backdrop bars (pitch in CSS, centres measured) · 2026-12-07
+
+**Symptom:** Owner wants each collapsed node on its background bar's vertical centre; the bars are a fixed, viewport-centred flex column (10vh + 2.5vh gap), the chain sits in the hero grid between a 57 px nav and a ~52.5 px footer.
+**Cause:** The bar pitch is CSS-computable (12.5vh) but the chain's offset in the viewport is not (nav/footer/text heights).
+**Fix:** `--pitch: 12.5vh` on `.root`: server render places rows at `calc(30px + i*var(--pitch))`, chain height `calc((n-1)*pitch + 60px)` (no layout shift); an effect measures bar centres and writes px into `--y` per row (pre-hydration error 2.25 px, after 0.00-0.01 px at 1440×900, 1366×768, 1280×720, 1024×768). Label absolute on `--y0`. Open row anchored on its node (top y-62, height 116): clear of neighbours while pitch ≥ ~72 px (window ≥ ~576 px tall).
+**Seen:** `components/node-chain.tsx`, `node-chain.module.css` (12-07).
+**Confidence:** low: one use.
+**Expires:** 2027-03-07
+**Related:** CAND-011
 **Status:** candidate

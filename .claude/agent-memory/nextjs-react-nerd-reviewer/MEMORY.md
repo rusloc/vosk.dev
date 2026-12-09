@@ -2,6 +2,7 @@
 
 ## Hot findings (last 30 days)
 
+- 2026-12-07 · CAND-012: node chain nodes = backdrop bar centres (12.5vh pitch in CSS, measured px after hydration, 0.01 px); chain is 50vh+60 tall; open row anchored on its node. Changing bar height/gap in `home-backdrop.module.css` means changing `--pitch` too.
 - 2026-12-06 · CAND-011: home hero text column 580 from 1128 px layout (chart steps 52 px past the nav's right edge; left keeps the logo's edge); text sizes = max(today, k·cqi); 513 px at a 1024 window.
 - 2026-12-06 · Spare height (one-screen pages): home hero 6.3 px at 1280×720, 11 px at 360×740 (after phones-only `py-3` + 32 px button gap; the 9-row lede had scrolled 22 px there); 375×667 overflows (not a required size; owner asked 12-06, unanswered). Showcase: none at 1366×768 (CAND-007). Before adding a word to either, re-measure every required size (daily-2026-12-06 #4-5; dreamer P-010).
 - 2026-12-07 · Glued Tailwind classes, three times (11-26, 11-27: prettier trims a fragment's leading space, O-0020; 12-06: an exact-replace edit ending on a space, O-0028). tsc, eslint and `next build` all stay green; only `prettier --check <file>` catches it. Run it on every file whose className you edited (dreamer P-006).
@@ -34,7 +35,7 @@
 - [Perf hotspots](perf-hotspots.md) — 3 entries · stalest 2026-08-01 · PERF-NNN
 - [Security findings](security-findings.md) — 1 entry · stalest 2026-09-21 · SEC-NNN
 - [Conventions](conventions.md) — 6 entries + stack snapshot (Next 16.4.6) · stalest 2026-11-18 · CONV-NNN
-- [Candidates](candidates.md) — 11 awaiting second hit · CAND-NNN
+- [Candidates](candidates.md) — 12 awaiting second hit · CAND-NNN
 
 Codebase audit (from codebase-reviewer, merged 2026-12-06):
 

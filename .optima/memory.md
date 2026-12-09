@@ -37,3 +37,4 @@ Update the sections in place; add work-log lines with `optima.py log`. Keep unde
 - 2026-12-06: nerd: home hero copy 12-06: lede as line spans (inline on phones), chain items rewritten; fit 18 viewports, align <0.03 px
 - 2026-12-06: nerd: verified home lede v5 (4 lines): typecheck/lint/build pass; no scroll at 10 viewports; lines 1-3 one row 1024-1920 (min slack 24.7 px at 1024); no change
 - 2026-12-06: nerd: verified home lede v6 (line 4 longer): 360x740 scrolled 22 px; phones-only fix py-3 + mt-8 below 640 px, now 11 px spare; desktop unchanged
+- 2026-12-07: nerd: home node chain nodes aligned to backdrop bar centres (CSS pitch + measured px), 0.01 px at 4 desktop sizes, no scroll

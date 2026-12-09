@@ -147,3 +147,9 @@ Managed with `optima.py`. Do not hand-edit the meta line.
 - do: On every recursive search pass --exclude='.env*' (grep) or --glob '!.env*' (rg); never search a folder that may hold secrets without it. Prefer a hook that refuses the command.
 - evidence: daily 2026-11-25 #10 (.env.example opened by a scan); daily 2026-12-06 #14 (.env.local opened, name only)
 - meta: status=confirmed; seen=1; first=2026-12-07; last=2026-12-07; scope=general; agent=dreamer
+
+### O-0030 | aha | web | Align in-flow items to a fixed vh decoration: pitch in CSS, offset measured
+- finding: Items in a centred hero lined up with a fixed, viewport-centred bar column: spacing rows by the bars' vh pitch in CSS left a 2.25 px server-render error (nav vs footer height); a post-hydration measure brought it to 0.01 px with no layout shift.
+- do: Space items by the decoration's own CSS units for the server render and a fixed-height box; after hydration write measured px into a per-item CSS variable. Verify centres numerically.
+- evidence: 4 desktop sizes, 5 items: SSR 2.23-2.29 px off, measured 0.00-0.01 px; scrollHeight = viewport at all
+- meta: status=suspected; seen=1; first=2026-12-07; last=2026-12-07; scope=general; agent=nextjs-react-nerd-reviewer

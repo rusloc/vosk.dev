@@ -4,9 +4,12 @@
    #FF9F2E is a near match). Fonts: Geist for text, Geist Mono for numbers and details (the site's own). */
 
 .root {
+  /* The background bars' pitch: each is 10vh tall with a 2.5vh gap (`home-backdrop.module.css`), one node per bar. The
+     component measures the bars after hydration and sets the exact centres; this is the server render's spacing. */
+  --pitch: 12.5vh;
+  position: relative;
   display: none; /* phones and tablets: the hero alone (no room for a 400 px chart without scrolling) */
   flex-direction: column;
-  gap: 14px;
   width: 100%;
   max-width: 480px;
   justify-self: end;
@@ -19,7 +22,14 @@
   }
 }
 
+/* Out of flow, so the chain alone is centred in the hero (and so on the bars, give or take the nav and footer
+   difference the measuring corrects). It follows the first node (`--y0`): its bottom edge 28 px above that node's
+   closed row, which leaves room for the first item's title when it rises on opening. */
 .label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--y0) + 58px);
   margin: 0;
   padding-left: 116px;
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -237,23 +247,28 @@
   }
 }
 
-/* The list: real links, one per row. */
+/* The list: real links, one per row, each row placed on its node (`--y`, set per row). The list spans the chain, so
+   the gaps between rows stay inside it and crossing one keeps the last item open. */
 .list {
-  position: relative;
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
+/* Closed: the node at the row's middle, level with the title. Open: the row grows to hold the detail lines and its
+   top rises so the node stays put, on the separator between the sub-line and the details (the design's open row). */
 .row {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--y) - 30px);
   height: 60px;
 }
 
 .rowOpen {
+  top: calc(var(--y) - 62px);
   height: 116px;
 }
 

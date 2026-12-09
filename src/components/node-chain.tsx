@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { ga } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { HomeChainItem } from "@/lib/home-chain";
@@ -13,13 +13,19 @@ import styles from "./node-chain.module.css";
  * curve on the left that spans the page's background bars (`barsSelector`) and peaks at the open item. The open
  * item's bar lights up and the others dim.
  *
- * First render is deterministic: nothing is open and the histogram is drawn only after the bars are measured in an
- * effect. The chain's box has a fixed height, so opening an item or drawing the histogram never moves the layout.
+ * Each node sits on the vertical centre of its own background bar (owner, 12-07), so the chain is as tall as the bars
+ * are: node i ↔ bar i. The bars are a fixed, viewport-centred column with a 12.5vh pitch (`home-backdrop.module.css`),
+ * so the server render already spaces the nodes by that pitch in CSS (`--pitch`); an effect then measures the bars
+ * and moves each node onto its bar's centre (a few px: the hero is centred between a nav and a footer of different
+ * heights). Nodes never move when an item opens: the open row's title rises above its node and the detail lines drop
+ * below it, the separator runs through the node, as in the design.
+ *
+ * First render is deterministic: nothing is open, positions are CSS, and the histogram is drawn only after the bars
+ * are measured. The chain's box has a fixed CSS height, so measuring, opening an item or drawing the histogram never
+ * moves the layout.
  */
 
-const ROW = 60; // a closed row
-const PANEL = 56; // what an open row adds for its detail lines
-const GAP = 6;
+const ROW = 60; // a closed row; its node is at the row's middle, level with the title
 const STEP = 5; // histogram bar pitch
 const SPREAD = 46; // bell curve sigma, px
 const TYPE_SPEED = 12; // ms per typed character
@@ -32,18 +38,16 @@ const NOISE = [
 ];
 const SPLASHES = [styles.sa, styles.sb, styles.sc, styles.sd];
 
-/** Vertical centre of each node, given which item (if any) is open. */
-function centres(count: number, open: number | null): number[] {
-  const ys: number[] = [];
-  let y = 0;
-  for (let i = 0; i < count; i++) {
-    ys.push(y + (i === open ? 62 : 30));
-    y += ROW + (i === open ? PANEL : 0) + GAP;
-  }
-  return ys;
-}
-
 type Hist = { top: number; height: number };
+/** Measured: each bar's vertical centre and the histogram's box, in px from the chain's top. */
+type Geo = { ys: number[]; hist: Hist };
+
+const near = (a: number, b: number) => Math.abs(a - b) < 0.5;
+const sameGeo = (a: Geo, b: Geo) =>
+  a.ys.length === b.ys.length &&
+  a.ys.every((y, i) => near(y, b.ys[i] ?? NaN)) &&
+  near(a.hist.top, b.hist.top) &&
+  near(a.hist.height, b.hist.height);
 
 export function NodeChain({
   label,
@@ -58,46 +62,49 @@ export function NodeChain({
   const [open, setOpen] = useState<number | null>(null);
   // Where the blob rests after the list is left: it fades out at the last open item instead of jumping.
   const [rest, setRest] = useState(0);
-  const [hist, setHist] = useState<Hist | null>(null);
+  const [geo, setGeo] = useState<Geo | null>(null);
   const chainRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^\w-]/g, "");
   const filterId = `vnc-goo-${uid}`;
   const labelId = `vnc-label-${uid}`;
 
   const count = items.length;
-  const chainH = count * ROW + (count - 1) * GAP + PANEL;
-  const ys = centres(count, open);
-  const blobY = centres(count, open ?? rest)[open ?? rest] ?? 0;
+  /** Node i's centre as a CSS length: measured once the bars are, the bars' own pitch until then. */
+  const y = (i: number) => {
+    const m = geo?.ys[i];
+    return m === undefined
+      ? `calc(${ROW / 2}px + ${i} * var(--pitch))`
+      : `${m.toFixed(2)}px`;
+  };
+  const blobAt = open ?? rest;
 
-  // Line the histogram up with the background bars: top of the first to the bottom of the last.
+  // Put each node on its bar's centre and line the histogram up with the bars: top of the first to the bottom of the
+  // last.
   useEffect(() => {
     const chain = chainRef.current;
     if (!chain) return;
     const measure = () => {
       if (chain.getClientRects().length === 0) return; // hidden below the breakpoint
-      const bars = document.querySelectorAll<HTMLElement>(barsSelector);
-      const first = bars[0];
-      const last = bars[bars.length - 1];
-      let next: Hist = { top: 0, height: chainH };
-      if (first && last) {
-        const c = chain.getBoundingClientRect();
-        const a = first.getBoundingClientRect();
-        const b = last.getBoundingClientRect();
-        if (b.bottom > a.top)
-          next = { top: a.top - c.top, height: b.bottom - a.top };
-      }
-      setHist((prev) =>
-        prev &&
-        Math.abs(prev.top - next.top) < 0.5 &&
-        Math.abs(prev.height - next.height) < 0.5
-          ? prev
-          : next,
+      const c = chain.getBoundingClientRect();
+      const rects = Array.from(
+        document.querySelectorAll<HTMLElement>(barsSelector),
+        (b) => b.getBoundingClientRect(),
       );
+      const first = rects[0];
+      const last = rects[rects.length - 1];
+      const next: Geo = {
+        ys: rects.map((r) => (r.top + r.bottom) / 2 - c.top),
+        hist:
+          first && last && last.bottom > first.top
+            ? { top: first.top - c.top, height: last.bottom - first.top }
+            : { top: 0, height: c.height },
+      };
+      setGeo((prev) => (prev && sameGeo(prev, next) ? prev : next));
     };
     measure();
     const ctrl = new AbortController();
     window.addEventListener("resize", measure, { signal: ctrl.signal });
-    // The bars are `position: fixed`: on a window short enough to scroll, the chain moves past them.
+    // The bars are `position: fixed`: on a window short enough to scroll, the nodes keep to them.
     window.addEventListener("scroll", measure, {
       signal: ctrl.signal,
       passive: true,
@@ -111,7 +118,7 @@ export function NodeChain({
       ctrl.abort();
       ro.disconnect();
     };
-  }, [barsSelector, chainH]);
+  }, [barsSelector]);
 
   // Light the open item's bar and dim the rest; idle bars carry no state.
   useEffect(() => {
@@ -135,12 +142,13 @@ export function NodeChain({
     setRest(i);
   };
 
-  const histBars = hist
+  const hist = geo?.hist;
+  const histBars = geo
     ? Array.from(
-        { length: Math.max(1, Math.floor(hist.height / STEP)) },
+        { length: Math.max(1, Math.floor(geo.hist.height / STEP)) },
         (_, k) => {
-          const by = hist.top + k * STEP + 1;
-          const mu = open === null ? null : (ys[open] ?? 0);
+          const by = geo.hist.top + k * STEP + 1;
+          const mu = open === null ? null : (geo.ys[open] ?? 0);
           const g =
             mu === null ? 0 : Math.exp(-((by - mu) ** 2) / (2 * SPREAD ** 2));
           const jitter = 0.86 + 0.28 * (NOISE[k % NOISE.length] ?? 0.5);
@@ -148,16 +156,22 @@ export function NodeChain({
             top: k * STEP + 1,
             width: (4 + 72 * g * jitter).toFixed(1),
             opacity: (0.28 + 0.72 * g).toFixed(2),
-            delay: (Math.abs(by - (mu ?? blobY)) * 0.0016).toFixed(3),
+            delay: (
+              Math.abs(by - (mu ?? geo.ys[blobAt] ?? 0)) * 0.0016
+            ).toFixed(3),
           };
         },
       )
     : [];
 
+  // From the first node's centre to the last one's, plus half a row above and below.
+  const chainH = `calc(${count - 1} * var(--pitch) + ${ROW}px)`;
+
   return (
     <section
       aria-labelledby={labelId}
       className={cn(styles.root, open !== null && styles.isOpen)}
+      style={{ "--y0": y(0) } as CSSProperties}
     >
       <p id={labelId} className={styles.label}>
         {label}
@@ -202,38 +216,45 @@ export function NodeChain({
         <div
           aria-hidden="true"
           className={styles.goo}
-          style={{ height: chainH + 40, filter: `url(#${filterId})` }}
+          style={{
+            height: `calc(${chainH} + 40px)`,
+            filter: `url(#${filterId})`,
+          }}
         >
           <div className={styles.gooIn} style={{ height: chainH }}>
-            {ys.map((y, i) => (
-              <span key={i} className={styles.node} style={{ top: y - 9 }} />
+            {items.map((it, i) => (
+              <span
+                key={it.id}
+                className={styles.node}
+                style={{ top: `calc(${y(i)} - 9px)` }}
+              />
             ))}
             {open !== null &&
               SPLASHES.map((cls) => (
                 <span
                   key={`${open}-${cls}`}
                   className={cn(styles.splash, cls)}
-                  style={{ top: (ys[open] ?? 0) - 6 }}
+                  style={{ top: `calc(${y(open)} - 6px)` }}
                 />
               ))}
             <span
               className={cn(styles.blob, styles.b3)}
-              style={{ top: blobY - 7 }}
+              style={{ top: `calc(${y(blobAt)} - 7px)` }}
             />
             <span
               className={cn(styles.blob, styles.b2)}
-              style={{ top: blobY - 11 }}
+              style={{ top: `calc(${y(blobAt)} - 11px)` }}
             />
             <span
               className={cn(styles.blob, styles.b1)}
-              style={{ top: blobY - 18 }}
+              style={{ top: `calc(${y(blobAt)} - 18px)` }}
             />
           </div>
         </div>
         <span
           aria-hidden="true"
           className={styles.core}
-          style={{ top: blobY - 6 }}
+          style={{ top: `calc(${y(blobAt)} - 6px)` }}
         />
 
         <ul
@@ -249,6 +270,7 @@ export function NodeChain({
               <li
                 key={it.id}
                 className={cn(styles.row, isOpen && styles.rowOpen)}
+                style={{ "--y": y(i) } as CSSProperties}
                 onMouseEnter={() => activate(i)}
               >
                 <span aria-hidden="true" className={styles.sep} />
